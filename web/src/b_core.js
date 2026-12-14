@@ -52,14 +52,14 @@ function noise(len, type, freq, gain, pow, at) {
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, pow);
   const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
   s.buffer = buf; f.type = type; f.frequency.value = freq; g.gain.value = gain;
-  s.connect(f); f.connect(g); g.connect(actx.destination); s.start(at || actx.currentTime);
+  s.connect(f); f.connect(g); g.connect(mixOut('sfx')); s.start(at || actx.currentTime);
 }
 function tone(at, freq, d, ty, vol, to) {
   const o = actx.createOscillator(), g = actx.createGain();
   o.type = ty; o.frequency.setValueAtTime(freq, at);
   if (to) o.frequency.exponentialRampToValueAtTime(to, at + d);
   g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(0.001, at + d);
-  o.connect(g); g.connect(actx.destination); o.start(at); o.stop(at + d + 0.03);
+  o.connect(g); g.connect(mixOut('sfx')); o.start(at); o.stop(at + d + 0.03);
 }
 let LOWPOWER = store.get('br_lowpower', false);
 const HTML_LANG = {zh: 'zh-CN', en: 'en', ja: 'ja'};

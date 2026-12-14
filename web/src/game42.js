@@ -27,7 +27,7 @@ function iconsReset() { for (const k in ICONC) delete ICONC[k]; }
 let SFXB = null;
 function sfxBus() {
   if (SFXB && SFXB.ctx === actx) return SFXB;
-  const comp = actx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.2; comp.connect(actx.destination);
+  const comp = actx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.2; comp.connect(mixOut('sfx'));
   const dry = actx.createGain(); dry.connect(comp);
   const conv = actx.createConvolver(), len = Math.floor(actx.sampleRate * 1.3), ir = actx.createBuffer(2, len, actx.sampleRate);
   for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }

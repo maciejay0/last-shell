@@ -30,9 +30,13 @@ SC.gunShadow = buildShadow(0.36, 0.07);
 for (let i = 0; i < 26; i++) SC.dust.push({x: Math.random(), y: Math.random(), v: 0.02 + Math.random() * 0.04, p: Math.random() * 6});
 const GUN_REST = {pos: [0.02, 0.785, -0.28], rot: [Math.PI / 2, 0.38, 0]};
 SC.gun.g.pos = GUN_REST.pos.slice(); SC.gun.g.rot = GUN_REST.rot.slice();
+/* v49: the duel view is drawn at the screen's own resolution (at most 720 px wide), stepping down by itself on slow devices */
+const RQ = [720, 600, 480, 400, 340];
+SC.rq = Math.min(RQ.length - 1, Math.max(0, store.get('br_rq', 0) | 0)); SC.k = 1; SC.perf = 0; SC.pf = 0;
 function scResize() {
   const r = $('table').getBoundingClientRect(); if (!r.width) return;
-  SC.W = 340; SC.H = Math.max(180, Math.round(340 * r.height / r.width));
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = LOWPOWER ? 340 : Math.max(340, Math.min(RQ[SC.rq], Math.round(r.width * dpr)));
+  SC.W = W; SC.H = Math.max(180, Math.round(W * r.height / r.width)); SC.k = W / 340; SC.lp = LOWPOWER; SC.tbKey = SC.bgKey = null;
   SC.cv.width = SC.W; SC.cv.height = SC.H;
   // keep the demon in frame on wide or short tables
   const asp = SC.H / SC.W; SC.cam.fov = SC.base.fov = asp < 0.9 ? 0.72 : 0.92;
@@ -114,11 +118,11 @@ function updateScene(dt) {
     if (B.parts.dice) B.parts.dice.forEach((d, i) => { const a = t * 0.9 + i * Math.PI; d.pos = [Math.cos(a) * 0.46, 1.52 + Math.sin(t * 2 + i) * 0.05, Math.sin(a) * 0.22 + 0.05]; d.rot = [t * 1.3 + i, t * 0.9, 0]; });
     const frac = S && S.maxHp[2] ? Math.max(0, S.hp[2] / S.maxHp[2]) : 1;
     SC.hpGhost += (frac - SC.hpGhost) * Math.min(1, dt * 1.8); if (SC.hpGhost < frac) SC.hpGhost = frac;
-    B.root.tint = SC.hit > 0.02 ? [255, 50, 40, Math.min(0.7, SC.hit)] : frac < 0.999 ? [60, 0, 0, (1 - frac) * 0.28] : null;
+    B.root.tint = SC.hit > 0.88 ? [255, 246, 236, 0.75] : SC.hit > 0.02 ? [200, 24, 20, Math.min(0.42, SC.hit * 0.5)] : frac < 0.999 ? [60, 0, 0, (1 - frac) * 0.28] : null;
     if (frac < 0.35) B.head.rot[2] = Math.sin(t * 9) * 0.025;
     bossActs(B, dt, frac);
   }
-  SC.hit *= Math.exp(-dt * 5); SC.flash *= Math.exp(-dt * 16); SC.shake *= Math.exp(-dt * 9);
+  SC.hit *= Math.exp(-dt * 5); SC.flash *= Math.exp(-dt * 16); SC.shake *= Math.exp(-dt * 9); SC.kick = (SC.kick || 0) * Math.exp(-dt * 7);
   { const g = SC.gun.g, sh = SC.gunShadow, hgt = g.pos[1] - 0.75; sh.vis = hgt < 0.45; sh.pos = [g.pos[0] + Math.cos(g.rot[1]) * 0.15, 0.753, g.pos[2] - Math.sin(g.rot[1]) * 0.15]; sh.rot = [0, g.rot[1], 0]; const k = 1 + hgt * 2; sh.scl = [k, 1, k]; }
   bgTick(t);
   SC.lamp.rot[2] = Math.sin(t * 0.7) * 0.035; SC.lamp.rot[0] = Math.cos(t * 0.5) * 0.02;
@@ -140,8 +144,10 @@ function updateScene(dt) {
     if (o.pos[1] < -1) o.rest = true;
   }
   const sh = SC.shake;
-  SC.cam.pos = V3.add(SC.base.pos, [(Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh, 0]);
-  SC.cam.tgt = V3.add(SC.base.tgt, [(Math.random() - 0.5) * sh * 0.6, (Math.random() - 0.5) * sh * 0.6, 0]);
+  /* v49: shake and the shot's push-in move the finished picture (a CSS transform), not the 3D camera, so the cached textured layers stay valid */
+  SC.cam.pos = SC.base.pos.slice(); SC.cam.tgt = SC.base.tgt.slice();
+  const px = SC.W / 0.9, kk = SC.kick || 0;
+  SC.cv.style.transform = sh > 0.002 || kk > 0.005 ? `translate(${((Math.random() - 0.5) * sh * px).toFixed(1)}px,${((Math.random() - 0.5) * sh * px).toFixed(1)}px) scale(${(1 + 0.045 * kk).toFixed(4)})` : '';
 }
 let bgGrad = null, bgKey = '';
 function drawScene() {
@@ -185,34 +191,34 @@ function drawScene() {
   c.globalCompositeOperation = 'lighter';
   const bulb = project(SC.cam, [0, 2.18, -0.7], W, H);
   if (bulb) {
-    const g = c.createRadialGradient(bulb[0], bulb[1], 0, bulb[0], bulb[1], 44); g.addColorStop(0, 'rgba(255,220,150,.38)'); g.addColorStop(1, 'rgba(255,200,120,0)'); c.fillStyle = g; c.fillRect(bulb[0] - 44, bulb[1] - 44, 88, 88);
+    const K = SC.k, g = c.createRadialGradient(bulb[0], bulb[1], 0, bulb[0], bulb[1], 44 * K); g.addColorStop(0, 'rgba(255,220,150,.38)'); g.addColorStop(1, 'rgba(255,200,120,0)'); c.fillStyle = g; c.fillRect(bulb[0] - 44 * K, bulb[1] - 44 * K, 88 * K, 88 * K);
     const by = bulb[1], bh = H * 0.52, lg = c.createLinearGradient(0, by, 0, by + bh); lg.addColorStop(0, 'rgba(255,214,150,.10)'); lg.addColorStop(1, 'rgba(255,214,150,0)');
-    c.fillStyle = lg; c.beginPath(); c.moveTo(bulb[0] - 14, by); c.lineTo(bulb[0] + 14, by); c.lineTo(bulb[0] + W * 0.34, by + bh); c.lineTo(bulb[0] - W * 0.34, by + bh); c.closePath(); c.fill();
-    if (!LOWPOWER) for (const d of SC.dust) { d.y += d.v * 0.016; if (d.y > 1) { d.y = 0; d.x = Math.random(); } const yy = by + d.y * bh, xx = bulb[0] + (d.x - 0.5) * (28 + d.y * W * 0.62) + Math.sin(SC.t + d.p) * 3; c.fillStyle = `rgba(255,230,190,${0.22 * (1 - d.y)})`; c.fillRect(xx, yy, 1.2, 1.2); }
+    c.fillStyle = lg; c.beginPath(); c.moveTo(bulb[0] - 14 * K, by); c.lineTo(bulb[0] + 14 * K, by); c.lineTo(bulb[0] + W * 0.34, by + bh); c.lineTo(bulb[0] - W * 0.34, by + bh); c.closePath(); c.fill();
+    if (!LOWPOWER) for (const d of SC.dust) { d.y += d.v * 0.016; if (d.y > 1) { d.y = 0; d.x = Math.random(); } const yy = by + d.y * bh, xx = bulb[0] + (d.x - 0.5) * (28 * K + d.y * W * 0.62) + Math.sin(SC.t + d.p) * 3; c.fillStyle = `rgba(255,230,190,${0.22 * (1 - d.y)})`; c.fillRect(xx, yy, 1.2 * K, 1.2 * K); }
   }
   if (SC.flash > 0.04) {
     const p = project(SC.cam, SC.flashPos, W, H);
-    if (p) { const r = 30 + 90 * SC.flash / Math.max(0.4, p[2]), g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); const fc = SC.flashC.map(v => Math.round(v * 255)).join(','); g.addColorStop(0, `rgba(255,252,235,${SC.flash})`); g.addColorStop(0.3, `rgba(${fc},${SC.flash * 0.8})`); g.addColorStop(1, `rgba(${fc},0)`); c.fillStyle = g; c.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); }
+    if (p) { const r = (30 + 90 * SC.flash / Math.max(0.4, p[2])) * SC.k, g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); const fc = SC.flashC.map(v => Math.round(v * 255)).join(','); g.addColorStop(0, `rgba(255,252,235,${SC.flash})`); g.addColorStop(0.3, `rgba(${fc},${SC.flash * 0.8})`); g.addColorStop(1, `rgba(${fc},0)`); c.fillStyle = g; c.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); }
   }
   if (SC.temp && SC.temp.glow) {
     const p = project(SC.cam, SC.temp.pos, W, H);
-    if (p) { const r = 26, cc = SC.temp.c.map(v => Math.round(v * 255)), g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); g.addColorStop(0, `rgba(${cc},.85)`); g.addColorStop(1, `rgba(${cc},0)`); c.fillStyle = g; c.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); }
+    if (p) { const r = 26 * SC.k, cc = SC.temp.c.map(v => Math.round(v * 255)), g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); g.addColorStop(0, `rgba(${cc},.85)`); g.addColorStop(1, `rgba(${cc},0)`); c.fillStyle = g; c.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); }
   }
   if (SC.boss && S && S.maxHp[2] && !S.over) {
     const hp = SC.dying ? null : project(SC.cam, [0, 2.12, -1.45], W, H);
     if (hp) {
-      const bw = 70, bh2 = 6, x0 = hp[0] - bw / 2, y0 = hp[1], frac = Math.max(0, S.hp[2] / S.maxHp[2]);
+      const bw = 70 * SC.k, bh2 = 6 * SC.k, x0 = hp[0] - bw / 2, y0 = hp[1], frac = Math.max(0, S.hp[2] / S.maxHp[2]);
       c.globalCompositeOperation = 'source-over';
-      c.fillStyle = 'rgba(0,0,0,.65)'; c.fillRect(x0 - 2, y0 - 2, bw + 4, bh2 + 4);
+      c.fillStyle = 'rgba(0,0,0,.65)'; c.fillRect(x0 - 2 * SC.k, y0 - 2 * SC.k, bw + 4 * SC.k, bh2 + 4 * SC.k);
       c.fillStyle = 'rgba(255,240,220,.85)'; c.fillRect(x0, y0, bw * SC.hpGhost, bh2);
       c.fillStyle = SC.rage ? '#ff3b2f' : frac < 0.35 ? '#ff6a3d' : '#e5383b'; c.fillRect(x0, y0, bw * frac, bh2);
-      c.fillStyle = 'rgba(0,0,0,.55)'; for (let i = 1; i < S.maxHp[2]; i++) c.fillRect(x0 + bw * i / S.maxHp[2], y0, 1, bh2);
+      c.fillStyle = 'rgba(0,0,0,.55)'; for (let i = 1; i < S.maxHp[2]; i++) c.fillRect(x0 + bw * i / S.maxHp[2], y0, SC.k, bh2);
       c.globalCompositeOperation = 'lighter';
     }
   }
   if (SC.noise) {
     const n = SC.noise, p = project(SC.cam, n.pos, W, H);
-    if (p) { c.globalCompositeOperation = 'source-over'; for (let i = 0; i < 90; i++) { const v = Math.random() * 255 | 0; c.fillStyle = `rgba(${v},${v},${v},.8)`; c.fillRect(p[0] - n.w / 2 + Math.random() * n.w, p[1] - n.h / 2 + Math.random() * n.h, 2 + Math.random() * 6, 1); } }
+    if (p) { c.globalCompositeOperation = 'source-over'; for (let i = 0; i < 90; i++) { const v = Math.random() * 255 | 0; c.fillStyle = `rgba(${v},${v},${v},.8)`; c.fillRect(p[0] - (n.w * SC.k) / 2 + Math.random() * (n.w * SC.k), p[1] - (n.h * SC.k) / 2 + Math.random() * (n.h * SC.k), (2 + Math.random() * 6) * SC.k, SC.k); } }
   }
   c.globalCompositeOperation = 'source-over';
 }
@@ -256,7 +262,16 @@ function scLoop(now) {
   if (typeof feTick === 'function') feTick();
   if (menuOn) { drawMenu(dt); return; }
   if (!S || $('cine').classList.contains('show')) return;
-  updateScene(dt); drawScene();
+  if (SC.lp !== LOWPOWER) scResize();
+  const t0 = performance.now(); if (!(SC.stopUntil > now)) updateScene(dt); drawScene();
+  /* too slow for a while: draw at the next lower resolution from now on (remembered) */
+  if (!LOWPOWER && !document.hidden) {
+    (SC.ft || (SC.ft = [])).push(performance.now() - t0);
+    if (SC.ft.length >= 90) {   // judge typical frames, not the ones where the camera moves and cached layers are rebuilt
+      const q = SC.ft.slice().sort((a, b) => a - b)[27]; SC.perf = q; SC.ft = [];
+      if (SC.pf++ > 0 && q > 24 && SC.rq < RQ.length - 1) { SC.rq++; store.set('br_rq', SC.rq); scResize(); drawScene(); }
+    }
+  }
 }
 requestAnimationFrame(scLoop);
 
@@ -285,6 +300,8 @@ async function shotAnim(pid, target, onBang) {
     await wait(500);
   } else if (res.live) {
     SC.flash = 1; SC.flashPos = mz; sfx('bang');
+    /* v49: a short camera push and, on a hit, a hit-stop: the scene holds for a few frames */
+    SC.kick = Math.min(1, 0.4 + 0.15 * Math.min(4, res.dmg || 1)); if (res.dmg > 0 && !BOT) SC.stopUntil = performance.now() + D(50 + 15 * Math.min(4, res.dmg));
     anim($('wf'), [{opacity: kind === 'pSelf' || kind === 'bEnemy' ? 1 : 0.75}, {opacity: 0}], kind === 'pSelf' || kind === 'bEnemy' ? 260 : 150, {fill: 'none', easing: 'ease-out'});
     const s = toApp(mz), s2 = toApp(V3.add(mz, V3.mul(fw, 0.25)));
     const ang = s && s2 && Math.hypot(s2.x - s.x, s2.y - s.y) > 6 ? Math.atan2(s2.y - s.y, s2.x - s.x) : null;

@@ -45,8 +45,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .hitred{animation:hred .55s}
 @keyframes hred{0%{box-shadow:0 0 0 2px #fff,0 0 40px 10px rgba(255,40,40,.9);background:#5a0d0d}100%{}}
 #table{flex:1;min-height:0;position:relative;border-radius:16px;background:#050404;border:1px solid #2a231b;box-shadow:inset 0 0 30px #000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px;overflow:hidden}
-#table::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(rgba(0,0,0,.14) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55))}
-#scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}
+#table::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(rgba(0,0,0,.05) 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55))}
+#scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:auto;z-index:0;transform-origin:50% 42%;will-change:transform}
 #table>.hud{position:relative;z-index:2}
 #table>.evpill,#table>.fatepill{z-index:3}
 #table.cine>:not(#layer):not(#fx):not(#scene){opacity:0;transition:opacity .2s}
@@ -922,6 +922,15 @@ body.vet .act{min-height:0}
 .qte .qtime{height:7px;background:#1d1815;border:1px solid #2e2620;border-radius:4px}
 .qte .qtime i{background:linear-gradient(90deg,#b8862e,#ffd36b);box-shadow:0 0 10px rgba(255,211,107,.6);border-radius:3px}
 .qte.atk .qtime i{background:linear-gradient(90deg,#8e1f22,#ff5a5d);box-shadow:0 0 10px rgba(229,56,59,.6)}
+/* v49: volume sliders, gamepad focus ring */
+.vols{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}
+.vrow{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:10px;font-size:14px;color:#e8dccb}
+.vrow b{font-variant-numeric:tabular-nums;text-align:right;color:#ffd36b;font-weight:700}
+.vrow input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:linear-gradient(90deg,#b8862e,#ffd36b) 0/var(--p,70%) 100% no-repeat,#2a221c;outline:none}
+.vrow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#f3e6cf;border:2px solid #8a6a2e;box-shadow:0 2px 6px #000}
+.vrow input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#f3e6cf;border:2px solid #8a6a2e}
+body.gpad .gpfocus{outline:3px solid #ffd36b!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,211,107,.18),0 0 18px rgba(255,211,107,.45)!important}
+body:not(.gpad) .gpfocus{outline:none}
 </style></head><body>
 <div id="app">
   <div class="top">
@@ -998,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v48';
+const VERSION = 'v49';
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
 const ITEMS = ['magnifier','beer','saw','smoke','cuffs','inverter','phone','pills','jammer','mirror'];
@@ -3643,6 +3652,9 @@ TEXT.ja.rb_ev_note = ' イベントはステージ（対戦）ごとに1回抽�
 Object.assign(TEXT.zh, {sub: 'LAST SHELL · v48', title: '最后<br>一发', mg_go: '开始!', mg_ok2: '成功', mg_fail2: '失败', vo_blip: '恶魔语音'});
 Object.assign(TEXT.en, {sub: 'LAST SHELL · v48', title: 'LAST<br>SHELL', mg_go: 'GO!', mg_ok2: 'Success', mg_fail2: 'Failed', vo_blip: 'Demon voice'});
 Object.assign(TEXT.ja, {sub: 'LAST SHELL · v48', title: 'LAST<br>SHELL', mg_go: 'スタート!', mg_ok2: '成功', mg_fail2: '失敗', vo_blip: '悪魔の声'});
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v49', vol_music: '音乐', vol_sfx: '音效', vol_voice: '语音', set_full: '全屏', set_sound: '声音', gp_hint: '手柄：方向键选择 · A 确定 · B 返回 · X 打自己 · Y 打恶魔'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v49', vol_music: 'Music', vol_sfx: 'Effects', vol_voice: 'Voice', set_full: 'Full screen', set_sound: 'Sound', gp_hint: 'Gamepad: D-pad to choose · A confirm · B back · X shoot yourself · Y shoot the demon'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v49', vol_music: '音楽', vol_sfx: '効果音', vol_voice: 'ボイス', set_full: '全画面', set_sound: 'サウンド', gp_hint: 'ゲームパッド：十字キーで選択・A 決定・B 戻る・X 自分を撃つ・Y 悪魔を撃つ'});
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -3697,14 +3709,14 @@ function noise(len, type, freq, gain, pow, at) {
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, pow);
   const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
   s.buffer = buf; f.type = type; f.frequency.value = freq; g.gain.value = gain;
-  s.connect(f); f.connect(g); g.connect(actx.destination); s.start(at || actx.currentTime);
+  s.connect(f); f.connect(g); g.connect(mixOut('sfx')); s.start(at || actx.currentTime);
 }
 function tone(at, freq, d, ty, vol, to) {
   const o = actx.createOscillator(), g = actx.createGain();
   o.type = ty; o.frequency.setValueAtTime(freq, at);
   if (to) o.frequency.exponentialRampToValueAtTime(to, at + d);
   g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(0.001, at + d);
-  o.connect(g); g.connect(actx.destination); o.start(at); o.stop(at + d + 0.03);
+  o.connect(g); g.connect(mixOut('sfx')); o.start(at); o.stop(at + d + 0.03);
 }
 let LOWPOWER = store.get('br_lowpower', false);
 const HTML_LANG = {zh: 'zh-CN', en: 'en', ja: 'ja'};
@@ -4275,7 +4287,7 @@ function eyes(m, eye, x, y, z, r) { for (const s of [-1, 1]) add(m, gSphere(r, 8
 function bButcher() {
   const skin = [178, 140, 126], c = {w: 1.32, coat: [74, 64, 58], skin, eye: [255, 205, 70]}, B = bossShell(c), hm = B.head.mesh, bm = B.body.mesh;
   add(bm, gBox(0.52, 0.4, 0.02), mT(0, 1.0, 0.3), [116, 30, 26]);
-  add(bm, gBox(0.12, 0.08, 0.004), mT(-0.1, 1.06, 0.312), [80, 16, 14]); add(bm, gBox(0.07, 0.12, 0.004), mT(0.12, 0.92, 0.312), [80, 16, 14]);
+  if (typeof splat === 'function') { splat(bm, -0.1, 1.06, 0.312, 0.05, [86, 16, 14], 2, 1); splat(bm, 0.12, 0.93, 0.312, 0.045, [86, 16, 14], 9, 1); } else { add(bm, gBox(0.12, 0.08, 0.004), mT(-0.1, 1.06, 0.312), [80, 16, 14]); add(bm, gBox(0.07, 0.12, 0.004), mT(0.12, 0.92, 0.312), [80, 16, 14]); }
   add(bm, gBox(0.04, 0.3, 0.02), mT(-0.2, 1.28, 0.2), [116, 30, 26]); add(bm, gBox(0.04, 0.3, 0.02), mT(0.2, 1.28, 0.2), [116, 30, 26]);
   add(bm, gBox(0.24, 0.006, 0.13), mT(0.52, 0.776, -0.62), [176, 178, 184]); add(bm, gCyl(0.016, 0.016, 0.12, 6), X(mT(0.69, 0.78, -0.62), mRZ(-Math.PI / 2)), [60, 40, 28]);
   add(hm, gSphere(0.21, 12, 9), X(mT(0, 0.19, 0), mS(1.15, 1, 1)), skin);
@@ -4537,9 +4549,13 @@ SC.gunShadow = buildShadow(0.36, 0.07);
 for (let i = 0; i < 26; i++) SC.dust.push({x: Math.random(), y: Math.random(), v: 0.02 + Math.random() * 0.04, p: Math.random() * 6});
 const GUN_REST = {pos: [0.02, 0.785, -0.28], rot: [Math.PI / 2, 0.38, 0]};
 SC.gun.g.pos = GUN_REST.pos.slice(); SC.gun.g.rot = GUN_REST.rot.slice();
+/* v49: the duel view is drawn at the screen's own resolution (at most 720 px wide), stepping down by itself on slow devices */
+const RQ = [720, 600, 480, 400, 340];
+SC.rq = Math.min(RQ.length - 1, Math.max(0, store.get('br_rq', 0) | 0)); SC.k = 1; SC.perf = 0; SC.pf = 0;
 function scResize() {
   const r = $('table').getBoundingClientRect(); if (!r.width) return;
-  SC.W = 340; SC.H = Math.max(180, Math.round(340 * r.height / r.width));
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = LOWPOWER ? 340 : Math.max(340, Math.min(RQ[SC.rq], Math.round(r.width * dpr)));
+  SC.W = W; SC.H = Math.max(180, Math.round(W * r.height / r.width)); SC.k = W / 340; SC.lp = LOWPOWER; SC.tbKey = SC.bgKey = null;
   SC.cv.width = SC.W; SC.cv.height = SC.H;
   // keep the demon in frame on wide or short tables
   const asp = SC.H / SC.W; SC.cam.fov = SC.base.fov = asp < 0.9 ? 0.72 : 0.92;
@@ -4621,11 +4637,11 @@ function updateScene(dt) {
     if (B.parts.dice) B.parts.dice.forEach((d, i) => { const a = t * 0.9 + i * Math.PI; d.pos = [Math.cos(a) * 0.46, 1.52 + Math.sin(t * 2 + i) * 0.05, Math.sin(a) * 0.22 + 0.05]; d.rot = [t * 1.3 + i, t * 0.9, 0]; });
     const frac = S && S.maxHp[2] ? Math.max(0, S.hp[2] / S.maxHp[2]) : 1;
     SC.hpGhost += (frac - SC.hpGhost) * Math.min(1, dt * 1.8); if (SC.hpGhost < frac) SC.hpGhost = frac;
-    B.root.tint = SC.hit > 0.02 ? [255, 50, 40, Math.min(0.7, SC.hit)] : frac < 0.999 ? [60, 0, 0, (1 - frac) * 0.28] : null;
+    B.root.tint = SC.hit > 0.88 ? [255, 246, 236, 0.75] : SC.hit > 0.02 ? [200, 24, 20, Math.min(0.42, SC.hit * 0.5)] : frac < 0.999 ? [60, 0, 0, (1 - frac) * 0.28] : null;
     if (frac < 0.35) B.head.rot[2] = Math.sin(t * 9) * 0.025;
     bossActs(B, dt, frac);
   }
-  SC.hit *= Math.exp(-dt * 5); SC.flash *= Math.exp(-dt * 16); SC.shake *= Math.exp(-dt * 9);
+  SC.hit *= Math.exp(-dt * 5); SC.flash *= Math.exp(-dt * 16); SC.shake *= Math.exp(-dt * 9); SC.kick = (SC.kick || 0) * Math.exp(-dt * 7);
   { const g = SC.gun.g, sh = SC.gunShadow, hgt = g.pos[1] - 0.75; sh.vis = hgt < 0.45; sh.pos = [g.pos[0] + Math.cos(g.rot[1]) * 0.15, 0.753, g.pos[2] - Math.sin(g.rot[1]) * 0.15]; sh.rot = [0, g.rot[1], 0]; const k = 1 + hgt * 2; sh.scl = [k, 1, k]; }
   bgTick(t);
   SC.lamp.rot[2] = Math.sin(t * 0.7) * 0.035; SC.lamp.rot[0] = Math.cos(t * 0.5) * 0.02;
@@ -4647,8 +4663,10 @@ function updateScene(dt) {
     if (o.pos[1] < -1) o.rest = true;
   }
   const sh = SC.shake;
-  SC.cam.pos = V3.add(SC.base.pos, [(Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh, 0]);
-  SC.cam.tgt = V3.add(SC.base.tgt, [(Math.random() - 0.5) * sh * 0.6, (Math.random() - 0.5) * sh * 0.6, 0]);
+  /* v49: shake and the shot's push-in move the finished picture (a CSS transform), not the 3D camera, so the cached textured layers stay valid */
+  SC.cam.pos = SC.base.pos.slice(); SC.cam.tgt = SC.base.tgt.slice();
+  const px = SC.W / 0.9, kk = SC.kick || 0;
+  SC.cv.style.transform = sh > 0.002 || kk > 0.005 ? `translate(${((Math.random() - 0.5) * sh * px).toFixed(1)}px,${((Math.random() - 0.5) * sh * px).toFixed(1)}px) scale(${(1 + 0.045 * kk).toFixed(4)})` : '';
 }
 let bgGrad = null, bgKey = '';
 function drawScene() {
@@ -4692,34 +4710,34 @@ function drawScene() {
   c.globalCompositeOperation = 'lighter';
   const bulb = project(SC.cam, [0, 2.18, -0.7], W, H);
   if (bulb) {
-    const g = c.createRadialGradient(bulb[0], bulb[1], 0, bulb[0], bulb[1], 44); g.addColorStop(0, 'rgba(255,220,150,.38)'); g.addColorStop(1, 'rgba(255,200,120,0)'); c.fillStyle = g; c.fillRect(bulb[0] - 44, bulb[1] - 44, 88, 88);
+    const K = SC.k, g = c.createRadialGradient(bulb[0], bulb[1], 0, bulb[0], bulb[1], 44 * K); g.addColorStop(0, 'rgba(255,220,150,.38)'); g.addColorStop(1, 'rgba(255,200,120,0)'); c.fillStyle = g; c.fillRect(bulb[0] - 44 * K, bulb[1] - 44 * K, 88 * K, 88 * K);
     const by = bulb[1], bh = H * 0.52, lg = c.createLinearGradient(0, by, 0, by + bh); lg.addColorStop(0, 'rgba(255,214,150,.10)'); lg.addColorStop(1, 'rgba(255,214,150,0)');
-    c.fillStyle = lg; c.beginPath(); c.moveTo(bulb[0] - 14, by); c.lineTo(bulb[0] + 14, by); c.lineTo(bulb[0] + W * 0.34, by + bh); c.lineTo(bulb[0] - W * 0.34, by + bh); c.closePath(); c.fill();
-    if (!LOWPOWER) for (const d of SC.dust) { d.y += d.v * 0.016; if (d.y > 1) { d.y = 0; d.x = Math.random(); } const yy = by + d.y * bh, xx = bulb[0] + (d.x - 0.5) * (28 + d.y * W * 0.62) + Math.sin(SC.t + d.p) * 3; c.fillStyle = `rgba(255,230,190,${0.22 * (1 - d.y)})`; c.fillRect(xx, yy, 1.2, 1.2); }
+    c.fillStyle = lg; c.beginPath(); c.moveTo(bulb[0] - 14 * K, by); c.lineTo(bulb[0] + 14 * K, by); c.lineTo(bulb[0] + W * 0.34, by + bh); c.lineTo(bulb[0] - W * 0.34, by + bh); c.closePath(); c.fill();
+    if (!LOWPOWER) for (const d of SC.dust) { d.y += d.v * 0.016; if (d.y > 1) { d.y = 0; d.x = Math.random(); } const yy = by + d.y * bh, xx = bulb[0] + (d.x - 0.5) * (28 * K + d.y * W * 0.62) + Math.sin(SC.t + d.p) * 3; c.fillStyle = `rgba(255,230,190,${0.22 * (1 - d.y)})`; c.fillRect(xx, yy, 1.2 * K, 1.2 * K); }
   }
   if (SC.flash > 0.04) {
     const p = project(SC.cam, SC.flashPos, W, H);
-    if (p) { const r = 30 + 90 * SC.flash / Math.max(0.4, p[2]), g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); const fc = SC.flashC.map(v => Math.round(v * 255)).join(','); g.addColorStop(0, `rgba(255,252,235,${SC.flash})`); g.addColorStop(0.3, `rgba(${fc},${SC.flash * 0.8})`); g.addColorStop(1, `rgba(${fc},0)`); c.fillStyle = g; c.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); }
+    if (p) { const r = (30 + 90 * SC.flash / Math.max(0.4, p[2])) * SC.k, g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); const fc = SC.flashC.map(v => Math.round(v * 255)).join(','); g.addColorStop(0, `rgba(255,252,235,${SC.flash})`); g.addColorStop(0.3, `rgba(${fc},${SC.flash * 0.8})`); g.addColorStop(1, `rgba(${fc},0)`); c.fillStyle = g; c.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); }
   }
   if (SC.temp && SC.temp.glow) {
     const p = project(SC.cam, SC.temp.pos, W, H);
-    if (p) { const r = 26, cc = SC.temp.c.map(v => Math.round(v * 255)), g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); g.addColorStop(0, `rgba(${cc},.85)`); g.addColorStop(1, `rgba(${cc},0)`); c.fillStyle = g; c.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); }
+    if (p) { const r = 26 * SC.k, cc = SC.temp.c.map(v => Math.round(v * 255)), g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); g.addColorStop(0, `rgba(${cc},.85)`); g.addColorStop(1, `rgba(${cc},0)`); c.fillStyle = g; c.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); }
   }
   if (SC.boss && S && S.maxHp[2] && !S.over) {
     const hp = SC.dying ? null : project(SC.cam, [0, 2.12, -1.45], W, H);
     if (hp) {
-      const bw = 70, bh2 = 6, x0 = hp[0] - bw / 2, y0 = hp[1], frac = Math.max(0, S.hp[2] / S.maxHp[2]);
+      const bw = 70 * SC.k, bh2 = 6 * SC.k, x0 = hp[0] - bw / 2, y0 = hp[1], frac = Math.max(0, S.hp[2] / S.maxHp[2]);
       c.globalCompositeOperation = 'source-over';
-      c.fillStyle = 'rgba(0,0,0,.65)'; c.fillRect(x0 - 2, y0 - 2, bw + 4, bh2 + 4);
+      c.fillStyle = 'rgba(0,0,0,.65)'; c.fillRect(x0 - 2 * SC.k, y0 - 2 * SC.k, bw + 4 * SC.k, bh2 + 4 * SC.k);
       c.fillStyle = 'rgba(255,240,220,.85)'; c.fillRect(x0, y0, bw * SC.hpGhost, bh2);
       c.fillStyle = SC.rage ? '#ff3b2f' : frac < 0.35 ? '#ff6a3d' : '#e5383b'; c.fillRect(x0, y0, bw * frac, bh2);
-      c.fillStyle = 'rgba(0,0,0,.55)'; for (let i = 1; i < S.maxHp[2]; i++) c.fillRect(x0 + bw * i / S.maxHp[2], y0, 1, bh2);
+      c.fillStyle = 'rgba(0,0,0,.55)'; for (let i = 1; i < S.maxHp[2]; i++) c.fillRect(x0 + bw * i / S.maxHp[2], y0, SC.k, bh2);
       c.globalCompositeOperation = 'lighter';
     }
   }
   if (SC.noise) {
     const n = SC.noise, p = project(SC.cam, n.pos, W, H);
-    if (p) { c.globalCompositeOperation = 'source-over'; for (let i = 0; i < 90; i++) { const v = Math.random() * 255 | 0; c.fillStyle = `rgba(${v},${v},${v},.8)`; c.fillRect(p[0] - n.w / 2 + Math.random() * n.w, p[1] - n.h / 2 + Math.random() * n.h, 2 + Math.random() * 6, 1); } }
+    if (p) { c.globalCompositeOperation = 'source-over'; for (let i = 0; i < 90; i++) { const v = Math.random() * 255 | 0; c.fillStyle = `rgba(${v},${v},${v},.8)`; c.fillRect(p[0] - (n.w * SC.k) / 2 + Math.random() * (n.w * SC.k), p[1] - (n.h * SC.k) / 2 + Math.random() * (n.h * SC.k), (2 + Math.random() * 6) * SC.k, SC.k); } }
   }
   c.globalCompositeOperation = 'source-over';
 }
@@ -4763,7 +4781,16 @@ function scLoop(now) {
   if (typeof feTick === 'function') feTick();
   if (menuOn) { drawMenu(dt); return; }
   if (!S || $('cine').classList.contains('show')) return;
-  updateScene(dt); drawScene();
+  if (SC.lp !== LOWPOWER) scResize();
+  const t0 = performance.now(); if (!(SC.stopUntil > now)) updateScene(dt); drawScene();
+  /* too slow for a while: draw at the next lower resolution from now on (remembered) */
+  if (!LOWPOWER && !document.hidden) {
+    (SC.ft || (SC.ft = [])).push(performance.now() - t0);
+    if (SC.ft.length >= 90) {   // judge typical frames, not the ones where the camera moves and cached layers are rebuilt
+      const q = SC.ft.slice().sort((a, b) => a - b)[27]; SC.perf = q; SC.ft = [];
+      if (SC.pf++ > 0 && q > 24 && SC.rq < RQ.length - 1) { SC.rq++; store.set('br_rq', SC.rq); scResize(); drawScene(); }
+    }
+  }
 }
 requestAnimationFrame(scLoop);
 
@@ -4792,6 +4819,8 @@ async function shotAnim(pid, target, onBang) {
     await wait(500);
   } else if (res.live) {
     SC.flash = 1; SC.flashPos = mz; sfx('bang');
+    /* v49: a short camera push and, on a hit, a hit-stop: the scene holds for a few frames */
+    SC.kick = Math.min(1, 0.4 + 0.15 * Math.min(4, res.dmg || 1)); if (res.dmg > 0 && !BOT) SC.stopUntil = performance.now() + D(50 + 15 * Math.min(4, res.dmg));
     anim($('wf'), [{opacity: kind === 'pSelf' || kind === 'bEnemy' ? 1 : 0.75}, {opacity: 0}], kind === 'pSelf' || kind === 'bEnemy' ? 260 : 150, {fill: 'none', easing: 'ease-out'});
     const s = toApp(mz), s2 = toApp(V3.add(mz, V3.mul(fw, 0.25)));
     const ang = s && s2 && Math.hypot(s2.x - s.x, s2.y - s.y) > 6 ? Math.atan2(s2.y - s.y, s2.x - s.x) : null;
@@ -8800,7 +8829,7 @@ function iconsReset() { for (const k in ICONC) delete ICONC[k]; }
 let SFXB = null;
 function sfxBus() {
   if (SFXB && SFXB.ctx === actx) return SFXB;
-  const comp = actx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.2; comp.connect(actx.destination);
+  const comp = actx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.2; comp.connect(mixOut('sfx'));
   const dry = actx.createGain(); dry.connect(comp);
   const conv = actx.createConvolver(), len = Math.floor(actx.sampleRate * 1.3), ir = actx.createBuffer(2, len, actx.sampleRate);
   for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
@@ -9035,7 +9064,7 @@ function mmNote(t, f, v) {
 function menuMusicStart() {
   if (MM.on || !sound || !actx || actx.state !== 'running' || SPEED < 0.5) return;
   try {
-    MM.on = true; const B = sfxBus(), t0 = actx.currentTime;
+    MM.on = true; const B = busFor('music'), t0 = actx.currentTime;
     const master = MM.master = actx.createGain(); master.gain.setValueAtTime(0.0001, t0); master.gain.exponentialRampToValueAtTime(0.55, t0 + 3); master.connect(B.dry);
     const rv = actx.createGain(); rv.gain.value = 0.8; master.connect(rv); rv.connect(B.conv);
     const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 240; lp.Q.value = 3;
@@ -9238,7 +9267,7 @@ const DETAIL = {
     add(bm, gTorus(0.1, 0.03, 10, 4), mT(0, 1.335, 0), skin);
     for (const s of [-1, 1]) add(bm, gTorus(0.085, 0.022, 10, 4), X(mT(s * 0.554, 0.9, 0.2), mRZ(s * 0.9), mRX(0.4)), [96, 84, 76]);
     add(bm, gBox(0.2, 0.12, 0.012), mT(0.1, 0.9, 0.315), [104, 26, 22]); add(bm, gBox(0.2, 0.01, 0.014), mT(0.1, 0.955, 0.317), [70, 14, 12]);
-    for (const [x, y, w, h] of [[-0.18, 1.12, 0.05, 0.03], [0.02, 0.84, 0.03, 0.05], [0.2, 1.08, 0.025, 0.025], [-0.05, 0.98, 0.02, 0.06]]) add(bm, gBox(w, h, 0.004), mT(x, y, 0.313), [72, 12, 10], 0, 0.01);
+    [[-0.17, 1.11, 0.034, 3, 1], [0.03, 0.84, 0.028, 7, 0], [0.19, 1.07, 0.02, 11, 1], [-0.06, 0.98, 0.024, 5, 1]].forEach(([x, y, r, sd, dr]) => splat(bm, x, y, 0.314, r, [78, 12, 10], sd, dr));
     /* a sharpening steel at the hip and a meat hook on a chain round the neck */
     add(bm, gCyl(0.008, 0.008, 0.26, 6), X(mT(-0.5, 0.98, 0.16), mRZ(0.12)), [176, 178, 184]); add(bm, gCyl(0.018, 0.018, 0.08, 6), X(mT(-0.515, 1.13, 0.16), mRZ(0.12)), [60, 40, 28]);
     for (let i = 0; i < 5; i++) { const a = -0.8 + i * 0.4; add(bm, gTorus(0.012, 0.003, 6, 3), X(mT(Math.sin(a) * 0.13, 1.3 - Math.cos(a) * 0.08, 0.19 + Math.cos(a) * 0.05), mRY(a), mRX(i % 2 ? Math.PI / 2 : 0)), [140, 140, 146]); }
@@ -10005,7 +10034,7 @@ const VFX = {};
 function voiceChain(id) {
   const V = VOICE2[id] || VOICE2.dealer;
   if (VFX[id] && VFX[id].ctx === actx) return VFX[id];
-  const B = sfxBus(), inp = actx.createGain(), out = actx.createGain(); out.gain.value = V.vol;
+  const B = busFor('voice'), inp = actx.createGain(), out = actx.createGain(); out.gain.value = V.vol;
   let n = inp;
   if (V.drive) { const ws = actx.createWaveShaper(), cu = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; cu[i] = Math.tanh(x * V.drive) * 0.8; } ws.curve = cu; n.connect(ws); n = ws; }
   if (V.crush) { const ws = actx.createWaveShaper(), cu = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; cu[i] = Math.round(x * 6) / 6; } ws.curve = cu; n.connect(ws); n = ws; }
@@ -10191,7 +10220,7 @@ const VOC = {};
 function voChain(id) {
   const F = VO_FX[id] || VO_FX.p2;
   if (VOC[id] && VOC[id].ctx === actx) return VOC[id];
-  const B = sfxBus(), inp = actx.createGain(), out = actx.createGain(); out.gain.value = 1.1 * (F.gain || 1);
+  const B = busFor('voice'), inp = actx.createGain(), out = actx.createGain(); out.gain.value = 1.1 * (F.gain || 1);
   let n = inp; const mk = (type, f, q, g) => { const b = actx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; if (g !== undefined) b.gain.value = g; return b; };
   const chain = node => { n.connect(node); n = node; };
   if (F.hp) chain(mk('highpass', F.hp, 0.7));
@@ -10242,6 +10271,289 @@ voIndex(lang);
 const _setBoss48 = setBoss;
 setBoss = function (...a) { const r = _setBoss48.apply(this, a); try { voIndex(lang); if (typeof a[0] === "string") voPrefetch(a[0]); } catch (e) {} return r; };
 setInterval(() => { try { voIndex(lang); if (S && S.boss && actx) voPrefetch(S.boss.id); } catch (e) {} }, 1500);
+/* ---------- v49: mixer (music / sound effects / voice), in-run music for each demon, volume sliders and full screen, gamepad ---------- */
+
+/* ===== mixer: three volume buses in front of the speakers; every sound goes through one of them ===== */
+const VOLS = Object.assign({music: 0.7, sfx: 0.9, voice: 1}, store.get('br_vol', {}) || {});
+if (store.get('br_music', true) === false && !store.get('br_vol', null)) VOLS.music = 0;   // the old music switch, carried over once
+const MIXN = {ctx: null};
+function mixOut(kind) {
+  if (MIXN.ctx !== actx) {
+    MIXN.ctx = actx;
+    for (const k of ['music', 'sfx', 'voice']) { const g = actx.createGain(); g.gain.value = VOLS[k]; g.connect(actx.destination); MIXN[k] = g; }
+    const d = actx.createGain(); d.gain.value = 1; d.connect(MIXN.music); MIXN.duck = d;   // music is ducked under voice lines and cut-scenes
+  }
+  return kind === 'music' ? MIXN.duck : MIXN[kind];
+}
+function setVol(k, v) {
+  VOLS[k] = Math.max(0, Math.min(1, +v)); store.set('br_vol', VOLS); if (k === 'music') store.set('br_music', VOLS.music > 0);
+  if (actx && MIXN.ctx === actx) MIXN[k].gain.setTargetAtTime(VOLS[k], actx.currentTime, 0.04);
+}
+/* a compressor and a reverb per bus (they share the reverb's impulse) */
+const BUSES = {};
+function busFor(kind) {
+  if (kind === 'sfx') return sfxBus();
+  const S0 = sfxBus();
+  if (BUSES[kind] && BUSES[kind].ctx === actx) return BUSES[kind];
+  const comp = actx.createDynamicsCompressor(); comp.threshold.value = kind === 'voice' ? -18 : -20; comp.ratio.value = 3; comp.attack.value = 0.005; comp.release.value = 0.25; comp.connect(mixOut(kind));
+  const dry = actx.createGain(); dry.connect(comp);
+  const conv = actx.createConvolver(); conv.buffer = S0.conv.buffer; const wet = actx.createGain(); wet.gain.value = 0.35; conv.connect(wet); wet.connect(comp);
+  return BUSES[kind] = {ctx: actx, dry, conv, nb: S0.nb};
+}
+
+/* ===== in-run music: a small sequencer with a style for each demon. It grows tenser when the demon rages,
+   when you are at 2 HP or less, and in overtime; it ducks under voice lines and stops between duels ===== */
+const DMP = {
+  //        root Hz, scale (semitones), bpm, steps per bar, swing
+  butcher:   {gain: 1.1, root: 55,    sc: [0, 1, 3, 5, 7, 8, 10], bpm: 76,  bar: 8, drone: ['sawtooth', 320, 0.05], bass: [0, 3], kick: [0, 4], hit: [6], lead: ['bell', 0.12, 1]},
+  gambler:   {gain: 1.45, root: 98,    sc: [0, 2, 3, 5, 7, 9, 10], bpm: 112, bar: 8, swing: 0.17, drone: ['triangle', 600, 0.018], walk: 1, hat: 1, kick: [0], lead: ['vib', 0.38, 2], dice: 1},
+  doctor:    {gain: 0.95, root: 73.4,  sc: [0, 1, 3, 5, 6, 8, 10], bpm: 60,  bar: 8, drone: ['sine', 900, 0.05, 1], heart: 1, lead: ['box', 0.26, 3]},
+  tactician: {gain: 2.4, root: 87.3,  sc: [0, 2, 3, 5, 7, 8, 10], bpm: 92,  bar: 8, drone: ['triangle', 500, 0.02], tick: 1, arp: [[0, 2, 4], [3, 5, 0], [4, 6, 1], [0, 2, 4]], bass: [0]},
+  digger:    {gain: 0.7, root: 49,    sc: [0, 3, 5, 7, 10],       bpm: 54,  bar: 8, drone: ['sine', 220, 0.07], wind: 1, thump: [0, 5], toll: 1, lead: ['bell', 0.08, 1]},
+  collector: {gain: 2.2, root: 110,   sc: [0, 2, 3, 5, 7, 8, 11], bpm: 88,  bar: 6, drone: ['sawtooth', 700, 0.012, 1], waltz: 1, lead: ['box', 0.5, 2]},
+  dealer:    {gain: 2.4, root: 82.4,  sc: [0, 1, 4, 5, 7, 8, 11], bpm: 118, bar: 8, drone: ['sawtooth', 420, 0.02], tango: 1, rim: [4], lead: ['acc', 0.24, 2]},
+  mimic:     {gain: 1.55, root: 92.5,  sc: [0, 2, 4, 6, 8, 10],    bpm: 96,  bar: 8, drone: ['sine', 1200, 0.03, 1], mirror: 1, swell: 1},
+  pale:      {gain: 1.9, root: 61.7,  sc: [0, 2, 3, 7, 8],        bpm: 46,  bar: 8, drone: ['triangle', 1500, 0.03, 1], choir: 1, lead: ['bell', 0.18, 2], heartHi: 1}
+};
+const DM = {on: false, id: null, timer: null, nodes: [], master: null, lp: null, next: 0, step: 0, bar: 0, I: 0.3, walk: 0, deg: 0};
+const dmF = (P, deg, oct = 0) => { const n = P.sc.length, o = Math.floor(deg / n), i = ((deg % n) + n) % n; return P.root * Math.pow(2, (P.sc[i] + 12 * (o + oct)) / 12); };
+function dmEnv(t, a, d, v, dest) { const g = actx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); g.connect(dest || DM.master); return g; }
+function dmOsc(t, type, f, dur, g, det) { const o = actx.createOscillator(); o.type = type; o.frequency.value = f; if (det) o.detune.value = det; o.connect(g); o.start(t); o.stop(t + dur + 0.05); return o; }
+function dmPluck(t, f, type, v, d, cut) {
+  const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(cut || 2400, t); lp.frequency.exponentialRampToValueAtTime(Math.max(200, (cut || 2400) * 0.25), t + d);
+  const g = dmEnv(t, 0.004, d, v, lp); lp.connect(DM.master); dmOsc(t, type, f, d + 0.02, g);
+}
+function dmBell(t, f, v, d = 2.2) { const g = dmEnv(t, 0.003, d, v); [[1, 1], [2.76, 0.4], [5.4, 0.18], [0.5, 0.3]].forEach(([m, k]) => { const og = actx.createGain(); og.gain.value = k; og.connect(g); dmOsc(t, 'sine', f * m, d, og); }); }
+function dmBox(t, f, v) { const g = dmEnv(t, 0.002, 1.4, v); dmOsc(t, 'sine', f, 1.4, g, (Math.random() - 0.5) * 18); const g2 = actx.createGain(); g2.gain.value = 0.25; g2.connect(g); dmOsc(t, 'triangle', f * 3, 0.5, g2); }
+function dmVib(t, f, v) { const g = dmEnv(t, 0.01, 0.9, v); const o = dmOsc(t, 'triangle', f, 0.9, g); const l = actx.createOscillator(), lg = actx.createGain(); l.frequency.value = 5.5; lg.gain.value = f * 0.012; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + 1); }
+function dmAcc(t, f, v, d) { const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800; lp.connect(DM.master); const g = dmEnv(t, 0.03, d, v, lp); dmOsc(t, 'sawtooth', f, d, g, -6); dmOsc(t, 'sawtooth', f, d, g, 6); }
+function dmNoise(t, d, type, f, v, q, rise) {
+  const s = actx.createBufferSource(); s.buffer = sfxBus().nb; const bp = actx.createBiquadFilter(); bp.type = type; bp.frequency.value = f; if (q) bp.Q.value = q;
+  const g = actx.createGain(); if (rise) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + d); g.gain.linearRampToValueAtTime(0, t + d + 0.02); } else { g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); }
+  s.connect(bp); bp.connect(g); g.connect(DM.master); s.start(t, Math.random() * 1.5); s.stop(t + d + 0.05);
+}
+function dmKick(t, v, f0 = 110, f1 = 42) { const g = dmEnv(t, 0.002, 0.32, v); const o = dmOsc(t, 'sine', f0, 0.35, g); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + 0.14); }
+function dmChord(t, P, degs, oct, type, v, d) { degs.forEach(dg => dmPluck(t, dmF(P, dg, oct), type, v, d, 1600)); }
+
+/* one 8th-note step */
+function dmStep(t, P) {
+  const s = DM.step % P.bar, I = DM.I, hot = I > 0.55, beat = 60 / P.bpm / 2;
+  if (s === 0) DM.bar++;
+  if (P.bass && P.bass.includes(s)) dmPluck(t, dmF(P, s === 0 ? 0 : (DM.bar % 2 ? 4 : 3), -1), 'sawtooth', 0.16, beat * 2.6, 700);
+  if (P.kick && (P.kick.includes(s) || (hot && s === P.bar / 2 + 2))) dmKick(t, 0.32 + I * 0.25);
+  if (P.hit && hot && P.hit.includes(s)) { dmNoise(t, 0.12, 'bandpass', 3200, 0.16, 6); dmPluck(t, 180, 'square', 0.07, 0.12, 900); }
+  if (P.hat && (s % 2 === 1 || hot)) dmNoise(t, 0.04, 'highpass', 7000, 0.035 + I * 0.03);
+  if (P.walk && s % 2 === 0) { DM.walk += [-1, 1, 1, 2, -2][rnd(5)]; DM.walk = Math.max(-3, Math.min(5, DM.walk)); if (s === 0) DM.walk = [0, 3, 4][DM.bar % 3]; dmPluck(t, dmF(P, DM.walk, -1), 'triangle', 0.22, beat * 1.8, 900); }
+  if (P.dice && s === P.bar - 1 && Math.random() < 0.35) for (let i = 0; i < 4; i++) dmNoise(t + i * 0.045, 0.025, 'bandpass', 2600 + rnd(1500), 0.06, 8);
+  if (P.heart && s % 4 === 0) { dmKick(t, 0.22 + I * 0.15, 70, 38); dmKick(t + 0.17, 0.14 + I * 0.1, 64, 36); }
+  if (P.heartHi && hot && s % 4 === 0) { dmKick(t, 0.18, 66, 36); dmKick(t + 0.18, 0.1, 60, 34); }
+  if (P.tick) dmNoise(t, 0.018, 'bandpass', s % 2 ? 2400 : 3400, 0.05 + I * 0.04, 12);
+  if (P.arp && (s % 2 === 0 || hot)) { const ch = P.arp[DM.bar % P.arp.length]; dmPluck(t, dmF(P, ch[(s >> (hot ? 0 : 1)) % 3], 1), 'square', 0.035 + I * 0.02, beat * 1.2, 1500); }
+  if (P.thump && P.thump.includes(s)) { dmKick(t, 0.3, 90, 40); dmNoise(t, 0.16, 'lowpass', 600, 0.12); }
+  if (P.toll && s === 0 && DM.bar % 2 === 0) dmBell(t, dmF(P, 0, 2), 0.06, 3.5);
+  if (P.wind && s === 0) dmNoise(t, beat * P.bar, 'bandpass', 500 + rnd(500), 0.03 + I * 0.02, 1.2, true);
+  if (P.waltz) { if (s === 0) dmPluck(t, dmF(P, DM.bar % 2 ? 4 : 0, -1), 'triangle', 0.22, beat * 2, 800); if (s === 2 || s === 4) dmChord(t, P, DM.bar % 2 ? [4, 6, 1] : [0, 2, 4], 0, 'triangle', 0.04, beat * 1.2); }
+  if (P.tango && (s === 0 || s === 3 || s === 6)) { dmPluck(t, dmF(P, DM.bar % 4 === 3 ? 4 : 0, -1), 'sawtooth', 0.2, beat * 1.3, 800); dmChord(t, P, DM.bar % 4 === 3 ? [4, 6, 8] : [0, 2, 4], 0, 'square', 0.03, beat * 0.5); }
+  if (P.rim && P.rim.includes(s)) dmNoise(t, 0.03, 'bandpass', 1800, 0.09, 10);
+  if (P.mirror) { const up = DM.bar % 2 === 0, k = up ? s : P.bar - 1 - s; if (s % (hot ? 1 : 2) === 0) dmBox(t, dmF(P, k, 1), 0.05); }
+  if (P.swell && s === P.bar - 2) dmNoise(t, beat * 2, 'highpass', 2500, 0.05, 0.7, true);
+  if (P.choir && s === 0) { const d = beat * P.bar; [0, 2, 4].forEach((dg, i) => { const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = [700, 1100, 2400][i]; bp.Q.value = 1.4; bp.connect(DM.master); const g = dmEnv(t, d * 0.4, d * 0.6, 0.06, bp); [-7, 7].forEach(dt => dmOsc(t, 'sawtooth', dmF(P, DM.bar % 2 ? dg + 1 : dg, 1), d, g, dt)); }); }
+  if (P.lead) {
+    const [kind, prob, oct] = P.lead, p = prob * (0.6 + I);
+    if (Math.random() < p && (s % 2 === 0 || kind === 'box')) {
+      DM.deg = Math.max(0, Math.min(P.sc.length * 2, DM.deg + [-2, -1, -1, 1, 1, 2][rnd(6)]));
+      const f = dmF(P, DM.deg, oct);
+      if (kind === 'bell') dmBell(t, f, 0.05); else if (kind === 'box') dmBox(t, f, 0.06); else if (kind === 'vib') dmVib(t, f, 0.07); else if (kind === 'acc') dmAcc(t, f, 0.05, beat * 1.6);
+    }
+  }
+  DM.step++;
+}
+function duelMusicStart(id) {
+  const P = DMP[id] || DMP.dealer;
+  try {
+    const B = busFor('music'), t0 = actx.currentTime;
+    DM.on = true; DM.id = id; DM.step = 0; DM.bar = 0; DM.deg = 2; DM.walk = 0;
+    const m = DM.master = actx.createGain(); m.gain.setValueAtTime(0.0001, t0); m.gain.exponentialRampToValueAtTime(0.5 * (P.gain || 1), t0 + 2.5); m.connect(B.dry);
+    const rv = actx.createGain(); rv.gain.value = 0.5; m.connect(rv); rv.connect(B.conv);
+    const [type, cut, vol, wob] = P.drone;
+    const lp = DM.lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = cut; lp.Q.value = 2;
+    const dg = actx.createGain(); dg.gain.value = vol; lp.connect(dg); dg.connect(m);
+    for (const [mul, det] of [[1, -7], [1, 7], [1.5, 0]]) { const o = actx.createOscillator(); o.type = type; o.frequency.value = P.root * mul; o.detune.value = det; o.connect(lp); o.start(t0); DM.nodes.push(o); }
+    if (wob) { const l = actx.createOscillator(), lg = actx.createGain(); l.frequency.value = 0.13; lg.gain.value = vol * 0.6; l.connect(lg); lg.connect(dg.gain); l.start(t0); DM.nodes.push(l); }
+    DM.next = t0 + 0.3;
+    DM.timer = setInterval(() => {
+      if (!DM.on || !actx) return;
+      const beat = 60 / P.bpm / 2;
+      while (DM.next < actx.currentTime + 0.3) { const sw = P.swing && DM.step % 2 ? beat * P.swing : 0; dmStep(DM.next + sw, P); DM.next += beat; }
+    }, 90);
+  } catch (e) { DM.on = false; }
+}
+function duelMusicStop(fast) {
+  if (!DM.on) return; DM.on = false; clearInterval(DM.timer);
+  const ns = DM.nodes, m = DM.master; DM.nodes = []; DM.id = null;
+  try { const t = actx.currentTime; m.gain.cancelScheduledValues(t); m.gain.setValueAtTime(Math.max(0.0001, m.gain.value), t); m.gain.exponentialRampToValueAtTime(0.0001, t + (fast ? 0.3 : 1.4)); } catch (e) {}
+  setTimeout(() => { ns.forEach(n => { try { n.stop(); } catch (e) {} }); try { m.disconnect(); } catch (e) {} }, fast ? 400 : 1600);
+}
+let dmDuckT = 0;
+function duelMusicTick(menuOn) {
+  if (!actx || !sound) { if (DM.on) duelMusicStop(true); return; }
+  const id = S && S.mode === 'pve' && S.boss && S.boss.id;
+  const want = !menuOn && !BOT && SPEED >= 0.5 && VOLS.music > 0 && !document.hidden && S && !S.over && S.phase === 'play' && id && actx.state === 'running';
+  if (want && DM.on && DM.id !== id) duelMusicStop(true);
+  if (want && !DM.on) duelMusicStart(id); else if (!want && DM.on) duelMusicStop();
+  if (DM.on) {
+    let I = 0.28;
+    if (S.boss.phase2) I += 0.32; if (S.hp && S.hp[1] <= 2) I += 0.25; if (S.hp && S.hp[2] <= 1) I += 0.12; if (typeof overtime === 'function' && overtime()) I += 0.15;
+    DM.I += (Math.min(1, I) - DM.I) * 0.02;
+    const P = DMP[DM.id] || DMP.dealer; if (DM.lp) DM.lp.frequency.setTargetAtTime(P.drone[1] * (0.8 + DM.I * 1.6), actx.currentTime, 0.5);
+  }
+  /* duck the music under recorded lines, the typed babble and cut-scenes */
+  const now = performance.now(), cine = $('cine').classList.contains('show') || $('qte') !== null;
+  const duck = (typeof VO !== 'undefined' && now < VO.until) || cine ? (cine ? 0.35 : 0.45) : 1;
+  if (MIXN.duck && MIXN.ctx === actx && Math.abs(MIXN.duck.gain.value - duck) > 0.02 && now - dmDuckT > 120) { dmDuckT = now; MIXN.duck.gain.setTargetAtTime(duck, actx.currentTime, duck < 1 ? 0.08 : 0.6); }
+}
+const _menuMusicTick49 = menuMusicTick;
+menuMusicTick = function (menuOn) {
+  _menuMusicTick49(menuOn && VOLS.music > 0);
+  try { duelMusicTick(menuOn); } catch (e) {}
+};
+
+/* ===== settings: volume sliders replace the sound/music switches' fine control; full screen ===== */
+const _showSettings49 = showSettings;
+showSettings = function () {
+  _showSettings49();
+  const box = document.querySelector('#ov-hub .setl'); if (!box) return;
+  const mus = $('s-music'); if (mus) { mus.previousElementSibling && mus.previousElementSibling.remove(); mus.remove(); }
+  const row = (k, ic) => `<div class="vrow"><span>${ic} ${t('vol_' + k)}</span><input type="range" min="0" max="100" step="5" value="${Math.round(VOLS[k] * 100)}" data-k="${k}" aria-label="${t('vol_' + k)}"><b>${Math.round(VOLS[k] * 100)}</b></div>`;
+  const snd = $('s-snd');
+  const vol = document.createElement('div'); vol.className = 'vols'; vol.innerHTML = row('music', '🎵') + row('sfx', '💥') + row('voice', '🗣');
+  snd.after(vol);
+  vol.querySelectorAll('input').forEach(inp => {
+    inp.style.setProperty('--p', inp.value + '%');
+    inp.oninput = () => { setVol(inp.dataset.k, inp.value / 100); inp.nextElementSibling.textContent = inp.value; inp.style.setProperty('--p', inp.value + '%'); };
+    inp.onchange = () => { audioInit(); if (inp.dataset.k === 'sfx') sfx('m_hover'); if (inp.dataset.k === 'voice' && voiceMode !== 'off') { const id = BOSS_IDS[rnd(6)]; const l = pick(TAUNT[lang][id].intro); VO.last = {id, line: l}; [...l].forEach((ch, i) => setTimeout(() => voiceBlip(id, ch, i), i * 55)); } };
+  });
+  if (GP.active) { const h = document.createElement('div'); h.className = 'hint'; h.textContent = '🎮 ' + t('gp_hint'); box.appendChild(h); }
+  if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {
+    const fsOn = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    const tpl = document.createElement('template'); tpl.innerHTML = `<div class="msec">⛶ ${t('set_full')}</div><div class="seg" role="group" id="s-full"><button data-v="0" class="${fsOn ? '' : 'on'}">${t('set_off')}</button><button data-v="1" class="${fsOn ? 'on' : ''}">${t('set_on')}</button></div>`;
+    const anchor = $('s-power').previousElementSibling; [...tpl.content.children].forEach(n => anchor.before(n));
+    $('s-full').querySelectorAll('[data-v]').forEach(b => b.onclick = async () => { await fsToggle(b.dataset.v === '1'); setTimeout(showSettings, 150); });
+  }
+};
+async function fsToggle(on) {
+  try {
+    const el = document.documentElement;
+    if (on && !(document.fullscreenElement || document.webkitFullscreenElement)) await (el.requestFullscreen ? el.requestFullscreen({navigationUI: 'hide'}) : el.webkitRequestFullscreen());
+    else if (!on && (document.fullscreenElement || document.webkitFullscreenElement)) await (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen());
+  } catch (e) {}
+}
+
+/* ===== gamepad: the D-pad / left stick moves a focus ring over the buttons on screen, A presses, B goes back;
+   in a duel X shoots yourself and Y shoots the demon; in a QTE the pad acts as the arrow keys and Space ===== */
+const GP = {prev: {}, axis: {x: 0, y: 0}, rep: 0, focus: null, active: false};
+const KEYS = {12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight'};
+function gpKey(code, up) { document.dispatchEvent(new KeyboardEvent(up ? 'keyup' : 'keydown', {code, key: code.replace('Key', '').replace('Arrow', 'Arrow'), bubbles: true, cancelable: true})); }
+function gpTargets() {
+  const top = typeof topOverlay === 'function' ? topOverlay() : null;
+  const root = top || ($('ov-menu').classList.contains('show') ? $('ov-menu') : document.getElementById('app'));
+  return [...(root || document).querySelectorAll('button, .card, .mitem, [role=button], input[type=range]')].filter(e => {
+    if (e.disabled || e.closest('[hidden]')) return false; const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false;
+    const st = getComputedStyle(e); return st.visibility !== 'hidden' && st.display !== 'none' && +st.opacity > 0.05 && r.bottom > 0 && r.top < innerHeight;
+  });
+}
+function gpMove(dx, dy) {
+  const all = gpTargets(); if (!all.length) return;
+  let cur = GP.focus && all.includes(GP.focus) ? GP.focus : null;
+  if (!cur) { gpSet(all.find(e => e === document.activeElement) || all[0]); return; }
+  const a = cur.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+  let best = null, bs = 1e9;
+  for (const e of all) {
+    if (e === cur) continue; const r = e.getBoundingClientRect(), x = r.left + r.width / 2 - ax, y = r.top + r.height / 2 - ay;
+    const along = x * dx + y * dy; if (along <= 4) continue;
+    const off = Math.abs(x * dy) + Math.abs(y * dx), sc = along + off * 2.2; if (sc < bs) { bs = sc; best = e; }
+  }
+  if (best) gpSet(best);
+}
+function gpSet(e) {
+  if (GP.focus) GP.focus.classList.remove('gpfocus');
+  GP.focus = e; e.classList.add('gpfocus'); try { e.focus({preventScroll: false}); } catch (x) {} e.scrollIntoView && e.scrollIntoView({block: 'nearest'});
+  if (typeof sfx === 'function') sfx('m_hover');
+}
+function gpTick() {
+  requestAnimationFrame(gpTick);
+  const pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : []; if (!pads.length) return;
+  const p = pads[0], now = performance.now(), down = i => !!(p.buttons[i] && p.buttons[i].pressed);
+  const press = i => down(i) && !GP.prev[i], release = i => !down(i) && GP.prev[i];
+  const any = p.buttons.some(b => b.pressed) || Math.abs(p.axes[0] || 0) > 0.5 || Math.abs(p.axes[1] || 0) > 0.5;
+  if (any && !GP.active) { GP.active = true; document.body.classList.add('gpad'); audioInit(); }
+  const qte = $('qte');
+  // the left stick as a D-pad
+  const sx = p.axes[0] || 0, sy = p.axes[1] || 0, dir = Math.abs(sx) > 0.55 ? [Math.sign(sx), 0] : Math.abs(sy) > 0.55 ? [0, Math.sign(sy)] : null;
+  if (qte) {
+    for (const [i, code] of Object.entries(KEYS)) { if (press(+i)) gpKey(code); if (release(+i)) gpKey(code, true); }
+    const stick = dir ? (dir[0] ? (dir[0] > 0 ? 'ArrowRight' : 'ArrowLeft') : (dir[1] > 0 ? 'ArrowDown' : 'ArrowUp')) : null;
+    if (stick !== GP.stick) { if (GP.stick) gpKey(GP.stick, true); if (stick) gpKey(stick); GP.stick = stick; }
+    if (press(0)) gpKey('Space'); if (release(0)) gpKey('Space', true);
+  } else {
+    if (GP.stick) { gpKey(GP.stick, true); GP.stick = null; }
+    let mv = null;
+    for (const [i, d] of [[12, [0, -1]], [13, [0, 1]], [14, [-1, 0]], [15, [1, 0]]]) if (down(i)) mv = d;
+    if (!mv && dir) mv = dir;
+    if (mv) { const first = !GP.mv || GP.mv[0] !== mv[0] || GP.mv[1] !== mv[1]; if (first || now > GP.rep) { gpMove(mv[0], mv[1]); GP.rep = now + (first ? 380 : 140); } }
+    GP.mv = mv;
+    if (press(0)) { const f = GP.focus; if (f && document.contains(f) && gpTargets().includes(f)) { if (f.type === 'range') {} else f.click(); } else gpKey('Enter'); }
+    if (press(1)) gpKey('Escape');
+    if (press(9)) gpKey('Enter');
+    const duel = S && S.phase === 'play' && !(typeof topOverlay === 'function' && topOverlay());
+    if (duel && press(2)) gpKey('KeyQ'); if (duel && press(3)) gpKey('KeyE');
+    if (press(4) || press(5)) { const f = GP.focus; if (f && f.type === 'range') { f.value = +f.value + (press(5) ? 5 : -5); f.oninput && f.oninput(); f.onchange && f.onchange(); } }
+  }
+  p.buttons.forEach((b, i) => GP.prev[i] = b.pressed);
+}
+addEventListener('gamepadconnected', () => { if (!GP.loop) { GP.loop = 1; requestAnimationFrame(gpTick); } });
+addEventListener('pointerdown', () => { if (GP.active) { GP.active = false; document.body.classList.remove('gpad'); } }, true);
+/* rumble the pad where the phone would vibrate */
+const _buzz49 = buzz;
+buzz = function (pat) {
+  _buzz49(pat);
+  try {
+    const p = navigator.getGamepads && [...navigator.getGamepads()].find(Boolean);
+    if (p && p.vibrationActuator && GP.active) { const ms = Array.isArray(pat) ? pat.filter((_, i) => i % 2 === 0).reduce((a, b) => a + b, 0) : pat || 60; p.vibrationActuator.playEffect('dual-rumble', {duration: Math.min(400, ms), strongMagnitude: 0.6, weakMagnitude: 0.4}); }
+  } catch (e) {}
+};
+
+/* ===== picture: a soft bloom on the bright parts (the lamp, the demons' eyes, the muzzle flash), made from a small,
+   self-multiplied copy of the frame laid back over it ===== */
+const BLOOM = {cv: null, x: null};
+const _drawScene49 = drawScene;
+drawScene = function () {
+  _drawScene49();
+  if (LOWPOWER || (typeof FXON === 'function' && !FXON())) return;
+  try {
+    const c = SC.ctx, W = SC.W, H = SC.H, w = Math.max(40, Math.round(W / 6)), h = Math.max(40, Math.round(H / 6));
+    if (!BLOOM.cv) { BLOOM.cv = document.createElement('canvas'); BLOOM.x = BLOOM.cv.getContext('2d'); }
+    const b = BLOOM.cv, x = BLOOM.x; if (b.width !== w || b.height !== h) { b.width = w; b.height = h; }
+    x.globalCompositeOperation = 'copy'; x.imageSmoothingEnabled = true; x.drawImage(SC.cv, 0, 0, w, h);
+    x.globalCompositeOperation = 'multiply'; x.drawImage(b, 0, 0); x.drawImage(b, 0, 0);   // ~v^4: only the bright parts survive
+    c.save(); c.globalCompositeOperation = 'screen'; c.globalAlpha = 0.34 + (SC.flash || 0) * 0.3; c.imageSmoothingEnabled = true; c.drawImage(b, 0, 0, W, H); c.restore();
+  } catch (e) {}
+};
+
+/* ===== irregular blood splatter (instead of flat rectangles): a jagged blob, a few droplets, sometimes a drip ===== */
+function gBlob(r, n, seed, jag = 0.35) {
+  let s = seed * 9301 + 49297; const rn = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const v = [[0, 0, 0]], t = [];
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, k = 1 - jag / 2 + rn() * jag + (rn() < 0.18 ? jag * 0.9 : 0); v.push([Math.cos(a) * r * k, Math.sin(a) * r * k * 0.85, 0]); }
+  for (let i = 0; i < n; i++) t.push([0, 1 + i, 1 + (i + 1) % n]);
+  return {v, t, ref: 'two'};
+}
+function splat(m, x, y, z, r, col, seed, drip) {
+  add(m, gBlob(r, 11, seed), mT(x, y, z), col, 0, 0.012);
+  let s = seed; const rn = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 3; i++) { const a = rn() * 6.28, d = r * (1.4 + rn() * 0.9); add(m, gDisc(r * (0.12 + rn() * 0.14), r * (0.1 + rn() * 0.12), 6, 1), mT(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.8, z), col, 0, 0.012); }
+  if (drip) { const h = r * (1.2 + rn()); add(m, gBox(r * 0.16, h, 0.002), mT(x + r * 0.2, y - r * 0.6 - h / 2, z), col, 0, 0.012); add(m, gDisc(r * 0.14, r * 0.16, 6, 1), mT(x + r * 0.2, y - r * 0.6 - h, z), col, 0, 0.012); }
+}
 /* ---------- v29: curses, special ammo, demon memory, dealer phases, route map, daily, challenges, history ---------- */
 let runCfg = {kind: 'camp'};
 const si = () => Math.max(0, Math.min(4, S.stage - 1));

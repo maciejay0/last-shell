@@ -21,7 +21,7 @@ const VFX = {};
 function voiceChain(id) {
   const V = VOICE2[id] || VOICE2.dealer;
   if (VFX[id] && VFX[id].ctx === actx) return VFX[id];
-  const B = sfxBus(), inp = actx.createGain(), out = actx.createGain(); out.gain.value = V.vol;
+  const B = busFor('voice'), inp = actx.createGain(), out = actx.createGain(); out.gain.value = V.vol;
   let n = inp;
   if (V.drive) { const ws = actx.createWaveShaper(), cu = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; cu[i] = Math.tanh(x * V.drive) * 0.8; } ws.curve = cu; n.connect(ws); n = ws; }
   if (V.crush) { const ws = actx.createWaveShaper(), cu = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; cu[i] = Math.round(x * 6) / 6; } ws.curve = cu; n.connect(ws); n = ws; }
@@ -207,7 +207,7 @@ const VOC = {};
 function voChain(id) {
   const F = VO_FX[id] || VO_FX.p2;
   if (VOC[id] && VOC[id].ctx === actx) return VOC[id];
-  const B = sfxBus(), inp = actx.createGain(), out = actx.createGain(); out.gain.value = 1.1 * (F.gain || 1);
+  const B = busFor('voice'), inp = actx.createGain(), out = actx.createGain(); out.gain.value = 1.1 * (F.gain || 1);
   let n = inp; const mk = (type, f, q, g) => { const b = actx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; if (g !== undefined) b.gain.value = g; return b; };
   const chain = node => { n.connect(node); n = node; };
   if (F.hp) chain(mk('highpass', F.hp, 0.7));
