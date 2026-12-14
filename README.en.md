@@ -11,7 +11,7 @@
 **▶ Play online:** https://maciejay0.github.io/last-shell/web/
 (Offline: download [`web/index.html`](web/index.html) together with the `vo/` folder next to it and open `index.html` in a browser)
 
-Current version: **v48** · see [CHANGELOG.md](CHANGELOG.md)
+Current version: **v49** · see [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
@@ -63,6 +63,7 @@ Table events on your turn, demon attacks on theirs: 15 short mini-games, from sh
 ### Presentation and voice
 - Each demon enters with its own Japanese-style manga page; during duels demons gesture, handle items and flinch when hit.
 - Demon lines are voiced in Chinese, English and Japanese, one voice per demon with its own effects (the Butcher's growl, the Doctor whispering through the mask, the Tactician's machine edge, the Pale One's thin choir…). The voices were generated with Gemini TTS.
+- Each demon's duel has its own score that tightens as things get dangerous; music, effects and voice have separate volume sliders.
 - A door cinematic on victory, short scenes on the route and in the clinic.
 
 ### Collection and modes
@@ -71,7 +72,7 @@ Table events on your turn, demon attacks on theirs: 15 short mini-games, from sh
 - Easy, Normal, Hard and a Twisted mode; new players can switch systems on one by one.
 
 ### Any screen
-Portrait and landscape phone, tablet and desktop layouts; keyboard play on desktop; installable to the home screen and playable offline; a power-saving mode. Interface in 中文, English and 日本語.
+Portrait and landscape phone, tablet and desktop layouts; keyboard or gamepad play on desktop; installable to the home screen and playable offline; a power-saving mode. Interface in 中文, English and 日本語.
 
 ## 🛠️ Tech
 - **Plain JavaScript, HTML and CSS, no dependencies.** Art, sound effects and music are generated in code; the voice lines are pre-generated audio (`web/vo/`).
@@ -95,7 +96,7 @@ cd web && ./build.sh
 ## 📁 Layout
 | Path | Contents |
 | :--- | :--- |
-| `web/` | **Current web version v48**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
+| `web/` | **Current web version v49**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
 | `archive/godot-prototype/` | Early Godot prototype |
 | `archive/early-web-devlog/` | Early web builds, design notes, assets |
 

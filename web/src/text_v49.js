@@ -1,0 +1,3 @@
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v49', vol_music: '音乐', vol_sfx: '音效', vol_voice: '语音', set_full: '全屏', set_sound: '声音', gp_hint: '手柄：方向键选择 · A 确定 · B 返回 · X 打自己 · Y 打恶魔'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v49', vol_music: 'Music', vol_sfx: 'Effects', vol_voice: 'Voice', set_full: 'Full screen', set_sound: 'Sound', gp_hint: 'Gamepad: D-pad to choose · A confirm · B back · X shoot yourself · Y shoot the demon'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v49', vol_music: '音楽', vol_sfx: '効果音', vol_voice: 'ボイス', set_full: '全画面', set_sound: 'サウンド', gp_hint: 'ゲームパッド：十字キーで選択・A 決定・B 戻る・X 自分を撃つ・Y 悪魔を撃つ'});

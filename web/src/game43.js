@@ -113,7 +113,7 @@ function mmNote(t, f, v) {
 function menuMusicStart() {
   if (MM.on || !sound || !actx || actx.state !== 'running' || SPEED < 0.5) return;
   try {
-    MM.on = true; const B = sfxBus(), t0 = actx.currentTime;
+    MM.on = true; const B = busFor('music'), t0 = actx.currentTime;
     const master = MM.master = actx.createGain(); master.gain.setValueAtTime(0.0001, t0); master.gain.exponentialRampToValueAtTime(0.55, t0 + 3); master.connect(B.dry);
     const rv = actx.createGain(); rv.gain.value = 0.8; master.connect(rv); rv.connect(B.conv);
     const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 240; lp.Q.value = 3;
