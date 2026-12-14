@@ -249,3 +249,35 @@ buzz = function (pat) {
     if (p && p.vibrationActuator && GP.active) { const ms = Array.isArray(pat) ? pat.filter((_, i) => i % 2 === 0).reduce((a, b) => a + b, 0) : pat || 60; p.vibrationActuator.playEffect('dual-rumble', {duration: Math.min(400, ms), strongMagnitude: 0.6, weakMagnitude: 0.4}); }
   } catch (e) {}
 };
+
+/* ===== picture: a soft bloom on the bright parts (the lamp, the demons' eyes, the muzzle flash), made from a small,
+   self-multiplied copy of the frame laid back over it ===== */
+const BLOOM = {cv: null, x: null};
+const _drawScene49 = drawScene;
+drawScene = function () {
+  _drawScene49();
+  if (LOWPOWER || (typeof FXON === 'function' && !FXON())) return;
+  try {
+    const c = SC.ctx, W = SC.W, H = SC.H, w = Math.max(40, Math.round(W / 6)), h = Math.max(40, Math.round(H / 6));
+    if (!BLOOM.cv) { BLOOM.cv = document.createElement('canvas'); BLOOM.x = BLOOM.cv.getContext('2d'); }
+    const b = BLOOM.cv, x = BLOOM.x; if (b.width !== w || b.height !== h) { b.width = w; b.height = h; }
+    x.globalCompositeOperation = 'copy'; x.imageSmoothingEnabled = true; x.drawImage(SC.cv, 0, 0, w, h);
+    x.globalCompositeOperation = 'multiply'; x.drawImage(b, 0, 0); x.drawImage(b, 0, 0);   // ~v^4: only the bright parts survive
+    c.save(); c.globalCompositeOperation = 'screen'; c.globalAlpha = 0.34 + (SC.flash || 0) * 0.3; c.imageSmoothingEnabled = true; c.drawImage(b, 0, 0, W, H); c.restore();
+  } catch (e) {}
+};
+
+/* ===== irregular blood splatter (instead of flat rectangles): a jagged blob, a few droplets, sometimes a drip ===== */
+function gBlob(r, n, seed, jag = 0.35) {
+  let s = seed * 9301 + 49297; const rn = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const v = [[0, 0, 0]], t = [];
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, k = 1 - jag / 2 + rn() * jag + (rn() < 0.18 ? jag * 0.9 : 0); v.push([Math.cos(a) * r * k, Math.sin(a) * r * k * 0.85, 0]); }
+  for (let i = 0; i < n; i++) t.push([0, 1 + i, 1 + (i + 1) % n]);
+  return {v, t, ref: 'two'};
+}
+function splat(m, x, y, z, r, col, seed, drip) {
+  add(m, gBlob(r, 11, seed), mT(x, y, z), col, 0, 0.012);
+  let s = seed; const rn = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 3; i++) { const a = rn() * 6.28, d = r * (1.4 + rn() * 0.9); add(m, gDisc(r * (0.12 + rn() * 0.14), r * (0.1 + rn() * 0.12), 6, 1), mT(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.8, z), col, 0, 0.012); }
+  if (drip) { const h = r * (1.2 + rn()); add(m, gBox(r * 0.16, h, 0.002), mT(x + r * 0.2, y - r * 0.6 - h / 2, z), col, 0, 0.012); add(m, gDisc(r * 0.14, r * 0.16, 6, 1), mT(x + r * 0.2, y - r * 0.6 - h, z), col, 0, 0.012); }
+}

@@ -40,8 +40,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .hitred{animation:hred .55s}
 @keyframes hred{0%{box-shadow:0 0 0 2px #fff,0 0 40px 10px rgba(255,40,40,.9);background:#5a0d0d}100%{}}
 #table{flex:1;min-height:0;position:relative;border-radius:16px;background:#050404;border:1px solid #2a231b;box-shadow:inset 0 0 30px #000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px;overflow:hidden}
-#table::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(rgba(0,0,0,.14) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55))}
-#scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}
+#table::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(rgba(0,0,0,.05) 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55))}
+#scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:auto;z-index:0;transform-origin:50% 42%;will-change:transform}
 #table>.hud{position:relative;z-index:2}
 #table>.evpill,#table>.fatepill{z-index:3}
 #table.cine>:not(#layer):not(#fx):not(#scene){opacity:0;transition:opacity .2s}
