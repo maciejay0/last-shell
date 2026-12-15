@@ -1,6 +1,9 @@
 /* ---------- v53: table games in the codex — a "Table" tab lists every game you have met, and each can be played for practice ---------- */
 const TG_ALL = Object.values(TG_SIG).concat(TG_COMMON);
 if (!seen.tg) seen.tg = [];
+/* if developer mode already unlocked everything before a version added new content (this tab came after the unlock), fill the new content in too;
+   the backup of your real progress made at the first unlock is kept as it is */
+if (devUnlocked()) devUnlockAll();
 /* the demon a game belongs to; common games are dealt by a demon you have already met (the Dealer if none) */
 const tgOwner = g => Object.keys(TG_SIG).find(b => TG_SIG[b] === g);
 const _showCodex53 = showCodex;

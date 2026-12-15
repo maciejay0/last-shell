@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v53';
+const VERSION = 'v53.1';
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
 const ITEMS = ['magnifier','beer','saw','smoke','cuffs','inverter','phone','pills','jammer','mirror'];
@@ -3907,9 +3907,9 @@ Object.assign(TEXT.ja, {
   dev_more: 'あと{n}回タップで開発者モード', dev_on_toast: '🛠 開発者モードがオン', dev_already: '開発者モードはすでにオン', dev_off_toast: '開発者モードをオフにした',
   dev_done: 'すべて解放した（本来の進行はバックアップ済み）', dev_restored: '本来の進行に戻した'
 });
-Object.assign(TEXT.zh, {sub: 'LAST SHELL · v53', cx_tg: '赌桌', cx_tg_own: '{b}的专属', cx_tg_common: '公共游戏', cx_tg_play: '试玩', cx_tg_practice: '练习：不赌任何东西，恶魔也不作弊', cx_tg_again: '再来一局', cx_tg_rec: '练习战绩：赢 {w} · 输 {l}'});
-Object.assign(TEXT.en, {sub: 'LAST SHELL · v53', cx_tg: 'Table', cx_tg_own: '{b}\'s game', cx_tg_common: 'Common game', cx_tg_play: 'Play', cx_tg_practice: 'Practice: nothing at stake, and the demon plays fair', cx_tg_again: 'Play again', cx_tg_rec: 'Practice record: {w} won · {l} lost'});
-Object.assign(TEXT.ja, {sub: 'LAST SHELL · v53', cx_tg: '賭場', cx_tg_own: '{b}専用', cx_tg_common: '共通ゲーム', cx_tg_play: '遊ぶ', cx_tg_practice: '練習：何も賭けない。悪魔もイカサマしない', cx_tg_again: 'もう一局', cx_tg_rec: '練習の戦績：{w}勝 · {l}敗'});
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v53.1', cx_tg: '赌桌', cx_tg_own: '{b}的专属', cx_tg_common: '公共游戏', cx_tg_play: '试玩', cx_tg_practice: '练习：不赌任何东西，恶魔也不作弊', cx_tg_again: '再来一局', cx_tg_rec: '练习战绩：赢 {w} · 输 {l}'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v53.1', cx_tg: 'Table', cx_tg_own: '{b}\'s game', cx_tg_common: 'Common game', cx_tg_play: 'Play', cx_tg_practice: 'Practice: nothing at stake, and the demon plays fair', cx_tg_again: 'Play again', cx_tg_rec: 'Practice record: {w} won · {l} lost'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v53.1', cx_tg: '賭場', cx_tg_own: '{b}専用', cx_tg_common: '共通ゲーム', cx_tg_play: '遊ぶ', cx_tg_practice: '練習：何も賭けない。悪魔もイカサマしない', cx_tg_again: 'もう一局', cx_tg_rec: '練習の戦績：{w}勝 · {l}敗'});
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -11580,6 +11580,9 @@ showSettings = function () {
 /* ---------- v53: table games in the codex — a "Table" tab lists every game you have met, and each can be played for practice ---------- */
 const TG_ALL = Object.values(TG_SIG).concat(TG_COMMON);
 if (!seen.tg) seen.tg = [];
+/* if developer mode already unlocked everything before a version added new content (this tab came after the unlock), fill the new content in too;
+   the backup of your real progress made at the first unlock is kept as it is */
+if (devUnlocked()) devUnlockAll();
 /* the demon a game belongs to; common games are dealt by a demon you have already met (the Dealer if none) */
 const tgOwner = g => Object.keys(TG_SIG).find(b => TG_SIG[b] === g);
 const _showCodex53 = showCodex;
