@@ -1179,7 +1179,7 @@ function showReward() {
   $('rw-build').onclick = () => showBuild(true);
   soulBind();
   if (BOT) later(() => {
-    const bs = window.__BOTSTYLE, tag = {fire: 'fire', ctrl: 'ctrl', luck: 'luck'}[bs];
+    const bs = window.__BOTSTYLE, tag = {fire: 'fire', ctrl: 'ctrl', luck: 'luck', blast: 'blast', sac: 'sac'}[bs];
     let id = S.rewards.length ? S.rewards[0] : null;
     if (tag) { const pref = S.rewards.find(x => relTags(x).includes(tag)); if (pref) id = pref; }
     if (id) { S.relAt = S.relAt || {}; if (!(id in S.relAt)) S.relAt[id] = S.stage; }
@@ -1329,7 +1329,7 @@ function report(r) {
   if (S) { r.kind = S.kind; r.gunmod = S.gunmod; r.curses = S.curses.slice(); r.path = S.path.slice(); r.maxHit = S.maxHit; r.loads = S.totLoads; r.hp = S.hp[1]; }
   if (window.__LOOP) setTimeout(() => {
     hideAll();
-    const bs = window.__BOTSTYLE, tal = {fire: 'eye', ctrl: 'pack', luck: 'luck'}[bs] || pick(TALENTS).id;
+    const bs = window.__BOTSTYLE, tal = {fire: 'eye', ctrl: 'pack', luck: 'luck', blast: 'demo', sac: 'martyr'}[bs] || pick(TALENTS).id;
     runCfg = Object.assign({kind: window.__KIND || 'camp'}, window.__CFG || {});
     newRun('pve', tal, window.__FATE || pick(Object.keys(FATES)), window.__GUNMOD || pick(Object.keys(GUN_MODS)));
   }, 0);
