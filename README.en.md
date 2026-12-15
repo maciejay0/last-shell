@@ -45,7 +45,7 @@ Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature m
 
 ### Roguelite building
 - **Talents, fates and gun mods:** pick one of each at the start; every one has a cost.
-- **48 relics in 5 schools:** firepower, intel, luck, survival, control — 2- and 4-piece set bonuses.
+- **60 relics in 7 schools:** firepower, intel, luck, survival, control, demolition, martyrdom — 2- and 4-piece set bonuses; demolition and martyrdom each have their own starting talent.
 - **Routes:** hard fight, merchant, clinic, elite, unknown — always at least one option without a fight.
 - **Soul chips and encounters:** leftovers become chips to spend at the merchant, the back-room table, the smith, the curse altar and more.
 - **Demon memory:** your most obvious habit gets punished by the next demon.
