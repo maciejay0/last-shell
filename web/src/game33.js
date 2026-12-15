@@ -46,7 +46,7 @@ document.addEventListener('keydown', e => {
   if (ov) {
     if (ov.id === 'cine') { if (sp(k)) { skipCine(); e.preventDefault(); } return; }
     if (k === 'Escape' || k === 'Backspace') {
-      const b = ov.querySelector('[data-close],#su-back,#hub-back,#d-back,#c-back,#t-back,#st-back,#e-menu');
+      const b = ov.querySelector('[data-close],#su-back,#hub-back,#d-back,#c-back,#t-back,#st-back,.uback,#e-menu');
       if (b) { b.click(); e.preventDefault(); }
       return;
     }
@@ -90,7 +90,7 @@ window.addEventListener('popstate', () => {
   const ov = topOverlay();
   let handled = false;
   if (ov && ov.id !== 'ov-menu' && ov.id !== 'cine') {
-    const b = ov.querySelector('[data-close],#su-back,#hub-back,#d-back,#c-back,#t-back,#st-back,#e-menu');
+    const b = ov.querySelector('[data-close],#su-back,#hub-back,#d-back,#c-back,#t-back,#st-back,.uback,#e-menu');
     if (b) { b.click(); handled = true; }
   } else if (S && sel) { sel = null; forgeSel = []; render(); handled = true; }
   else if (S && !$('ov-menu').classList.contains('show') && !(ov && ov.id === 'cine')) { exitGame(); handled = true; }

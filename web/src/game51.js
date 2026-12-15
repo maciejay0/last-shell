@@ -63,7 +63,42 @@ const cheat = () => Math.random() < tgEdge();
 @keyframes tgspin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
 .tg-hand{font-size:58px;cursor:pointer;transition:transform .2s}.tg-hand:hover{transform:scale(1.08)}
 .tg-big{font:700 34px/1 Oswald,sans-serif;color:#f1e3c2}
-.tg-res{font:700 30px/1.2 Oswald,sans-serif}.tg-res.good{color:#9ff0bf}.tg-res.bad{color:#ff8f80}
+.tg-res{font:700 34px/1.2 Oswald,sans-serif;animation:tgstamp .55s cubic-bezier(.2,1.6,.4,1) both;letter-spacing:.06em}
+.tg-res.good{color:#9ff0bf;text-shadow:0 0 18px #3cff9a66}.tg-res.bad{color:#ff8f80;text-shadow:0 0 18px #ff3a2a66}
+@keyframes tgstamp{0%{transform:scale(2.6) rotate(-14deg);opacity:0}55%{opacity:1}100%{transform:scale(1) rotate(-4deg)}}
+.tg-area{transition:box-shadow .3s,border-color .3s}
+.tg-area.win{border-color:#4fbf7a;animation:tgwin .9s ease-out}.tg-area.lose{border-color:#b33a2a;animation:tglose .5s}
+@keyframes tgwin{0%{box-shadow:inset 0 0 30px #000a,0 0 0 #3cff9a00}30%{box-shadow:inset 0 0 30px #000a,0 0 40px #3cff9acc}100%{box-shadow:inset 0 0 30px #000a,0 0 12px #3cff9a33}}
+@keyframes tglose{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.tg-spark{position:absolute;left:50%;top:50%;color:#ffe08a;font-size:16px;pointer-events:none;text-shadow:0 0 6px #ffcf4a}
+.tg-row{perspective:700px}
+.tg-die.roll{animation:tgtumble .42s linear infinite}
+@keyframes tgtumble{0%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-16px) rotate(95deg) scale(.9)}50%{transform:translateY(0) rotate(180deg) scale(1)}75%{transform:translateY(-9px) rotate(275deg) scale(.94)}100%{transform:translateY(0) rotate(360deg)}}
+.tg-die.land{animation:tgland .38s cubic-bezier(.3,1.7,.5,1)}
+@keyframes tgland{0%{transform:scale(1.28,.72) translateY(5px)}55%{transform:scale(.92,1.08) translateY(-2px)}100%{transform:none}}
+.tg-card.deal{animation:tgdeal .38s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes tgdeal{0%{transform:translate(90px,-70px) rotate(22deg) scale(.8);opacity:0}100%{transform:none;opacity:1}}
+.tg-card.flip{animation:tgflip .5s cubic-bezier(.3,.7,.3,1.2) both}
+@keyframes tgflip{0%{transform:rotateY(180deg) scale(1.08);filter:brightness(.4)}50%{transform:rotateY(90deg) scale(1.12)}100%{transform:rotateY(0);filter:none}}
+.tg-coin.toss{animation:tgtoss 1.1s cubic-bezier(.25,.65,.4,1) both}
+@keyframes tgtoss{0%{transform:translateY(0) rotateX(0) scale(1)}45%{transform:translateY(-110px) rotateX(1260deg) scale(.82)}100%{transform:translateY(0) rotateX(2520deg) scale(1)}}
+.tg-coin.land{animation:tgland .4s cubic-bezier(.3,1.7,.5,1)}
+.tg-hand.shake{animation:tghshake .5s ease-in-out}
+@keyframes tghshake{0%,100%{transform:none}20%,60%{transform:translateY(-14px) rotate(-6deg)}40%,80%{transform:translateY(2px) rotate(4deg)}}
+.tg-hand.open{animation:tgland .4s cubic-bezier(.3,1.7,.5,1)}
+.tg-big.bob{animation:tgbob 1.8s ease-in-out infinite;font-size:54px}
+@keyframes tgbob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+.tg-big.pump{animation:tgpump .6s ease-in-out}
+@keyframes tgpump{0%,100%{transform:none}16%,50%,84%{transform:translateY(-12px)}33%,67%{transform:translateY(4px)}}
+.tg-big.pop{animation:tgland .4s cubic-bezier(.3,1.7,.5,1)}
+.tg-straw.pull{animation:tgpull .55s cubic-bezier(.3,.8,.4,1.2)}
+@keyframes tgpull{0%{transform:translateY(30px)}60%{transform:translateY(-18px)}100%{transform:none}}
+.tg-cup .v{filter:drop-shadow(0 0 8px #7dffb0)}
+.tg-cups::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:10px;border-radius:50%;background:radial-gradient(ellipse,#0006,transparent 70%)}
+.tgov .h{animation:tgin .45s ease-out both}
+@keyframes tgin{0%{transform:translateY(-14px);opacity:0}100%{transform:none;opacity:1}}
+.tg-stake span{animation:tgin .45s .1s ease-out both}
+@media (prefers-reduced-motion:reduce){.tgov *{animation:none!important;transition:none!important}}
 `;
   document.head.appendChild(st);
 })();
@@ -82,10 +117,15 @@ function tgBtns(list) {
 }
 const tgMsg = (s, cls) => { const m = tgEl('msg'); m.className = 'tg-msg ' + (cls || ''); m.innerHTML = s; };
 /* shake dice for a moment, then show the real faces */
+const setFace = (e, n) => { e.innerHTML = Array.from({length: 9}, (_, i) => `<i class="${PIPS[n].includes(i) ? 'p' : ''}"></i>`).join(''); };
 function rollDice(ids, finals, ms, then) {
   sfx('rattle');
-  const tm = setInterval(() => ids.forEach(id => { const e = $(id); if (e) e.outerHTML = dieHTML(d6(), 'roll' + (e.classList.contains('red') ? ' red' : '')).replace('<div ', `<div id="${id}" `); }), 70);
-  setTimeout(() => { clearInterval(tm); ids.forEach((id, k) => { const e = $(id); if (e) e.outerHTML = dieHTML(finals[k], e.classList.contains('red') ? 'red' : '').replace('<div ', `<div id="${id}" `); }); sfx('clink'); then(); }, D(ms));
+  const els = ids.map(id => $(id)).filter(Boolean);
+  els.forEach(e => { e.classList.remove('dim', 'land'); e.classList.add('roll'); e.style.animationDelay = `-${rnd(400)}ms`; });
+  const tm = setInterval(() => els.forEach(e => { if (e.classList.contains('roll')) setFace(e, d6()); }), 80);
+  /* the dice settle one after another */
+  els.forEach((e, k) => setTimeout(() => { e.classList.remove('roll'); e.style.animationDelay = ''; setFace(e, finals[k]); void e.offsetWidth; e.classList.add('land'); sfx('clink'); }, D(ms + k * 170)));
+  setTimeout(() => { clearInterval(tm); then(); }, D(ms + (els.length - 1) * 170 + 260));
 }
 const diceRow = (pre, n, red) => Array.from({length: n}, (_, i) => dieHTML(1 + (i % 6), red ? 'red dim' : 'dim').replace('<div ', `<div id="${pre}${i}" `)).join('');
 /* a hint that is right 75% of the time — for the intel school */
@@ -118,8 +158,8 @@ const TGAMES = {
     tgMsg(tgIntel() ? t('tg_tell', {r: t(hint75(face, 1 - face) ? 'tg_heads' : 'tg_tails')}) : t('tg_pick'));
     const go = pickHeads => {
       if ((pickHeads ? face === 1 : face === 0) && cheat()) face = 1 - face;
-      const c = $('tgcoin'); c.classList.add('spin'); c.textContent = ''; sfx('coin');
-      later(() => { c.classList.remove('spin'); c.textContent = face ? t('tg_heads_s') : t('tg_tails_s'); sfx('clink'); tgMsg(t('tg_landed', {r: t(face ? 'tg_heads' : 'tg_tails')})); later(() => done(pickHeads ? face === 1 : face === 0), 900); }, 1100);
+      const c = $('tgcoin'); c.classList.add('toss'); c.textContent = ''; sfx('coin');
+      later(() => { c.classList.remove('toss'); c.textContent = face ? t('tg_heads_s') : t('tg_tails_s'); void c.offsetWidth; c.classList.add('land'); sfx('clink'); tgMsg(t('tg_landed', {r: t(face ? 'tg_heads' : 'tg_tails')})); later(() => done(pickHeads ? face === 1 : face === 0), 900); }, 1100);
     };
     tgBtns([[t('tg_heads'), () => go(true), 'go'], [t('tg_tails'), () => go(false), 'red']]);
   },
@@ -171,7 +211,9 @@ const TGAMES = {
         if (k++ >= n) return pickNow();
         const a = rnd(3); let b = rnd(2); if (b >= a) b++;
         const ca = pos.indexOf(a), cb = pos.indexOf(b); pos[ca] = b; pos[cb] = a;
-        $('tgc' + ca).style.left = X[b] + 'px'; $('tgc' + cb).style.left = X[a] + 'px'; sfx('tick');
+        const ea = $('tgc' + ca), eb = $('tgc' + cb), dur = gap * 0.85;
+        ea.style.left = X[b] + 'px'; eb.style.left = X[a] + 'px'; sfx('tick');
+        if (!RM && ea.animate) { ea.animate([{transform: 'none'}, {transform: 'translateY(-16px) scale(1.05)'}, {transform: 'none'}], {duration: D(dur)}); eb.animate([{transform: 'none'}, {transform: 'translateY(8px) scale(.95)'}, {transform: 'none'}], {duration: D(dur)}); }
         later(step, gap);
       };
       later(step, 500);
@@ -206,9 +248,13 @@ const TGAMES = {
         H[k]++; let q = p; const r = (k - q + 3) % 3;
         if (r === 1 && cheat()) q = (k + 1) % 3;
         const res = (k - q + 3) % 3; if (res === 1) me++; else if (res === 2) it++;
-        draw(e, E[q]); sfx(res === 1 ? 'chip' : res === 2 ? 'thud' : 'click');
-        tgMsg(res === 0 ? t('tg_tie') : res === 1 ? t('tg_rps_win') : t('tg_rps_lose'));
-        later(round, 900);
+        draw('✊', '✊'); area.querySelectorAll('.tg-big').forEach((z, j) => { if (j !== 1) z.classList.add('pump'); }); sfx('tick');
+        later(() => {
+          draw(e, E[q]); area.querySelectorAll('.tg-big').forEach((z, j) => { if (j !== 1) z.classList.add('pop'); });
+          sfx(res === 1 ? 'chip' : res === 2 ? 'thud' : 'click');
+          tgMsg(res === 0 ? t('tg_tie') : res === 1 ? t('tg_rps_win') : t('tg_rps_lose'));
+          later(round, 900);
+        }, 620);
       }]));
     };
     round();
@@ -216,7 +262,7 @@ const TGAMES = {
   /* Gravedigger: four straws, one short; it draws first, then you, in turn */
   straws(done) {
     const area = tgEl('area'), short = rnd(4), taken = [];
-    const draw = () => { area.innerHTML = `<div class="tg-straws">${[0, 1, 2, 3].map(i => `<div class="tg-straw ${taken.includes(i) ? (i === short ? 'short' : 'long') + ' taken' : 'hid'} ${glint === i && !taken.includes(i) ? 'glint' : ''}" id="tgs${i}"></div>`).join('')}</div>`; };
+    const draw = () => { const nw = taken[taken.length - 1]; area.innerHTML = `<div class="tg-straws">${[0, 1, 2, 3].map(i => `<div class="tg-straw ${taken.includes(i) ? (i === short ? 'short' : 'long') + ' taken' : 'hid'} ${glint === i && !taken.includes(i) ? 'glint' : ''} ${i === nw ? 'pull' : ''}" id="tgs${i}"></div>`).join('')}</div>`; };
     const longs = [0, 1, 2, 3].filter(i => i !== short), glint = tgIntel() ? pick(longs) : -1;
     const demon = () => {
       let left = [0, 1, 2, 3].filter(i => !taken.includes(i)), k = pick(left);
@@ -236,8 +282,9 @@ const TGAMES = {
   /* Collector: high or low on the next card; two right in a row wins, one wrong loses */
   hilo(done) {
     const area = tgEl('area'); let cur = card13(), right = 0;
-    const show = (v, nx) => { area.innerHTML = `<div class="tg-row">${cardHTML(v, rnd(4))}${nx ? cardHTML(nx, rnd(4), 'flip') : cardHTML(0)}</div><div class="tg-lbl">${t('tg_hilo_n', {n: right})}</div>`; };
-    const ask = () => { show(cur); tgMsg(t('tg_hilo_go')); tgBtns([[t('tg_high'), () => go(true), 'go'], [t('tg_low'), () => go(false), 'red']]); };
+    let first = true;
+    const show = (v, nx) => { area.innerHTML = `<div class="tg-row">${cardHTML(v, rnd(4), first ? 'deal' : '')}${nx ? cardHTML(nx, rnd(4), 'flip') : cardHTML(0, 0, first ? 'deal' : '')}</div><div class="tg-lbl">${t('tg_hilo_n', {n: right})}</div>`; };
+    const ask = () => { show(cur); first = false; tgMsg(t('tg_hilo_go')); tgBtns([[t('tg_high'), () => go(true), 'go'], [t('tg_low'), () => go(false), 'red']]); };
     const go = high => {
       let nx = card13(); const ok = v => (high ? v > cur : v < cur);
       if (ok(nx) && cheat()) nx = card13();
@@ -252,14 +299,19 @@ const TGAMES = {
     const area = tgEl('area'), val = v => Math.min(10, v);
     const tot = h => { let s = h.reduce((a, v) => a + val(v), 0); if (h.includes(1) && s + 10 <= 21) s += 10; return s; };
     let me = [card13(), card13()], him = [card13(), card13()], open = tgIntel(), redeal = 0;
-    const show = () => { area.innerHTML = `<div class="tg-lbl">${esc(t('b_' + S.boss.id))} · ${open ? tot(him) : '?'}</div><div class="tg-row">${him.map((v, i) => i === 1 && !open ? cardHTML(0) : cardHTML(v, (v + i) % 4)).join('')}</div><div class="tg-lbl">${t('tg_you')} · ${tot(me)}</div><div class="tg-row">${me.map((v, i) => cardHTML(v, (v + i + 1) % 4)).join('')}</div>`; };
+    let seenMe = 0, seenHim = 0, wasOpen = open;
+    const show = () => {
+      const fresh = (i, n) => (i >= n ? 'deal' : '');
+      area.innerHTML = `<div class="tg-lbl">${esc(t('b_' + S.boss.id))} · ${open ? tot(him) : '?'}</div><div class="tg-row">${him.map((v, i) => i === 1 && !open ? cardHTML(0, 0, fresh(i, seenHim)) : cardHTML(v, (v + i) % 4, i === 1 && open && !wasOpen ? 'flip' : fresh(i, seenHim))).join('')}</div><div class="tg-lbl">${t('tg_you')} · ${tot(me)}</div><div class="tg-row">${me.map((v, i) => cardHTML(v, (v + i + 1) % 4, fresh(i, seenMe))).join('')}</div>`;
+      seenMe = me.length; seenHim = him.length; wasOpen = open;
+    };
     const end = () => {
       open = true;
       const house = () => {
         if (tot(him) < 17) { let c = card13(); if (tot(him.concat(c)) > 21 && cheat()) c = card13(); him.push(c); sfx('shuffle'); show(); return later(house, 600); }
         const a = tot(me), b = tot(him);
         if (b > 21) { tgMsg(t('tg_bj_bust_it')); return later(() => done(true), 900); }
-        if (a === b) { if (redeal++ < 1) { tgMsg(t('tg_tie')); return later(() => { me = [card13(), card13()]; him = [card13(), card13()]; open = tgIntel(); show(); turn(); }, 900); } tgMsg(t('tg_bj_push')); return later(() => done(false), 900); }
+        if (a === b) { if (redeal++ < 1) { tgMsg(t('tg_tie')); return later(() => { me = [card13(), card13()]; him = [card13(), card13()]; open = tgIntel(); seenMe = seenHim = 0; wasOpen = open; show(); turn(); }, 900); } tgMsg(t('tg_bj_push')); return later(() => done(false), 900); }
         tgMsg(t('tg_vs', {a, b})); later(() => done(a > b), 900);
       };
       show(); later(house, 500);
@@ -279,8 +331,11 @@ const TGAMES = {
     tgMsg(tgIntel() ? t('tg_tell', {r: t(hint75(coin, 1 - coin) ? 'tg_right' : 'tg_left')}) : t('tg_hands_go'));
     const go = k => {
       S.tgHand = k; let c = coin; if (k === c && cheat()) c = 1 - c;
-      [0, 1].forEach(i => { $('tgh' + i).textContent = i === c ? '🪙' : '🖐️'; }); sfx('coin');
-      tgMsg(k === c ? t('tg_hands_yes') : t('tg_hands_no')); later(() => done(k === c), 1000);
+      [0, 1].forEach(i => { $('tgh' + i).onclick = null; $('tgh' + i).classList.add('shake'); }); sfx('tick');
+      later(() => {
+        [0, 1].forEach(i => { const h = $('tgh' + i); h.classList.remove('shake'); h.textContent = i === c ? '🪙' : '🖐️'; void h.offsetWidth; h.classList.add('open'); }); sfx('coin');
+        tgMsg(k === c ? t('tg_hands_yes') : t('tg_hands_no')); later(() => done(k === c), 1000);
+      }, 560);
     };
     tgBtns([[t('tg_left'), () => go(0)], [t('tg_right'), () => go(1)]]);
     [0, 1].forEach(i => $('tgh' + i).onclick = () => { tgEl('btns').querySelectorAll('button').forEach(z => z.disabled = true); go(i); });
@@ -288,7 +343,7 @@ const TGAMES = {
   /* Pale One: pick one of three face-down cards; it draws one; the lower card loses */
   lowcard(done) {
     const area = tgEl('area'), mine = [card13(), card13(), card13()], peek = tgIntel() ? rnd(3) : -1;
-    area.innerHTML = `<div class="tg-row">${mine.map((v, i) => i === peek ? cardHTML(v, i, 'pick').replace('<div ', `<div id="tgk${i}" `) : cardHTML(0, 0, 'pick').replace('<div ', `<div id="tgk${i}" `)).join('')}</div>`;
+    area.innerHTML = `<div class="tg-row">${mine.map((v, i) => i === peek ? cardHTML(v, i, 'pick deal').replace('<div ', `<div id="tgk${i}" `) : cardHTML(0, 0, 'pick deal').replace('<div ', `<div id="tgk${i}" `).replace('class="', `style="animation-delay:${i * 90}ms" class="`)).join('')}</div>`;
     tgMsg(peek >= 0 ? t('tg_low_peek') : t('tg_low_go'));
     tgBtns([0, 1, 2].map(i => [t('tg_card_n', {n: i + 1}), () => $('tgk' + i).onclick()]));
     [0, 1, 2].forEach(i => $('tgk' + i).onclick = () => {
@@ -396,11 +451,17 @@ function tableGame(cb) {
     const re = bossLine(win ? 'tbllose' : 'tblwin'); tgSay(re);
     tgEl('area').innerHTML = `<div class="tg-res ${win ? 'good' : 'bad'}">${t(win ? 'tg_you_win' : 'tg_you_lose')}</div>${re ? `<p class="tg-who" style="width:100%"><b>${esc(t('b_' + id))}</b>：「${esc(re)}」</p>` : ''}`;
     tgMsg(r, win ? 'good' : 'bad'); render();
+    const ar = tgEl('area'); ar.classList.add(win ? 'win' : 'lose');
+    if (win && !RM && !LOWPOWER) for (let k = 0; k < 16; k++) {
+      const sp = document.createElement('span'); sp.className = 'tg-spark'; sp.textContent = k % 3 ? '✦' : '💠'; ar.appendChild(sp);
+      const a = Math.PI * 2 * k / 16 + Math.random() * 0.3, r0 = 60 + rnd(70);
+      if (sp.animate) sp.animate([{transform: 'translate(-50%,-50%) scale(.4)', opacity: 1}, {transform: `translate(calc(-50% + ${Math.cos(a) * r0}px),calc(-50% + ${Math.sin(a) * r0}px)) scale(1)`, opacity: 0}], {duration: 900 + rnd(300), easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards'});
+    }
     tgBtns([[t('tg_continue'), finish, 'go']]);
   };
   /* the invitation */
   frame();
-  tgEl('area').innerHTML = `<div class="tg-big">${TG_ICON[game]}</div>`;
+  tgEl('area').innerHTML = `<div class="tg-big bob">${TG_ICON[game]}</div>`;
   tgMsg(forced ? t('tg_forced') : t('tg_offer'));
   tgBtns(forced ? [[t('tg_sit'), play, 'go']] : [[t('tg_sit'), play, 'go'], [t('tg_refuse'), () => { addLog('log_tg_refuse'); finish(); later(() => taunt('tblno', undefined, true), 300); }, 'red']]);
 }
