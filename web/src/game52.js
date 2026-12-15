@@ -79,7 +79,7 @@ const devOn = () => !!store.get('br_dev', false);
 const devUnlocked = () => !!store.get('br_dev_backup', null);
 function devUnlockAll() {
   if (!devUnlocked()) store.set('br_dev_backup', {seen: JSON.parse(JSON.stringify(seen)), ach: ach.slice(), use: Object.assign({}, stats.use || {})});
-  seen.items = ITEMS.slice(); seen.rel = Object.keys(REL); seen.boss = BOSS_IDS.slice(); seen.ev = EVENTS.map(e => e[0]); seen.fate = Object.keys(FATES);
+  seen.items = ITEMS.slice(); seen.rel = Object.keys(REL); seen.boss = BOSS_IDS.slice(); seen.ev = EVENTS.map(e => e[0]); seen.fate = Object.keys(FATES); seen.tg = TG_ALL.slice();
   store.set('br_seen_v23', seen);
   ach = Array.from({length: ACH_N}, (_, i) => i + 1); store.set('br_ach_v18', ach);
   stats.use = stats.use || {}; ITEMS.forEach(k => { stats.use[k] = Math.max(stats.use[k] || 0, ITEM_SKIN_NEED); }); saveStats();
