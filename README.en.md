@@ -56,6 +56,7 @@ Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature m
 - **One event per stage:** golden shell, overheat, time bomb, thieves, payback and more — it changes when the stage does.
 - **Special shells:** explosive, piercing, freezing, poison, cursed.
 - **Courage meter and demon pacts** reward shooting yourself.
+- **Table games:** mid-duel, the demon puts the gun down and deals you a game. Each of the nine has its own (Sic Bo, find the vial, rock-paper-scissors, short straw, high-low, 21 and more) and they also play big-or-small, coin toss and odd-or-even. From stage 3 you can't refuse, and losing costs what that demon cares about — HP, a relic, a curse…
 
 ### QTE mini-games
 Table events on your turn, demon attacks on theirs: 15 short mini-games, from shell catching and lock picking to knife hopping, shell games, tug of war, card memory and mirror tracking. Failing costs you, but a QTE never takes you to 0 HP. You can make them lenient or automatic in Settings, or practise them in Collection → Mini-game Arcade.
