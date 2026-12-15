@@ -70,6 +70,7 @@ web/
     analyze_modes.py # 汇总 sim_modes 结果（改装、诅咒、路线、死因）
     sim_schools.py   # 按流派批量模拟（含 v50 的爆破、献祭）
     analyze_schools.py # 汇总 sim_schools 结果（胜率、本流派遗物数、诅咒数）
+    check_table_games.py # 逐个把赌桌小游戏玩一遍，打印前后状态（v51）
 ```
 
 ## 修改与构建
