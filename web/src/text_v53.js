@@ -1,0 +1,3 @@
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v53', cx_tg: '赌桌', cx_tg_own: '{b}的专属', cx_tg_common: '公共游戏', cx_tg_play: '试玩', cx_tg_practice: '练习：不赌任何东西，恶魔也不作弊', cx_tg_again: '再来一局', cx_tg_rec: '练习战绩：赢 {w} · 输 {l}'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v53', cx_tg: 'Table', cx_tg_own: '{b}\'s game', cx_tg_common: 'Common game', cx_tg_play: 'Play', cx_tg_practice: 'Practice: nothing at stake, and the demon plays fair', cx_tg_again: 'Play again', cx_tg_rec: 'Practice record: {w} won · {l} lost'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v53', cx_tg: '賭場', cx_tg_own: '{b}専用', cx_tg_common: '共通ゲーム', cx_tg_play: '遊ぶ', cx_tg_practice: '練習：何も賭けない。悪魔もイカサマしない', cx_tg_again: 'もう一局', cx_tg_rec: '練習の戦績：{w}勝 · {l}敗'});

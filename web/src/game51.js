@@ -11,9 +11,13 @@ const TG_BOTP = {duel: 0.5, sicbo: 0.486, cups: 0.6, rps: 0.5, straws: 0.5, hilo
 const tgTier = () => (S.stage <= 2 ? 1 : 2);
 const tgN = () => (S.stage >= 6 ? 3 : S.stage >= 4 ? 2 : 1);
 /* the house edge: from stage 3 the demon quietly re-rolls some of your wins */
-const tgEdge = () => [0, 0, 0, 0.05, 0.08, 0.1, 0.14][Math.max(0, Math.min(6, S.stage))];
-const tgLuck = () => S.talent === 'luck' || set2('luck');
-const tgIntel = () => S.talent === 'eye' || set2('intel');
+/* v53: the codex can deal a practice game outside a run — TGP holds its opponent and stage, and practice is fair with no school bonuses */
+let TGP = null;
+const tgS = () => (TGP ? TGP.stage : S.stage), tgB = () => (TGP ? TGP.boss : S.boss.id);
+const tgEdge = () => (TGP ? 0 : [0, 0, 0, 0.05, 0.08, 0.1, 0.14][Math.max(0, Math.min(6, S.stage))]);
+const tgLuck = () => !TGP && (S.talent === 'luck' || set2('luck'));
+const tgIntel = () => !TGP && (S.talent === 'eye' || set2('intel'));
+const tgMem = () => (TGP || S);
 const cheat = () => Math.random() < tgEdge();
 
 (function () {
@@ -178,7 +182,7 @@ const TGAMES = {
   /* Butcher: two dice each, higher total wins; you may re-roll yours once before he rolls */
   duel(done) {
     const area = tgEl('area');
-    area.innerHTML = `<div class="tg-lbl">${esc(t('b_' + S.boss.id))}</div><div class="tg-row">${diceRow('tgb', 2, true)}</div><div class="tg-lbl">${t('tg_you')}</div><div class="tg-row">${diceRow('tgp', 2)}</div>`;
+    area.innerHTML = `<div class="tg-lbl">${esc(t('b_' + tgB()))}</div><div class="tg-row">${diceRow('tgb', 2, true)}</div><div class="tg-lbl">${t('tg_you')}</div><div class="tg-row">${diceRow('tgp', 2)}</div>`;
     let me = [d6(), d6()], rerolled = false;
     const his = () => {
       let h = [d6(), d6()];
@@ -201,7 +205,7 @@ const TGAMES = {
     const area = tgEl('area'), X = [8, 113, 218];
     area.innerHTML = `<div class="tg-cups">${[0, 1, 2].map(i => `<div class="tg-cup up" id="tgc${i}" style="left:${X[i]}px"><span class="v">${i === 1 ? '🧪' : ''}</span><div class="c"></div></div>`).join('')}</div>`;
     let pos = [0, 1, 2]; /* pos[cup] = slot */
-    const n = 4 + S.stage, gap = Math.max(200, 430 - 35 * S.stage) * (tgIntel() ? 1.5 : 1);
+    const n = 4 + tgS(), gap = Math.max(200, 430 - 35 * tgS()) * (tgIntel() ? 1.5 : 1);
     tgMsg(t('tg_cups_watch')); tgBtns([]);
     later(() => {
       [0, 1, 2].forEach(i => $('tgc' + i).classList.remove('up'));
@@ -233,12 +237,12 @@ const TGAMES = {
   },
   /* Tactician: rock-paper-scissors, first to two; it reads what you throw most */
   rps(done) {
-    const area = tgEl('area'), H = S.tgRps || (S.tgRps = [0, 0, 0]), E = ['✊', '✋', '✌️'];
+    const area = tgEl('area'), H = tgMem().tgRps || (tgMem().tgRps = [0, 0, 0]), E = ['✊', '✋', '✌️'];
     let me = 0, it = 0;
     const draw = (a, b) => { area.innerHTML = `<div class="tg-row"><div class="tg-big">${a}</div><div class="tg-big">${t('tg_score', {a: me, b: it})}</div><div class="tg-big">${b}</div></div>`; };
     const plan = () => {
       const fav = H.indexOf(Math.max(...H));
-      return Math.random() < 0.3 + 0.06 * S.stage && H.some(x => x) ? (fav + 1) % 3 : rnd(3);
+      return Math.random() < 0.3 + 0.06 * tgS() && H.some(x => x) ? (fav + 1) % 3 : rnd(3);
     };
     const round = () => {
       if (me >= 2 || it >= 2) return later(() => done(me >= 2), 700);
@@ -302,7 +306,7 @@ const TGAMES = {
     let seenMe = 0, seenHim = 0, wasOpen = open;
     const show = () => {
       const fresh = (i, n) => (i >= n ? 'deal' : '');
-      area.innerHTML = `<div class="tg-lbl">${esc(t('b_' + S.boss.id))} · ${open ? tot(him) : '?'}</div><div class="tg-row">${him.map((v, i) => i === 1 && !open ? cardHTML(0, 0, fresh(i, seenHim)) : cardHTML(v, (v + i) % 4, i === 1 && open && !wasOpen ? 'flip' : fresh(i, seenHim))).join('')}</div><div class="tg-lbl">${t('tg_you')} · ${tot(me)}</div><div class="tg-row">${me.map((v, i) => cardHTML(v, (v + i + 1) % 4, fresh(i, seenMe))).join('')}</div>`;
+      area.innerHTML = `<div class="tg-lbl">${esc(t('b_' + tgB()))} · ${open ? tot(him) : '?'}</div><div class="tg-row">${him.map((v, i) => i === 1 && !open ? cardHTML(0, 0, fresh(i, seenHim)) : cardHTML(v, (v + i) % 4, i === 1 && open && !wasOpen ? 'flip' : fresh(i, seenHim))).join('')}</div><div class="tg-lbl">${t('tg_you')} · ${tot(me)}</div><div class="tg-row">${me.map((v, i) => cardHTML(v, (v + i + 1) % 4, fresh(i, seenMe))).join('')}</div>`;
       seenMe = me.length; seenHim = him.length; wasOpen = open;
     };
     const end = () => {
@@ -325,12 +329,12 @@ const TGAMES = {
   },
   /* Mirror: which hand holds the coin — it tends to copy the hand you chose last time */
   hands(done) {
-    const area = tgEl('area'), last = S.tgHand;
+    const area = tgEl('area'), last = tgMem().tgHand;
     const coin = last !== undefined && Math.random() < 0.6 ? last : rnd(2);
     area.innerHTML = `<div class="tg-row"><div class="tg-hand" id="tgh0">✊</div><div class="tg-hand" id="tgh1">✊</div></div>`;
     tgMsg(tgIntel() ? t('tg_tell', {r: t(hint75(coin, 1 - coin) ? 'tg_right' : 'tg_left')}) : t('tg_hands_go'));
     const go = k => {
-      S.tgHand = k; let c = coin; if (k === c && cheat()) c = 1 - c;
+      tgMem().tgHand = k; let c = coin; if (k === c && cheat()) c = 1 - c;
       [0, 1].forEach(i => { $('tgh' + i).onclick = null; $('tgh' + i).classList.add('shake'); }); sfx('tick');
       later(() => {
         [0, 1].forEach(i => { const h = $('tgh' + i); h.classList.remove('shake'); h.textContent = i === c ? '🪙' : '🖐️'; void h.offsetWidth; h.classList.add('open'); }); sfx('coin');
@@ -352,7 +356,7 @@ const TGAMES = {
       const cmp = () => { while (a === b) b = card13(); };
       cmp(); if (a > b && cheat()) { b = card13(); cmp(); }
       sfx('shuffle');
-      area.innerHTML = `<div class="tg-lbl">${t('tg_you')}</div><div class="tg-row">${cardHTML(a, 1, 'flip')}</div><div class="tg-lbl">${esc(t('b_' + S.boss.id))}</div><div class="tg-row">${cardHTML(b, 0, 'flip')}</div>`;
+      area.innerHTML = `<div class="tg-lbl">${t('tg_you')}</div><div class="tg-row">${cardHTML(a, 1, 'flip')}</div><div class="tg-lbl">${esc(t('b_' + tgB()))}</div><div class="tg-row">${cardHTML(b, 0, 'flip')}</div>`;
       tgMsg(t('tg_vs', {a: RANK(a), b: RANK(b)})); later(() => done(a > b), 1000);
     });
   }
@@ -408,14 +412,14 @@ function tgApply(win) {
 /* the demon says it aloud (recorded pack, or synth) without the speech bubble — the line is printed in the overlay instead */
 function tgSay(line) {
   if (!line || voiceMode === 'off' || BOT) return;
-  const id = S.boss.id;
+  const id = tgB();
   if (voiceMode === 'tts') return voiceSpeak(id, line);
   [...line].forEach((ch, i) => { if (i % 2 === 0) setTimeout(() => voiceBlip(id, ch, i), D(i * 52)); });
 }
 /* ---- the flow: invite → game → result ---- */
 function tableGame(cb) {
   const id = S.boss.id, game = window.__TG || (Math.random() < 0.5 ? TG_SIG[id] : pick(TG_COMMON));
-  S.tg = {game, tier: tgTier(), pen: tgPenalty(), rerolled: false, doubled: false};
+  S.tg = {game, tier: tgTier(), pen: tgPenalty(), rerolled: false, doubled: false}; see('tg', game);
   const finish = () => { hide('ov-tg'); S.tg = null; render(); if (S.hp[1] <= 0) { rescue(); if (S.hp[1] <= 0) return endDuel(); } cb(); };
   if (BOT) {
     const p = TG_BOTP[game] * (1 - tgEdge());

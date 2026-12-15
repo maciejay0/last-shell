@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v52';
+const VERSION = 'v53';
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
 const ITEMS = ['magnifier','beer','saw','smoke','cuffs','inverter','phone','pills','jammer','mirror'];
@@ -3907,6 +3907,9 @@ Object.assign(TEXT.ja, {
   dev_more: 'あと{n}回タップで開発者モード', dev_on_toast: '🛠 開発者モードがオン', dev_already: '開発者モードはすでにオン', dev_off_toast: '開発者モードをオフにした',
   dev_done: 'すべて解放した（本来の進行はバックアップ済み）', dev_restored: '本来の進行に戻した'
 });
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v53', cx_tg: '赌桌', cx_tg_own: '{b}的专属', cx_tg_common: '公共游戏', cx_tg_play: '试玩', cx_tg_practice: '练习：不赌任何东西，恶魔也不作弊', cx_tg_again: '再来一局', cx_tg_rec: '练习战绩：赢 {w} · 输 {l}'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v53', cx_tg: 'Table', cx_tg_own: '{b}\'s game', cx_tg_common: 'Common game', cx_tg_play: 'Play', cx_tg_practice: 'Practice: nothing at stake, and the demon plays fair', cx_tg_again: 'Play again', cx_tg_rec: 'Practice record: {w} won · {l} lost'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v53', cx_tg: '賭場', cx_tg_own: '{b}専用', cx_tg_common: '共通ゲーム', cx_tg_play: '遊ぶ', cx_tg_practice: '練習：何も賭けない。悪魔もイカサマしない', cx_tg_again: 'もう一局', cx_tg_rec: '練習の戦績：{w}勝 · {l}敗'});
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -10993,9 +10996,13 @@ const TG_BOTP = {duel: 0.5, sicbo: 0.486, cups: 0.6, rps: 0.5, straws: 0.5, hilo
 const tgTier = () => (S.stage <= 2 ? 1 : 2);
 const tgN = () => (S.stage >= 6 ? 3 : S.stage >= 4 ? 2 : 1);
 /* the house edge: from stage 3 the demon quietly re-rolls some of your wins */
-const tgEdge = () => [0, 0, 0, 0.05, 0.08, 0.1, 0.14][Math.max(0, Math.min(6, S.stage))];
-const tgLuck = () => S.talent === 'luck' || set2('luck');
-const tgIntel = () => S.talent === 'eye' || set2('intel');
+/* v53: the codex can deal a practice game outside a run — TGP holds its opponent and stage, and practice is fair with no school bonuses */
+let TGP = null;
+const tgS = () => (TGP ? TGP.stage : S.stage), tgB = () => (TGP ? TGP.boss : S.boss.id);
+const tgEdge = () => (TGP ? 0 : [0, 0, 0, 0.05, 0.08, 0.1, 0.14][Math.max(0, Math.min(6, S.stage))]);
+const tgLuck = () => !TGP && (S.talent === 'luck' || set2('luck'));
+const tgIntel = () => !TGP && (S.talent === 'eye' || set2('intel'));
+const tgMem = () => (TGP || S);
 const cheat = () => Math.random() < tgEdge();
 
 (function () {
@@ -11160,7 +11167,7 @@ const TGAMES = {
   /* Butcher: two dice each, higher total wins; you may re-roll yours once before he rolls */
   duel(done) {
     const area = tgEl('area');
-    area.innerHTML = `<div class="tg-lbl">${esc(t('b_' + S.boss.id))}</div><div class="tg-row">${diceRow('tgb', 2, true)}</div><div class="tg-lbl">${t('tg_you')}</div><div class="tg-row">${diceRow('tgp', 2)}</div>`;
+    area.innerHTML = `<div class="tg-lbl">${esc(t('b_' + tgB()))}</div><div class="tg-row">${diceRow('tgb', 2, true)}</div><div class="tg-lbl">${t('tg_you')}</div><div class="tg-row">${diceRow('tgp', 2)}</div>`;
     let me = [d6(), d6()], rerolled = false;
     const his = () => {
       let h = [d6(), d6()];
@@ -11183,7 +11190,7 @@ const TGAMES = {
     const area = tgEl('area'), X = [8, 113, 218];
     area.innerHTML = `<div class="tg-cups">${[0, 1, 2].map(i => `<div class="tg-cup up" id="tgc${i}" style="left:${X[i]}px"><span class="v">${i === 1 ? '🧪' : ''}</span><div class="c"></div></div>`).join('')}</div>`;
     let pos = [0, 1, 2]; /* pos[cup] = slot */
-    const n = 4 + S.stage, gap = Math.max(200, 430 - 35 * S.stage) * (tgIntel() ? 1.5 : 1);
+    const n = 4 + tgS(), gap = Math.max(200, 430 - 35 * tgS()) * (tgIntel() ? 1.5 : 1);
     tgMsg(t('tg_cups_watch')); tgBtns([]);
     later(() => {
       [0, 1, 2].forEach(i => $('tgc' + i).classList.remove('up'));
@@ -11215,12 +11222,12 @@ const TGAMES = {
   },
   /* Tactician: rock-paper-scissors, first to two; it reads what you throw most */
   rps(done) {
-    const area = tgEl('area'), H = S.tgRps || (S.tgRps = [0, 0, 0]), E = ['✊', '✋', '✌️'];
+    const area = tgEl('area'), H = tgMem().tgRps || (tgMem().tgRps = [0, 0, 0]), E = ['✊', '✋', '✌️'];
     let me = 0, it = 0;
     const draw = (a, b) => { area.innerHTML = `<div class="tg-row"><div class="tg-big">${a}</div><div class="tg-big">${t('tg_score', {a: me, b: it})}</div><div class="tg-big">${b}</div></div>`; };
     const plan = () => {
       const fav = H.indexOf(Math.max(...H));
-      return Math.random() < 0.3 + 0.06 * S.stage && H.some(x => x) ? (fav + 1) % 3 : rnd(3);
+      return Math.random() < 0.3 + 0.06 * tgS() && H.some(x => x) ? (fav + 1) % 3 : rnd(3);
     };
     const round = () => {
       if (me >= 2 || it >= 2) return later(() => done(me >= 2), 700);
@@ -11284,7 +11291,7 @@ const TGAMES = {
     let seenMe = 0, seenHim = 0, wasOpen = open;
     const show = () => {
       const fresh = (i, n) => (i >= n ? 'deal' : '');
-      area.innerHTML = `<div class="tg-lbl">${esc(t('b_' + S.boss.id))} · ${open ? tot(him) : '?'}</div><div class="tg-row">${him.map((v, i) => i === 1 && !open ? cardHTML(0, 0, fresh(i, seenHim)) : cardHTML(v, (v + i) % 4, i === 1 && open && !wasOpen ? 'flip' : fresh(i, seenHim))).join('')}</div><div class="tg-lbl">${t('tg_you')} · ${tot(me)}</div><div class="tg-row">${me.map((v, i) => cardHTML(v, (v + i + 1) % 4, fresh(i, seenMe))).join('')}</div>`;
+      area.innerHTML = `<div class="tg-lbl">${esc(t('b_' + tgB()))} · ${open ? tot(him) : '?'}</div><div class="tg-row">${him.map((v, i) => i === 1 && !open ? cardHTML(0, 0, fresh(i, seenHim)) : cardHTML(v, (v + i) % 4, i === 1 && open && !wasOpen ? 'flip' : fresh(i, seenHim))).join('')}</div><div class="tg-lbl">${t('tg_you')} · ${tot(me)}</div><div class="tg-row">${me.map((v, i) => cardHTML(v, (v + i + 1) % 4, fresh(i, seenMe))).join('')}</div>`;
       seenMe = me.length; seenHim = him.length; wasOpen = open;
     };
     const end = () => {
@@ -11307,12 +11314,12 @@ const TGAMES = {
   },
   /* Mirror: which hand holds the coin — it tends to copy the hand you chose last time */
   hands(done) {
-    const area = tgEl('area'), last = S.tgHand;
+    const area = tgEl('area'), last = tgMem().tgHand;
     const coin = last !== undefined && Math.random() < 0.6 ? last : rnd(2);
     area.innerHTML = `<div class="tg-row"><div class="tg-hand" id="tgh0">✊</div><div class="tg-hand" id="tgh1">✊</div></div>`;
     tgMsg(tgIntel() ? t('tg_tell', {r: t(hint75(coin, 1 - coin) ? 'tg_right' : 'tg_left')}) : t('tg_hands_go'));
     const go = k => {
-      S.tgHand = k; let c = coin; if (k === c && cheat()) c = 1 - c;
+      tgMem().tgHand = k; let c = coin; if (k === c && cheat()) c = 1 - c;
       [0, 1].forEach(i => { $('tgh' + i).onclick = null; $('tgh' + i).classList.add('shake'); }); sfx('tick');
       later(() => {
         [0, 1].forEach(i => { const h = $('tgh' + i); h.classList.remove('shake'); h.textContent = i === c ? '🪙' : '🖐️'; void h.offsetWidth; h.classList.add('open'); }); sfx('coin');
@@ -11334,7 +11341,7 @@ const TGAMES = {
       const cmp = () => { while (a === b) b = card13(); };
       cmp(); if (a > b && cheat()) { b = card13(); cmp(); }
       sfx('shuffle');
-      area.innerHTML = `<div class="tg-lbl">${t('tg_you')}</div><div class="tg-row">${cardHTML(a, 1, 'flip')}</div><div class="tg-lbl">${esc(t('b_' + S.boss.id))}</div><div class="tg-row">${cardHTML(b, 0, 'flip')}</div>`;
+      area.innerHTML = `<div class="tg-lbl">${t('tg_you')}</div><div class="tg-row">${cardHTML(a, 1, 'flip')}</div><div class="tg-lbl">${esc(t('b_' + tgB()))}</div><div class="tg-row">${cardHTML(b, 0, 'flip')}</div>`;
       tgMsg(t('tg_vs', {a: RANK(a), b: RANK(b)})); later(() => done(a > b), 1000);
     });
   }
@@ -11390,14 +11397,14 @@ function tgApply(win) {
 /* the demon says it aloud (recorded pack, or synth) without the speech bubble — the line is printed in the overlay instead */
 function tgSay(line) {
   if (!line || voiceMode === 'off' || BOT) return;
-  const id = S.boss.id;
+  const id = tgB();
   if (voiceMode === 'tts') return voiceSpeak(id, line);
   [...line].forEach((ch, i) => { if (i % 2 === 0) setTimeout(() => voiceBlip(id, ch, i), D(i * 52)); });
 }
 /* ---- the flow: invite → game → result ---- */
 function tableGame(cb) {
   const id = S.boss.id, game = window.__TG || (Math.random() < 0.5 ? TG_SIG[id] : pick(TG_COMMON));
-  S.tg = {game, tier: tgTier(), pen: tgPenalty(), rerolled: false, doubled: false};
+  S.tg = {game, tier: tgTier(), pen: tgPenalty(), rerolled: false, doubled: false}; see('tg', game);
   const finish = () => { hide('ov-tg'); S.tg = null; render(); if (S.hp[1] <= 0) { rescue(); if (S.hp[1] <= 0) return endDuel(); } cb(); };
   if (BOT) {
     const p = TG_BOTP[game] * (1 - tgEdge());
@@ -11539,7 +11546,7 @@ const devOn = () => !!store.get('br_dev', false);
 const devUnlocked = () => !!store.get('br_dev_backup', null);
 function devUnlockAll() {
   if (!devUnlocked()) store.set('br_dev_backup', {seen: JSON.parse(JSON.stringify(seen)), ach: ach.slice(), use: Object.assign({}, stats.use || {})});
-  seen.items = ITEMS.slice(); seen.rel = Object.keys(REL); seen.boss = BOSS_IDS.slice(); seen.ev = EVENTS.map(e => e[0]); seen.fate = Object.keys(FATES);
+  seen.items = ITEMS.slice(); seen.rel = Object.keys(REL); seen.boss = BOSS_IDS.slice(); seen.ev = EVENTS.map(e => e[0]); seen.fate = Object.keys(FATES); seen.tg = TG_ALL.slice();
   store.set('br_seen_v23', seen);
   ach = Array.from({length: ACH_N}, (_, i) => i + 1); store.set('br_ach_v18', ach);
   stats.use = stats.use || {}; ITEMS.forEach(k => { stats.use[k] = Math.max(stats.use[k] || 0, ITEM_SKIN_NEED); }); saveStats();
@@ -11570,6 +11577,59 @@ showSettings = function () {
   const o = $('dev-off'); if (o) o.onclick = () => { store.set('br_dev', false); toast(t('dev_off_toast')); showSettings(); };
   return r;
 };
+/* ---------- v53: table games in the codex — a "Table" tab lists every game you have met, and each can be played for practice ---------- */
+const TG_ALL = Object.values(TG_SIG).concat(TG_COMMON);
+if (!seen.tg) seen.tg = [];
+/* the demon a game belongs to; common games are dealt by a demon you have already met (the Dealer if none) */
+const tgOwner = g => Object.keys(TG_SIG).find(b => TG_SIG[b] === g);
+const _showCodex53 = showCodex;
+showCodex = function () {
+  const want = tabSel.codex;
+  if (want === 'tg') tabSel.codex = 'items';
+  _showCodex53(); tabSel.codex = want;
+  const ov = $('ov-codex'), tb = ov.querySelector('.tabs');
+  if (tb) tb.insertAdjacentHTML('beforeend', `<button data-tab="tg">${t('cx_tg')}</button>`);
+  if (want === 'tg') {
+    tb.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === 'tg'));
+    let n = 0;
+    const body = TG_ALL.map(g => {
+      if (!seen.tg.includes(g)) return `<div class="row2 unk"><span class="ri">❔</span><div><b>${t('cx_unknown')}</b></div></div>`;
+      n++; const own = tgOwner(g);
+      return `<div class="row2 tgrow"><span class="ri">${TG_ICON[g]}</span><div><b>${t('tg_' + g)}</b> <span class="pc">${own ? t('cx_tg_own', {b: t('b_' + own)}) : t('cx_tg_common')}</span><span class="d">${t('tgd_' + g)}</span>
+        <button class="chip tgplay" data-g="${g}">▶ ${t('cx_tg_play')}</button></div></div>`;
+    }).join('');
+    const st = ov.querySelector('.stats'); if (st) st.textContent = t('cx_prog', {n, m: TG_ALL.length});
+    const li = ov.querySelector('.list'); if (li) li.innerHTML = body;
+    ov.querySelectorAll('.tgplay').forEach(b => b.onclick = () => tgPractice(b.dataset.g));
+  }
+  bindTabs('ov-codex', 'codex', showCodex);
+};
+
+/* a practice game: no stakes, no house edge, no school bonuses; Back returns to the codex */
+function tgPractice(game) {
+  audioInit();
+  const own = tgOwner(game), met = BOSS_IDS.filter(b => seen.boss.includes(b));
+  TGP = {boss: own || (met.length ? pick(met) : 'dealer'), stage: 3, tgRps: TGP && TGP.tgRps, tgHand: TGP && TGP.tgHand};
+  const L = ((TAUNT[lang] || TAUNT.zh)[TGP.boss] || {}).tbl, line = L ? pick(L) : '';
+  const leave = () => { hide('ov-tg'); TGP = null; };
+  const frame = () => {
+    show('ov-tg', `<button id="tgp-back" class="uback">${t('back')}</button><h2 class="h">${TG_ICON[game]} ${t('tg_' + game)}</h2>
+      ${line ? `<p class="tg-who"><b>${esc(t('b_' + TGP.boss))}</b>：「${esc(line)}」</p>` : ''}
+      <p class="tg-rule">${t('tgd_' + game)}</p>
+      <div class="tg-stake"><span class="w">${t('cx_tg_practice')}</span></div>
+      <div class="tg-area" id="tg-area"></div><p class="tg-msg" id="tg-msg"></p><div class="tg-btns" id="tg-btns"></div>`);
+    $('tgp-back').onclick = leave;
+  };
+  const play = () => { frame(); TGAMES[game](done); };
+  const done = win => {
+    sfx(win ? 'win' : 'hurt');
+    const ar = tgEl('area'); ar.innerHTML = `<div class="tg-res ${win ? 'good' : 'bad'}">${t(win ? 'tg_you_win' : 'tg_you_lose')}</div>`; ar.classList.add(win ? 'win' : 'lose');
+    const k = 'br_tgp', rec = store.get(k, {}), r = rec[game] = rec[game] || [0, 0]; r[win ? 0 : 1]++; store.set(k, rec);
+    tgMsg(t('cx_tg_rec', {w: r[0], l: r[1]}), win ? 'good' : 'bad');
+    tgBtns([[t('cx_tg_again'), play, 'go'], [t('back'), leave]]);
+  };
+  play();
+}
 /* ---------- v29: curses, special ammo, demon memory, dealer phases, route map, daily, challenges, history ---------- */
 let runCfg = {kind: 'camp'};
 const si = () => Math.max(0, Math.min(4, S.stage - 1));
