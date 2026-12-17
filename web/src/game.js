@@ -270,7 +270,7 @@ function showTalents() {
 }
 function showFates(talent, cb) {
   pendingTalent = talent;
-  const opts = shuffle(Object.keys(FATES).filter(f => !S || !cb || f !== S.fate)).slice(0, 3);
+  const opts = shuffle(Object.keys(FATES).filter(f => !S || !cb || f !== S.fate)).slice(0, 2); /* v61: two to choose from (was three) */
   opts.forEach(f => see('fate', f));
   let i = 0;
   show('ov-fate', `<h2 class="h" style="color:#d6b4ff;--i:${i++}">${t('fate_title')}</h2><p style="--i:${i++}">${t('fate_sub')}</p>

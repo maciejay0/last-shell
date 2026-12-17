@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v60';
+const VERSION = 'v61';
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
 const ITEMS = ['magnifier','beer','saw','smoke','cuffs','inverter','phone','pills','jammer','mirror'];
@@ -3995,6 +3995,10 @@ Object.assign(TEXT.en, {sub: 'LAST SHELL · v60',
 Object.assign(TEXT.ja, {sub: 'LAST SHELL · v60',
   fd_blind: '装填数だけ分かり、実弾と空砲の内訳は見えない（毎装填 1 発は見抜く）。見抜いていない実弾が悪魔に当たるとダメージ +1、見抜いていない空砲を自分に撃つとアイテム +1',
   fx_blind: '盲撃ち', log_loaded_blind: '🕶️ {n} 発装填——実弾か空砲か分からない', load_blind: '実弾 / 空砲 不明', log_blind_blank: '🕶️ 盲撃ち：見えない空砲、アイテムを 1 個つかんだ'});
+/* ---------- v61 text: fate is a choice of two ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v61', syd_fate: '开局二选一，决定整局的大规则，比如血月（双方实弹伤害 +1，你最大 HP +2）、不夜赌城（契约出现率翻倍，奖励多一个选项）。关掉就没有命运。'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v61', syd_fate: 'Pick 1 of 2 at the start; it sets a big rule for the whole run, e.g. Blood Moon (all live shots +1, your max HP +2) or Casino Night (deals twice as often, one more reward option). Off: no fate.'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v61', syd_fate: '開始時に2つから1つ。ラン全体の大きなルールを決める（例：血の月＝双方の実弾 +1・最大 HP +2、眠らない賭場＝契約が2倍・報酬の選択肢 +1）。オフなら運命なし。'});
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -5666,7 +5670,7 @@ function showTalents() {
 }
 function showFates(talent, cb) {
   pendingTalent = talent;
-  const opts = shuffle(Object.keys(FATES).filter(f => !S || !cb || f !== S.fate)).slice(0, 3);
+  const opts = shuffle(Object.keys(FATES).filter(f => !S || !cb || f !== S.fate)).slice(0, 2); /* v61: two to choose from (was three) */
   opts.forEach(f => see('fate', f));
   let i = 0;
   show('ov-fate', `<h2 class="h" style="color:#d6b4ff;--i:${i++}">${t('fate_title')}</h2><p style="--i:${i++}">${t('fate_sub')}</p>
