@@ -11,7 +11,7 @@
 **▶ 在线试玩：** https://maciejay0.github.io/last-shell/web/
 （离线玩：下载 [`web/index.html`](web/index.html) 和同目录的 `vo/` 文件夹，用浏览器打开 `index.html`）
 
-当前版本：**v53.1** · 更新记录见 [CHANGELOG.md](CHANGELOG.md)
+当前版本：**v54** · 更新记录见 [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30 秒宣传片
 
@@ -21,6 +21,10 @@
 ---
 
 ## 📖 玩法
+
+> 你在一张陌生的牌桌前醒来，不记得自己是怎么来的。桌上只有一把霰弹枪，和一张字条：「想离开，就赢。」
+>
+> （第一次开始战役时会播放这段序章，可以跳过；设置里可以重看。）
 
 你和恶魔轮流用同一把霰弹枪开枪。每次装填时，实弹和空弹的数量是公开的，顺序是随机的。轮到你时，先用道具，再选择打恶魔还是打自己：
 - 对自己开出空弹，可以继续行动；
@@ -101,7 +105,7 @@ cd web && ./build.sh
 ## 📁 仓库结构
 | 路径 | 内容 |
 | :--- | :--- |
-| `web/` | **当前网页版 v53.1**：`index.html`、`src/` 源码、`vo/` 配音、`tools/` 工具 |
+| `web/` | **当前网页版 v54**：`index.html`、`src/` 源码、`vo/` 配音、`tools/` 工具 |
 | `archive/godot-prototype/` | 早期 Godot 原型 |
 | `archive/early-web-devlog/` | 早期网页版本、玩法笔记、素材 |
 
