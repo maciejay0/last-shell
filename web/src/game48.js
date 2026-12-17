@@ -117,9 +117,12 @@ function mgPost(g, c, dt) {
   c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 1; c.strokeRect(3.5, 3.5, MGW - 7, MGH - 7);
   /* ready → go */
   if (g.wait) {
-    c.fillStyle = 'rgba(6,4,4,.72)'; c.fillRect(0, 0, MGW, MGH);
-    const p = 1 + 0.05 * Math.sin(performance.now() / 260);
-    c.save(); c.translate(150, 70); c.scale(p, p); mgTx(c, t('mg_wait'), 0, 0, 20, '#ffd36b', 'center', 900); c.restore();
+    /* v62: a quiet prompt instead of a glowing button — dim the game, one line that slowly breathes, keys underneath on a keyboard */
+    c.fillStyle = 'rgba(6,4,4,.58)'; c.fillRect(0, 0, MGW, MGH);
+    const a = 0.62 + 0.38 * (0.5 + 0.5 * Math.sin(performance.now() / 700));
+    c.save(); c.globalAlpha = a; mgTx(c, t('mg_wait'), 150, 96, 14, '#e9dcc0', 'center', 600); c.restore();
+    c.save(); c.globalAlpha = 0.35; c.fillStyle = '#e9dcc0'; c.fillRect(126, 108, 48, 1); c.restore();
+    if (document.documentElement.classList.contains('fine')) { c.save(); c.globalAlpha = 0.45; mgTx(c, t('mg_wait_k'), 150, 122, 10, '#cbbfa8', 'center', 500); c.restore(); }
   } else if (g.e < 0) {
     c.fillStyle = 'rgba(6,4,4,.62)'; c.fillRect(0, 0, MGW, MGH);
     const p = 1 + 0.06 * Math.sin(performance.now() / 120);

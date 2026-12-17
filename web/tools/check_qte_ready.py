@@ -12,11 +12,11 @@ async def main():
     await pg.add_init_script(f"localStorage.setItem('br_lang',JSON.stringify('{LANG}'));localStorage.setItem('br_pro','true');window.__QWAIT=true")
     await pg.goto(URL); await pg.wait_for_timeout(1500)
     ev=pg.evaluate
-    st=lambda: ev("(()=>{const m=window.__mg;if(!m)return null;return {id:m.id,wait:m.g.wait,e:Math.round(m.g.e),ended:m.g.ended,res:m.g.res||null,q:!!document.getElementById('qte'),btn:!!document.querySelector('.qstart')}})()")
+    st=lambda: ev("(()=>{const m=window.__mg;if(!m)return null;return {id:m.id,wait:m.g.wait,e:Math.round(m.g.e),ended:m.g.ended,res:m.g.res||null,q:!!document.getElementById('qte'),btn:false}})()")
     # 1. practice: waits, then starts on the button
     await ev("void __game.arcade('catch')"); await pg.wait_for_timeout(4000)
     print('practice after 4s', await st()); await pg.screenshot(path=f'/tmp/qw_{LANG}_wait.png')
-    await pg.click('.qstart'); await pg.wait_for_timeout(1500); print('after start click', await st()); await pg.screenshot(path=f'/tmp/qw_{LANG}_run.png')
+    await pg.click('canvas.qcv'); await pg.wait_for_timeout(1500); print('after start click', await st()); await pg.screenshot(path=f'/tmp/qw_{LANG}_run.png')
     await pg.wait_for_timeout(9000); print('later', await st())
     # 2. keyboard start
     await ev("document.getElementById('qte')&&document.getElementById('qte').remove()")
