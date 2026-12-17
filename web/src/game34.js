@@ -27,12 +27,13 @@ function mgPops(g, c) { if (!g.pops) return; g.pops = g.pops.filter(p => g.e - p
 /* runs one mini-game inside a QTE box; the host (qte) owns the timer bar and the result card */
 function mgRun(id, h) {
   const G = MG[id], {w, bar, k, finish, alive, isDone} = h; let t0 = h.t0;
-  w.innerHTML = `<canvas class="qcv" width="${MGW * 2}" height="${MGH * 2}"></canvas>${G.btn ? `<button class="qbtn">${t(G.btn)}</button>` : ''}${h.wait ? `<button class="qstart">${t('mg_start_btn')}</button>` : ''}`;
+  w.innerHTML = `<canvas class="qcv" width="${MGW * 2}" height="${MGH * 2}"></canvas>${G.btn ? `<button class="qbtn">${t(G.btn)}</button>` : ''}${G.btns ? `<div class="qbtns">${G.btns.map(([k, act]) => `<button class="qbtn2" data-act="${act}">${t(k)}</button>`).join('')}</div>` : ''}${h.wait ? `<button class="qstart">${t('mg_start_btn')}</button>` : ''}`;
   const cv = w.querySelector('canvas'), c = cv.getContext('2d');
   const g = {c, k, e: -1, held: new Set(), ended: false, pd: false, btnHeld: false, easy: qteMode === 'easy', wait: !!h.wait};
   /* v55: the game holds on its ready screen until the player taps (or presses Space / Enter / A), so there is time to read */
   const sb = w.querySelector('.qstart');
   const go = () => { if (!g.wait) return; g.wait = false; t0 = performance.now() + 650; if (sb) sb.remove(); w.closest('.qbox') && w.closest('.qbox').classList.add('qgo'); sfx('click'); };
+  if (!g.wait && w.closest('.qbox')) w.closest('.qbox').classList.add('qgo');
   if (sb) requestAnimationFrame(() => { sb.style.top = (cv.offsetTop + cv.offsetHeight * 0.6) + 'px'; });
   if (sb) sb.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); go(); });
   g.end = res => { if (g.ended) return; g.ended = true; g.res = res; g.endE = g.e; setTimeout(() => finish(res), G.endDelay || 420); };
@@ -52,6 +53,12 @@ function mgRun(id, h) {
     const bu = () => { g.btnHeld = false; b.classList.remove('on'); };
     b.addEventListener('pointerup', bu); b.addEventListener('pointercancel', bu);
   }
+  w.querySelectorAll('.qbtn2').forEach(bt => {
+    const act = bt.dataset.act;
+    bt.addEventListener('pointerdown', ev => { ev.preventDefault(); if (g.wait) return go(); try { bt.setPointerCapture(ev.pointerId); } catch (e) {} bt.classList.add('on'); if (live() && G.bdown) G.bdown(g, act); });
+    const bu = () => { bt.classList.remove('on'); if (G.bup) G.bup(g, act); };
+    bt.addEventListener('pointerup', bu); bt.addEventListener('pointercancel', bu); bt.addEventListener('contextmenu', ev => ev.preventDefault());
+  });
   window.__qkey = (code, down, rep) => {
     if (g.wait) { if (down && !rep && ['Space', 'Enter', 'NumpadEnter'].includes(code)) go(); return true; }
     if (down) g.held.add(code); else g.held.delete(code);
@@ -322,15 +329,24 @@ MG.simon = {
 
 /* 7. thrown knives: jump the low ones, duck the high ones */
 MG.knives = {
-  init(g) { const sk = Math.sqrt(g.k); g.fly = 860 * sk; g.kn = []; let t = 300; for (let i = 0; i < 5; i++) { g.kn.push({t0: t, hi: R01() < 0.5, st: 0}); t += (R01() < 0.3 ? 440 : 700) * sk; } g.hits = 0; g.jump = -1e9; g.duck = -1e9; g.hurt = -1e9; g.T = t + g.fly + 350; },
-  air: g => g.e - g.jump < 540,
-  ducking: g => g.e - g.duck < 540 || g.held.has('ArrowDown') || g.held.has('KeyS'),
-  doJump(g) { if (!this.air(g)) { g.jump = g.e; g.duck = -1e9; mgTone(500, 0.06, 'square', 0.1); } },
-  doDuck(g) { if (!this.air(g)) { g.duck = g.e; mgTone(300, 0.06, 'square', 0.1); } },
+  /* v56: two big buttons under the game (▲ jump / ▼ duck, duck can be held); ducking in the air drops you at once;
+     a jump pressed just before landing is kept; each knife is judged over a short window around its arrival, not one frame */
+  btns: [['mg_btn_jump', 'jump'], ['mg_btn_duck', 'duck']],
+  init(g) { const sk = Math.sqrt(g.k); g.fly = 860 * sk; g.kn = []; let t = 300; for (let i = 0; i < 5; i++) { g.kn.push({t0: t, hi: R01() < 0.5, st: 0}); t += (R01() < 0.3 ? 440 : 700) * sk; } g.hits = 0; g.jump = -1e9; g.duck = -1e9; g.hurt = -1e9; g.jq = -1e9; g.bduck = false; g.T = t + g.fly + 350; },
+  AIR: 540, PRE: 110, POST: 90,
+  air(g) { return g.e - g.jump < this.AIR; },
+  ducking(g) { return !this.air(g) && (g.e - g.duck < this.AIR || g.bduck || g.held.has('ArrowDown') || g.held.has('KeyS')); },
+  doJump(g) { if (!this.air(g)) { g.jump = g.e; g.duck = -1e9; mgTone(500, 0.06, 'square', 0.1); } else if (this.AIR - (g.e - g.jump) < 150) g.jq = g.e; },
+  doDuck(g) { if (this.air(g)) g.jump = -1e9; g.duck = g.e; g.jq = -1e9; mgTone(300, 0.06, 'square', 0.1); },
+  bdown(g, act) { if (act === 'jump') this.doJump(g); else { g.bduck = true; this.doDuck(g); } },
+  bup(g, act) { if (act === 'duck') g.bduck = false; },
   step(g) {
-    for (const n of g.kn) if (!n.st && g.e >= n.t0 + g.fly) {
-      const ok = n.hi ? this.ducking(g) : this.air(g); n.st = ok ? 1 : 2;
-      if (ok) mgTone(1600, 0.04, 'triangle', 0.12); else { g.hits++; g.hurt = g.e; mgBad(); buzz(30); }
+    if (g.jq > 0 && !this.air(g)) { g.jq = -1e9; this.doJump(g); }
+    for (const n of g.kn) {
+      if (n.st) continue;
+      const at = n.t0 + g.fly, ok = n.hi ? this.ducking(g) : this.air(g);
+      if (ok && g.e >= at - this.PRE && g.e <= at + this.POST) { n.st = 1; mgTone(1600, 0.04, 'triangle', 0.12); }
+      else if (g.e > at + this.POST) { n.st = 2; g.hits++; g.hurt = g.e; mgBad(); buzz(30); }
     }
     if (g.kn.every(n => n.st)) g.end(this.res(g));
   },
