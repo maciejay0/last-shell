@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v57';
+const VERSION = 'v58';
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
 const ITEMS = ['magnifier','beer','saw','smoke','cuffs','inverter','phone','pills','jammer','mirror'];
@@ -3971,6 +3971,16 @@ Object.assign(TEXT.ja, {sub: 'LAST SHELL · v57',
 Object.assign(TEXT.zh, {mx_butcher: '砧板：每次装填的第一发实弹 +1 伤害，打中谁都算（锯过的那一枪不再 +1）；它打你一枪最多 3 点，暴走后最多 4 点'});
 Object.assign(TEXT.en, {mx_butcher: 'Chopping block: the first live shell of every load does +1 damage, whoever it hits (not on a sawn-off shot); its shots on you deal at most 3, or 4 once enraged'});
 Object.assign(TEXT.ja, {mx_butcher: 'まな板：各装填の最初の実弾はダメージ +1（誰に当たっても。ノコギリを使った一発には付かない）。あなたへの一発は最大 3、暴走後は最大 4'});
+/* ---------- v58 text: the lucky coin, stated plainly and shown while it lasts ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v58',
+  rld_coin: '每场对决，你对自己开枪打出的前 2 发实弹完全无效：不掉血，特殊弹效果也不生效',
+  st_coin: '🪙 硬币护身 ×{n}', pv_coin: '实弹 自己 0（🪙 硬币，剩 {n} 次）', coin_toast: '🪙 幸运硬币挡下了这发实弹（本场还剩 {n} 次）'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v58',
+  rld_coin: 'Each duel, the first 2 live shells you fire at yourself do nothing at all: no damage, and no special-shell effect',
+  st_coin: '🪙 Coin guard ×{n}', pv_coin: 'Live: you take 0 (🪙 coin, {n} left)', coin_toast: '🪙 The lucky coin stopped that shell ({n} left this duel)'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v58',
+  rld_coin: '各対戦で、自分に撃った最初の 2 発の実弾は完全に無効：ダメージなし、特殊弾の効果もなし',
+  st_coin: '🪙 コインの加護 ×{n}', pv_coin: '実弾 自分 0（🪙 コイン、残り {n}）', coin_toast: '🪙 幸運のコインがこの実弾を止めた（この対戦で残り {n}）'});
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -12061,6 +12071,41 @@ calcDamage = function (c) {
     if (BUTCHER57 === 2) { const cap = S.boss.phase2 ? 4 : 3; c.limit = c.limit ? Math.min(c.limit, cap) : cap; }
   }
   return _calcDamage57(c);
+};
+/* ---------- v58: the lucky coin (relic "coin": the first 2 live shells you fire at yourself each duel do no damage).
+   It worked, but it looked as if it didn't: the shoot-yourself preview still showed the damage, a special shell (poison,
+   freeze…) still took effect after the coin stopped the damage, and the only sign was a log line that fades.
+   Now the coin stops the special effect too (also for a demon that copied it), the preview says 0 with the uses left,
+   the status row shows the uses left, and a toast fires when it triggers. ---------- */
+const COIN_N = 2;
+const _addLog58 = addLog;
+addLog = function (k) {
+  if (S && (k === 'log_coin' || k === 'log_coin_b')) { S.coinJust = k === 'log_coin' ? 1 : 2; if (k === 'log_coin' && !BOT) try { toast(t('coin_toast', {n: Math.max(0, COIN_N - (S.coinUsed | 0))})); } catch (e) {} }
+  return _addLog58.apply(this, arguments);
+};
+const _ammoHit58 = ammoHit;
+ammoHit = function (mod, victim) {
+  if (S && S.coinJust && S.coinJust === victim) { S.coinJust = 0; return; }
+  return _ammoHit58.apply(this, arguments);
+};
+const _beginTurn58 = beginTurn;
+beginTurn = function () { if (S) S.coinJust = 0; return _beginTurn58.apply(this, arguments); };
+const _render58 = render;
+render = function () {
+  const r = _render58.apply(this, arguments);
+  try {
+    if (!S || !pve() || S.phase !== 'play' || !R('coin')) return r;
+    const left = Math.max(0, COIN_N - (S.coinUsed | 0));
+    if (left > 0) {
+      const box = $('status'), txt = t('st_coin', {n: left});
+      if (![...box.children].some(e => e.textContent === txt)) box.insertAdjacentHTML('afterbegin', `<span class="st g pri">${esc(txt)}</span>`);
+      if (canAct() && S.turn === 1) {
+        const ss = $('s-self'), old = ss.textContent, i = old.indexOf(' · ');
+        ss.textContent = t('pv_coin', {n: left}) + (i >= 0 ? old.slice(i) : '');
+      }
+    }
+  } catch (e) {}
+  return r;
 };
 /* ---------- v29: curses, special ammo, demon memory, dealer phases, route map, daily, challenges, history ---------- */
 let runCfg = {kind: 'camp'};
