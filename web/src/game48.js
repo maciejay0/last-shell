@@ -116,7 +116,11 @@ function mgPost(g, c, dt) {
   if (!LOWPOWER) { c.save(); c.globalCompositeOperation = 'overlay'; c.translate(Math.random() * 64 | 0, Math.random() * 64 | 0); c.fillStyle = MGJ.grain; c.fillRect(-64, -64, MGW + 64, MGH + 64); c.restore(); }
   c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 1; c.strokeRect(3.5, 3.5, MGW - 7, MGH - 7);
   /* ready → go */
-  if (g.e < 0) {
+  if (g.wait) {
+    c.fillStyle = 'rgba(6,4,4,.72)'; c.fillRect(0, 0, MGW, MGH);
+    const p = 1 + 0.05 * Math.sin(performance.now() / 260);
+    c.save(); c.translate(150, 70); c.scale(p, p); mgTx(c, t('mg_wait'), 0, 0, 20, '#ffd36b', 'center', 900); c.restore();
+  } else if (g.e < 0) {
     c.fillStyle = 'rgba(6,4,4,.62)'; c.fillRect(0, 0, MGW, MGH);
     const p = 1 + 0.06 * Math.sin(performance.now() / 120);
     c.save(); c.translate(150, 96); c.scale(p, p); mgTx(c, t('mg_ready'), 0, 0, 30, '#ffd36b', 'center', 900); c.restore();

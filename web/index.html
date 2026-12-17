@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v54';
+const VERSION = 'v55';
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
 const ITEMS = ['magnifier','beer','saw','smoke','cuffs','inverter','phone','pills','jammer','mirror'];
@@ -3947,6 +3947,10 @@ Object.assign(TEXT.ja, {sub: 'LAST SHELL · v54',
   pro8: '「卓を五つ勝ち抜けば、扉は開く。」',
   pro_who: '？？？', pro_skip: 'スキップ', pro_tap: 'タップで次へ',
   pro_replay: 'プロローグを見る', pro_replay_d: 'キャンペーンを初めて始めるときに一度だけ自動で流れます'});
+/* ---------- v55 text: QTE mini-games wait on their ready screen until you tap ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v55', mg_wait: '看完说明，准备好就点击开始', mg_start_btn: '▶ 开始<small>空格 / 回车</small>'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v55', mg_wait: 'Read the rules, then tap', mg_start_btn: '▶ Start<small>Space / Enter</small>'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v55', mg_wait: '説明を読んだらタップで開始', mg_start_btn: '▶ スタート<small>Space / Enter</small>'});
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -6986,7 +6990,7 @@ function qte(kind, o) {
       setTimeout(() => { if (alive()) finish('good'); }, 900);
       return;
     }
-    if (MG[kind]) return mgRun(kind, {w, bar, k, finish, alive, t0, isDone: () => done});
+    if (MG[kind]) return mgRun(kind, {w, bar, k, finish, alive, t0, isDone: () => done, wait: QTE_WAIT()});
     if (kind === 'ring') {
       const T = 1500, tt = T * 0.62, good = 150 * k, perf = 60 * k;
       w.innerHTML = `<button class="qring" aria-label="tap"><i class="tgt"></i><i class="rg"></i></button>`;
@@ -7336,10 +7340,15 @@ function mgPops(g, c) { if (!g.pops) return; g.pops = g.pops.filter(p => g.e - p
 
 /* runs one mini-game inside a QTE box; the host (qte) owns the timer bar and the result card */
 function mgRun(id, h) {
-  const G = MG[id], {w, bar, k, finish, alive, t0, isDone} = h;
-  w.innerHTML = `<canvas class="qcv" width="${MGW * 2}" height="${MGH * 2}"></canvas>${G.btn ? `<button class="qbtn">${t(G.btn)}</button>` : ''}`;
+  const G = MG[id], {w, bar, k, finish, alive, isDone} = h; let t0 = h.t0;
+  w.innerHTML = `<canvas class="qcv" width="${MGW * 2}" height="${MGH * 2}"></canvas>${G.btn ? `<button class="qbtn">${t(G.btn)}</button>` : ''}${h.wait ? `<button class="qstart">${t('mg_start_btn')}</button>` : ''}`;
   const cv = w.querySelector('canvas'), c = cv.getContext('2d');
-  const g = {c, k, e: -1, held: new Set(), ended: false, pd: false, btnHeld: false, easy: qteMode === 'easy'};
+  const g = {c, k, e: -1, held: new Set(), ended: false, pd: false, btnHeld: false, easy: qteMode === 'easy', wait: !!h.wait};
+  /* v55: the game holds on its ready screen until the player taps (or presses Space / Enter / A), so there is time to read */
+  const sb = w.querySelector('.qstart');
+  const go = () => { if (!g.wait) return; g.wait = false; t0 = performance.now() + 650; if (sb) sb.remove(); w.closest('.qbox') && w.closest('.qbox').classList.add('qgo'); sfx('click'); };
+  if (sb) requestAnimationFrame(() => { sb.style.top = (cv.offsetTop + cv.offsetHeight * 0.6) + 'px'; });
+  if (sb) sb.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); go(); });
   g.end = res => { if (g.ended) return; g.ended = true; g.res = res; g.endE = g.e; setTimeout(() => finish(res), G.endDelay || 420); };
   g.hL = () => g.held.has('ArrowLeft') || g.held.has('KeyA');
   g.hR = () => g.held.has('ArrowRight') || g.held.has('KeyD');
@@ -7347,17 +7356,18 @@ function mgRun(id, h) {
   G.init(g); window.__mg = {id, g, G};
   const live = () => g.e >= 0 && !g.ended;
   const pos = ev => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * MGW, (ev.clientY - r.top) / r.height * MGH]; };
-  cv.addEventListener('pointerdown', ev => { ev.preventDefault(); try { cv.setPointerCapture(ev.pointerId); } catch (e) {} g.pd = true; if (live() && G.down) G.down(g, ...pos(ev)); });
+  cv.addEventListener('pointerdown', ev => { ev.preventDefault(); if (g.wait) return go(); try { cv.setPointerCapture(ev.pointerId); } catch (e) {} g.pd = true; if (live() && G.down) G.down(g, ...pos(ev)); });
   cv.addEventListener('pointermove', ev => { if (live() && G.move) G.move(g, ...pos(ev), g.pd); });
   const up = ev => { g.pd = false; if (live() && G.up) G.up(g, ...pos(ev)); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   const b = w.querySelector('.qbtn');
   if (b) {
-    b.addEventListener('pointerdown', ev => { ev.preventDefault(); g.btnHeld = true; b.classList.add('on'); try { b.setPointerCapture(ev.pointerId); } catch (e) {} if (live() && G.press) G.press(g); });
+    b.addEventListener('pointerdown', ev => { ev.preventDefault(); if (g.wait) return go(); g.btnHeld = true; b.classList.add('on'); try { b.setPointerCapture(ev.pointerId); } catch (e) {} if (live() && G.press) G.press(g); });
     const bu = () => { g.btnHeld = false; b.classList.remove('on'); };
     b.addEventListener('pointerup', bu); b.addEventListener('pointercancel', bu);
   }
   window.__qkey = (code, down, rep) => {
+    if (g.wait) { if (down && !rep && ['Space', 'Enter', 'NumpadEnter'].includes(code)) go(); return true; }
     if (down) g.held.add(code); else g.held.delete(code);
     if (live() && !rep && G.key) G.key(g, code, down);
     return true;
@@ -7365,7 +7375,7 @@ function mgRun(id, h) {
   let last = performance.now();
   const loop = now => {
     if (!alive() || isDone()) { window.__qkey = null; return; }
-    const dt = Math.min(50, now - last); last = now; g.e = now - t0;
+    const dt = Math.min(50, now - last); last = now; if (g.wait) t0 = now + 650; g.e = now - t0;
     if (live()) { if (G.step) G.step(g, dt); if (!g.ended && g.e >= g.T) g.end(G.timeout ? G.timeout(g) : 'fail'); }
     bar.style.width = (100 * clampN(1 - Math.max(0, g.ended ? g.endE : g.e) / g.T, 0, 1)) + '%';
     c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, MGW, MGH);
@@ -10421,7 +10431,11 @@ function mgPost(g, c, dt) {
   if (!LOWPOWER) { c.save(); c.globalCompositeOperation = 'overlay'; c.translate(Math.random() * 64 | 0, Math.random() * 64 | 0); c.fillStyle = MGJ.grain; c.fillRect(-64, -64, MGW + 64, MGH + 64); c.restore(); }
   c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 1; c.strokeRect(3.5, 3.5, MGW - 7, MGH - 7);
   /* ready → go */
-  if (g.e < 0) {
+  if (g.wait) {
+    c.fillStyle = 'rgba(6,4,4,.72)'; c.fillRect(0, 0, MGW, MGH);
+    const p = 1 + 0.05 * Math.sin(performance.now() / 260);
+    c.save(); c.translate(150, 70); c.scale(p, p); mgTx(c, t('mg_wait'), 0, 0, 20, '#ffd36b', 'center', 900); c.restore();
+  } else if (g.e < 0) {
     c.fillStyle = 'rgba(6,4,4,.62)'; c.fillRect(0, 0, MGW, MGH);
     const p = 1 + 0.06 * Math.sin(performance.now() / 120);
     c.save(); c.translate(150, 96); c.scale(p, p); mgTx(c, t('mg_ready'), 0, 0, 30, '#ffd36b', 'center', 900); c.restore();
@@ -11873,6 +11887,31 @@ showSettings = function () {
   }
   return r;
 };
+/* ---------- v55: QTE mini-games no longer start on their own. The instructions show, the game holds on its ready
+   screen, and the timer starts only when the player taps 「▶ 开始」 / the game, or presses Space / Enter (gamepad A).
+   Bots skip it; automated tests (navigator.webdriver) skip it unless window.__QWAIT is set. ---------- */
+function QTE_WAIT() { return !BOT && (!navigator.webdriver || !!window.__QWAIT); }
+(() => {
+  const s = document.createElement('style');
+  s.textContent = `.qw{position:relative}
+.qstart{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:12px 30px;border-radius:99px;border:2px solid #ffd36b;background:linear-gradient(180deg,#3a2a14,#1c140b);color:#ffe7a8;
+  font-size:19px;font-weight:900;letter-spacing:.12em;box-shadow:0 0 0 0 rgba(255,211,107,.5),0 6px 18px rgba(0,0,0,.6);cursor:pointer;
+  animation:qstartp 1.4s ease-in-out infinite;touch-action:manipulation}
+.qstart small{display:none;font-size:10px;font-weight:600;letter-spacing:.08em;color:rgba(255,231,168,.6)}
+html.fine .qstart small{display:block}
+.qstart:active{transform:translate(-50%,-50%) scale(.95)}
+@keyframes qstartp{50%{box-shadow:0 0 0 10px rgba(255,211,107,0),0 6px 18px rgba(0,0,0,.6)}}
+.qbox:not(.qgo) .qins{color:#fff3d6}
+.gpad .qstart{outline:2px solid #ffd36b;outline-offset:3px}
+.qte .qbox:not(.qgo) .qhd small{-webkit-line-clamp:unset;color:#d8cdb8}
+@media (max-height:520px){.qte .qbox:not(.qgo) .qhd small{-webkit-line-clamp:5}}
+@media (prefers-reduced-motion:reduce){.qstart{animation:none}}
+/* v55: on short screens (360×640, landscape phones) the column overlays squeezed their cards below their content height,
+   so titles and school tags spilled over the card border; cards keep their height and the page scrolls instead */
+.ov button.card{flex-shrink:0}`;
+  document.head.appendChild(s);
+})();
 /* ---------- v29: curses, special ammo, demon memory, dealer phases, route map, daily, challenges, history ---------- */
 let runCfg = {kind: 'camp'};
 const si = () => Math.max(0, Math.min(4, S.stage - 1));

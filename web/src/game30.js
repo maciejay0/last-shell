@@ -68,7 +68,7 @@ function qte(kind, o) {
       setTimeout(() => { if (alive()) finish('good'); }, 900);
       return;
     }
-    if (MG[kind]) return mgRun(kind, {w, bar, k, finish, alive, t0, isDone: () => done});
+    if (MG[kind]) return mgRun(kind, {w, bar, k, finish, alive, t0, isDone: () => done, wait: QTE_WAIT()});
     if (kind === 'ring') {
       const T = 1500, tt = T * 0.62, good = 150 * k, perf = 60 * k;
       w.innerHTML = `<button class="qring" aria-label="tap"><i class="tgt"></i><i class="rg"></i></button>`;
