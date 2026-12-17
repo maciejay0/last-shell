@@ -1078,7 +1078,9 @@ const relTags = id => REL[id].tags || [REL[id].tag];
 const RAR_TIER = {1: 1, 2: 2, 4: 3, 3: 4};
 const REL_W = {1: 60, 2: 28, 4: 12};
 const DEALER_COPY = ['slaughter','chain','leech','thorns','hollow','overkill','coin','stock','thief','bag','sharp','adren'];
-const FATES = {bloodmoon:'🩸', arsenal:'💣', casino:'🎰', blind:'🕶️', glass:'🍷', greedy:'💰', russian:'🔫', chaos:'🌀'};
+const FATE_NONE = '🕊️'; /* v61: the 「无」 card on the fate page (not a fate: picking it leaves S.fate null) */
+/* v61: fates whose icon was also used elsewhere (event, curse, relic, QTE) got their own: 🩸→🌕 💣→🗃️ 🎰→🌃 💰→🤑 🔫→🎱 */
+const FATES = {bloodmoon:'🌕', arsenal:'🗃️', casino:'🌃', blind:'🕶️', glass:'🍷', greedy:'🤑', russian:'🎱', chaos:'🌀'};
 const ENC = {merchant:'🧙', table:'🎡', clinic:'💉', pact:'📜', armory:'🗄️', shrine:'⛩️', smith:'⚒️', seer:'🔮', ghost:'👻', altar:'🕯️'};
 const ENC_CHANCE = 0.65;
 const TALENTS = [{id:'eye',icon:'👁️'},{id:'pack',icon:'🎒'},{id:'luck',icon:'🎲'}];
@@ -3995,10 +3997,13 @@ Object.assign(TEXT.en, {sub: 'LAST SHELL · v60',
 Object.assign(TEXT.ja, {sub: 'LAST SHELL · v60',
   fd_blind: '装填数だけ分かり、実弾と空砲の内訳は見えない（毎装填 1 発は見抜く）。見抜いていない実弾が悪魔に当たるとダメージ +1、見抜いていない空砲を自分に撃つとアイテム +1',
   fx_blind: '盲撃ち', log_loaded_blind: '🕶️ {n} 発装填——実弾か空砲か分からない', load_blind: '実弾 / 空砲 不明', log_blind_blank: '🕶️ 盲撃ち：見えない空砲、アイテムを 1 個つかんだ'});
-/* ---------- v61 text: fate is a choice of two ---------- */
-Object.assign(TEXT.zh, {sub: 'LAST SHELL · v61', syd_fate: '开局二选一，决定整局的大规则，比如血月（双方实弹伤害 +1，你最大 HP +2）、不夜赌城（契约出现率翻倍，奖励多一个选项）。关掉就没有命运。'});
-Object.assign(TEXT.en, {sub: 'LAST SHELL · v61', syd_fate: 'Pick 1 of 2 at the start; it sets a big rule for the whole run, e.g. Blood Moon (all live shots +1, your max HP +2) or Casino Night (deals twice as often, one more reward option). Off: no fate.'});
-Object.assign(TEXT.ja, {sub: 'LAST SHELL · v61', syd_fate: '開始時に2つから1つ。ラン全体の大きなルールを決める（例：血の月＝双方の実弾 +1・最大 HP +2、眠らない賭場＝契約が2倍・報酬の選択肢 +1）。オフなら運命なし。'});
+/* ---------- v61 text: fate is two random fates plus 「无」 ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v61', f_none: '无', f_null: '无', fd_none: '这局不要命运，什么都不会发生',
+  syd_fate: '开局从随机 2 个命运和「无」里三选一，命运决定整局的大规则，比如血月（双方实弹伤害 +1，你最大 HP +2）、不夜赌城（契约出现率翻倍，奖励多一个选项）。关掉就没有命运。'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v61', f_none: 'None', f_null: 'None', fd_none: 'No fate this run — nothing changes',
+  syd_fate: 'Pick 1 of 3 at the start: 2 random fates or None. A fate sets a big rule for the whole run, e.g. Blood Moon (all live shots +1, your max HP +2) or Casino Night (deals twice as often, one more reward option). Off means no fate.'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v61', f_none: 'なし', f_null: 'なし', fd_none: '今回は運命なし。何も起こらない',
+  syd_fate: '開始時にランダムな運命 2 つと「なし」から 1 つ選ぶ。運命はラン全体の大きなルールを決める（例：血の月＝双方の実弾 +1・最大 HP +2、眠らない賭場＝契約が 2 倍・報酬の選択肢 +1）。オフにすると運命なし。'});
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -5670,12 +5675,14 @@ function showTalents() {
 }
 function showFates(talent, cb) {
   pendingTalent = talent;
-  const opts = shuffle(Object.keys(FATES).filter(f => !S || !cb || f !== S.fate)).slice(0, 2); /* v61: two to choose from (was three) */
+  /* v61: two random fates plus 「无」 (no fate at all, the same as switching fates off) — was three random fates */
+  const opts = shuffle(Object.keys(FATES).filter(f => !S || !cb || f !== S.fate)).slice(0, 2);
   opts.forEach(f => see('fate', f));
+  if (!(cb && S && !S.fate)) opts.push('none');
   let i = 0;
   show('ov-fate', `<h2 class="h" style="color:#d6b4ff;--i:${i++}">${t('fate_title')}</h2><p style="--i:${i++}">${t('fate_sub')}</p>
-    ${opts.map(f => `<button class="card fate" style="--i:${i++}" data-f="${f}"><span class="ci">${FATES[f]}</span><span><b>${t('f_' + f)}</b><span>${t('fd_' + f)}</span></span></button>`).join('')}`);
-  $('ov-fate').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { hide('ov-fate'); sfx('relic'); const f = b.dataset.f; if (cb) cb(f); else if (runCfg && runCfg.sys && !runCfg.sys.gun) newRun('pve', pendingTalent, f, 'none'); else showGunMods(g => newRun('pve', pendingTalent, f, g)); });
+    ${opts.map(f => `<button class="card fate${f === 'none' ? ' fnone' : ''}" style="--i:${i++}" data-f="${f}"><span class="ci">${f === 'none' ? FATE_NONE : FATES[f]}</span><span><b>${t('f_' + f)}</b><span>${t('fd_' + f)}</span></span></button>`).join('')}`);
+  $('ov-fate').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { hide('ov-fate'); sfx('relic'); const f = b.dataset.f === 'none' ? null : b.dataset.f; if (cb) cb(f); else if (runCfg && runCfg.sys && !runCfg.sys.gun) newRun('pve', pendingTalent, f, 'none'); else showGunMods(g => newRun('pve', pendingTalent, f, g)); });
   if (BOT && cb) later(() => { hide('ov-fate'); cb(opts[0]); }, 5);
 }
 

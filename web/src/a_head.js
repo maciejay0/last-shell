@@ -80,7 +80,9 @@ const relTags = id => REL[id].tags || [REL[id].tag];
 const RAR_TIER = {1: 1, 2: 2, 4: 3, 3: 4};
 const REL_W = {1: 60, 2: 28, 4: 12};
 const DEALER_COPY = ['slaughter','chain','leech','thorns','hollow','overkill','coin','stock','thief','bag','sharp','adren'];
-const FATES = {bloodmoon:'🩸', arsenal:'💣', casino:'🎰', blind:'🕶️', glass:'🍷', greedy:'💰', russian:'🔫', chaos:'🌀'};
+const FATE_NONE = '🕊️'; /* v61: the 「无」 card on the fate page (not a fate: picking it leaves S.fate null) */
+/* v61: fates whose icon was also used elsewhere (event, curse, relic, QTE) got their own: 🩸→🌕 💣→🗃️ 🎰→🌃 💰→🤑 🔫→🎱 */
+const FATES = {bloodmoon:'🌕', arsenal:'🗃️', casino:'🌃', blind:'🕶️', glass:'🍷', greedy:'🤑', russian:'🎱', chaos:'🌀'};
 const ENC = {merchant:'🧙', table:'🎡', clinic:'💉', pact:'📜', armory:'🗄️', shrine:'⛩️', smith:'⚒️', seer:'🔮', ghost:'👻', altar:'🕯️'};
 const ENC_CHANCE = 0.65;
 const TALENTS = [{id:'eye',icon:'👁️'},{id:'pack',icon:'🎒'},{id:'luck',icon:'🎲'}];
