@@ -11,7 +11,7 @@
 **▶ Play online:** https://maciejay0.github.io/last-shell/web/
 (Offline: download [`web/index.html`](web/index.html) together with the `vo/` folder next to it and open `index.html` in a browser)
 
-Current version: **v53.1** · see [CHANGELOG.md](CHANGELOG.md)
+Current version: **v54** · see [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30-second trailer
 
@@ -22,6 +22,10 @@ Current version: **v53.1** · see [CHANGELOG.md](CHANGELOG.md)
 ---
 
 ## 📖 How it plays
+
+> You wake at a card table with no idea how you got here. On the table: a shotgun, and a note — *"Want out? Win."*
+>
+> (This prologue plays the first time you start a campaign; you can skip it, and replay it from Settings.)
 
 You and a demon take turns with one shotgun. Each load tells everyone how many live and blank shells there are, but not their order. On your turn you may use items, then shoot the demon or yourself:
 - shoot yourself with a blank and you keep the turn;
@@ -103,7 +107,7 @@ cd web && ./build.sh
 ## 📁 Layout
 | Path | Contents |
 | :--- | :--- |
-| `web/` | **Current web version v53.1**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
+| `web/` | **Current web version v54**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
 | `archive/godot-prototype/` | Early Godot prototype |
 | `archive/early-web-devlog/` | Early web builds, design notes, assets |
 
