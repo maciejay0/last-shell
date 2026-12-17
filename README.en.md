@@ -11,7 +11,13 @@
 **▶ Play online:** https://maciejay0.github.io/last-shell/web/
 (Offline: download [`web/index.html`](web/index.html) together with the `vo/` folder next to it and open `index.html` in a browser)
 
-Current version: **v49** · see [CHANGELOG.md](CHANGELOG.md)
+Current version: **v53.1** · see [CHANGELOG.md](CHANGELOG.md)
+
+## 🎬 30-second trailer
+
+<p align="center"><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4"><img src="docs/promo_preview.gif" width="270" alt="Last Shell trailer preview: shooting a demon, knife QTE, dice table game"></a></p>
+<p align="center"><b><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4">▶ Watch the full trailer (with sound)</a></b> · <a href="docs/promo.mp4">Download mp4</a> · <a href="docs/promo_cover.jpg">Cover image</a></p>
+<p align="center"><sub>The trailer is in Chinese; the game itself switches between 中文 / English / 日本語.</sub></p>
 
 ---
 
@@ -97,7 +103,7 @@ cd web && ./build.sh
 ## 📁 Layout
 | Path | Contents |
 | :--- | :--- |
-| `web/` | **Current web version v49**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
+| `web/` | **Current web version v53.1**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
 | `archive/godot-prototype/` | Early Godot prototype |
 | `archive/early-web-devlog/` | Early web builds, design notes, assets |
 

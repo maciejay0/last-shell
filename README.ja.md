@@ -11,7 +11,13 @@
 **▶ オンラインで遊ぶ：** https://maciejay0.github.io/last-shell/web/
 （オフライン：[`web/index.html`](web/index.html) と同じ場所の `vo/` フォルダをダウンロードし、`index.html` をブラウザで開く）
 
-現在のバージョン：**v49** · 更新履歴は [CHANGELOG.md](CHANGELOG.md)
+現在のバージョン：**v53.1** · 更新履歴は [CHANGELOG.md](CHANGELOG.md)
+
+## 🎬 30 秒トレーラー
+
+<p align="center"><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4"><img src="docs/promo_preview.gif" width="270" alt="最後の一発 トレーラー：悪魔を撃つ、ナイフ QTE、サイコロ勝負"></a></p>
+<p align="center"><b><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4">▶ トレーラーを見る（音声あり）</a></b> · <a href="docs/promo.mp4">mp4 をダウンロード</a> · <a href="docs/promo_cover.jpg">カバー画像</a></p>
+<p align="center"><sub>トレーラーは中国語です。ゲーム本体は 中文 / English / 日本語 を切り替えられます。</sub></p>
 
 ---
 
@@ -97,7 +103,7 @@ cd web && ./build.sh
 ## 📁 構成
 | パス | 内容 |
 | :--- | :--- |
-| `web/` | **現行のウェブ版 v49**：`index.html`、`src/` ソース、`vo/` ボイス、`tools/` |
+| `web/` | **現行のウェブ版 v53.1**：`index.html`、`src/` ソース、`vo/` ボイス、`tools/` |
 | `archive/godot-prototype/` | 初期の Godot 試作 |
 | `archive/early-web-devlog/` | 初期のウェブ版、設計メモ、素材 |
 

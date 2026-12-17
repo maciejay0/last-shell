@@ -11,7 +11,12 @@
 **▶ 在线试玩：** https://maciejay0.github.io/last-shell/web/
 （离线玩：下载 [`web/index.html`](web/index.html) 和同目录的 `vo/` 文件夹，用浏览器打开 `index.html`）
 
-当前版本：**v49** · 更新记录见 [CHANGELOG.md](CHANGELOG.md)
+当前版本：**v53.1** · 更新记录见 [CHANGELOG.md](CHANGELOG.md)
+
+## 🎬 30 秒宣传片
+
+<p align="center"><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4"><img src="docs/promo_preview.gif" width="270" alt="最后一发 宣传片预览：对恶魔开枪、飞刀 QTE、赌桌猜大小"></a></p>
+<p align="center"><b><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4">▶ 观看完整宣传片（有声音）</a></b> · <a href="docs/promo.mp4">下载 mp4</a> · <a href="docs/promo_cover.jpg">封面图</a></p>
 
 ---
 
@@ -96,7 +101,7 @@ cd web && ./build.sh
 ## 📁 仓库结构
 | 路径 | 内容 |
 | :--- | :--- |
-| `web/` | **当前网页版 v49**：`index.html`、`src/` 源码、`vo/` 配音、`tools/` 工具 |
+| `web/` | **当前网页版 v53.1**：`index.html`、`src/` 源码、`vo/` 配音、`tools/` 工具 |
 | `archive/godot-prototype/` | 早期 Godot 原型 |
 | `archive/early-web-devlog/` | 早期网页版本、玩法笔记、素材 |
 
