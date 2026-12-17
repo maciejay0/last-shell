@@ -26,10 +26,15 @@ function mgPops(g, c) { if (!g.pops) return; g.pops = g.pops.filter(p => g.e - p
 
 /* runs one mini-game inside a QTE box; the host (qte) owns the timer bar and the result card */
 function mgRun(id, h) {
-  const G = MG[id], {w, bar, k, finish, alive, t0, isDone} = h;
-  w.innerHTML = `<canvas class="qcv" width="${MGW * 2}" height="${MGH * 2}"></canvas>${G.btn ? `<button class="qbtn">${t(G.btn)}</button>` : ''}`;
+  const G = MG[id], {w, bar, k, finish, alive, isDone} = h; let t0 = h.t0;
+  w.innerHTML = `<canvas class="qcv" width="${MGW * 2}" height="${MGH * 2}"></canvas>${G.btn ? `<button class="qbtn">${t(G.btn)}</button>` : ''}${h.wait ? `<button class="qstart">${t('mg_start_btn')}</button>` : ''}`;
   const cv = w.querySelector('canvas'), c = cv.getContext('2d');
-  const g = {c, k, e: -1, held: new Set(), ended: false, pd: false, btnHeld: false, easy: qteMode === 'easy'};
+  const g = {c, k, e: -1, held: new Set(), ended: false, pd: false, btnHeld: false, easy: qteMode === 'easy', wait: !!h.wait};
+  /* v55: the game holds on its ready screen until the player taps (or presses Space / Enter / A), so there is time to read */
+  const sb = w.querySelector('.qstart');
+  const go = () => { if (!g.wait) return; g.wait = false; t0 = performance.now() + 650; if (sb) sb.remove(); w.closest('.qbox') && w.closest('.qbox').classList.add('qgo'); sfx('click'); };
+  if (sb) requestAnimationFrame(() => { sb.style.top = (cv.offsetTop + cv.offsetHeight * 0.6) + 'px'; });
+  if (sb) sb.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); go(); });
   g.end = res => { if (g.ended) return; g.ended = true; g.res = res; g.endE = g.e; setTimeout(() => finish(res), G.endDelay || 420); };
   g.hL = () => g.held.has('ArrowLeft') || g.held.has('KeyA');
   g.hR = () => g.held.has('ArrowRight') || g.held.has('KeyD');
@@ -37,17 +42,18 @@ function mgRun(id, h) {
   G.init(g); window.__mg = {id, g, G};
   const live = () => g.e >= 0 && !g.ended;
   const pos = ev => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * MGW, (ev.clientY - r.top) / r.height * MGH]; };
-  cv.addEventListener('pointerdown', ev => { ev.preventDefault(); try { cv.setPointerCapture(ev.pointerId); } catch (e) {} g.pd = true; if (live() && G.down) G.down(g, ...pos(ev)); });
+  cv.addEventListener('pointerdown', ev => { ev.preventDefault(); if (g.wait) return go(); try { cv.setPointerCapture(ev.pointerId); } catch (e) {} g.pd = true; if (live() && G.down) G.down(g, ...pos(ev)); });
   cv.addEventListener('pointermove', ev => { if (live() && G.move) G.move(g, ...pos(ev), g.pd); });
   const up = ev => { g.pd = false; if (live() && G.up) G.up(g, ...pos(ev)); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   const b = w.querySelector('.qbtn');
   if (b) {
-    b.addEventListener('pointerdown', ev => { ev.preventDefault(); g.btnHeld = true; b.classList.add('on'); try { b.setPointerCapture(ev.pointerId); } catch (e) {} if (live() && G.press) G.press(g); });
+    b.addEventListener('pointerdown', ev => { ev.preventDefault(); if (g.wait) return go(); g.btnHeld = true; b.classList.add('on'); try { b.setPointerCapture(ev.pointerId); } catch (e) {} if (live() && G.press) G.press(g); });
     const bu = () => { g.btnHeld = false; b.classList.remove('on'); };
     b.addEventListener('pointerup', bu); b.addEventListener('pointercancel', bu);
   }
   window.__qkey = (code, down, rep) => {
+    if (g.wait) { if (down && !rep && ['Space', 'Enter', 'NumpadEnter'].includes(code)) go(); return true; }
     if (down) g.held.add(code); else g.held.delete(code);
     if (live() && !rep && G.key) G.key(g, code, down);
     return true;
@@ -55,7 +61,7 @@ function mgRun(id, h) {
   let last = performance.now();
   const loop = now => {
     if (!alive() || isDone()) { window.__qkey = null; return; }
-    const dt = Math.min(50, now - last); last = now; g.e = now - t0;
+    const dt = Math.min(50, now - last); last = now; if (g.wait) t0 = now + 650; g.e = now - t0;
     if (live()) { if (G.step) G.step(g, dt); if (!g.ended && g.e >= g.T) g.end(G.timeout ? G.timeout(g) : 'fail'); }
     bar.style.width = (100 * clampN(1 - Math.max(0, g.ended ? g.endE : g.e) / g.T, 0, 1)) + '%';
     c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, MGW, MGH);
