@@ -134,7 +134,7 @@ MG.catch = {
 /* 2. whack the rats: six holes (v36: nine rats, shorter peeks, several at once, and bombs you must not hit) */
 MG.whack = {
   init(g) {
-    const sk = Math.sqrt(g.k); g.up = 680 * g.k; g.holes = [[60, 82], [150, 82], [240, 82], [60, 158], [150, 158], [240, 158]];
+    const sk = Math.sqrt(g.k) * 1.15; g.up = 800 * g.k; g.holes /* v59: a bit slower — rats stay up 800 ms (was 680), gaps ×1.15 */ = [[60, 82], [150, 82], [240, 82], [60, 158], [150, 158], [240, 158]];
     g.rats = []; let t = 150;
     const kinds = shuffle(['r', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'b', 'b']); if (kinds[0] === 'b') kinds.push(kinds.shift());
     kinds.forEach((kd, i) => {
