@@ -270,12 +270,14 @@ function showTalents() {
 }
 function showFates(talent, cb) {
   pendingTalent = talent;
-  const opts = shuffle(Object.keys(FATES).filter(f => !S || !cb || f !== S.fate)).slice(0, 3);
+  /* v61: two random fates plus 「无」 (no fate at all, the same as switching fates off) — was three random fates */
+  const opts = shuffle(Object.keys(FATES).filter(f => !S || !cb || f !== S.fate)).slice(0, 2);
   opts.forEach(f => see('fate', f));
+  if (!(cb && S && !S.fate)) opts.push('none');
   let i = 0;
   show('ov-fate', `<h2 class="h" style="color:#d6b4ff;--i:${i++}">${t('fate_title')}</h2><p style="--i:${i++}">${t('fate_sub')}</p>
-    ${opts.map(f => `<button class="card fate" style="--i:${i++}" data-f="${f}"><span class="ci">${FATES[f]}</span><span><b>${t('f_' + f)}</b><span>${t('fd_' + f)}</span></span></button>`).join('')}`);
-  $('ov-fate').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { hide('ov-fate'); sfx('relic'); const f = b.dataset.f; if (cb) cb(f); else if (runCfg && runCfg.sys && !runCfg.sys.gun) newRun('pve', pendingTalent, f, 'none'); else showGunMods(g => newRun('pve', pendingTalent, f, g)); });
+    ${opts.map(f => `<button class="card fate${f === 'none' ? ' fnone' : ''}" style="--i:${i++}" data-f="${f}"><span class="ci">${f === 'none' ? FATE_NONE : FATES[f]}</span><span><b>${t('f_' + f)}</b><span>${t('fd_' + f)}</span></span></button>`).join('')}`);
+  $('ov-fate').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { hide('ov-fate'); sfx('relic'); const f = b.dataset.f === 'none' ? null : b.dataset.f; if (cb) cb(f); else if (runCfg && runCfg.sys && !runCfg.sys.gun) newRun('pve', pendingTalent, f, 'none'); else showGunMods(g => newRun('pve', pendingTalent, f, g)); });
   if (BOT && cb) later(() => { hide('ov-fate'); cb(opts[0]); }, 5);
 }
 
