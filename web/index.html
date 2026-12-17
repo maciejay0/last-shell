@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v61';
+const VERSION = 'v62';
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
 const ITEMS = ['magnifier','beer','saw','smoke','cuffs','inverter','phone','pills','jammer','mirror'];
@@ -4004,6 +4004,10 @@ Object.assign(TEXT.en, {sub: 'LAST SHELL · v61', f_none: 'None', f_null: 'None'
   syd_fate: 'Pick 1 of 3 at the start: 2 random fates or None. A fate sets a big rule for the whole run, e.g. Blood Moon (all live shots +1, your max HP +2) or Casino Night (deals twice as often, one more reward option). Off means no fate.'});
 Object.assign(TEXT.ja, {sub: 'LAST SHELL · v61', f_none: 'なし', f_null: 'なし', fd_none: '今回は運命なし。何も起こらない',
   syd_fate: '開始時にランダムな運命 2 つと「なし」から 1 つ選ぶ。運命はラン全体の大きなルールを決める（例：血の月＝双方の実弾 +1・最大 HP +2、眠らない賭場＝契約が 2 倍・報酬の選択肢 +1）。オフにすると運命なし。'});
+/* ---------- v62 text: a quieter "tap to start" ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v62', mg_wait: '准备好了，点一下开始', mg_wait_k: '空格 / 回车'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v62', mg_wait: 'Tap when you\'re ready', mg_wait_k: 'Space / Enter'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v62', mg_wait: '準備ができたらタップ', mg_wait_k: 'Space / Enter'});
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -7396,7 +7400,7 @@ function mgPops(g, c) { if (!g.pops) return; g.pops = g.pops.filter(p => g.e - p
 /* runs one mini-game inside a QTE box; the host (qte) owns the timer bar and the result card */
 function mgRun(id, h) {
   const G = MG[id], {w, bar, k, finish, alive, isDone} = h; let t0 = h.t0;
-  w.innerHTML = `<canvas class="qcv" width="${MGW * 2}" height="${MGH * 2}"></canvas>${G.btn ? `<button class="qbtn">${t(G.btn)}</button>` : ''}${G.btns ? `<div class="qbtns">${G.btns.map(([k, act]) => `<button class="qbtn2" data-act="${act}">${t(k)}</button>`).join('')}</div>` : ''}${h.wait ? `<button class="qstart">${t('mg_start_btn')}</button>` : ''}`;
+  w.innerHTML = `<canvas class="qcv" width="${MGW * 2}" height="${MGH * 2}"></canvas>${G.btn ? `<button class="qbtn">${t(G.btn)}</button>` : ''}${G.btns ? `<div class="qbtns">${G.btns.map(([k, act]) => `<button class="qbtn2" data-act="${act}">${t(k)}</button>`).join('')}</div>` : ''}`;
   const cv = w.querySelector('canvas'), c = cv.getContext('2d');
   const g = {c, k, e: -1, held: new Set(), ended: false, pd: false, btnHeld: false, easy: qteMode === 'easy', wait: !!h.wait};
   /* v55: the game holds on its ready screen until the player taps (or presses Space / Enter / A), so there is time to read */
@@ -10503,9 +10507,12 @@ function mgPost(g, c, dt) {
   c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 1; c.strokeRect(3.5, 3.5, MGW - 7, MGH - 7);
   /* ready → go */
   if (g.wait) {
-    c.fillStyle = 'rgba(6,4,4,.72)'; c.fillRect(0, 0, MGW, MGH);
-    const p = 1 + 0.05 * Math.sin(performance.now() / 260);
-    c.save(); c.translate(150, 70); c.scale(p, p); mgTx(c, t('mg_wait'), 0, 0, 20, '#ffd36b', 'center', 900); c.restore();
+    /* v62: a quiet prompt instead of a glowing button — dim the game, one line that slowly breathes, keys underneath on a keyboard */
+    c.fillStyle = 'rgba(6,4,4,.58)'; c.fillRect(0, 0, MGW, MGH);
+    const a = 0.62 + 0.38 * (0.5 + 0.5 * Math.sin(performance.now() / 700));
+    c.save(); c.globalAlpha = a; mgTx(c, t('mg_wait'), 150, 96, 14, '#e9dcc0', 'center', 600); c.restore();
+    c.save(); c.globalAlpha = 0.35; c.fillStyle = '#e9dcc0'; c.fillRect(126, 108, 48, 1); c.restore();
+    if (document.documentElement.classList.contains('fine')) { c.save(); c.globalAlpha = 0.45; mgTx(c, t('mg_wait_k'), 150, 122, 10, '#cbbfa8', 'center', 500); c.restore(); }
   } else if (g.e < 0) {
     c.fillStyle = 'rgba(6,4,4,.62)'; c.fillRect(0, 0, MGW, MGH);
     const p = 1 + 0.06 * Math.sin(performance.now() / 120);

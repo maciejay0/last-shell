@@ -27,7 +27,7 @@ function mgPops(g, c) { if (!g.pops) return; g.pops = g.pops.filter(p => g.e - p
 /* runs one mini-game inside a QTE box; the host (qte) owns the timer bar and the result card */
 function mgRun(id, h) {
   const G = MG[id], {w, bar, k, finish, alive, isDone} = h; let t0 = h.t0;
-  w.innerHTML = `<canvas class="qcv" width="${MGW * 2}" height="${MGH * 2}"></canvas>${G.btn ? `<button class="qbtn">${t(G.btn)}</button>` : ''}${G.btns ? `<div class="qbtns">${G.btns.map(([k, act]) => `<button class="qbtn2" data-act="${act}">${t(k)}</button>`).join('')}</div>` : ''}${h.wait ? `<button class="qstart">${t('mg_start_btn')}</button>` : ''}`;
+  w.innerHTML = `<canvas class="qcv" width="${MGW * 2}" height="${MGH * 2}"></canvas>${G.btn ? `<button class="qbtn">${t(G.btn)}</button>` : ''}${G.btns ? `<div class="qbtns">${G.btns.map(([k, act]) => `<button class="qbtn2" data-act="${act}">${t(k)}</button>`).join('')}</div>` : ''}`;
   const cv = w.querySelector('canvas'), c = cv.getContext('2d');
   const g = {c, k, e: -1, held: new Set(), ended: false, pd: false, btnHeld: false, easy: qteMode === 'easy', wait: !!h.wait};
   /* v55: the game holds on its ready screen until the player taps (or presses Space / Enter / A), so there is time to read */

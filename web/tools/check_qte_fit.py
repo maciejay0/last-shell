@@ -15,7 +15,7 @@ async def main():
       for g in ids:
         await pg.evaluate("document.getElementById('qte')&&document.getElementById('qte').remove()")
         await pg.evaluate(f"void __game.arcade('{g}')"); await pg.wait_for_timeout(500)
-        r=await pg.evaluate("(()=>{const q=document.querySelector('.qbox').getBoundingClientRect();const st=document.querySelector('.qstart').getBoundingClientRect();return [Math.round(q.top),Math.round(q.bottom),Math.round(q.right),Math.round(st.bottom)]})()")
+        r=await pg.evaluate("(()=>{const q=document.querySelector('.qbox').getBoundingClientRect();return [Math.round(q.top),Math.round(q.bottom),Math.round(q.right)]})()")
         if r[0]<0 or r[1]>H or r[2]>W: bad.append((g,r))
       print(W,H,len(ids),'games, overflow:',bad,errs)
       await pg.close()
