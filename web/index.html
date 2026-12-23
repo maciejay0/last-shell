@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v66';
+const VERSION = 'v67';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -1085,7 +1085,7 @@ const FATES = {bloodmoon:'🌕', arsenal:'🗃️', casino:'🌃', blind:'🕶�
 const ENC = {merchant:'🧙', table:'🎡', clinic:'💉', pact:'📜', armory:'🗄️', shrine:'⛩️', smith:'⚒️', seer:'🔮', ghost:'👻', altar:'🕯️'};
 const ENC_CHANCE = 0.65;
 const TALENTS = [{id:'eye',icon:'👁️'},{id:'pack',icon:'🎒'},{id:'luck',icon:'🎲'}];
-const ACH_N = 46;
+const ACH_N = 47;
 /* cosmetics unlocked by achievements */
 const COS = {
   gun: [{id: 'classic'}, {id: 'black', ach: 28}, {id: 'gold', ach: 11}, {id: 'neon', ach: 7}, {id: 'bone', ach: 29}, {id: 'cursed', ach: 37}],
@@ -4209,6 +4209,95 @@ VOICE.priest = {f: 118, ty: 'sawtooth', v: 0.18, jit: 0.1, pitch: 0.6, rate: 0.8
   sw('zh', '掘墓人、收藏家中随机抽', '掘墓人、收藏家、告解神父中随机抽'); sw('en', 'Gravedigger and Collector at random', 'Gravedigger, Collector and Confessor at random'); sw('ja', '墓掘り、蒐集家から', '墓掘り、蒐集家、告解神父から');
   sw('zh', '收藏家展柜（实弹打中它就拿走珍品）', '收藏家展柜（实弹打中它就拿走珍品）、神父告解（一真一假，指认真话）');
 })();
+/* ---------- v67 text: the Crawler, its loot ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v67',
+  b_crawler: '爬行者', ep_crawler: '六个没逃掉的人', lore_crawler: '有六个人试过从那条走廊逃走。他们的手臂还在，话也还在——它会挑一句，学给你听。', ai_crawl: '没有枪，只会靠近',
+  p_crawler: '它没有枪，从走廊爬过来咬你。只有你能开枪：打地面或打天花板。打中它 −HP 并退 1 步；对着它打空弹，它扑近 2 步；空弹打向没有它的一边最安全。爬到你面前就咬，之后被你踢开',
+  mx_crawler: '走廊：没人对你开枪，它一步步爬过来', en_crawler: '暴走：蜕皮当替身，咬得更狠',
+  cr_floor: '地面', cr_ceil: '天花板', cr_you: '你', cr_next: '它下一步：', cr_p_crawl: '爬行', cr_p_dash: '猛冲', cr_p_climb: '换面', cr_p_listen: '竖耳',
+  cr_pd_crawl: '近 1 步', cr_pd_dash: '近 3 步，这回合打中就能拦住', cr_pd_dash0: '已经被你打断', cr_pd_climb: '爬到{to}，近 1 步', cr_pd_listen: '你每用 1 件道具多近 1 步（现在 {n} 步）',
+  cr_shoot_floor: '打地面', cr_shoot_ceil: '打天花板', cr_sub_hit: '实弹 恶魔−{d} · 空弹它扑近', cr_sub_maybe: '是真的就−{d} · 也可能是皮', cr_sub_empty: '空弹再行动 · 实弹浪费',
+  cr_ft: '空弹打没有它的一边，实弹打它', cr_ft_new: '只有你有枪。它在哪一面，就往哪一面打实弹；空弹打另一面最安全，还能继续行动。它到你面前就会咬', cr_ft2: '其中一只是空皮。皮不会动，真的那只每次都会动',
+  log_cr_step: '🕷️ 它近了 {n} 步，还剩 {d} 步', log_cr_dash: '🕷️ 猛冲！近了 {n} 步，还剩 {d} 步', log_cr_climb: '🕷️ 它换了一面，还剩 {d} 步', log_cr_fall: '🕷️ 它从天花板上掉了下来', log_cr_stop: '🕷️ 打断了猛冲', log_cr_click: '🕷️ 它听见空响，扑近 2 步', log_cr_quiet: '🕷️ 空弹打在空处，它没发现，继续行动',
+  log_cr_scare: '🕷️ 实弹打在空处，浪费了', log_cr_skin: '🕷️ 打碎了那层皮，剩下的就是真的', log_cr_jam: '📡 干扰起效：它在原地打转', log_cr_cold: '🕷️ 它动作慢了：少近 1 步', log_cr_bite: '🕷️ 它咬了上来：−{n} HP', log_cr_reload: '🕷️ 你换弹时它又近了 1 步', log_cr_molt: '🕷️ 它蜕了一层皮，哪只是真的？', log_cr_mirror: '🪞 它怕自己的脸：退 2 步', log_cr_hear: '🕷️ 它听见你在翻东西',
+  d_cr_jammer: '它每次用招（猛冲、换面、竖耳）有 50% 失灵，停在原地；没失灵概率 +10%，直到生效', d_cr_mirror: '让它看见自己：退 2 步', d_cr_cuffs: '铐住它的手：下一回合不动（不能连续铐）',
+  ach_47: '没碰到我', ad_47: '击败爬行者，一次都没被咬',
+  qt_grab: '扑脸', qd_grab: '六只手抓向你的脸，在碰到虚线前打掉。虚影不用管，打它会卡一下。一只都没碰到：不掉血；1–2 只：−2 HP；3 只：−3 HP。', qr_grab_p: '你把它踢开了，没受伤', qr_grab_n: '被咬了：−{n} HP',
+  mg_pry: '扑脸', qi_pry: '点伸过来的手，别点虚线的影子', qkb_pry: 'Q W E 上排，A S D 下排', mg_pry_in: '别让它碰到你',
+  tg_dark: '摸黑过房间', tgd_dark: '从最下面一排走到最上面的门。格子上的数字是周围 8 格里藏了几只手，踩到就输。', tg_dark_door: '门（走到最上排）', tg_dark_go: '屋里藏着 {n} 只手，选一格走', tg_dark_tip: '一共 {n} 只手，你看出了一只（✕）', tg_dark_n: '周围有 {n} 只', tg_dark_yes: '你摸到了门', tg_dark_no: '有东西抓住了你的脚踝',
+  tg_lp_lure: '它先爬近 2 步，并 −1 HP', tg_r_lure: '它近了 2 步', st_cr: '🕷️ 还剩 {d} 步',
+  rl_sledge: '重锤撞针', rld_sledge: '加时后（第 3 次装填起），你的实弹 +1', rl_press: '加压枪管', rld_press: '加时后，你的实弹无视护甲', rl_ember: '锯齿余温', rld_ember: '用锯子把恶魔打到踉跄时，返还 1 把锯子', rl_barrage: '连锁弹幕', rld_barrage: '一回合用掉 2 件道具后，这回合下一发实弹 +2',
+  fx_sledge: '重锤', fx_barrage: '弹幕'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v67',
+  b_crawler: 'The Crawler', ep_crawler: 'Six Who Tried to Leave', lore_crawler: 'Six people tried to leave by that corridor. Their arms are still here. So are their words: it picks one and says it back to you.', ai_crawl: 'no gun, only closer',
+  p_crawler: 'It has no gun; it crawls down the corridor to bite you. Only you shoot: along the floor or at the ceiling. Hit it and it loses HP and a step; a blank at it draws it 2 steps closer; blanks are safest where it isn\'t. It bites when it reaches you, then you kick it off',
+  mx_crawler: 'The corridor: nobody shoots at you, it just comes closer', en_crawler: 'Enrage: sheds its skin as a decoy and bites harder',
+  cr_floor: 'Floor', cr_ceil: 'Ceiling', cr_you: 'YOU', cr_next: 'Next:', cr_p_crawl: 'Crawl', cr_p_dash: 'Lunge', cr_p_climb: 'Switch', cr_p_listen: 'Listen',
+  cr_pd_crawl: '1 step closer', cr_pd_dash: '3 steps closer; hit it this turn to stop it', cr_pd_dash0: 'stopped by your shot', cr_pd_climb: 'to the {to}, 1 step closer', cr_pd_listen: '1 more step per item you use (now {n})',
+  cr_shoot_floor: 'Shoot the floor', cr_shoot_ceil: 'Shoot the ceiling', cr_sub_hit: 'Live −{d} · blank draws it in', cr_sub_maybe: '−{d} if real · may be the skin', cr_sub_empty: 'Blank: act again · live is wasted',
+  cr_ft: 'Blanks where it isn\'t, live shells where it is', cr_ft_new: 'Only you have a gun. Fire live shells where it is and blanks on the other side (safe, and you act again). When it reaches you, it bites', cr_ft2: 'One of them is an empty skin. The skin stays put; the real one moves every time',
+  log_cr_step: '🕷️ {n} step(s) closer, {d} left', log_cr_dash: '🕷️ It lunges {n} steps, {d} left', log_cr_climb: '🕷️ It changes sides, {d} left', log_cr_fall: '🕷️ It drops off the ceiling', log_cr_stop: '🕷️ Lunge stopped', log_cr_click: '🕷️ It hears the click: 2 steps closer', log_cr_quiet: '🕷️ The blank goes nowhere near it: act again',
+  log_cr_scare: '🕷️ The live shell hits nothing: wasted', log_cr_skin: '🕷️ The empty skin bursts; the other one is real', log_cr_jam: '📡 Jammed: it circles on the spot', log_cr_cold: '🕷️ Slowed: 1 step less', log_cr_bite: '🕷️ It bites: −{n} HP', log_cr_reload: '🕷️ 1 step closer while you reload', log_cr_molt: '🕷️ It sheds its skin. Which one is real?', log_cr_mirror: '🪞 It fears its own face: 2 steps back', log_cr_hear: '🕷️ It hears you rummaging',
+  d_cr_jammer: 'Each special move (lunge, switch, listen) has a 50% chance to fail and leave it in place; +10% after every miss until it works', d_cr_mirror: 'Show it its own face: 2 steps back', d_cr_cuffs: 'Cuff its hands: it stays put next turn (not twice in a row)',
+  ach_47: 'Never Touched Me', ad_47: 'Beat the Crawler without being bitten once',
+  qt_grab: 'Face Grab', qd_grab: 'Six hands reach for your face; knock each away before the dashed line. Ignore the hollow ones: hitting them costs a beat. None land: no damage; 1–2: −2 HP; 3: −3 HP.', qr_grab_p: 'You kicked it off unhurt', qr_grab_n: 'Bitten: −{n} HP',
+  mg_pry: 'Face Grab', qi_pry: 'Tap the reaching hands, not the dashed shadows', qkb_pry: 'Q W E top row, A S D bottom row', mg_pry_in: 'Keep them off your face',
+  tg_dark: 'Dark Room', tgd_dark: 'Walk from the bottom row to the door at the top. A number says how many hands hide in the 8 tiles around it. Step on one and you lose.', tg_dark_door: 'Door (reach the top row)', tg_dark_go: '{n} hands hide in here. Pick a tile', tg_dark_tip: '{n} hands in all; you spotted one (✕)', tg_dark_n: '{n} around you', tg_dark_yes: 'You found the door', tg_dark_no: 'Something has your ankle',
+  tg_lp_lure: 'it starts 2 steps closer, and −1 HP', tg_r_lure: '2 steps closer', st_cr: '🕷️ {d} steps away',
+  rl_sledge: 'Sledge Pin', rld_sledge: 'In overtime (from load 3) your live shells deal +1', rl_press: 'Pressurized Barrel', rld_press: 'In overtime your live shells ignore armor', rl_ember: 'Warm Teeth', rld_ember: 'When a sawn-off shot leaves a demon staggering, get the saw back', rl_barrage: 'Chain Barrage', rld_barrage: 'After using 2 items in a turn, your next live shell that turn deals +2',
+  fx_sledge: 'sledge', fx_barrage: 'barrage'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v67',
+  b_crawler: '這い寄る者', ep_crawler: '逃げられなかった六人', lore_crawler: 'あの廊下から逃げようとした者が六人いた。腕はまだ残っている。言葉も残っている——ひとつ選んで、あなたに真似してみせる。', ai_crawl: '銃は持たず、近づくだけ',
+  p_crawler: '銃は持たず、廊下を這ってきて噛みつく。撃てるのはあなただけ：床か天井を狙う。当てれば HP を削り1歩下げる。相手に空砲を撃つと2歩飛びかかる。空砲はいない側へ撃つのが安全。目の前に来ると噛みつき、その後蹴り離す',
+  mx_crawler: '廊下：誰も撃ってこない。一歩ずつ近づいてくる', en_crawler: '暴走：抜け殻を囮にし、噛む力も増す',
+  cr_floor: '床', cr_ceil: '天井', cr_you: '自分', cr_next: '次の動き：', cr_p_crawl: '這う', cr_p_dash: '突進', cr_p_climb: '移動', cr_p_listen: '聞き耳',
+  cr_pd_crawl: '1歩近づく', cr_pd_dash: '3歩近づく。このターンに当てれば止まる', cr_pd_dash0: '射撃で止めた', cr_pd_climb: '{to}へ移り、1歩近づく', cr_pd_listen: 'アイテム1個ごとにもう1歩（今は{n}歩）',
+  cr_shoot_floor: '床を撃つ', cr_shoot_ceil: '天井を撃つ', cr_sub_hit: '実弾 悪魔−{d} · 空砲で接近', cr_sub_maybe: '本物なら−{d} · 抜け殻かも', cr_sub_empty: '空砲なら続行 · 実弾は無駄',
+  cr_ft: '空砲はいない側へ、実弾は本体へ', cr_ft_new: '銃を持つのはあなただけ。いる側へ実弾、いない側へ空砲（安全で、続けて行動できる）。目の前まで来ると噛みつく', cr_ft2: '片方は抜け殻。抜け殻は動かず、本物は毎回動く',
+  log_cr_step: '🕷️ {n}歩接近、残り{d}歩', log_cr_dash: '🕷️ 突進！{n}歩接近、残り{d}歩', log_cr_climb: '🕷️ 反対の面へ移った、残り{d}歩', log_cr_fall: '🕷️ 天井から落ちた', log_cr_stop: '🕷️ 突進を止めた', log_cr_click: '🕷️ 空撃ちの音で2歩飛びかかった', log_cr_quiet: '🕷️ 空砲は外れた場所へ。続けて行動',
+  log_cr_scare: '🕷️ 実弾は外れた：無駄になった', log_cr_skin: '🕷️ 抜け殻が砕けた。残りが本物だ', log_cr_jam: '📡 妨害成功：その場で回っている', log_cr_cold: '🕷️ 動きが鈍い：1歩少ない', log_cr_bite: '🕷️ 噛みつかれた：HP−{n}', log_cr_reload: '🕷️ 装填中に1歩近づいた', log_cr_molt: '🕷️ 皮を脱いだ。どちらが本物？', log_cr_mirror: '🪞 自分の顔を恐れて2歩下がった', log_cr_hear: '🕷️ 物音を聞かれた',
+  d_cr_jammer: '技（突進・移動・聞き耳）のたびに50%で失敗してその場に止まる。外れるごとに+10%、効くまで続く', d_cr_mirror: '自分の顔を見せる：2歩下がる', d_cr_cuffs: '手を縛る：次のターン動かない（連続不可）',
+  ach_47: '触れさせない', ad_47: '一度も噛まれずに這い寄る者を倒す',
+  qt_grab: '顔つかみ', qd_grab: '六本の手が顔へ伸びてくる。点線に届く前に払え。影は無視（叩くと一瞬止まる）。無傷ならダメージなし、1〜2本で HP−2、3本で HP−3。', qr_grab_p: '無傷で蹴り飛ばした', qr_grab_n: '噛まれた：HP−{n}',
+  mg_pry: '顔つかみ', qi_pry: '伸びてくる手をタップ。点線の影は叩かない', qkb_pry: 'Q W E 上段、A S D 下段', mg_pry_in: '触れさせるな',
+  tg_dark: '暗闇の部屋', tgd_dark: '一番下の列から上の扉まで歩く。数字は周囲8マスに潜む手の数。踏んだら負け。', tg_dark_door: '扉（一番上の列へ）', tg_dark_go: '{n}本の手が潜んでいる。進むマスを選ぼう', tg_dark_tip: '全部で{n}本。1本は見抜いた（✕）', tg_dark_n: '周囲に{n}本', tg_dark_yes: '扉に手が届いた', tg_dark_no: '何かに足首をつかまれた',
+  tg_lp_lure: '2歩近い位置から始まり、HP−1', tg_r_lure: '2歩近づいた', st_cr: '🕷️ 残り{d}歩',
+  rl_sledge: '重撃ピン', rld_sledge: '延長（3回目の装填以降）で実弾+1', rl_press: '加圧バレル', rld_press: '延長中、実弾がアーマーを無視する', rl_ember: '刃の余熱', rld_ember: 'ノコギリの一撃で悪魔をよろめかせると、ノコギリが1本戻る', rl_barrage: '連鎖弾幕', rld_barrage: '1ターンに2個使うと、そのターンの次の実弾+2',
+  fx_sledge: '重撃', fx_barrage: '弾幕'});
+/* it repeats the last words of the six who tried; `near` = it is two steps away or less */
+TAUNT.zh.crawler = {
+  intro: ['有人吗……开开门……', '别怕，是我。 别怕，是我。', '出口在这边，跟我来。'], near: ['我看见你了。', '就差一点点了。', '手给我。'],
+  hurt: ['别开枪！是我！', '好疼……好疼……', '你打错人了！'], hit: ['不疼的。', '安静，安静。', '很快就好。'],
+  dodge: ['哈……哈哈……', '听见了吗？'], miss: ['在这儿呢。', '谢谢你告诉我你在哪。'], youBlank: ['……谁？', '那边有声音？'],
+  item: ['你在翻什么？', '给我也看看。'], enrage: ['我在这儿。 我在这儿。', '你认得出哪个是我吗？'], lowYou: ['闭上眼睛就好了。', '我们有六个，你是第七个。'],
+  overtime: ['天怎么还不亮……', '灯，别关灯……'], die: ['妈……我到家了……', '门……开了……'], win: ['有人吗……开开门……', '别怕，是我。'],
+  bossItem: ['你在哪儿？', '出来呀。', '我听见你的呼吸了。'], deal: ['我签！我什么都签！', '让我出去就行。'], idle: ['……还在吗？', '别出声，它来了。'], bossLow: ['我不想待在这儿……', '帮帮我……'],
+  qpre: ['抓住你了。', '别动——'], qwin: ['你的脸，真好看。', '分我一点。'], qlose: ['呀——！', '为什么踢我……'],
+  tbl: ['灯坏了，你走前面。', '门就在那头，真的。'], tblwin: ['踩到我的手了。'], tbllose: ['等等我……等等我……'], tblno: ['没关系，我过去找你。']};
+TAUNT.en.crawler = {
+  intro: ['Hello? Is someone there? Open the door.', 'Don\'t be scared, it\'s me. Don\'t be scared, it\'s me.', 'The way out is over here. Follow me.'], near: ['I can see you.', 'Almost there.', 'Give me your hand.'],
+  hurt: ['Don\'t shoot! It\'s me!', 'It hurts… it hurts…', 'You shot the wrong one!'], hit: ['It doesn\'t hurt.', 'Hush now.', 'Soon be over.'],
+  dodge: ['Ha… haha…', 'Did you hear that?'], miss: ['Over here.', 'Thanks for telling me where you are.'], youBlank: ['…Who?', 'Was that over there?'],
+  item: ['What are you looking for?', 'Let me see too.'], enrage: ['I\'m here. I\'m here.', 'Can you tell which one is me?'], lowYou: ['Just close your eyes.', 'There are six of us. You\'d be seven.'],
+  overtime: ['Why isn\'t it morning yet…', 'The light, don\'t turn off the light…'], die: ['Mum… I\'m home…', 'The door… it\'s open…'], win: ['Hello? Is someone there?', 'Don\'t be scared, it\'s me.'],
+  bossItem: ['Where are you?', 'Come out.', 'I can hear you breathing.'], deal: ['I\'ll sign! I\'ll sign anything!', 'Just let me out.'], idle: ['…Still there?', 'Quiet. It\'s coming.'], bossLow: ['I don\'t want to be here…', 'Help me…'],
+  qpre: ['Got you.', 'Hold still—'], qwin: ['What a lovely face.', 'Share it with me.'], qlose: ['Aah—!', 'Why did you kick me…'],
+  tbl: ['The light is broken. You go first.', 'The door is right there, honest.'], tblwin: ['You stepped on my hand.'], tbllose: ['Wait for me… wait for me…'], tblno: ['That\'s all right. I\'ll come to you.']};
+TAUNT.ja.crawler = {
+  intro: ['誰かいますか……開けて……', '怖がらないで、私だよ 怖がらないで、私だよ', '出口はこっち、ついてきて'], near: ['見つけた', 'あと少し', '手を貸して'],
+  hurt: ['撃たないで！私だよ！', '痛い……痛い……', '人違いだ！'], hit: ['痛くないよ', 'しーっ、静かに', 'すぐ終わるから'],
+  dodge: ['ハ……ハハ……', '聞こえた？'], miss: ['こっちだよ', '居場所を教えてくれてありがとう'], youBlank: ['……誰？', 'あっちで音がした？'],
+  item: ['何を探してるの？', '私にも見せて'], enrage: ['ここだよ ここだよ', 'どっちが私か分かる？'], lowYou: ['目を閉じればいい', '私たちは六人。あなたが七人目'],
+  overtime: ['どうして朝が来ないの……', '明かりを、消さないで……'], die: ['お母さん……ただいま……', '扉が……開いた……'], win: ['誰かいますか……', '怖がらないで、私だよ'],
+  bossItem: ['どこにいるの？', '出ておいで', '息が聞こえるよ'], deal: ['サインする！何でもする！', '出してくれるなら'], idle: ['……まだいる？', '静かに。来るよ'], bossLow: ['ここにいたくない……', '助けて……'],
+  qpre: ['捕まえた', '動かないで——'], qwin: ['きれいな顔だね', '少し分けて'], qlose: ['ぎゃっ——！', 'なんで蹴るの……'],
+  tbl: ['明かりが壊れてる。先に行って', '扉はすぐそこ、本当だよ'], tblwin: ['私の手を踏んだね'], tbllose: ['待って……待って……'], tblno: ['いいよ、こっちから行くから']};
+VOICE.crawler = {f: 190, ty: 'square', v: 0.14, jit: 0.5, pitch: 0.4, rate: 0.85};
+(() => {
+  const sw = (L, a, b) => { for (const k of Object.keys(TEXT[L])) { const v = TEXT[L][k]; if (Array.isArray(v)) TEXT[L][k] = v.map(x => typeof x === 'string' ? x.replace(a, b) : x); } };
+  sw('zh', '收藏家、告解神父中随机抽', '收藏家、告解神父、爬行者中随机抽'); sw('en', 'Gravedigger, Collector and Confessor at random', 'Gravedigger, Collector, Confessor and Crawler at random'); sw('ja', '蒐集家、告解神父から', '蒐集家、告解神父、這い寄る者から');
+  sw('zh', '神父告解（一真一假，指认真话）', '神父告解（一真一假，指认真话）、爬行者走廊（只有你有枪，别让它爬到面前）');
+})();
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -4798,16 +4887,17 @@ function armSolve(a) {
 }
 function armBuild(B) {
   const A = B.arm, m = A.node.mesh, W = A.W, o = A.opt; m.v.length = 0; m.t.length = 0;
-  const shade = (col, k) => [col[0] * k, col[1] * k, col[2] * k], coat = shade(A.coat, 0.86), sleeve = shade(A.sleeve, 0.8), hc = shade(o.col || A.hand, 0.92);
+  const shade = (col, k) => [col[0] * k, col[1] * k, col[2] * k], coat = shade(A.coat, 0.86), sleeve = shade(A.sleeve, 0.8), hc0 = shade(o.col || A.hand, 0.92);
   const up1 = rigG('cu' + W, () => gCyl(0.07 * W, 0.08 * W, 1, 8)), lo1 = rigG('cl' + W, () => gCyl(0.055 * W, 0.065 * W, 1, 8)), jt = rigG('j' + W, () => gSphere(0.066 * W, 7, 5));
   const fl = o.len || 0.055, fw = o.w || 0.019;
   const palm = rigG('palm', () => gBox(0.1, 0.045, 0.13)), fin = rigG('f' + fw + fl, () => gBox(fw, fw * 1.05, fl)), thb = rigG('t' + fw + fl, () => gBox(fw * 1.15, fw * 1.1, fl * 0.75));
   const nail = o.nail ? rigG('n' + fw + o.nail, () => gCyl(0, fw * 0.42, o.nail, 4)) : null, ring = o.rings ? rigG('r' + fw, () => gTorus(fw * 0.62, 0.0045, 8, 3)) : null, wrap = o.wrap ? rigG('w', () => gBox(0.105, 0.012, 0.14)) : null;
   for (const a of A.sides) {
     const wr = armSolve(a), el = a.el;
-    add(m, up1, X(mLimb(a.sh, el), mS(1, V3.len(V3.sub(el, a.sh)), 1)), coat);
-    add(m, lo1, X(mLimb(el, wr), mS(1, V3.len(V3.sub(wr, el)), 1)), sleeve);
-    add(m, jt, mT(el[0], el[1], el[2]), coat);
+    const th = a.thin || 1, hc = a.hcol || hc0; /* v67: a limb may have its own thickness, sleeve and skin */
+    add(m, up1, X(mLimb(a.sh, el), mS(th, V3.len(V3.sub(el, a.sh)), th)), a.ccol || coat);
+    add(m, lo1, X(mLimb(el, wr), mS(th, V3.len(V3.sub(wr, el)), th)), a.scol || sleeve);
+    add(m, jt, X(mT(el[0], el[1], el[2]), mS(th, th, th)), a.ccol || coat);
     /* the hand frame: forward follows the forearm but leans level, up is world-up kept square to it */
     let f = V3.norm(V3.add(V3.norm(V3.sub(wr, el)), V3.mul(a.fwd, 1.2))); f = V3.norm([f[0], f[1] * 0.6, f[2]]);
     let r = V3.cross([0, 1, 0], f); if (V3.len(r) < 1e-3) r = [1, 0, 0]; r = V3.norm(r); const u = V3.cross(f, r);
@@ -5117,7 +5207,7 @@ function scResize() {
 SC.base.fov = 0.92;
 new ResizeObserver(scResize).observe($('table'));
 const topSeat = pid => S && (S.mode === 'pvp' ? pid !== (viewer() || S.turn) : pid === 2);
-const HEAD = () => [0, 1.6, -1.45];
+const HEAD = () => SC.headAt || [0, 1.6, -1.45];
 function aimRot(p, t) { const d = V3.sub(t, p); return [0, Math.atan2(-d[2], d[0]), Math.atan2(d[1], Math.hypot(d[0], d[2]))]; }
 function gunPose(kind) {
   const c = SC.base.pos;
@@ -5249,7 +5339,8 @@ function drawScene() {
     c.drawImage(SC.bgCv, 0, 0);
     roots.unshift(SC.bg.dyn);
   }
-  if (SC.boss) roots.push(SC.boss.root, SC.handShadow);
+  if (SC.boss) { if (!(SC.under && SC.under.includes(SC.boss.root))) roots.push(SC.boss.root); if (!SC.crOn) roots.push(SC.handShadow); }
+  if (SC.over) roots.push(...SC.over);
   roots.push(SC.gun.g, SC.cuffs, ...SC.spent, ...SC.props);
   /* v41: the table (layers 0–0.25) is cached the same way, keyed by camera and lights; everything above it is drawn live.
      A dying demon drops to layer 0 to sort against the table, so then the table is drawn live with it. */
@@ -5258,6 +5349,7 @@ function drawScene() {
     if (SC.tbKey !== tk || (SC.tbPlain && !camMoving)) { render3D(cacheCv('tbCv', W, H), W, H, [SC.table], cm, camMoving ? plainEnv : env); SC.tbKey = tk; SC.tbPlain = camMoving; }
     const live = roots.filter(r => r !== SC.table);
     if (SC.bg && !LOWPOWER) { render3D(c, W, H, [SC.bg.dyn], SC.cam, env); live.shift(); }
+    if (SC.under && SC.under.length) render3D(c, W, H, SC.under, SC.cam, SC.underL ? Object.assign({}, env, {lights: lights.concat(SC.underL), fog: [4.6, 9]}) : env); /* v67: things standing behind the table */
     c.drawImage(SC.tbCv, 0, 0);
     render3D(c, W, H, live, SC.cam, env);
   } else render3D(c, W, H, roots, SC.cam, env);
@@ -6078,8 +6170,9 @@ function newRun(mode, talent, fate, gunmod) {
     stats: {dmg: 0, shots: 0}, log: [], phase: 'play', busy: false, viewer: 1, aiUses: 0, rewards: null, picks: 0, after: 'stage', enc: null, over: false, resume: 0
   };
   if (mode === 'pve' && (S.diff === 'easy' || !stats.clears)) {
-    /* the two demons with the most to read wait until stages 3–4 for newcomers */
-    const hardIds = ['tactician', 'priest'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
+    /* the demons with the most to read wait until stages 3–4 for newcomers */
+    const hardIds = ['tactician', 'priest', 'crawler'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
+    while (late.length > 2) { const x = late.pop(), k = pick(BOSS_POOL.filter(b => !hardIds.includes(b) && !S.order.includes(b))); S.order[S.order.indexOf(x)] = k; }
     if (late.length) { const rest = S.order.slice(0, 4).filter(b => !hardIds.includes(b)); S.order = rest.slice(0, 2).concat(shuffle(rest.slice(2).concat(late)), S.order.slice(4)); }
   }
   let mh = Math.max(4, DIFF[S.diff].php + fateHp(fate) + (cfg.hpd || 0));
@@ -6144,6 +6237,7 @@ function startLoad() {
     if (gentleStage() || (pve() && S.stage === 1)) pool = pool.filter(e => GENTLE_EV.includes(e[0]));
     if (chaos) pool = pool.filter(e => e[0] !== 'normal');
     if (pve() && R('gunsmith')) pool = pool.map(e => e[0] === 'misfire' ? [e[0], e[1] * 2] : e);
+    if (dm('crawler')) pool = pool.filter(e => !CR_NOEV.includes(e[0]));
     S.event = weighted(pool); S.duelEv = S.event;
   }
   eventStart(S.event, m); if (S.event2) eventStart(S.event2, m);
@@ -6222,7 +6316,7 @@ function beginTurn(pid) {
   S.turn = pid; S.cuffLock[op] = false; S.aiUses = 0; S.dShield = false; S.deal = false; S.resume = 0; S.noItems = (blockItems || frozen) ? pid : 0;
   if (!S.sawKeep) S.saw = 0;
   if (isAI(pid) && S.boss.id === 'doctor' && S.hp[2] < S.maxHp[2] && Math.random() < 0.2) { heal(2, 1); addLog('log_doctor'); }
-  if (human(pid)) {
+  if (human(pid) && !dm('crawler')) {
     let ch = DEAL_BASE;
     if (pve()) { if (S.talent === 'luck') ch *= 2; if (R('dice')) ch *= 2; if (S.fate === 'casino') ch *= 2; if (set2('luck')) ch *= 1.5; if (R('horn')) ch = 1; }
     S.deal = Math.random() < Math.min(1, ch);
@@ -6367,7 +6461,7 @@ async function fire(target) {
           addLog('log_deal_win'); if (jp) trig('rel', 'jackpot', t('tx_jackpot')); if (human(pid)) unlock(14);
         } else if (S.mini[pid]) {
           S.mini[pid] = false; S.guts[pid] = 0; deal(pid, 1); addLog('log_mini_win', {who: '@' + pid});
-        } else if (human(pid)) {
+        } else if (human(pid) && !dm('crawler')) {
           S.guts[pid] = Math.min(3, S.guts[pid] + 1);
           if (S.guts[pid] >= 3) { S.mini[pid] = true; addLog('log_guts_full', {who: '@' + pid}); unlock(19); }
         }
@@ -6461,7 +6555,7 @@ function useItem(name, pid) {
   if (name === 'cuffs' && (S.cuffed !== 0 || S.cuffLock[pid])) { if (hum) addLog('log_cant_cuff', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'saw' && S.saw === pid) { if (hum) addLog('log_cant_saw', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'saw' && pid === 1 && S.gunmod === 'trigger') { addLog('log_cant_trigger', {}, 1); render(); return {st: 'invalid'}; }
-  if (name === 'mirror' && count(op) === 0) { if (hum) addLog('log_no_target', {}, pid); render(); return {st: 'invalid'}; }
+  if (name === 'mirror' && count(op) === 0 && !(pid === 1 && dm('crawler'))) { if (hum) addLog('log_no_target', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'jammer' && S.jam[op]) { if (hum) addLog('log_jam_on', {p: Math.round(S.jam[op] * 100)}, pid); render(); return {st: 'invalid'}; }
   const free = pid === 1 && pve() && set4('ctrl') && Math.random() < 0.25;
   if (!free) inv[name]--; else addLog('log_free', {it: '#' + name});
@@ -6540,6 +6634,7 @@ function useItem(name, pid) {
       break;
     case 'jammer': { const j0 = pid === 1 && pve() && R('jamsteal') ? 0.7 : 0.5; S.jam[op] = j0; addLog('log_jammer', {who, tg: '@' + op, p: Math.round(j0 * 100)}); break; }
     case 'mirror': {
+      if (pid === 1 && dm('crawler')) { crBack(2); addLog('log_cr_mirror'); break; }
       const own = ITEMS.filter(k => S.items[op][k] > 0), k = pick(own);
       S.items[op][k]--; S.items[pid][k]++; fx.stolen = k; addLog('log_mirror', {who, tg: '@' + op, it: '#' + k}); break;
     }
@@ -10433,7 +10528,7 @@ const _useItem46 = useItem;
 useItem = function (name, pid) {
   const me = pid === 1 && pve(), op = 3 - pid;
   /* funhouse mirror: with nothing to steal it conjures an item instead of failing */
-  if (me && name === 'mirror' && R('funhouse') && count(op) === 0 && S.items[1].mirror > 0) {
+  if (me && name === 'mirror' && R('funhouse') && !dm('crawler') && count(op) === 0 && S.items[1].mirror > 0) {
     S.items[1].mirror--; countUse('mirror'); const it = rollItem(1); give(1, it); addLog('log_funhouse', {it: '#' + it}); return {st: 'used', fx: {name, pid}};
   }
   const fullBefore = S.hp[pid] >= S.maxHp[pid], jamBefore = S.jam[2] || 0, i0 = S.mag.length - 1;
@@ -11722,6 +11817,7 @@ function tgApply(win) {
     case 'items': { const k = takeItems(n); if (k) out.push(t('tg_r_lostitem', {n: k})); if (k < n) loseHp(1); break; }
     case 'maxhp': { const k = Math.min(n, Math.max(0, S.maxHp[1] - 3)); S.maxHp[1] -= k; S.hp[1] = Math.min(S.hp[1], S.maxHp[1]); out.push(t('tg_r_maxhp', {n: k})); if (!k) loseHp(1); break; }
     case 'relic': { const id = tgRelicToTake(); if (id) { if (S.rel[id] > 1) S.rel[id]--; else delete S.rel[id]; out.push(t('tg_r_relic', {r: t('rl_' + id)})); } else loseHp(2); break; }
+    case 'lure': { if (S.cr) S.cr.d = Math.max(1, S.cr.d - 2); out.push(t('tg_r_lure')); loseHp(1); break; }
     case 'sin': { const c = freshCurse(); if (c) { addCurse(c); out.push(t('tg_r_curse', {c: t('cu_' + c)})); } loseHp(1); break; }
     case 'pale': { const c = freshCurse(); if (c) { addCurse(c); out.push(t('tg_r_curse', {c: t('cu_' + c)})); } loseHp(2); break; }
   }
@@ -13224,6 +13320,502 @@ TGAMES.boxes = function (done) {
     }, 600);
   };
   area.querySelectorAll('.tg-box').forEach(b => b.onclick = () => go(+b.dataset.b));
+};
+if (devUnlocked()) devUnlockAll();
+/* ---------- v67: the Crawler (爬行者) — the only duel where nobody shoots back ----------
+   It holds no gun and no items. It comes down the corridor on six borrowed arms, along the floor or the ceiling, and bites when it arrives.
+   You alone have the gun, and two ways to point it: along the floor or at the ceiling.
+     at it:   live → damage, one step back, and it drops off the ceiling; blank → it hears the click and springs two steps closer
+     away:    blank → nothing happens and you act again (a safe place for blanks); live → wasted
+   After every turn of yours it does what it announced: crawl 1 · lunge 3 (a hit stops it) · change surface and crawl 1 · listen (crawl 1, plus 1 per item you used).
+   At zero steps it bites — a struggle mini-game decides how much it costs — and you kick it back two to four steps.
+   Enraged it sheds its skin: a decoy on the other surface. Only the real one moves. ---------- */
+BOSSES.crawler = {icon: '🕷️', style: 'crawl'};
+BOSS_IDS.splice(BOSS_IDS.indexOf('dealer'), 0, 'crawler'); BOSS_POOL.push('crawler');
+const CR_NOEV = ['swap', 'thieves', 'blood', 'payback']; /* events that need a second pair of hands at the table */
+const CR_MAX = 6, crOther = l => (l === 'floor' ? 'ceil' : 'floor');
+const crNew = () => ({d: 4, lane: 'floor', plan: 'crawl', skin: null, hit: false, used: 0, bites: 0, last: ''});
+function crBack(n) { const c = S.cr; if (c) c.d = Math.min(CR_MAX, c.d + n); }
+function crPlan() {
+  const c = S.cr, w = [['crawl', 38], ['climb', 28]];
+  if (c.d >= 2 && c.last !== 'dash') w.push(['dash', S.diff === 'easy' ? 14 : 30]);
+  if (ITEMS.some(k => S.items[1][k] > 0) && c.last !== 'listen') w.push(['listen', 16]);
+  c.plan = weighted(w); c.last = c.plan; c.hit = false; c.used = 0;
+}
+/* the shed skin stays where it was dropped; which of the two is real is settled here and nowhere shown */
+function crMolt() { const c = S.cr; c.lane = pick(['floor', 'ceil']); c.skin = {lane: crOther(c.lane), d: c.d}; c.sid = (c.sid || 0) + 1; addLog('log_cr_molt'); }
+/* from stage 3 (2 on Hard) it covers one more step each time (not when the lunge was stopped) */
+const crSteps = () => { const c = S.cr, f = S.diff !== 'easy' && S.stage >= (S.diff === 'hard' ? 2 : 3) ? 1 : 0; return c.plan === 'dash' ? (c.hit ? 0 : 3 + f) : c.plan === 'listen' ? 1 + f + c.used : 1 + f; };
+
+/* ---- your shot: 'self' is the ceiling button, 'enemy' the floor button; the balance bot thinks in "at it / away" ---- */
+const _fire67 = fire;
+fire = function (target) {
+  if (!dm('crawler') || S.turn !== 1 || !S.cr) return _fire67.apply(this, arguments);
+  const c = S.cr; let dir = target === 'self' ? 'ceil' : 'floor';
+  if (BOT) { const seen = c.skin && Math.random() < (window.__CRS === undefined ? 0.2 : window.__CRS) ? c.skin.lane : c.lane; dir = target === 'enemy' ? seen : crOther(seen); }
+  c.dir = dir; S.deal = false;
+  if (c.lane === dir) return _fire67.call(this, 'enemy');
+  const top = S.mag[S.mag.length - 1];
+  if (!top || (ev('misfire') && S.jamFirst)) return _fire67.call(this, 'self');
+  return crWide(dir);
+};
+/* a live shell the other way: wasted, unless it tears up the shed skin */
+async function crWide(dir) {
+  const g0 = gen; S.busy = true; sel = null; forgeSel = []; render(); let done = false;
+  await shotAnim(1, 'enemy', () => {
+    if (g0 !== gen || !S) return null;
+    popShell(); S.tray.push('L'); S.stats.shots++; if (!BOT) { stats.shots++; saveStats(); }
+    if (ev('overheat')) S.heat++; if (S.saw === 1) { S.saw = 0; S.sawKeep = false; } S.streak[1] = 0; S.comboN = 0; S.comboArmed = false; S.miniWin50 = false;
+    const c = S.cr; if (c.skin && c.skin.lane === dir) { c.skin = null; addLog('log_cr_skin'); } else addLog('log_cr_scare');
+    hl(['S', 1, 1, 1, 0, 0]); S.resume = 2; done = true; render(); return {live: true, dmg: 0, victim: 2};
+  });
+  if (g0 !== gen || !done || !S) return;
+  proceed(2);
+}
+const _demonShot67 = demonShot;
+demonShot = function (pid, target, live) {
+  const r = _demonShot67.apply(this, arguments), c = S && S.cr;
+  if (dm('crawler') && c && pid === 1) {
+    if (target === 'enemy') {
+      if (live) { c.hit = true; const up = c.lane === 'ceil'; crBack(1); if (S.boss.phase2 && S.hp[2] > 0) crMolt(); else if (up) { c.lane = 'floor'; addLog('log_cr_fall'); } if (c.plan === 'dash') addLog('log_cr_stop'); }
+      else { c.d = Math.max(0, c.d - 2); addLog('log_cr_click'); }
+    } else if (!live) addLog('log_cr_quiet');
+  }
+  return r;
+};
+
+/* ---- its turn ---- */
+async function crawlTurn() {
+  if (!S || S.over || S.busy || S.turn !== 2) return;
+  const g0 = gen, c = S.cr || (S.cr = crNew()); S.busy = true; render();
+  let n = crSteps(), plan = c.plan;
+  if (S.jam[2] && plan !== 'crawl') {
+    if (Math.random() < S.jam[2]) { S.jam[2] = 0; n = 0; plan = 'jam'; addLog('log_cr_jam'); unlock(9); sfx('zap'); }
+    else S.jam[2] = Math.min(1, Math.round((S.jam[2] + 0.1) * 10) / 10);
+  }
+  if (S.noItems === 2 && n > 0) { n--; addLog('log_cr_cold'); } /* frozen, or shaking off the cuffs: one step less */
+  if (plan === 'climb') { c.lane = crOther(c.lane); if (c.skin) c.skin.lane = crOther(c.lane); }
+  if (n) { c.d = Math.max(0, c.d - n); addLog(plan === 'climb' ? 'log_cr_climb' : plan === 'dash' ? 'log_cr_dash' : 'log_cr_step', {n, d: c.d}); }
+  if (!BOT) { sfx(n >= 3 ? 'cr_rush' : n ? 'cr_step' : 'cr_hiss'); if (n >= 3) { SC.shake = 0.05; buzz([30, 20, 30]); } }
+  render(); await wait(n ? 950 : 600); if (g0 !== gen || !S || S.over) return;
+  if (c.d <= 0) return crBite(g0);
+  crPlan(); S.busy = false;
+  if (Math.random() < 0.3) taunt(c.d <= 2 ? 'near' : 'bossItem', undefined);
+  proceed(1);
+}
+/* it has arrived */
+function crBite(g0) {
+  const c = S.cr; c.bites++; c.lane = 'floor'; c.rear = true; if (c.skin) { c.skin.lane = 'ceil'; } render();
+  const after = async () => {
+    if (g0 !== gen || !S || S.over) return;
+    c.rear = false; c.d = {perfect: 4, good: 3, fail: 2}[c.res] || 3; crPlan(); render(); rescue(); adrenCheck();
+    if (S.hp[1] <= 0) { S.busy = true; S.winLine = taunt('win', undefined, true) || bossLine('win'); await wait(1500); if (g0 !== gen || !S) return; return endDuel(); }
+    if (S.hp[2] <= 0) { S.busy = true; await bossDeathAnim(); if (g0 !== gen) return; return endDuel(); }
+    S.busy = false; proceed(1);
+  };
+  if (sysOn('qte')) return runQte({side: 'boss', id: 'grab', boss: 'crawler'}, after);
+  c.res = 'good'; crHurt(2); if (!BOT) { sfx('hurt'); SC.shake = 0.12; } render(); return wait(700).then(after);
+}
+/* bite damage: armor first; the enraged one and overtime bite harder */
+function crHurt(n) {
+  if (n <= 0) return 0;
+  const d = hurt(1, n + (S.boss.phase2 ? 1 : 0) + (overtime() ? 1 : 0)); if (d) { S.tookDmg = true; if (R('reactive')) { if (!S.reactive) trig('rel', 'reactive', t('tx_next1')); S.reactive = true; } if (R('thorns')) { hurt(2, 1); addLog('log_thorns', {who: '@2'}); } }
+  addLog('log_cr_bite', {n: d}); return d;
+}
+const _applyQte67 = applyQte;
+applyQte = function (q, res) {
+  let line = _applyQte67.apply(this, arguments);
+  if (q.id === 'grab' && S && S.cr) { S.cr.res = res; const d = crHurt(res === 'perfect' ? 0 : res === 'good' ? 2 : 3); line = t(res === 'perfect' ? 'qr_grab_p' : 'qr_grab_n', {n: d}); }
+  return line;
+};
+/* no random attack on top of the bite */
+const _qteRoll67 = qteRoll;
+qteRoll = function (pid) { return pid === 2 && dm('crawler') ? null : _qteRoll67.apply(this, arguments); };
+
+/* ---- hooks ---- */
+const _aiStep67 = aiStep;
+aiStep = async function () { if (S && S.turn === 2 && dm('crawler')) return crawlTurn(); return _aiStep67.apply(this, arguments); };
+const _give67 = give;
+give = function (pid) { if (pid === 2 && dm('crawler')) return false; return _give67.apply(this, arguments); };
+const _demonLoad67 = demonLoad;
+demonLoad = function () {
+  _demonLoad67.apply(this, arguments); if (!dm('crawler')) return;
+  const c = S.cr || (S.cr = crNew());
+  if (S.loadNo > 1) { if (c.d > 1) { c.d--; addLog('log_cr_reload'); } if (S.boss.phase2 && !c.skin) crMolt(); }
+};
+const _startDuel67 = startDuel;
+startDuel = function () {
+  if (S) S.cr = null; const r = _startDuel67.apply(this, arguments);
+  if (dm('crawler')) { S.cr = crNew(); if (S.boss.elite && !['armored', 'regen'].includes(S.boss.elite)) { S.boss.elite = pick(['armored', 'regen']); if (S.boss.elite === 'armored') S.armor[2] = Math.max(1, S.armor[2]); } S.boss.learned = null; }
+  return r;
+};
+const _enrage67 = enrage;
+enrage = function (cb) { if (dm('crawler') && S.cr) { S.boss.phase2 = true; crMolt(); } return _enrage67.apply(this, arguments); };
+const _useItem67 = useItem;
+useItem = function (name, pid) { const r = _useItem67.apply(this, arguments); if (pid === 1 && dm('crawler') && S.cr && r && r.st === 'used') { S.cr.used++; if (S.cr.plan === 'listen') addLog('log_cr_hear'); } return r; };
+const _endDuel67 = endDuel;
+endDuel = function () { if (S && !S.over && dm('crawler') && S.hp[1] > 0 && S.cr && !S.cr.bites) unlock(47); return _endDuel67.apply(this, arguments); };
+const _pickOrder67 = pickOrder;
+pickOrder = function () {
+  const o = _pickOrder67.apply(this, arguments);
+  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_crawler', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('crawler')) { const i = [1, 2].filter(j => o[j] !== 'priest'); o[pick(i)] = 'crawler'; }
+  return o;
+};
+{ const f = startDuel; startDuel = function () { const r = f.apply(this, arguments); if (!BOT && dm('crawler')) store.set('br_new_crawler', true); return r; }; }
+
+/* ---- the panel: what it does next, and where it is on the way to you ---- */
+(() => {
+  const s = document.createElement('style');
+  s.textContent = `#crp{display:none;border:1px solid #4d5a2a;border-radius:12px;background:linear-gradient(180deg,#1c2018,#12140f);padding:7px 9px 8px}
+#crp.on{display:block}
+#crp .ph{display:flex;align-items:baseline;gap:7px;font-size:12px;color:#aab58d;min-height:20px;flex-wrap:wrap}
+#crp .ph b{font-size:15px;color:#e6f27a;white-space:nowrap}#crp.hot .ph b{color:#ff8a6a}
+#crp .ln{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:6px;margin-top:4px}
+#crp .ln>span{font-size:12px;color:#c9cfb6;white-space:nowrap}
+#crp .ce{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+#crp .ce i{height:26px;border-radius:6px;background:#23281d;border:1px solid #363f2b;font:700 11px/24px Oswald,sans-serif;color:#66704f;text-align:center;position:relative}
+#crp .ce i.go{background:#3d3a1a;border-color:#8a8232;color:#e6dc7a}
+#crp .ce i.me{background:#4a1c18;border-color:#8f342c;color:#ffb8a8}
+#crp .ce i.at{background:#c9dc46;border-color:#f4ffb0;color:#10140a;font-size:16px;box-shadow:0 0 12px #c8dc4077}
+#crp .ce i.at::after{content:attr(data-d);position:absolute;right:2px;bottom:-1px;font:700 9px/10px Oswald,sans-serif;color:#2c3308}
+#crp .ft{font-size:11.5px;color:#aab09a;margin-top:5px;line-height:1.35}
+body.crd #b-self{background:linear-gradient(160deg,#3b5a78,#223a52)!important}
+@media (orientation:landscape) and (max-height:500px){#crp{padding:3px 7px 5px}#crp .ph{min-height:18px;font-size:11px;flex-wrap:nowrap;overflow:hidden}#crp .ph span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#crp .ph b{font-size:13px}#crp .ln{margin-top:3px}#crp .ce i{height:21px;line-height:19px}#crp .ft{display:none}}
+@media (orientation:portrait) and (max-height:700px){#crp{padding:5px 8px 6px}#crp .ce i{height:22px;line-height:20px}#crp .ft.old{display:none}#crp .ft{font-size:11px;margin-top:4px}}`;
+  document.head.appendChild(s);
+  const d = document.createElement('div'); d.id = 'crp'; $('dock').insertBefore(d, $('dock').firstChild);
+})();
+const crName = l => t('cr_' + l);
+function crRender() {
+  const el = $('crp'), c = S && S.cr, on = !!c && dm('crawler') && S.phase === 'play' && !S.over && S.loadNo > 0 && !BOT;
+  el.className = on ? 'on' : ''; document.body.classList.toggle('crd', on); if (!on) { el.innerHTML = ''; return; }
+  const n = crSteps(), two = !!c.skin, has = l => c.lane === l || (two && c.skin.lane === l), at = l => (c.lane === l ? c.d : two && c.skin.lane === l ? c.skin.d : -1);
+  const to = l => (c.plan === 'climb' ? crOther(l) : l), ends = {floor: [], ceil: []}; for (const l of ['floor', 'ceil']) if (has(l)) ends[to(l)].push(Math.max(0, at(l) - n));
+  if (Math.min(...['floor', 'ceil'].filter(has).map(l => at(l) - n)) <= 0) el.classList.add('hot');
+  const row = l => `<div class="ln"><span>${crName(l)}</span><div class="ce">${[6, 5, 4, 3, 2, 1, 0].map(k => { const a = at(l) === k, g = !a && ends[l].includes(k); return `<i class="${a ? 'at' : g ? 'go' : k === 0 ? 'me' : ''}" data-d="${k}">${a ? '🕷️' : k === 0 ? t('cr_you') : k}</i>`; }).join('')}</div></div>`;
+  const first = !store.get('br_crw', false);
+  el.innerHTML = `<div class="ph">${t('cr_next')} <b>${t('cr_p_' + c.plan)}</b><span>${t('cr_pd_' + c.plan + (c.plan === 'dash' && c.hit ? '0' : ''), {n, to: crName(to(c.lane))})}</span></div>${row('ceil')}${row('floor')}<div class="ft ${first || two ? '' : 'old'}">${t(two ? 'cr_ft2' : first ? 'cr_ft_new' : 'cr_ft')}</div>`;
+  $('t-self').textContent = t('cr_shoot_ceil'); $('t-enemy').textContent = t('cr_shoot_floor');
+  if (canAct()) {
+    const e = dmgCalc(1, 'enemy'), txt = l => (has(l) ? t(two ? 'cr_sub_maybe' : 'cr_sub_hit', {d: e.net}) : t('cr_sub_empty'));
+    $('s-self').textContent = txt('ceil'); $('s-enemy').textContent = txt('floor');
+  }
+  $('b-self').classList.remove('cursed', 'mini');
+  if (S.loadNo > 1 && first) store.set('br_crw', true);
+}
+const _render67 = render;
+render = function () { const r = _render67.apply(this, arguments); try { crRender(); } catch (e) { console.warn('crp', e); } return r; };
+/* two items do something else against it */
+const _renderSheet67 = renderSheet;
+renderSheet = function () { const r = _renderSheet67.apply(this, arguments); if (dm('crawler') && ['jammer', 'mirror', 'cuffs'].includes(sel)) { const sp = $('sheet').querySelector('div:nth-child(2)>span:last-child'); if (sp) sp.textContent = t('d_cr_' + sel); } return r; };
+for (const k of ['fall', 'stop', 'click', 'scare', 'skin', 'jam', 'cold', 'bite', 'reload', 'molt', 'mirror', 'hear']) TRIG_LOG['log_cr_' + k] = ['boss', 'crawler'];
+
+/* ---------- loot ---------- */
+Object.assign(REL, {
+  sledge: {icon: '🔨', tag: 'fire', r: 1, loot: 'crawler'}, press: {icon: '🗜️', tag: 'fire', r: 2, loot: 'crawler'},
+  ember: {icon: '🌡️', tag: 'fire', r: 2, loot: 'crawler'}, barrage: {icon: '🎆', tags: ['ctrl', 'fire'], r: 4, loot: 'crawler'}
+});
+/* sledge: +1 in overtime · press: pierces armor in overtime · barrage: two items used this turn → the first live shot bursts (+2) */
+const _dmgCalc67 = dmgCalc;
+let CTX67 = null;
+dmgCalc = function (pid, target) { CTX67 = S && pve() && pid === 1 && target === 'enemy' ? {sledge: R('sledge') && overtime() > 0, press: R('press') && overtime() > 0, barrage: R('barrage') && (S.itemsTurn || 0) >= 2} : null; try { return _dmgCalc67.apply(this, arguments); } finally { CTX67 = null; } };
+const _calcDamage67 = calcDamage;
+calcDamage = function (o) { if (CTX67) { const a = []; if (CTX67.sledge) a.push(['sledge', 1]); if (CTX67.barrage) a.push(['barrage', 2]); o = Object.assign({}, o, {adds: (o.adds || []).concat(a)}); if (CTX67.press) o.armor = 0; } return _calcDamage67(o); };
+/* the armor itself is taken off in hurt(): press makes your overtime hits pierce there too */
+const _hurt67 = hurt;
+hurt = function (pid, dmg, pierce) { return _hurt67.call(this, pid, dmg, pierce || (pid === 2 && S && S.turn === 1 && S.firing67 && pve() && R('press') && overtime() > 0)); };
+{ const f = _fire67, g = fire; fire = async function () { if (S) S.firing67 = S.turn === 1; try { return await g.apply(this, arguments); } finally { if (S) S.firing67 = false; } }; }
+{ const f = useItem; useItem = function (name, pid) { const r = f.apply(this, arguments); if (pid === 1 && S && r && r.st === 'used') S.itemsTurn = (S.itemsTurn || 0) + 1; return r; }; }
+{ const f = beginTurn; beginTurn = function (pid) { if (S) S.itemsTurn = 0; return f.apply(this, arguments); }; }
+{ const f = demonShot; demonShot = function (pid, target, live) { if (pid === 1 && live) S.itemsTurn = 0; return f.apply(this, arguments); }; }
+/* ember: a sawn-off shot that leaves a demon staggering gives the saw back */
+{ const f = addLog; addLog = function (k) { const r = f.apply(this, arguments); if (k === 'log_stagger' && S && pve() && S.turn === 1 && S.saw === 1 && R('ember')) { give(1, 'saw'); trig('rel', 'ember', t('tx_saw')); } return r; }; }
+/* like the Confessor it starts higher than its stage: nothing it does costs it HP, and every live shell is yours */
+const _bossHp67 = bossHp;
+bossHp = function () { return _bossHp67.apply(this, arguments) + (S.boss && S.boss.id === 'crawler' ? (S.diff === 'easy' ? 1 : 2) : 0); };
+/* holding or hovering a fire button: the damage sum, under the name of the side it points at */
+const _peekHtml67 = peekHtml;
+peekHtml = function (el) {
+  if (el && dm('crawler') && S.cr && (el.id === 'b-self' || el.id === 'b-enemy')) {
+    const l = el.id === 'b-self' ? 'ceil' : 'floor', c = S.cr; if (c.lane !== l && !(c.skin && c.skin.lane === l)) return '';
+    const h = _peekHtml67.call(this, {id: 'b-enemy', dataset: {}, closest: () => null}); return h && h.split(t('shoot_enemy', {who: t('b_crawler')})).join(t('cr_shoot_' + l));
+  }
+  return _peekHtml67.apply(this, arguments);
+};
+/* ---------- v67: the Crawler's body, gait, corridor, entrance, bite and table game ---------- */
+/* six arms from six people, a starved torso, and a head that is on upside down */
+function bCrawler() {
+  const skin = [146, 140, 128], pale = [124, 118, 108], cloth = [72, 80, 66];
+  const c = {w: 0.62, coat: [110, 104, 92], sleeve: [96, 92, 82], skin, hand: skin, eye: [198, 235, 40]}, B = bossShell(c), hm = B.head.mesh, bm = B.body.mesh;
+  B.handCol = skin;
+  /* torso: ribs, spine, a torn gown with a number on it */
+  add(bm, gLathe([[0.12, 0.72], [0.15, 0.82], [0.13, 0.92], [0.2, 1.08], [0.23, 1.2], [0.17, 1.33], [0.07, 1.4]], 14), mS(1.05, 1, 0.72), [122, 116, 104]);
+  for (let i = 0; i < 5; i++) for (const s of [-1, 1]) add(bm, gBox(0.15, 0.014, 0.02), X(mT(s * 0.085, 1.22 - i * 0.055, 0.158 - i * 0.006), mRZ(s * 0.28), mRY(s * 0.5)), [160, 152, 134], 0, 0.02);
+  for (let i = 0; i < 9; i++) add(bm, gBox(0.036, 0.03, 0.04), X(mT(0, 0.8 + i * 0.066, -0.14 - Math.sin(i / 8 * Math.PI) * 0.03), mRX(0.2)), [190, 182, 164], 0, 0.02);
+  add(bm, gLathe([[0.2, 0.66], [0.19, 0.8], [0.16, 0.93], [0.15, 0.94]], 9), mS(1.05, 1, 0.8), cloth);
+  for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; add(bm, gCyl(0, 0.035, 0.12 + (i % 3) * 0.05, 4), X(mT(Math.sin(a) * 0.17, 0.62, Math.cos(a) * 0.13), mRX(Math.PI)), cloth); }
+  add(bm, gQuad(0.1, 0.05), mT(0.02, 0.84, 0.158), [214, 208, 188], 0, 0.03); for (let i = 0; i < 4; i++) add(bm, gQuad(0.007, 0.034), mT(-0.01 + i * 0.018, 0.84, 0.16), [40, 34, 30], 0, 0.04);
+  if (typeof splat === 'function') { splat(bm, -0.05, 1.12, 0.17, 0.035, [104, 20, 18], 4, 1); splat(bm, 0.08, 0.99, 0.15, 0.028, [104, 20, 18], 8, 1); }
+  /* six arms: each its own length, skin and sleeve */
+  const mk = (s, y, rest, L1, L2, th, hcol, ccol, scol, pole) => ({s, sh: [s * 0.17, y, 0.01], rest, wr: rest.slice(), el: [s * 0.4, y - 0.1, 0.1], L1, L2, pole, fwd: [0, -0.18, 1], tgt: null, grip: 0, thin: th, hcol, ccol, scol});
+  B.arm.sides = [
+    mk(-1, 1.24, [-0.24, 0.8, 0.62], 0.46, 0.5, 0.78, [134, 125, 112], [55, 62, 79], [55, 62, 79], [-0.8, 0.5, -0.2]), mk(1, 1.24, [0.26, 0.8, 0.6], 0.44, 0.5, 0.82, [114, 85, 67], [114, 85, 67], [114, 85, 67], [0.8, 0.5, -0.2]),
+    mk(-1, 1.1, [-0.52, 1.42, 0.34], 0.48, 0.5, 0.7, [157, 144, 131], [157, 144, 131], [157, 144, 131], [-1, -0.4, -0.2]), mk(1, 1.1, [0.54, 1.38, 0.36], 0.46, 0.5, 0.72, [128, 119, 106], [91, 38, 35], [91, 38, 35], [1, -0.4, -0.2]),
+    mk(-1, 0.94, [-0.66, 0.92, 0.12], 0.46, 0.52, 0.74, [97, 73, 59], [64, 59, 53], [97, 73, 59], [-0.6, 0.8, -0.3]), mk(1, 0.94, [0.68, 0.96, 0.14], 0.48, 0.5, 0.68, [144, 135, 122], [144, 135, 122], [144, 135, 122], [0.6, 0.8, -0.3])];
+  B.arm.sides.forEach((a, i) => { a.i = i; });
+  /* head: a face set the wrong way up — mouth on top, eyes under it, hair hanging past the chin that is a brow */
+  add(hm, gCyl(0.045, 0.06, 0.14, 9), mT(0, 0.02, 0), pale);
+  add(hm, gSphere(0.165, 14, 11), X(mT(0, 0.21, 0), mS(0.88, 1.2, 0.95)), skin);
+  add(hm, gSphere(0.1, 12, 8), X(mT(0, 0.37, 0.05), mS(1, 0.72, 0.95)), skin);
+  add(hm, gDisc(0.082, 0.05, 14, 1), X(mT(0, 0.325, 0.162), mRX(-0.05)), [26, 6, 8], 0, 0.02);
+  for (let i = 0; i < 9; i++) { const x = (i - 4) * 0.0165, h = 0.026 + (i * 5 % 3) * 0.006, w = Math.sqrt(Math.max(0, 1 - (x / 0.082) ** 2)) * 0.044; for (const s of [-1, 1]) add(hm, gCyl(0, 0.0085, h, 4), X(mT(x, 0.325 + s * (w - h * 0.35), 0.172), mRX(s > 0 ? Math.PI : 0)), [232, 222, 188], 0.25, 0.03); }
+  for (const s of [-1, 1]) add(hm, gBox(0.01, 0.05, 0.004), X(mT(s * 0.09, 0.335, 0.142), mRY(s * 0.5), mRZ(-s * 0.9)), [96, 20, 20], 0, 0.03);
+  add(hm, gCyl(0.024, 0.01, 0.07, 6), X(mT(0, 0.235, 0.158), mRX(0.25)), pale);
+  for (const s of [-1, 1]) add(hm, gDisc(0.038, 0.03, 10, 1), X(mT(s * 0.06, 0.16, 0.152), mRY(s * 0.3)), [44, 34, 36], 0, 0.02);
+  eyes(hm, B.eye, 0.06, 0.158, 0.158, 0.017);
+  for (let i = 0; i < 16; i++) { const a = -2.6 + i * 0.347, l = 0.2 + (i * 7 % 5) * 0.045; add(hm, gBox(0.026, l, 0.008), X(mT(Math.sin(a) * 0.15, 0.1 - l / 2, Math.cos(a) * 0.13 - 0.01), mRY(a), mRX(0.08 * Math.cos(i * 2.1))), [26 + (i % 3) * 6, 22, 22]); }
+  add(hm, gSphere(0.17, 12, 6), X(mT(0, 0.13, -0.02), mS(0.95, 0.72, 0.98)), [28, 23, 23]);
+  dHands(B, skin, {len: 0.095, w: 0.017, nail: 0.022, nailCol: [70, 60, 50], spread: 1.35});
+  return B;
+}
+{ const f = bCrawler; BOSS_BUILD.crawler = () => { HI_RES = LOWPOWER ? 0 : 1.5; try { return f(); } finally { HI_RES = 0; } }; }
+
+/* ---- where it is: from the far door to your face, on the floor or upside down on the ceiling ---- */
+const CR_Z = [-0.55, -1.15, -2.05, -2.9, -3.75, -4.6, -5.5], CR_FLOOR = 0.3, CR_CEIL = 2.62;
+const crFloor = d => (d <= 1.5 ? 0.76 : d >= 2 ? CR_FLOOR : CR_FLOOR + (0.76 - CR_FLOOR) * (2 - d) * 2);
+const crZ = d => { const i = Math.max(0, Math.min(5, Math.floor(d))), k = d - i; return CR_Z[i] + (CR_Z[i + 1] - CR_Z[i]) * k; };
+/* eases a body toward {q: crawling 0–1, r: roll 0 floor – 1 ceiling, d} and places root, head and limbs */
+function crPose(B, want, dt) {
+  const P = B.cp || (B.cp = {q: want.q, r: want.r, d: want.d, ph: 0, v: 0}), e = r => 1 - Math.exp(-Math.min(0.1, dt || 0.016) * r), d0 = P.d, r0 = P.r;
+  P.q += (want.q - P.q) * e(6); P.r += (want.r - P.r) * e(5); P.d += Math.max(-3.4 * (dt || 0.016), Math.min(3.4 * (dt || 0.016), (want.d - P.d) * e(7)));
+  const sp = (Math.abs(P.d - d0) + Math.abs(P.r - r0) * 1.6) / Math.max(0.004, dt || 0.016); P.v += (sp - P.v) * e(9); P.ph += (dt || 0.016) * (0.9 + Math.min(4, P.v) * 5.5);
+  const t = SC.t || 0, q = P.q, pitch = 1.32 * q, z = crZ(P.d), h = 0.36 + 0.02 * Math.sin(P.ph * 2), yF = crFloor(P.d) + h, yC = CR_CEIL - h, k = sm(P.r), side = Math.sin(Math.PI * k) * 0.72;
+  const y = yF + (yC - yF) * k;
+  B.root.rot = [pitch, 0, Math.PI * k * q];
+  B.root.pos = V3.lerp([0, 0, -1.45], [side, y, z - 1.12], q);
+  B.root.scl = [1, 1, 1];
+  const tw = Math.sin(t * 0.9) > 0.93 ? Math.sin(t * 60) * 0.12 : 0;
+  B.head.rot = [B.head.rot[0] - (1.2 + 0.3 * (1 - k) * Math.max(0, Math.min(1, (3 - P.d) / 2))) * q, B.head.rot[1] + tw, B.head.rot[2] + 0.12 * Math.sin(P.ph * 0.5) * q + tw];
+  return P;
+}
+/* limbs: resting pose upright; crawling, each hand holds a spot on the surface and swings to the next one */
+function crArms(B, dt) {
+  const A = B.arm, P = B.cp || {q: 0, ph: 0, v: 0}, t = SC.t || 0, a = B.act, k = a ? Math.max(0, Math.min(1, (t - a.t0) / a.d)) : 0, s = Math.sin(Math.PI * k), G = a && GEST[a.id];
+  const pitch = 1.32 * P.q, cs = Math.cos(pitch), sn = Math.sin(pitch), h = 0.36, go = Math.min(1, P.v * 1.2);
+  for (const sd of A.sides) {
+    const i = sd.i, pair = i >> 1; let up = V3.add(sd.rest, [0.012 * Math.sin(t * 1.3 + i * 2), 0.02 * Math.sin(t * 1.7 + i * 1.3), 0.012 * Math.cos(t * 1.1 + i)]), grip = pair ? 0.25 + 0.2 * Math.sin(t * 2 + i) : 0.1;
+    if (G && pair < 2 && P.q < 0.5) { const g = G(k, s, sd.s, B); if (g && g.w > 0) { const tg = pair ? V3.add(g.t, [sd.s * 0.16, 0.16, -0.05]) : g.t; up = V3.lerp(up, tg, Math.min(1, g.w)); if (g.g !== undefined) grip = g.g; } }
+    /* frame of the crawl: x side, y away from the surface, z forward; the body's own up axis points forward */
+    const ph = P.ph + (i % 2) * Math.PI + pair * 2.1, reach = [0.42, 0.02, -0.36][pair], fz = 1.12 + reach + (0.05 + 0.17 * go) * Math.sin(ph), lift = (0.015 + 0.13 * go) * Math.max(0, Math.cos(ph));
+    const F = [sd.s * (0.4 + 0.1 * (pair === 1 ? 1 : 0)), -h + 0.03 + lift, fz], cr = [F[0], F[1] * cs + F[2] * sn, -F[1] * sn + F[2] * cs];
+    const tgt = V3.lerp(up, cr, P.q), kk = 1 - Math.exp(-(dt || 0.016) * (P.q > 0.5 ? 26 : 10));
+    sd.wr = V3.lerp(sd.wr, tgt, kk); sd.grip += ((P.q > 0.5 ? 0.12 : grip) - sd.grip) * kk;
+    sd.pole = P.q > 0.5 ? [sd.s * 0.7, -0.1, -0.9] : [sd.s * 0.9, pair === 0 ? -0.5 : 0.2, -0.35];
+    sd.fwd = P.q > 0.5 ? [sd.s * 0.25, 0.9, 0.35] : [0, -0.18, 1];
+  }
+  armBuild(B);
+}
+const _armTick67 = armTick;
+armTick = function (B, dt, bid) { if ((bid || SC.bossId) === 'crawler' && B && B.arm && B.arm.sides.length === 6) { if (!B.crFree) B.cp = {q: 0, r: 0, d: 6, ph: SC.t || 0, v: 0}; return crArms(B, dt); } return _armTick67.apply(this, arguments); };
+const crLive = () => !!(S && S.cr && SC.bossId === 'crawler' && S.loadNo > 0 && !SC.dying && !$('cine').classList.contains('show') && dm('crawler'));
+const _bossActs67 = bossActs;
+bossActs = function (B, dt, frac, noSched) {
+  const on = SC.bossId === 'crawler' && B === SC.boss && crLive() && !noSched;
+  if (B && SC.bossId === 'crawler') B.crFree = on;
+  _bossActs67.apply(this, arguments);
+  SC.crOn = on; if (!on) { SC.under = null; SC.over = null; SC.underL = null; SC.headAt = null; if (SC.bossId === 'crawler' && B && B.root && !SC.dying) { B.root.pos = [0, 0, -1.45]; B.root.rot = [0, 0, 0]; } return; }
+  const c = S.cr, rear = c.rear || SC.atk;
+  B.head.pos = [B.head.pos[0], 1.4, B.head.pos[2] * 0.3];
+  const P = crPose(B, {q: rear ? 0 : 1, r: c.lane === 'ceil' && !rear ? 1 : 0, d: c.d}, dt); crArms(B, dt);
+  const under = [], over = [];
+  if (!(rear && P.q < 0.4) && P.d > 1.45) { setLayer(B.root, 1); under.push(B.root); } else setLayer(B.root, 0.7);
+  /* the shed skin: same shape, and nothing here says which is which */
+  if (c.skin && !rear) {
+    let K = SC.crSkin; if (!K) { K = SC.crSkin = BOSS_BUILD.crawler(); if (K.body) bakeShade(K.body, 0.55, 1.45, 0.4); if (K.head) bakeShade(K.head, -0.1, 0.45, 0.14); }
+    if (K.sid !== c.sid) { K.sid = c.sid; K.cp = {q: 1, r: P.r, d: P.d, ph: P.ph + 1, v: 0}; }
+    for (let i = 0; i < 3; i++) K.eye[i] = B.eye[i]; K.root.tint = B.root.tint; K.head.rot = [Math.sin(SC.t * 1.3) * 0.03, Math.sin(SC.t * 0.55 + 1) * 0.13, 0]; K.crFree = true;
+    const Q = crPose(K, {q: 1, r: c.skin.lane === 'ceil' ? 1 : 0, d: c.skin.d}, dt); crArms(K, dt);
+    if (Q.d > 1.45) { setLayer(K.root, 1); under.push(K.root); } else { setLayer(K.root, 0.7); over.push(K.root); }
+  }
+  under.sort((a, b) => a.pos[2] - b.pos[2]); SC.under = under.length ? under : null; SC.over = over.length ? over : null;
+  const f = P.q > 0.5 ? [B.root.pos[0], B.root.pos[1] + (P.r > 0.5 ? -0.1 : 0.1), B.root.pos[2] + 1.55] : null; SC.headAt = f;
+  SC.underL = [{pos: [0, 1.45, crZ(P.d) + 1.3], c: [0.9, 1, 0.75], i: 1.3 + 0.35 * P.d, k: 0.3}];
+};
+/* the gun points along the corridor or up at the ceiling, at whatever is there */
+const _gunPose67 = gunPose;
+gunPose = function (kind) {
+  if (SC.crOn && S && S.cr && S.cr.dir && (kind === 'pEnemy' || kind === 'pSelf')) {
+    const c = S.cr, up = c.dir === 'ceil', d = c.lane === c.dir ? c.d : c.skin && c.skin.lane === c.dir ? c.skin.d : 3, p = up ? [0.16, 1.02, 0.9] : [0.2, 1.12, 0.95];
+    return {pos: p, rot: aimRot(p, [0, up ? CR_CEIL - 0.3 : crFloor(d) + 0.35, crZ(d) + 0.3])};
+  }
+  return _gunPose67.apply(this, arguments);
+};
+
+Object.assign(ACTS, {
+  cr_twitch: [1.5, (B, k, s, o) => { const j = Math.floor(k * 14) % 3 === 1 ? 1 : 0; o.hz = 0.5 * j * s; o.hy = 0.4 * Math.sin(k * 50) * j * s; o.eyeK = 0.5 * j; }],
+  cr_sniff: [2.0, (B, k, s, o) => { o.L = 0.16 * sm(s * 2); o.hx = 0.1 * Math.sin(k * 34) * s; o.hy = 0.35 * Math.sin(k * 7) * s; }],
+  cr_mimic: [2.2, (B, k, s, o) => { o.hz = 0.32 * sm(s * 2); o.hx = 0.05 * Math.sin(k * 40) * s; o.eyeK = 0.3 * Math.abs(Math.sin(k * 26)) * s; }],
+  cr_unfold: [2.0, (B, k, s, o) => { o.L = -0.08 * sm(s * 2); o.sx = 1 + 0.04 * s; o.hz = -0.24 * sm(s * 2); o.eyeK = 0.6 * s; }],
+  cr_rear: [1.4, (B, k, s, o, a) => { const r = seg(k, 0, 0.55), l = bump(k, 0.6, 1); o.L = -0.16 * r + 0.42 * l; o.hx = 0.3 * r - 0.3 * l; o.hz = 0.1 * Math.sin(k * 60) * r; o.eyeK = 1.2 * r; if (k > 0.6 && !a.fired) { a.fired = true; mgTone(90, 0.35, 'sawtooth', 0.22); mgTone(1900, 0.3, 'sawtooth', 0.04); } }],
+  cr_feed: [1.9, (B, k, s, o) => { o.L = 0.34 * sm(s * 1.8) + 0.04 * Math.sin(k * 44) * s; o.hz = 0.25 * Math.sin(k * 30) * s; o.eyeK = 1; }],
+  cr_curl: [1.7, (B, k, s, o) => { o.L = 0.3 * s; o.by = -0.12 * s; o.hx = -0.4 * s; o.hz = 0.2 * Math.sin(k * 40) * s; o.eyeK = -0.7 * s; }]
+});
+for (const k of ['cr_twitch', 'cr_sniff', 'cr_mimic', 'cr_unfold', 'cr_rear', 'cr_feed', 'cr_curl']) ACT_DUR[k] = ACTS[k][0];
+Object.assign(GEST, {
+  cr_sniff: both((k, s, sd) => ({t: [sd * 0.2, 0.8, 0.78], w: sm(s * 1.5), g: 0.1})),
+  cr_mimic: one(1, (k, s) => ({t: [0.1, 1.72, 0.26], w: sm(s * 1.5), g: 0.3})),
+  cr_unfold: both((k, s, sd) => ({t: [sd * 0.62, 1.5 + 0.05 * Math.sin(k * 20 + sd), 0.36], w: sm(s * 1.6), g: 0})),
+  cr_rear: both((k, s, sd) => ({t: k < 0.6 ? [sd * 0.6, 1.72, 0.2] : [sd * 0.16, 1.15, 0.95], w: sm(s * 2), g: k < 0.6 ? 0 : 0.7})),
+  cr_feed: both((k, s, sd) => ({t: [sd * 0.14, 1.22 + 0.05 * Math.sin(k * 40 + sd), 0.62], w: sm(s * 1.8), g: 0.8})),
+  cr_curl: both((k, s, sd) => ({t: [sd * 0.12, 1.5, 0.3], w: sm(s * 1.8), g: 0.6}))
+});
+PERSONA.crawler = {idle: [['cr_twitch', 3], ['cr_sniff', 2], ['cr_mimic', 2], ['cr_unfold', 1]], gloat: 'cr_feed', pre: 'cr_rear', fail: 'cr_feed', good: 'stagger', perfect: 'cr_curl', ms: 'cr_unfold'};
+ACT_SIG.crawler = 'cr_unfold';
+FOCUS.crawler = (B, o, t) => { o.L += 0.2; o.hz += 0.22 * Math.sin(t * 2.3); o.hy += Math.sin(t * 1.3) > 0.8 ? 0.2 * Math.sin(t * 50) : 0; o.eyeK = 0.8; };
+MANGA.crawler = {sfx: ['カサ…', 'ガサッ'], p2: 'cr_twitch', roll: 0};
+
+/* ---- the corridor behind the table ---- */
+BG.crawler = (w, m, anim) => {
+  const wall = [74, 84, 70], wall2 = [52, 60, 50], trim = [98, 90, 60], dark = [16, 17, 15], X0 = 1.18, H = 2.78, Z0 = -1.72;
+  /* the room's end wall, open in the middle */
+  for (const s of [-1, 1]) { for (let i = 0; i < 3; i++) bgB(w, s * (X0 + 0.42 + i * 0.84), 1.5, Z0, 0.84, 3.2, 0.06, wall); bgB(w, s * (X0 + 0.04), 1.4, Z0 + 0.05, 0.1, 2.9, 0.06, trim); for (let i = 0; i < 3; i++) bgB(w, s * (X0 + 0.5 + i * 0.84), 0.95, Z0 + 0.04, 0.8, 0.05, 0.03, wall2); }
+  bgB(w, 0, H + 0.22, Z0, 2.4, 0.5, 0.06, wall); bgB(w, 0, H, Z0 + 0.05, 2.4, 0.1, 0.06, trim);
+  /* floor, ceiling and side walls in short lengths, far ones first */
+  const N = 7, L = 0.86, seg0 = O(mesh(), null).mesh;
+  for (let i = N - 1; i >= 0; i--) {
+    const z = Z0 - 0.05 - (i + 0.5) * L, f = 1 - i * 0.055, cc = (c, k) => c.map(v => v * f * (k || 1));
+    for (let j = 0; j < 4; j++) add(w, gGrid(X0 / 2, L, 2, 2), mT(-X0 * 0.75 + j * X0 / 2, CR_FLOOR, z), cc((i + j) % 2 ? [92, 90, 78] : [60, 60, 54]));
+    for (let j = 0; j < 3; j++) add(w, gGrid(X0 * 2 / 3, L, 2, 2), X(mT(-X0 * 0.667 + j * X0 * 0.667, H, z), mRX(Math.PI)), cc([66, 68, 58], 0.9 + 0.1 * (j % 2)));
+    for (const s of [-1, 1]) { for (let j = 0; j < 3; j++) add(w, gGrid(0.84, L, 2, 2), X(mT(s * X0, CR_FLOOR + 0.42 + j * 0.83, z), mRZ(s * Math.PI / 2)), cc(j === 0 ? wall2 : wall)); add(w, gBox(0.03, 0.05, L), mT(s * (X0 - 0.02), CR_FLOOR + 0.84, z), cc(trim)); }
+    /* doors on both sides, some ajar with dark behind */
+    if (i % 2 === 1) for (const s of [-1, 1]) { add(m, gBox(0.03, 1.72, 0.62), mT(s * (X0 - 0.03), CR_FLOOR + 0.88, z), cc([44, 40, 34])); add(m, gBox(0.04, 1.6, 0.5), mT(s * (X0 - 0.045), CR_FLOOR + 0.82, z), (i + s) % 4 === 0 ? dark : cc([84, 62, 44])); add(m, gBox(0.02, 0.09, 0.14), mT(s * (X0 - 0.07), CR_FLOOR + 1.32, z), [190, 184, 160]); }
+    if (i % 2 === 0) { add(m, gBox(0.3, 0.05, 0.4), mT(0, H - 0.03, z), cc([120, 124, 110])); if (i !== 2) add(m, gBox(0.22, 0.02, 0.32), mT(0, H - 0.065, z), [214, 226, 190], i === 0 ? 0.7 : 0.35, 0.02); }
+  }
+  /* scratch marks where the hands went */
+  for (const [x, y, r] of [[-1.62, 1.75, 0.5], [1.7, 1.35, -0.3], [2.5, 2.0, 0.2]]) for (let i = 0; i < 5; i++) bgB(m, x + i * 0.045, y - Math.abs(i - 2) * 0.03, Z0 + 0.05, 0.012, 0.3 - Math.abs(i - 2) * 0.05, 0.01, [30, 32, 26], 0, r);
+  for (const [x, y, s] of [[-2.1, 1.2, 0.34], [2.05, 0.95, 0.26]]) bgB(m, x, y, Z0 + 0.04, s, s * 0.6, 0.01, [70, 20, 18], 0, s * 2);
+  /* the far door and its one lit exit sign */
+  const ez = Z0 - 0.05 - N * L; bgB(w, 0, 1.5, ez, 2.4, 2.7, 0.04, [30, 34, 28]); bgB(m, 0, CR_FLOOR + 0.9, ez + 0.04, 0.78, 1.8, 0.03, [58, 46, 36]); bgB(m, 0, 2.38, ez + 0.05, 0.42, 0.16, 0.03, [70, 220, 110], 1.1);
+  const lamp = O(mesh(), null); add(lamp.mesh, gBox(0.22, 0.02, 0.32), mT(0, H - 0.065, Z0 - 0.05 - 2.5 * L), [226, 240, 200], 1.2); lamp.flick = 1; anim.push(lamp);
+};
+
+/* ---- the entrance: three frames, each closer than the last ---- */
+Object.assign(MANGA_SHOT, {
+  crfar: {pos: [0, 1.5, 3.2], tgt: [0, 1.5, -1.45], fov: 0.62, fovH: 0.8}, crmid: {pos: [-0.5, 1.95, 0.35], tgt: [0, 1.42, -1.45], fov: 0.72, fovH: 1.0},
+  crnear: {pos: [0.1, 1.5, -0.12], tgt: [0, 1.52, -1.45], fov: 0.86, fovH: 1.15}});
+MG2.crawler = {acc: [168, 214, 28], tone: 'scratch', layout: 'closer', bub: 'broken', name: 'tag6', exit: 'snap', paper: 'crawler',
+  beats: [{shot: 'crfar', lines: 'speedH', act: 'cr_twitch', ms: 620, sfx: ['カサ…', 'sx-crawl', 78, 40, 0.7], snd: 'cr_step'},
+    {shot: 'crmid', lines: 'rain', act: 'cr_mimic', ms: 820, line: true, sfx: ['カサカサ', 'sx-crawl', 76, 76, 0.85], snd: 'cr_step'},
+    {shot: 'crnear', lines: 'focusHi', act: 'cr_unfold', sig: 1, sfx: ['ガサガサッ', 'sx-crawl big', 34, 40, 1], snd: 'cr_rush', fx: 'dirt'}]};
+MG_LAYOUT.closer = {ph: [LR(30, 3, 40, 12), LR(14, 18, 72, 25), LR(0, 46, 100, 54)], la: [LR(3, 34, 15, 32), LR(20.5, 16, 24, 68), LR(47, 0, 53, 100)]};
+NAME_HTML.tag6 = (id, ep) => `<div class="nm h">${t('b_' + id)}</div><div class="ep">No.6 · ${ep}</div>`;
+(() => { const s = document.createElement('style'); s.textContent = `
+#cine.mgs-crawler{background:linear-gradient(180deg,#0d0f0b,#23281d 45%,#0d0f0b),#14170f}
+#cine.mgs-crawler .mp2{border-color:#e6ead2!important;box-shadow:0 0 30px #000!important}#cine.mgs-crawler .skip{color:#c9cfb6}
+#cine.mg2 .sx-crawl{color:#d4ee4a!important;-webkit-text-stroke:5px #10140a!important;--sr:-7deg;letter-spacing:-.02em!important;font-style:italic}
+#cine.mg2 .sx-crawl.big{font-size:clamp(34px,11vw,76px)}#cine.land .sx-crawl.big{font-size:calc(clamp(36px,6vw,92px) * var(--fs,1))!important}
+#cine.mg2 .bb-broken{background:#f1f3e2!important;border:2px solid #10140a!important;border-radius:3px!important;clip-path:polygon(0 6%,18% 0,43% 5%,70% 0,100% 7%,97% 48%,100% 92%,72% 100%,40% 95%,16% 100%,2% 90%,4% 45%);padding:15px 17px!important}
+#cine.mg2 .nm-tag6{background:#e8e4cf;border:2px solid #10140a;border-left:12px solid #a8261e;padding:7px 18px 9px;box-shadow:5px 6px 0 #0008;transform:rotate(-2deg)}
+#cine.mg2 .nm-tag6 .nm{color:#15180f;padding:0!important}#cine.mg2 .nm-tag6 .ep{color:#5b6040;letter-spacing:.14em;padding:0!important;font:700 12px/1.4 ui-monospace,Menlo,monospace!important}
+.tg-dk{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:min(100%,264px)}
+.tg-dk button{height:46px;border-radius:8px;background:#1b2017;border:1px solid #39422d;color:#5f6a49;font:700 18px/1 Oswald,sans-serif;padding:0}
+.tg-dk button.can{background:#39431f;border-color:#c8dc40;color:#e9f59a;cursor:pointer}.tg-dk button.ok{background:#2c3224;color:#f1e3c2;border-color:#56613f}
+.tg-dk button.cur1{background:#5d6b1f;color:#fff;border-color:#e6f27a}.tg-dk button.nest{background:#4a1c18;border-color:#8f342c}.tg-dk button.mk{background:#38201d;border-color:#8f342c;color:#ff9d8f}
+.tg-dk .lab{grid-column:1/-1;text-align:center;font-size:12px;color:#9fb5a5}
+@media (orientation:landscape) and (max-height:500px){.tg-dk{gap:3px}.tg-dk button{height:27px;font-size:14px}.tgov .tg-area{flex-shrink:0;padding:8px}}`; document.head.appendChild(s); })();
+
+/* ---- voice, steps and score ---- */
+VOICE2.crawler = {f0: 188, src: 'noise', dur: 0.09, fk: 1.2, dual: 0.52, rasp: 0.6, breath: 1, lp: 3800, rev: 0.5, glide: -0.22, jit: 0.6, vol: 0.62};
+TTS_PREF.crawler = ['f', 0.2, 0.75];
+VO_FX.crawler = {gain: 1.1, rate: 0.92, double: 0.6, hp: 180, lp: 5200, rev: 0.5, breath: 0.03};
+DMP.crawler = {gain: 1.5, root: 51.9, sc: [0, 1, 4, 6, 7, 10, 11], bpm: 66, bar: 8, drone: ['sawtooth', 240, 0.05], wind: 1, tick: 1, heart: 1, thump: [0, 3], lead: ['bell', 0.1, 2]};
+Object.assign(SFX2, {
+  cr_step: t => { for (let i = 0; i < 6; i++) sN(t + i * 0.085 + Math.random() * 0.03, 0.05, 'bandpass', 1500 + Math.random() * 900, 500, 0.4, {q: 2.5, rev: 0.45}); sO(t, 'sine', 70, 48, 0.2, 0.25, {rev: 0.3}); },
+  cr_rush: t => { for (let i = 0; i < 15; i++) sN(t + i * 0.042, 0.045, 'bandpass', 1700 + Math.random() * 1200, 480, 0.3 + i * 0.03, {q: 2, rev: 0.4}); sO(t + 0.2, 'sawtooth', 60, 130, 0.5, 0.18, {rev: 0.4}); },
+  cr_hiss: t => { sN(t, 0.7, 'bandpass', 3800, 1600, 0.3, {q: 1.2, rev: 0.6}); }
+});
+for (const k of ['cr_step', 'cr_rush', 'cr_hiss']) SFX_TRIM[k] = SFX_TRIM[k] || 1;
+
+/* ---- its bite: six hands come for your face; knock each one away before it gets there ----
+   from halfway some hands are only shadows (hollow): hitting those costs you a beat, and they never land */
+BOSS_QTE.crawler = {id: 'grab', icon: '🖐️', kind: 'pry'};
+MG_IDS.push('pry');
+const PRY_KEY = ['KeyQ', 'KeyW', 'KeyE', 'KeyA', 'KeyS', 'KeyD'], PRY_A = [[14, 26], [150, 4], [286, 26], [14, 178], [150, 198], [286, 178]];
+MG.pry = {
+  init(g) { g.T = 9600 * Math.sqrt(g.k); g.h = PRY_A.map(() => null); g.nx = 350; g.n = 0; g.hit = 0; g.wh = 0; g.sp = 1 / (1750 * Math.sqrt(g.k)); g.mute = 0; g.last = -1; },
+  pos(g, i) { const [x, y] = PRY_A[i], h = g.h[i], k = h ? h.p : 0; return [x + (150 - x) * k * 0.8, y + (102 - y) * k * 0.8]; },
+  step(g, dt) {
+    const late = g.e / g.T;
+    if (g.e > g.nx && g.e < g.T - 1100) {
+      const f = [0, 1, 2, 3, 4, 5].filter(i => !g.h[i] && i !== g.last), i = f.length ? f[rnd(f.length)] : -1;
+      if (i >= 0) { g.last = i; g.h[i] = {p: 0, v: g.sp * (0.85 + R01() * 0.35 + late * 0.45), sh: late > 0.4 && R01() < (g.easy ? 0.15 : 0.28), t: g.e}; g.n++; }
+      g.nx = g.e + (720 - 330 * late) * Math.sqrt(g.k) * (0.8 + R01() * 0.4);
+    }
+    for (let i = 0; i < 6; i++) { const h = g.h[i]; if (!h) continue; if (h.dead) { h.p -= dt * 0.006; if (h.p <= 0) g.h[i] = null; continue; } h.p += h.v * dt; if (h.p >= 1) { if (h.sh) { g.h[i] = null; continue; } g.hit++; h.dead = true; mgBad(); mgPop(g, '✕', 150, 78, '#ff6b5a'); buzz(40); if (g.hit >= 3) return g.end('fail'); } }
+  },
+  hitI(g, i) {
+    if (g.ended || g.e < g.mute) return; const h = g.h[i], [x, y] = this.pos(g, i);
+    if (h && !h.dead && !h.sh) { h.dead = true; mgOk(2 + Math.floor(h.p * 4)); mgPop(g, '💥', x, y - 8); }
+    else { g.wh++; g.mute = g.e + 260; mgTone(170, 0.07, 'square', 0.12); if (h && h.sh) { g.h[i] = null; mgPop(g, '…', x, y - 8, '#9aa07c'); } }
+  },
+  down(g, x, y) { let b = -1, bd = 1e9; for (let i = 0; i < 6; i++) { const h = g.h[i], [hx, hy] = this.pos(g, i), d = Math.hypot(x - hx, y - hy) - (h && !h.dead ? 24 : 0); if (d < bd) { bd = d; b = i; } } this.hitI(g, b); },
+  key(g, c, dn) { if (!dn) return; const i = PRY_KEY.indexOf(c); if (i >= 0) this.hitI(g, i); },
+  timeout: g => (g.hit === 0 && g.wh <= 3 ? 'perfect' : 'good'),
+  draw(g, c) {
+    mgBg(c, '#1a1e14', '#060705');
+    const vg = c.createRadialGradient(150, 100, 20, 150, 100, 170); vg.addColorStop(0, 'rgba(210,235,70,.10)'); vg.addColorStop(1, 'rgba(0,0,0,.6)'); c.fillStyle = vg; c.fillRect(0, 0, MGW, MGH);
+    /* your face, seen from its side: a pale oval with wide eyes */
+    const sh = g.hit * 2; c.save(); c.translate(150 + (Math.random() - 0.5) * sh, 102 + (Math.random() - 0.5) * sh); c.fillStyle = '#cbb79c'; c.beginPath(); c.ellipse(0, 0, 21, 27, 0, 0, 7); c.fill(); c.fillStyle = '#fff'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * 8, -4, 5.4, 4.4 + g.hit, 0, 0, 7); c.fill(); } c.fillStyle = '#1b1410'; for (const s of [-1, 1]) { c.beginPath(); c.arc(s * 8, -4, 2, 0, 7); c.fill(); } c.beginPath(); c.ellipse(0, 12, 4.5 + g.hit, 2.5 + g.hit * 2, 0, 0, 7); c.fill(); c.restore();
+    c.strokeStyle = 'rgba(255,110,90,.5)'; c.setLineDash([4, 4]); c.lineWidth = 1.5; c.beginPath(); c.arc(150, 102, 34, 0, 7); c.stroke(); c.setLineDash([]);
+    const col = ['#b0a494', '#96705a', '#cebeac', '#80604e', '#a89c8c', '#beb2a0'];
+    for (let i = 0; i < 6; i++) {
+      const h = g.h[i], [x0, y0] = PRY_A[i], [x, y] = this.pos(g, i), a = Math.atan2(102 - y0, 150 - x0);
+      if (html_fine()) { c.globalAlpha = 0.5; mgTx(c, PRY_KEY[i].slice(3), x0 + (150 - x0) * 0.09, y0 + (102 - y0) * 0.09, 12, '#c8dc40'); c.globalAlpha = 1; }
+      if (!h) continue; const warn = !h.sh && !h.dead && h.p > 0.68;
+      c.save(); c.globalAlpha = h.sh ? 0.75 : 1; c.lineCap = 'round'; c.strokeStyle = h.sh ? '#4b5236' : col[i]; c.lineWidth = h.sh ? 2 : 11; if (h.sh) c.setLineDash([5, 4]); c.beginPath(); c.moveTo(x0 - Math.cos(a) * 30, y0 - Math.sin(a) * 30); const wob = Math.sin(g.e * 0.01 + i) * 5; c.quadraticCurveTo((x0 + x) / 2 - Math.sin(a) * (12 + wob), (y0 + y) / 2 + Math.cos(a) * (12 + wob), x, y); c.stroke(); c.setLineDash([]);
+      c.translate(x, y); c.rotate(a); if (warn) { c.shadowColor = '#ff5a40'; c.shadowBlur = 14; }
+      c.fillStyle = h.sh ? 'rgba(75,82,54,.35)' : col[i]; c.strokeStyle = h.sh ? '#7c8658' : '#2a2018'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(4, 0, 11, 9, 0, 0, 7); c.fill(); c.stroke();
+      const cl = h.p > 0.8 ? 0.6 : 0; for (let f = -2; f <= 2; f++) { c.save(); c.rotate(f * 0.3 * (1 - cl)); mgRR(c, 11, f * 1.6 - 2, 14, 4.4, 2); c.fill(); c.stroke(); c.restore(); }
+      c.restore();
+    }
+    for (let i = 0; i < 3; i++) mgTx(c, '✕', 262 + i * 13, 14, 12, i < g.hit ? '#ff6b5a' : 'rgba(255,255,255,.18)');
+    mgTx(c, t('mg_pry_in'), 150, 192, 11, 'rgba(255,255,255,.45)');
+  }
+};
+const html_fine = () => document.documentElement.classList.contains('fine');
+
+/* ---- its table game: cross the dark room. Each safe tile tells how many of the tiles around it something is lying in ---- */
+TG_SIG.crawler = 'dark'; TG_ICON.dark = '🔦'; TG_BOTP.dark = 0.6; TG_PEN.crawler = 'lure';
+TG_ALL.splice(TG_ALL.indexOf(TG_COMMON[0]), 0, 'dark');
+const DK_W = 4, DK_H = 5;
+const dkAround = i => { const x = i % DK_W, y = Math.floor(i / DK_W), o = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && x + dx >= 0 && x + dx < DK_W && y + dy >= 0 && y + dy < DK_H) o.push(i + dx + dy * DK_W); return o; };
+const dkStep = i => { const x = i % DK_W; return [i - DK_W, i + DK_W, x ? i - 1 : -1, x < DK_W - 1 ? i + 1 : -1].filter(j => j >= 0 && j < DK_W * DK_H); };
+function dkMake(n) {
+  for (let q = 0; q < 500; q++) {
+    const nest = new Set(shuffle(Array.from({length: DK_W * (DK_H - 1)}, (_, i) => i)).slice(0, n)); /* the bottom row, where you stand, is safe */
+    const seen = new Set(), st = [DK_W * (DK_H - 1)]; while (st.length) { const i = st.pop(); if (seen.has(i) || nest.has(i)) continue; seen.add(i); st.push(...dkStep(i)); }
+    if ([...seen].some(i => i < DK_W) && [...Array(DK_W)].some((_, i) => nest.has(i))) return nest;
+  }
+  return new Set([1, 6]);
+}
+TGAMES.dark = function (done) {
+  const area = tgEl('area'), n = 5 + (tgS() >= 3 ? 1 : 0) + (tgS() >= 5 ? 1 : 0), nest = dkMake(n), open = new Set(), mark = new Set(); let me = -1, end = false; window.__dk = {nest, step: i => go(i)};
+  for (let i = DK_W * (DK_H - 1); i < DK_W * DK_H; i++) open.add(i);
+  if (tgIntel()) mark.add(pick([...nest]));
+  const num = i => dkAround(i).filter(j => nest.has(j)).length;
+  const draw = () => {
+    const can = end ? [] : [...open].flatMap(dkStep).filter(i => !open.has(i) && !mark.has(i));
+    area.innerHTML = `<div class="tg-dk"><div class="lab">🚪 ${t('tg_dark_door')}</div>${Array.from({length: DK_W * DK_H}, (_, i) => { const o = open.has(i), c = can.includes(i); return `<button data-i="${i}" class="${i === me ? 'cur1' : ''} ${o ? 'ok' : c ? 'can' : ''} ${end && nest.has(i) ? 'nest' : mark.has(i) ? 'mk' : ''}" ${c ? '' : 'disabled'}>${end && nest.has(i) ? '🕷️' : mark.has(i) ? '✕' : o ? num(i) : c ? '?' : ''}</button>`; }).join('')}</div>`;
+    area.querySelectorAll('button.can').forEach(b => b.onclick = () => go(+b.dataset.i));
+  };
+  const go = i => {
+    if (end) return; me = i;
+    if (nest.has(i)) { end = true; sfx('cr_rush'); draw(); tgMsg(t('tg_dark_no'), 'bad'); return tgBtns([[t('tb_next'), () => done(false), 'go']]); }
+    open.add(i); sfx('tick');
+    if (i < DK_W) { end = true; draw(); sfx('coin'); tgMsg(t('tg_dark_yes'), 'good'); return tgBtns([[t('tb_next'), () => done(true), 'go']]); }
+    draw(); tgMsg(t('tg_dark_n', {n: num(i)}));
+  };
+  tgBtns([]); draw(); tgMsg(t(mark.size ? 'tg_dark_tip' : 'tg_dark_go', {n}));
 };
 if (devUnlocked()) devUnlockAll();
 /* ---------- v29: curses, special ammo, demon memory, dealer phases, route map, daily, challenges, history ---------- */

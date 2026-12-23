@@ -468,8 +468,9 @@ function newRun(mode, talent, fate, gunmod) {
     stats: {dmg: 0, shots: 0}, log: [], phase: 'play', busy: false, viewer: 1, aiUses: 0, rewards: null, picks: 0, after: 'stage', enc: null, over: false, resume: 0
   };
   if (mode === 'pve' && (S.diff === 'easy' || !stats.clears)) {
-    /* the two demons with the most to read wait until stages 3–4 for newcomers */
-    const hardIds = ['tactician', 'priest'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
+    /* the demons with the most to read wait until stages 3–4 for newcomers */
+    const hardIds = ['tactician', 'priest', 'crawler'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
+    while (late.length > 2) { const x = late.pop(), k = pick(BOSS_POOL.filter(b => !hardIds.includes(b) && !S.order.includes(b))); S.order[S.order.indexOf(x)] = k; }
     if (late.length) { const rest = S.order.slice(0, 4).filter(b => !hardIds.includes(b)); S.order = rest.slice(0, 2).concat(shuffle(rest.slice(2).concat(late)), S.order.slice(4)); }
   }
   let mh = Math.max(4, DIFF[S.diff].php + fateHp(fate) + (cfg.hpd || 0));
@@ -534,6 +535,7 @@ function startLoad() {
     if (gentleStage() || (pve() && S.stage === 1)) pool = pool.filter(e => GENTLE_EV.includes(e[0]));
     if (chaos) pool = pool.filter(e => e[0] !== 'normal');
     if (pve() && R('gunsmith')) pool = pool.map(e => e[0] === 'misfire' ? [e[0], e[1] * 2] : e);
+    if (dm('crawler')) pool = pool.filter(e => !CR_NOEV.includes(e[0]));
     S.event = weighted(pool); S.duelEv = S.event;
   }
   eventStart(S.event, m); if (S.event2) eventStart(S.event2, m);
@@ -612,7 +614,7 @@ function beginTurn(pid) {
   S.turn = pid; S.cuffLock[op] = false; S.aiUses = 0; S.dShield = false; S.deal = false; S.resume = 0; S.noItems = (blockItems || frozen) ? pid : 0;
   if (!S.sawKeep) S.saw = 0;
   if (isAI(pid) && S.boss.id === 'doctor' && S.hp[2] < S.maxHp[2] && Math.random() < 0.2) { heal(2, 1); addLog('log_doctor'); }
-  if (human(pid)) {
+  if (human(pid) && !dm('crawler')) {
     let ch = DEAL_BASE;
     if (pve()) { if (S.talent === 'luck') ch *= 2; if (R('dice')) ch *= 2; if (S.fate === 'casino') ch *= 2; if (set2('luck')) ch *= 1.5; if (R('horn')) ch = 1; }
     S.deal = Math.random() < Math.min(1, ch);
@@ -757,7 +759,7 @@ async function fire(target) {
           addLog('log_deal_win'); if (jp) trig('rel', 'jackpot', t('tx_jackpot')); if (human(pid)) unlock(14);
         } else if (S.mini[pid]) {
           S.mini[pid] = false; S.guts[pid] = 0; deal(pid, 1); addLog('log_mini_win', {who: '@' + pid});
-        } else if (human(pid)) {
+        } else if (human(pid) && !dm('crawler')) {
           S.guts[pid] = Math.min(3, S.guts[pid] + 1);
           if (S.guts[pid] >= 3) { S.mini[pid] = true; addLog('log_guts_full', {who: '@' + pid}); unlock(19); }
         }
@@ -851,7 +853,7 @@ function useItem(name, pid) {
   if (name === 'cuffs' && (S.cuffed !== 0 || S.cuffLock[pid])) { if (hum) addLog('log_cant_cuff', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'saw' && S.saw === pid) { if (hum) addLog('log_cant_saw', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'saw' && pid === 1 && S.gunmod === 'trigger') { addLog('log_cant_trigger', {}, 1); render(); return {st: 'invalid'}; }
-  if (name === 'mirror' && count(op) === 0) { if (hum) addLog('log_no_target', {}, pid); render(); return {st: 'invalid'}; }
+  if (name === 'mirror' && count(op) === 0 && !(pid === 1 && dm('crawler'))) { if (hum) addLog('log_no_target', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'jammer' && S.jam[op]) { if (hum) addLog('log_jam_on', {p: Math.round(S.jam[op] * 100)}, pid); render(); return {st: 'invalid'}; }
   const free = pid === 1 && pve() && set4('ctrl') && Math.random() < 0.25;
   if (!free) inv[name]--; else addLog('log_free', {it: '#' + name});
@@ -930,6 +932,7 @@ function useItem(name, pid) {
       break;
     case 'jammer': { const j0 = pid === 1 && pve() && R('jamsteal') ? 0.7 : 0.5; S.jam[op] = j0; addLog('log_jammer', {who, tg: '@' + op, p: Math.round(j0 * 100)}); break; }
     case 'mirror': {
+      if (pid === 1 && dm('crawler')) { crBack(2); addLog('log_cr_mirror'); break; }
       const own = ITEMS.filter(k => S.items[op][k] > 0), k = pick(own);
       S.items[op][k]--; S.items[pid][k]++; fx.stolen = k; addLog('log_mirror', {who, tg: '@' + op, it: '#' + k}); break;
     }

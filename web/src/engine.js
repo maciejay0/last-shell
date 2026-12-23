@@ -332,16 +332,17 @@ function armSolve(a) {
 }
 function armBuild(B) {
   const A = B.arm, m = A.node.mesh, W = A.W, o = A.opt; m.v.length = 0; m.t.length = 0;
-  const shade = (col, k) => [col[0] * k, col[1] * k, col[2] * k], coat = shade(A.coat, 0.86), sleeve = shade(A.sleeve, 0.8), hc = shade(o.col || A.hand, 0.92);
+  const shade = (col, k) => [col[0] * k, col[1] * k, col[2] * k], coat = shade(A.coat, 0.86), sleeve = shade(A.sleeve, 0.8), hc0 = shade(o.col || A.hand, 0.92);
   const up1 = rigG('cu' + W, () => gCyl(0.07 * W, 0.08 * W, 1, 8)), lo1 = rigG('cl' + W, () => gCyl(0.055 * W, 0.065 * W, 1, 8)), jt = rigG('j' + W, () => gSphere(0.066 * W, 7, 5));
   const fl = o.len || 0.055, fw = o.w || 0.019;
   const palm = rigG('palm', () => gBox(0.1, 0.045, 0.13)), fin = rigG('f' + fw + fl, () => gBox(fw, fw * 1.05, fl)), thb = rigG('t' + fw + fl, () => gBox(fw * 1.15, fw * 1.1, fl * 0.75));
   const nail = o.nail ? rigG('n' + fw + o.nail, () => gCyl(0, fw * 0.42, o.nail, 4)) : null, ring = o.rings ? rigG('r' + fw, () => gTorus(fw * 0.62, 0.0045, 8, 3)) : null, wrap = o.wrap ? rigG('w', () => gBox(0.105, 0.012, 0.14)) : null;
   for (const a of A.sides) {
     const wr = armSolve(a), el = a.el;
-    add(m, up1, X(mLimb(a.sh, el), mS(1, V3.len(V3.sub(el, a.sh)), 1)), coat);
-    add(m, lo1, X(mLimb(el, wr), mS(1, V3.len(V3.sub(wr, el)), 1)), sleeve);
-    add(m, jt, mT(el[0], el[1], el[2]), coat);
+    const th = a.thin || 1, hc = a.hcol || hc0; /* v67: a limb may have its own thickness, sleeve and skin */
+    add(m, up1, X(mLimb(a.sh, el), mS(th, V3.len(V3.sub(el, a.sh)), th)), a.ccol || coat);
+    add(m, lo1, X(mLimb(el, wr), mS(th, V3.len(V3.sub(wr, el)), th)), a.scol || sleeve);
+    add(m, jt, X(mT(el[0], el[1], el[2]), mS(th, th, th)), a.ccol || coat);
     /* the hand frame: forward follows the forearm but leans level, up is world-up kept square to it */
     let f = V3.norm(V3.add(V3.norm(V3.sub(wr, el)), V3.mul(a.fwd, 1.2))); f = V3.norm([f[0], f[1] * 0.6, f[2]]);
     let r = V3.cross([0, 1, 0], f); if (V3.len(r) < 1e-3) r = [1, 0, 0]; r = V3.norm(r); const u = V3.cross(f, r);
