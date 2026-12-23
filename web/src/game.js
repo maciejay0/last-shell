@@ -568,7 +568,7 @@ function startLoad() {
   demonLoad();
   if (ev('supply')) { deal(1, 1); deal(2, 1); trig('ev', 'supply', t('tx_supply')); }
   if (pve()) {
-    if (S.box && S.loadNo === 1) { deal(1, S.box); trig('rule', '', t('tx_box', {n: S.box})); S.box = 0; }
+    if (S.box && S.loadNo === 1) { deal(1, S.box); S.armor[1] = Math.min(3, S.armor[1] + 1); trig('rule', '', t('tx_box', {n: S.box})); S.box = 0; }
     if (R('slaughter') && oddLoad()) { give(1, 'saw'); trig('rel', 'slaughter', t('tx_saw')); }
     if (R('stock') && S.loadNo === 1) { deal(1, 2); trig('rel', 'stock', t('tx_plusn', {n: 2})); }
     if (R('thief') && oddLoad() && dealerResist() && count(2) <= 1) addLog('log_thief_block');
@@ -1201,11 +1201,12 @@ function encOpts(e) {
   return {
     merchant: [{k: 'buy', cost: 4}, {k: 'blood'}, {k: 'leave'}],
     table: [{k: 'bet'}, {k: 'chips', cost: 3}, {k: 'leave'}],
-    clinic: [{k: 'heal'}, {k: 'max'}],
+    /* v65: no option may be simply better than another — each gives a different thing or costs something */
+    clinic: [{k: 'heal'}, {k: 'implant'}, {k: 'blood', need: 'hp'}],
     pact: [{k: 'sign'}, {k: 'leave'}],
-    armory: [{k: 'haul'}, {k: 'search'}],
+    armory: [{k: 'haul'}, {k: 'search', need: 'hp'}, {k: 'strip'}],
     shrine: [{k: 'purge', cost: 3}, {k: 'sacrifice'}, {k: 'leave'}],
-    smith: [{k: 'armor', cost: 2}, {k: 'melt', need: 'rel'}, {k: 'leave'}],
+    smith: [{k: 'armor', cost: 3}, {k: 'melt', need: 'rel'}, {k: 'leave'}],
     seer: [{k: 'foresee', cost: 1}, {k: 'refate', cost: 2}, {k: 'leave'}],
     ghost: [{k: 'allin', need: 'chips'}, {k: 'swaprel', need: 'rel'}, {k: 'leave'}],
     altar: [{k: 'c0', curse: 0}, {k: 'c1', curse: 1}, {k: 'leave'}]
@@ -1219,11 +1220,11 @@ function showEncounter() {
     <h2 class="h" style="color:var(--gold);--i:${i++}">${t('en_' + e)}</h2><p style="--i:${i++}">${t('end_' + e)}</p>
     <p class="stats" style="--i:${i++}">HP ${S.hp[1]}/${S.maxHp[1]} · ${t('chips_total', {n: S.chips})}${S.pact ? ' · ' + t('curse_n', {n: S.pact}) : ''}</p>
     ${encOpts(e).filter(o => !(!sysOn('fate') && o.k === 'refate')).map(o => { const c = o.curse !== undefined ? S.altar[o.curse] : null; if (o.curse !== undefined && !c) return '';
-      const ok = (!o.cost || S.chips >= o.cost) && (o.need !== 'rel' || nrel > 0) && (o.need !== 'chips' || S.chips > 0);
+      const ok = (!o.cost || S.chips >= o.cost) && (o.need !== 'rel' || nrel > 0) && (o.need !== 'chips' || S.chips > 0) && (o.need !== 'hp' || S.hp[1] > 2);
       if (c) return `<button class="card curse" style="--i:${i++}" data-o="${o.k}"><span class="ci">${CURSES[c]}</span><span><b>${t('cu_' + c)}</b><span>${t('cud_' + c)}</span><br><span class="dim">${t('altar_gift')}</span></span></button>`;
-      return `<button class="card" style="--i:${i++}" data-o="${o.k}" ${ok ? '' : 'disabled'}><span><b>${t('eo_' + e + '_' + o.k)}</b>${ok ? '' : `<span>${t('need_more')}</span>`}</span></button>`; }).join('')}`);
+      return `<button class="card" style="--i:${i++}" data-o="${o.k}" ${ok ? '' : 'disabled'}><span><b>${t('eo_' + e + '_' + o.k)}</b>${ok ? '' : `<span>${t(o.need === 'hp' ? 'need_hp' : 'need_more')}</span>`}</span></button>`; }).join('')}`);
   $('ov-enc').querySelectorAll('[data-o]').forEach(b => b.onclick = () => resolveEnc(b.dataset.o));
-  if (BOT) later(() => resolveEnc(e === 'altar' && window.__CURSE && S.altar.length ? 'c0' : {clinic: 'heal', armory: 'haul'}[e] || 'leave'), 5);
+  if (BOT) later(() => resolveEnc(e === 'clinic' && window.__ENC && window.__ENC.clinic === 'smart' ? (S.maxHp[1] - S.hp[1] >= 5 ? 'heal' : 'implant') : (window.__ENC || {})[e] && encOpts(e).some(o => o.k === window.__ENC[e] && (o.need !== 'hp' || S.hp[1] > 2)) ? window.__ENC[e] : e === 'altar' && window.__CURSE && S.altar.length ? 'c0' : {clinic: 'heal', armory: 'haul'}[e] || 'leave'), 5);
 }
 function encResult(msg) {
   show('ov-enc', `<div class="encicon">${ENC[S.enc]}</div><h2 class="h" style="color:var(--gold)">${t('en_' + S.enc)}</h2><p style="font-size:17px;color:#fff">${msg}</p>
@@ -1234,6 +1235,7 @@ function encResult(msg) {
 function relPick(kind) {
   S.picks = 1; S.phase = 'reward'; hide('ov-enc');
   if (kind === 'merchant') { S.after = 'merchant'; S.rewards = rollRelics(3, {rare: true}); }
+  else if (kind === 'clinic') { S.after = 'duel'; S.rewards = rollRelics(3, {rare: true}); }
   else { S.after = 'duel'; S.rewards = rollRelics(2, {legend: true}); }
   if (!S.rewards.length) S.rewards = rollRelics(3);
   store.set(SAVE_KEY, S); showReward();
@@ -1250,15 +1252,15 @@ function resolveEnc(o) {
     if (Math.random() < 0.5) { const r = rollRelics(1, {rare: true})[0] || rollRelics(1)[0]; if (r) { applyRelic(r); return encResult(t('res_win', {r: t('rl_' + r)})); } }
     S.hp[1] = Math.max(1, S.hp[1] - 2); sfx('hurt'); return encResult(t('res_lose'));
   }
-  if (e === 'clinic') { if (o === 'heal') { S.hp[1] = S.maxHp[1]; return encResult(t('res_heal')); } heal(1, stageHeal()); S.maxHp[1]++; heal(1, 1); return encResult(t('res_maxhp_heal')); }
+  if (e === 'clinic') { if (o === 'heal') { S.hp[1] = S.maxHp[1]; return encResult(t('res_heal')); } if (o === 'blood') { S.hp[1] = Math.max(1, S.hp[1] - 2); S.chips += 5; sfx('hurt'); if (S.chips >= 10) unlock(18); return encResult(t('res_blood')); } return relPick('clinic'); }
   if (e === 'pact') { S.pact = (S.pact || 0) + 1; return relPick('legend'); }
-  if (e === 'armory') { if (o === 'haul') { S.box += 2; return encResult(t('res_box')); } const r = rollRelics(1, {common: true})[0]; if (r) { applyRelic(r); return encResult(t('res_got', {r: t('rl_' + r)})); } S.box += 2; return encResult(t('res_box')); }
+  if (e === 'armory') { if (o === 'haul') { S.box += 2; return encResult(t('res_box')); } if (o === 'strip') { S.chips += 3; sfx('coin'); if (S.chips >= 10) unlock(18); return encResult(t('res_strip')); } S.hp[1] = Math.max(1, S.hp[1] - 2); sfx('hurt'); const r = rollRelics(1, {common: true})[0]; if (r) { applyRelic(r); return encResult(t('res_got', {r: t('rl_' + r)})); } S.box += 2; return encResult(t('res_box')); }
   if (e === 'shrine') {
     if (o === 'purge') { pay(3); if (S.curses.length) { const c = dropCurse(); return encResult(t('res_purge_c', {c: t('cu_' + c)})); } if (S.pact > 0) { S.pact--; return encResult(t('res_purge')); } S.maxHp[1]++; heal(1, 1); return encResult(t('res_bless')); }
     S.maxHp[1] = Math.max(3, S.maxHp[1] - 2); S.hp[1] = Math.min(S.hp[1], S.maxHp[1]); return relPick('legend');
   }
   if (e === 'smith') {
-    if (o === 'armor') { pay(2); S.smithArmor = (S.smithArmor || 0) + 1; return encResult(t('res_smith')); }
+    if (o === 'armor') { pay(3); S.smithArmor = (S.smithArmor || 0) + 1; return encResult(t('res_smith')); }
     return showMelt();
   }
   if (e === 'seer') {
@@ -1267,9 +1269,10 @@ function resolveEnc(o) {
     return showFates(S.talent, f => { const d = fateHp(f) - fateHp(S.fate); S.fate = f; S.maxHp[1] = Math.max(3, S.maxHp[1] + d); S.hp[1] = Math.max(1, Math.min(S.maxHp[1], S.hp[1] + Math.max(0, d))); encResult(t('res_refate', {f: t('f_' + f)})); });
   }
   if (e === 'ghost') {
-    if (o === 'allin') { if (Math.random() < 0.5) { S.chips *= 2; sfx('coin'); return encResult(t('res_allin_win', {n: S.chips})); } S.chips = 0; sfx('hurt'); return encResult(t('res_allin_lose')); }
+    if (o === 'allin') { if (Math.random() < 0.5) { S.chips *= 3; if (S.chips >= 10) unlock(18); sfx('coin'); return encResult(t('res_allin_win', {n: S.chips})); } S.chips = 0; sfx('hurt'); return encResult(t('res_allin_lose')); }
     const own = Object.keys(S.rel).filter(id => REL[id].r !== 3); const pool = own.length ? own : Object.keys(S.rel);
     const gone = pick(pool); S.rel[gone]--; if (S.rel[gone] <= 0) delete S.rel[gone]; if (gone === 'maxhp') { S.maxHp[1] = Math.max(3, S.maxHp[1] - 1); S.hp[1] = Math.min(S.hp[1], S.maxHp[1]); }
+    S.maxHp[1] = Math.max(3, S.maxHp[1] - 1); S.hp[1] = Math.min(S.hp[1], S.maxHp[1]);
     const got = rollRelics(2); got.forEach(applyRelic);
     return encResult(t('res_swaprel', {a: t('rl_' + gone), b: got.map(x => t('rl_' + x)).join('、')}));
   }

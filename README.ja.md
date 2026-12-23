@@ -11,7 +11,7 @@
 **▶ オンラインで遊ぶ：** https://maciejay0.github.io/last-shell/web/
 （オフライン：[`web/index.html`](web/index.html) と同じ場所の `vo/` フォルダをダウンロードし、`index.html` をブラウザで開く）
 
-現在のバージョン：**v64.1** · 更新履歴は [CHANGELOG.md](CHANGELOG.md)
+現在のバージョン：**v65** · 更新履歴は [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30 秒トレーラー
 
@@ -107,7 +107,7 @@ cd web && ./build.sh
 ## 📁 構成
 | パス | 内容 |
 | :--- | :--- |
-| `web/` | **現行のウェブ版 v64.1**：`index.html`、`src/` ソース、`vo/` ボイス、`tools/` |
+| `web/` | **現行のウェブ版 v65**：`index.html`、`src/` ソース、`vo/` ボイス、`tools/` |
 | `archive/godot-prototype/` | 初期の Godot 試作 |
 | `archive/early-web-devlog/` | 初期のウェブ版、設計メモ、素材 |
 
