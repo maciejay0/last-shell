@@ -13466,7 +13466,8 @@ pickOrder = function () {
 /* ---- the panel: what it does next, and where it is on the way to you ---- */
 (() => {
   const s = document.createElement('style');
-  s.textContent = `#crp{display:none;border:1px solid #4d5a2a;border-radius:12px;background:linear-gradient(180deg,#1c2018,#12140f);padding:7px 9px 8px}
+  s.textContent = `#b-self .ragew{display:block;font-size:11px;font-weight:800;color:#ffe08a;margin-top:2px}
+#crp{display:none;border:1px solid #4d5a2a;border-radius:12px;background:linear-gradient(180deg,#1c2018,#12140f);padding:7px 9px 8px}
 #crp.on{display:block}
 #crp .ph{display:flex;align-items:baseline;gap:7px;font-size:12px;color:#aab58d;min-height:20px;flex-wrap:wrap}
 #crp .ph b{font-size:15px;color:#e6f27a;white-space:nowrap}#crp.hot .ph b{color:#ff8a6a}
@@ -13501,10 +13502,11 @@ function crRender() {
     $('s-self').textContent = txt('ceil'); $('s-enemy').textContent = txt('floor');
   }
   $('b-self').classList.remove('cursed', 'mini');
+  const w = $('b-enemy').querySelector('.ragew'); if (w && c.lane === 'ceil') $('b-self').appendChild(w); /* "this hit enrages it" belongs to the side it is on */
   if (S.loadNo > 1 && first) store.set('br_crw', true);
 }
 const _render67 = render;
-render = function () { const r = _render67.apply(this, arguments); try { crRender(); } catch (e) { console.warn('crp', e); } return r; };
+render = function () { const w0 = $('b-self').querySelector('.ragew'); if (w0) w0.remove(); const r = _render67.apply(this, arguments); try { crRender(); } catch (e) { console.warn('crp', e); } return r; };
 /* two items do something else against it */
 const _renderSheet67 = renderSheet;
 renderSheet = function () { const r = _renderSheet67.apply(this, arguments); if (dm('crawler') && ['jammer', 'mirror', 'cuffs'].includes(sel)) { const sp = $('sheet').querySelector('div:nth-child(2)>span:last-child'); if (sp) sp.textContent = t('d_cr_' + sel); } return r; };
