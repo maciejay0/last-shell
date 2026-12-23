@@ -121,7 +121,7 @@ function clinicFx() {
   setTimeout(() => el.remove(), 1700);
 }
 const _resolveEnc47 = resolveEnc;
-resolveEnc = function (o) { const e = S && S.enc; const r = _resolveEnc47(o); if (e === 'clinic' && o !== 'leave') clinicFx(); return r; };
+resolveEnc = function (o) { const e = S && S.enc; const r = _resolveEnc47(o); if (e === 'clinic' && o === 'heal') clinicFx(); return r; };
 
 /* players who know the ropes don't need the hints under the two shoot buttons */
 const _render47b = render;
