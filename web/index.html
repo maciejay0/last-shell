@@ -14101,7 +14101,7 @@ demonShot = function (pid, target, live) {
   const r = _demonShot68.apply(this, arguments);
   if (pid === 1 && target === 'enemy' && live && S && pve() && R('twobarrel') && S.hp[2] > 0 && oncePerLoad('twobarrel')) {
     if (twOn()) { const a = S.tw.aim, o = twOther(a); if (twAlive(o)) S.tw.aim = o; const d = hurt(2, 1); S.tw.aim = a; if (d) trig('rel', 'twobarrel', t('tx_two', {n: d})); }
-    else { const d = hurt(2, 1); trig('rel', 'twobarrel', t('tx_two', {n: d})); }
+    else { const d = hurt(2, 1); if (d) trig('rel', 'twobarrel', t('tx_two', {n: d})); }
   }
   return r;
 };
