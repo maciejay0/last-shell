@@ -84,7 +84,7 @@ function setBoss(id) {
   try {
     const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64; const c = cv.getContext('2d');
     c.fillStyle = '#0c0b0a'; c.fillRect(0, 0, 64, 64);
-    render3D(c, 64, 64, [B.root], {pos: [0.18, 1.7, -0.62], tgt: [0, 1.6, -1.45], fov: 0.62}, {amb: [0.22, 0.2, 0.22], lights: [{pos: [0.6, 2.2, -0.6], c: [1, 0.88, 0.7], i: 2.4, k: 0.3}, {pos: [-0.8, 1.7, -2.2], c: [0.5, 0.6, 0.9], i: 1.3, k: 0.3}]});
+    render3D(c, 64, 64, [B.root], B.pcam || {pos: [0.18, 1.7, -0.62], tgt: [0, 1.6, -1.45], fov: 0.62}, {amb: [0.22, 0.2, 0.22], lights: [{pos: [0.6, 2.2, -0.6], c: [1, 0.88, 0.7], i: 2.4, k: 0.3}, {pos: [-0.8, 1.7, -2.2], c: [0.5, 0.6, 0.9], i: 1.3, k: 0.3}]});
     $('avatar').style.backgroundImage = `url(${cv.toDataURL()})`; $('avatar').textContent = '';
   } catch (e) {}
 }
@@ -206,15 +206,15 @@ function drawScene() {
     const p = project(SC.cam, SC.temp.pos, W, H);
     if (p) { const r = 26 * SC.k, cc = SC.temp.c.map(v => Math.round(v * 255)), g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); g.addColorStop(0, `rgba(${cc},.85)`); g.addColorStop(1, `rgba(${cc},0)`); c.fillStyle = g; c.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); }
   }
-  if (SC.boss && S && S.maxHp[2] && !S.over) {
-    const hp = SC.dying ? null : project(SC.cam, [0, 2.12, -1.45], W, H);
+  if (SC.boss && S && S.maxHp[2] && !S.over) for (const tb of SC.twBars || [null]) { /* v68: one bar each when there are two of them */
+    const hp = SC.dying ? null : project(SC.cam, tb ? tb.at : [0, 2.12, -1.45], W, H), mx = tb ? tb.max : S.maxHp[2];
     if (hp) {
-      const bw = 70 * SC.k, bh2 = 6 * SC.k, x0 = hp[0] - bw / 2, y0 = hp[1], frac = Math.max(0, S.hp[2] / S.maxHp[2]);
+      const bw = (tb ? 46 : 70) * SC.k, bh2 = 6 * SC.k, x0 = hp[0] - bw / 2, y0 = hp[1], frac = Math.max(0, tb ? tb.hp / tb.max : S.hp[2] / S.maxHp[2]);
       c.globalCompositeOperation = 'source-over';
       c.fillStyle = 'rgba(0,0,0,.65)'; c.fillRect(x0 - 2 * SC.k, y0 - 2 * SC.k, bw + 4 * SC.k, bh2 + 4 * SC.k);
-      c.fillStyle = 'rgba(255,240,220,.85)'; c.fillRect(x0, y0, bw * SC.hpGhost, bh2);
-      c.fillStyle = SC.rage ? '#ff3b2f' : frac < 0.35 ? '#ff6a3d' : '#e5383b'; c.fillRect(x0, y0, bw * frac, bh2);
-      c.fillStyle = 'rgba(0,0,0,.55)'; for (let i = 1; i < S.maxHp[2]; i++) c.fillRect(x0 + bw * i / S.maxHp[2], y0, SC.k, bh2);
+      c.fillStyle = 'rgba(255,240,220,.85)'; c.fillRect(x0, y0, bw * (tb ? frac : SC.hpGhost), bh2);
+      c.fillStyle = tb ? tb.col : SC.rage ? '#ff3b2f' : frac < 0.35 ? '#ff6a3d' : '#e5383b'; c.fillRect(x0, y0, bw * frac, bh2);
+      c.fillStyle = 'rgba(0,0,0,.55)'; for (let i = 1; i < mx; i++) c.fillRect(x0 + bw * i / mx, y0, SC.k, bh2);
       c.globalCompositeOperation = 'lighter';
     }
   }

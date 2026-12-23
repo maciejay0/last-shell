@@ -967,6 +967,7 @@ body:not(.gpad) .gpfocus{outline:none}
     <div id="controls">
       <button class="act self" id="b-self"><span id="t-self"></span><small id="s-self"></small></button>
       <button class="act enemy" id="b-enemy"><span id="t-enemy"></span><small id="s-enemy"></small></button>
+      <button class="act enemy" id="b-enemy2" style="display:none"><span id="t-enemy2"></span><small id="s-enemy2"></small></button>
     </div>
   </div>
   <div id="vig"></div>
@@ -1007,7 +1008,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v67';
+const VERSION = 'v68';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -1085,7 +1086,7 @@ const FATES = {bloodmoon:'🌕', arsenal:'🗃️', casino:'🌃', blind:'🕶�
 const ENC = {merchant:'🧙', table:'🎡', clinic:'💉', pact:'📜', armory:'🗄️', shrine:'⛩️', smith:'⚒️', seer:'🔮', ghost:'👻', altar:'🕯️'};
 const ENC_CHANCE = 0.65;
 const TALENTS = [{id:'eye',icon:'👁️'},{id:'pack',icon:'🎒'},{id:'luck',icon:'🎲'}];
-const ACH_N = 47;
+const ACH_N = 48;
 /* cosmetics unlocked by achievements */
 const COS = {
   gun: [{id: 'classic'}, {id: 'black', ach: 28}, {id: 'gold', ach: 11}, {id: 'neon', ach: 7}, {id: 'bone', ach: 29}, {id: 'cursed', ach: 37}],
@@ -4298,6 +4299,83 @@ VOICE.crawler = {f: 190, ty: 'square', v: 0.14, jit: 0.5, pitch: 0.4, rate: 0.85
   sw('zh', '收藏家、告解神父中随机抽', '收藏家、告解神父、爬行者中随机抽'); sw('en', 'Gravedigger, Collector and Confessor at random', 'Gravedigger, Collector, Confessor and Crawler at random'); sw('ja', '蒐集家、告解神父から', '蒐集家、告解神父、這い寄る者から');
   sw('zh', '神父告解（一真一假，指认真话）', '神父告解（一真一假，指认真话）、爬行者走廊（只有你有枪，别让它爬到面前）');
 })();
+/* ---------- v68 text: the Twins, their loot ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v68',
+  b_twins: '双子', ep_twins: '停不下来的双簧', lore_twins: '两个提线木偶，一个只会笑，一个只会哭。戏演了一百年，一个倒下，另一个就把她扶起来。线的另一头是谁，她们从来不敢抬头看。',
+  p_twins: '两条命，轮流行动，你选打谁。笑：她打中你 +1 伤害。哭：轮到她时，给另一个回 1 HP。一个倒下，另一个会愣住 1 回合，之后再行动 2 次就把她扶起来（回一半 HP）。两个都倒下才算赢',
+  mx_twins: '双簧：一个倒下，另一个会把她扶起来', en_twins: '暴走：交换面具，之后每次装填都换',
+  tw_laugh: '笑', tw_weep: '哭', tw_r_laugh: '打中你 <b>+1</b> 伤害', tw_r_weep: '轮到她：给对方回 1 HP', tw_r_weep1: '剩她一个，不能回血', tw_cd: '倒下了，<b>{n}</b> 回合后被扶起', tw_cd1: '倒下了，<b>下回合</b>被扶起', tw_next: '下一个', tw_now: '行动中',
+  tw_shoot: '打{who}', tw_sub: '实弹 −{d}', tw_sub_dn: '已倒下',
+  tw_ft: '两个都要打倒。别让倒下的那个被扶起来', tw_ft_new: '两个都打倒才算赢。一个倒下，另一个先愣住 1 回合，再行动 2 次就把她扶起来。先打谁，自己掂量', tw_ft_down: '趁现在打倒剩下的那个。手铐能让扶人的倒数停一回合', tw_ft_swap: '每次装填她们会交换面具，血量不换',
+  log_tw_fall: '🎭 「{a}」倒下了！「{b}」愣住 1 回合，之后再行动 {n} 次就把她扶起来', log_tw_up: '🎭 「{b}」把「{a}」扶了起来：{n} HP', log_tw_count: '🎭 离「{a}」被扶起还有 {n} 回合', log_tw_heal: '🎭 哭的眼泪：「笑」回 1 HP', log_tw_swap: '🎭 她们交换了面具', fx_twlaugh: '笑',
+  ach_48: '同时谢幕', ad_48: '击败双子，倒下的那个一次都没被扶起来',
+  qt_tangle: '缠线', qd_tangle: '剪断指定颜色的线，共 3 轮，后两轮只有上半截有颜色。全对且够快：+1 道具；错 3 根或超时：−1 HP，丢 1 件道具。', qr_tangle_p: '线全断了：+1 道具', qr_tangle_g: '你挣脱了', qr_tangle_f: '被缠住了：−1 HP，{it} 被拿走', qr_tangle_f0: '被缠住了：−1 HP',
+  mg_snip: '剪线', qi_snip: '顺着颜色往下找，点虚线以下的那根线', qkb_snip: '按数字键剪对应编号的线', mg_cut_r: '剪红线', mg_cut_b: '剪蓝线',
+  tg_candy: '两罐糖', tgd_candy: '轮流拿糖：从一罐里拿任意几颗，或从两罐各拿一样多。拿到最后一颗的赢。你先拿。', tg_candy_go: '点糖果选择要拿的', tg_candy_one: '从一罐拿 {n} 颗', tg_candy_both: '两罐各拿 {n} 颗', tg_candy_bad: '两罐都拿时，数量要一样', tg_candy_take: '拿走', tg_candy_hint: '看破一步', tg_candy_none: '这个局面没有必胜的拿法', tg_candy_them: '她们在商量……', tg_candy_took: '她们拿走 {a} + {b}', tg_candy_yes: '最后一颗是你的', tg_candy_no: '最后一颗被她们拿走了',
+  tg_lp_twin: '被拿走 1 件道具，并 −1 HP',
+  rl_twobarrel: '双管齐下', rld_twobarrel: '每次装填，你第一次用实弹打中恶魔时，再补 1 点伤害（打双子时补在另一个身上）', rl_snare: '连环套', rld_snare: '用魔镜偷来的道具当回合用掉，恶魔下回合不能用道具', rl_echocan: '回响罐头', rld_echocan: '每次装填，你第一次在同一回合用掉 2 件同种道具时，返还 1 件', rl_cat9: '九命猫', rld_cat9: '每场 1 次，对自己开出会打死你的实弹时，变成空弹',
+  tx_two: '第二管补上 {n} 点', tx_snare: '偷来就用：恶魔下回合不能用道具', tx_snare2: '恶魔这回合不能用道具', tx_echocan: '返还 1 件 {it}', tx_cat9: '这一发本来会打死你，变成了空弹'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v68',
+  b_twins: 'The Twins', ep_twins: 'The Act That Cannot Stop', lore_twins: 'Two puppets: one can only laugh, one can only weep. The show has run a hundred years, and whenever one falls the other picks her up. Neither has ever dared look up to see who holds the strings.',
+  p_twins: 'Two lives, taking turns; you choose whom to shoot. Laugh: her hits on you deal +1. Weep: on her turn she heals the other 1. When one falls, the other freezes for a turn, then picks her up after 2 more (half HP). Drop both to win',
+  mx_twins: 'Double act: when one falls, the other picks her up', en_twins: 'Enrage: they swap masks, and again every load',
+  tw_laugh: 'Laugh', tw_weep: 'Weep', tw_r_laugh: 'Hits on you <b>+1</b>', tw_r_weep: 'Her turn: heals the other 1', tw_r_weep1: 'Alone: no healing', tw_cd: 'Down: back in <b>{n}</b> turns', tw_cd1: 'Down: back <b>next turn</b>', tw_next: 'next', tw_now: 'acting',
+  tw_shoot: 'Shoot {who}', tw_sub: 'Live −{d}', tw_sub_dn: 'down',
+  tw_ft: 'Drop both. Don\'t let the fallen one be picked up', tw_ft_new: 'You win when both are down. When one falls the other freezes for a turn, then picks her up after 2 more. Whom to drop first is up to you', tw_ft_down: 'Drop the other one now. Cuffs hold the count for a turn', tw_ft_swap: 'They swap masks every load; HP stays where it is',
+  log_tw_fall: '🎭 "{a}" is down! "{b}" freezes for a turn, then picks her up after {n} more', log_tw_up: '🎭 "{b}" picks up "{a}": {n} HP', log_tw_count: '🎭 {n} turn(s) until "{a}" is back', log_tw_heal: '🎭 Weep\'s tears: "Laugh" heals 1', log_tw_swap: '🎭 They swap masks', fx_twlaugh: 'laugh',
+  ach_48: 'Final Curtain', ad_48: 'Beat the Twins without the fallen one ever being picked up',
+  qt_tangle: 'Tangle', qd_tangle: 'Cut the colour called, 3 rounds; later only the tops are coloured. Clean and quick: +1 item. 3 wrong or too slow: −1 HP, −1 item.', qr_tangle_p: 'Every string cut: +1 item', qr_tangle_g: 'You broke free', qr_tangle_f: 'Tangled: −1 HP, {it} taken', qr_tangle_f0: 'Tangled: −1 HP',
+  mg_snip: 'Snip', qi_snip: 'Follow the colour down and tap that string below the dashed line', qkb_snip: 'Number keys cut the string with that number', mg_cut_r: 'Cut red', mg_cut_b: 'Cut blue',
+  tg_candy: 'Two Jars', tgd_candy: 'Take turns: any number of sweets from one jar, or the same number from both. Whoever takes the last one wins. You go first.', tg_candy_go: 'Tap sweets to choose what to take', tg_candy_one: '{n} from one jar', tg_candy_both: '{n} from each jar', tg_candy_bad: 'From both jars it has to be the same number', tg_candy_take: 'Take', tg_candy_hint: 'See a move', tg_candy_none: 'No winning move from here', tg_candy_them: 'They whisper to each other…', tg_candy_took: 'They take {a} + {b}', tg_candy_yes: 'The last one is yours', tg_candy_no: 'They took the last one',
+  tg_lp_twin: 'an item taken, and −1 HP',
+  rl_twobarrel: 'Double Barrel', rld_twobarrel: 'Each load, your first live shot that hits a demon deals 1 more (against the Twins, to the other one)', rl_snare: 'Chain Snare', rld_snare: 'Use an item stolen with the Mirror the same turn and the demon can\'t use items next turn', rl_echocan: 'Echo Can', rld_echocan: 'Each load, the first time you use 2 of the same item in a turn, get one back', rl_cat9: 'Nine Lives', rld_cat9: 'Once per duel, a live shell that would kill you by your own hand turns blank',
+  tx_two: 'second barrel: {n}', tx_snare: 'stolen and used: no demon items next turn', tx_snare2: 'the demon can\'t use items this turn', tx_echocan: '1 {it} comes back', tx_cat9: 'this shell would have killed you: it turns blank'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v68',
+  b_twins: '双子', ep_twins: '幕の下りない二人芝居', lore_twins: '操り人形が二体。片方は笑うことしか、片方は泣くことしかできない。芝居は百年続き、片方が倒れるともう片方が起こす。糸の先に誰がいるのか、二人とも見上げたことがない。',
+  p_twins: '命は二つ、交互に行動し、どちらを撃つかは自分で選ぶ。笑：彼女の弾は+1ダメージ。泣：彼女の番に、もう片方が HP 1回復。片方が倒れると、もう片方は1ターン固まり、その後2回行動すると起こす（HP半分）。二人とも倒せば勝ち',
+  mx_twins: '二人芝居：片方が倒れると、もう片方が起こす', en_twins: '暴走：仮面を交換し、以後は装填ごとに交換',
+  tw_laugh: '笑', tw_weep: '泣', tw_r_laugh: '命中時 <b>+1</b> ダメージ', tw_r_weep: '彼女の番：相方が HP+1', tw_r_weep1: '一人では回復できない', tw_cd: '倒れた：あと<b>{n}</b>ターンで復帰', tw_cd1: '倒れた：<b>次のターン</b>復帰', tw_next: '次', tw_now: '行動中',
+  tw_shoot: '{who}を撃つ', tw_sub: '実弾 −{d}', tw_sub_dn: '倒れている',
+  tw_ft: '二人とも倒すこと。倒れた方を起こさせるな', tw_ft_new: '二人とも倒せば勝ち。片方が倒れると、もう片方は1ターン固まり、その後2回行動すると起こす。どちらを先に倒すかは君しだい', tw_ft_down: '今のうちに残りを倒せ。手錠で復帰の数えが1ターン止まる', tw_ft_swap: '装填ごとに仮面を交換する。HP は入れ替わらない',
+  log_tw_fall: '🎭 「{a}」が倒れた！「{b}」は1ターン固まり、その後{n}回行動すると起こす', log_tw_up: '🎭 「{b}」が「{a}」を起こした：HP {n}', log_tw_count: '🎭 「{a}」の復帰まであと{n}ターン', log_tw_heal: '🎭 泣の涙：「笑」が HP 1回復', log_tw_swap: '🎭 仮面を交換した', fx_twlaugh: '笑',
+  ach_48: '同時に幕', ad_48: '倒れた方を一度も起こされずに双子を倒す',
+  qt_tangle: '絡み糸', qd_tangle: '指定色の糸を切る。全3回、後の2回は上だけ色つき。完璧で速ければアイテム+1。3本ミスか時間切れで HP−1、アイテム−1。', qr_tangle_p: '糸をすべて切った：アイテム+1', qr_tangle_g: '振りほどいた', qr_tangle_f: '絡まった：HP−1、{it}を奪われた', qr_tangle_f0: '絡まった：HP−1',
+  mg_snip: '糸切り', qi_snip: '色を下へたどり、点線より下でその糸をタップ', qkb_snip: '数字キーでその番号の糸を切る', mg_cut_r: '赤を切れ', mg_cut_b: '青を切れ',
+  tg_candy: '二つの飴びん', tgd_candy: '交互に飴を取る。片方のびんから好きな数、または両方から同じ数。最後の1個を取った方の勝ち。先手はあなた。', tg_candy_go: '飴をタップして取る分を選ぶ', tg_candy_one: '片方から{n}個', tg_candy_both: '両方から{n}個ずつ', tg_candy_bad: '両方から取るなら同じ数で', tg_candy_take: '取る', tg_candy_hint: '一手見抜く', tg_candy_none: 'この形に必勝手はない', tg_candy_them: '二人が相談している……', tg_candy_took: '二人は {a} + {b} 個取った', tg_candy_yes: '最後の1個はあなたのもの', tg_candy_no: '最後の1個を取られた',
+  tg_lp_twin: 'アイテムを1個奪われ、HP−1',
+  rl_twobarrel: '二連銃身', rld_twobarrel: '各装填で初めて実弾を悪魔に当てたとき、さらに1ダメージ（双子にはもう片方へ）', rl_snare: '連環の罠', rld_snare: '魔鏡で盗んだアイテムをそのターンに使うと、悪魔は次のターンアイテム不可', rl_echocan: 'こだま缶', rld_echocan: '各装填で初めて、1ターンに同じアイテムを2個使うと1個戻る', rl_cat9: '九つの命', rld_cat9: '1戦に1回、自分を撃って死ぬはずの実弾が空砲になる',
+  tx_two: '二本目の銃身：{n}', tx_snare: '盗んですぐ使用：悪魔は次のターンアイテム不可', tx_snare2: 'このターン悪魔はアイテム不可', tx_echocan: '{it}が1個戻った', tx_cat9: '死ぬはずの弾が空砲になった'});
+/* two voices in one line: 笑／哭 ; sib = one has just fallen, up = she has been picked up again */
+TAUNT.zh.twins = {
+  intro: ['笑：客人！终于来客人了！哭：……别走好吗。', '笑：猜猜谁先倒？哭：不管谁倒，都会起来的。', '哭：对不起。笑：她还没动手就先道歉！'], sib: ['活着的那个：起来，戏还没完。', '活着的那个：快起来，该你说词了。'], up: ['笑：看，她又站起来啦！哭：……好累。', '哭：我以为这次可以休息了。', '笑：掌声！'],
+  hurt: ['笑：哈哈，打中啦！哭：好疼……', '哭：为什么是我……', '笑：再来，再来！'], hit: ['笑：正中！哭：……你流血了。', '哭：对不起，对不起。笑：不用道歉！'], dodge: ['笑：没响！哭：吓死我了。', '哭：我还以为要结束了。'],
+  miss: ['笑：没打着！哭：……谢谢你。', '笑：你瞄的是她还是我？'], youBlank: ['笑：好胆量！', '哭：别对自己这样……'], item: ['笑：礼物？给我的？哭：不是给你的。', '哭：他又在翻东西了。'], enrage: ['笑：换我哭了！哭：换我笑了！', '哭：把你的脸给我。笑：给你！'],
+  lowYou: ['哭：他快不行了。笑：那就快一点！', '笑：最后一幕啦！'], overtime: ['笑：加演！哭：又要加演……', '哭：灯都快灭了。'], die: ['笑：谢……幕。哭：终于可以……不演了。', '哭：线……断了。笑：真好。'], win: ['笑：鞠躬！哭：……下一位。', '哭：你也留下来，陪我们演吧。'],
+  bossItem: ['笑：你递给我！哭：给。', '哭：我们只有一只手能拿……'], deal: ['笑：签签签！哭：别签……', '哭：我们当年也签过。'], idle: ['笑：他睡着了？哭：小声点。', '哭：可以就这样坐着，不打吗。'], bossLow: ['哭：我站不住了。笑：靠着我。', '笑：别哭，别哭。'],
+  qpre: ['笑：抓住他的手！哭：……抓住了。', '哭：别动，会更疼。'], qwin: ['笑：缠好啦！哭：对不起……', '笑：你也是木偶啦！'], qlose: ['笑：我的线！哭：他剪断了……', '哭：……你好快。'],
+  tbl: ['笑：吃糖！哭：最后一颗要留给我。', '哭：一人一罐，说好的。'], tblwin: ['笑：最后一颗！哭：……其实我不爱吃糖。'], tbllose: ['笑：他作弊！哭：他只是会算。'], tblno: ['哭：他不想跟我们玩。']};
+TAUNT.en.twins = {
+  intro: ['Laugh: A guest! At last, a guest! Weep: …Please don\'t go.', 'Laugh: Guess who falls first? Weep: Whoever it is, she gets up again.', 'Weep: I\'m sorry. Laugh: She\'s apologising already!'], sib: ['The one still standing: Get up. The show isn\'t over.', 'The one still standing: Quick, up. It is your line.'], up: ['Laugh: Look, she\'s up again! Weep: …So tired.', 'Weep: I thought I could rest this time.', 'Laugh: Applause!'],
+  hurt: ['Laugh: Ha, a hit! Weep: It hurts…', 'Weep: Why me…', 'Laugh: Again, again!'], hit: ['Laugh: Bullseye! Weep: …You\'re bleeding.', 'Weep: Sorry, sorry. Laugh: Don\'t be!'], dodge: ['Laugh: Not a sound! Weep: That scared me.', 'Weep: I thought it was over.'],
+  miss: ['Laugh: Missed! Weep: …Thank you.', 'Laugh: Was that for her or for me?'], youBlank: ['Laugh: What nerve!', 'Weep: Don\'t do that to yourself…'], item: ['Laugh: A present? For me? Weep: Not for you.', 'Weep: Rummaging again.'], enrage: ['Laugh: My turn to weep! Weep: My turn to laugh!', 'Weep: Give me your face. Laugh: Here!'],
+  lowYou: ['Weep: He won\'t last. Laugh: Then hurry!', 'Laugh: Final scene!'], overtime: ['Laugh: Encore! Weep: Another encore…', 'Weep: The lights are going.'], die: ['Laugh: And… curtain. Weep: No more shows… at last.', 'Weep: The strings… Laugh: How nice.'], win: ['Laugh: Take a bow! Weep: …Next, please.', 'Weep: Stay and play with us.'],
+  bossItem: ['Laugh: Hand it over! Weep: Here.', 'Weep: We only have the one hand for it…'], deal: ['Laugh: Sign, sign! Weep: Don\'t…', 'Weep: We signed once, too.'], idle: ['Laugh: Is he asleep? Weep: Hush.', 'Weep: Could we just sit here?'], bossLow: ['Weep: I can\'t stand. Laugh: Lean on me.', 'Laugh: Don\'t cry, don\'t cry.'],
+  qpre: ['Laugh: Get his hands! Weep: …Got them.', 'Weep: Hold still, it hurts less.'], qwin: ['Laugh: All tied up! Weep: Sorry…', 'Laugh: Now you\'re a puppet too!'], qlose: ['Laugh: My strings! Weep: He cut them…', 'Weep: …You\'re quick.'],
+  tbl: ['Laugh: Sweets! Weep: Save me the last one.', 'Weep: A jar each, you promised.'], tblwin: ['Laugh: The last one! Weep: …I don\'t even like sweets.'], tbllose: ['Laugh: Cheater! Weep: He can just count.'], tblno: ['Weep: He doesn\'t want to play with us.']};
+TAUNT.ja.twins = {
+  intro: ['笑：お客さん！やっと来た！泣：……帰らないで。', '笑：どっちが先に倒れるでしょう？泣：どっちでも、また起きるよ。', '泣：ごめんなさい。笑：もう謝ってる！'], sib: ['残った方：起きて。まだ幕は下りてない。', '残った方：早く起きて。次はあなたの台詞。'], up: ['笑：ほら、また立った！泣：……疲れた。', '泣：今度こそ休めると思ったのに。', '笑：拍手！'],
+  hurt: ['笑：あはは、当たった！泣：痛い……', '泣：どうして私……', '笑：もう一回！'], hit: ['笑：命中！泣：……血が出てる。', '泣：ごめん、ごめん。笑：謝らなくていいの！'], dodge: ['笑：鳴らない！泣：怖かった。', '泣：終わるかと思った。'],
+  miss: ['笑：はずれ！泣：……ありがとう。', '笑：今の、私？それとも彼女？'], youBlank: ['笑：いい度胸！', '泣：自分にそんなことしないで……'], item: ['笑：プレゼント？私に？泣：違うよ。', '泣：また何か探してる。'], enrage: ['笑：今度は私が泣く番！泣：私が笑う番！', '泣：あなたの顔をちょうだい。笑：どうぞ！'],
+  lowYou: ['泣：もうもたない。笑：じゃあ急ごう！', '笑：最後の場面！'], overtime: ['笑：アンコール！泣：また……', '泣：明かりが消えそう。'], die: ['笑：これにて……幕。泣：やっと……終われる。', '泣：糸が……切れた。笑：よかったね。'], win: ['笑：お辞儀！泣：……次の方。', '泣：ここに残って、一緒に演じて。'],
+  bossItem: ['笑：それ取って！泣：はい。', '泣：持てる手は一つだけ……'], deal: ['笑：サイン、サイン！泣：しないで……', '泣：私たちも昔した。'], idle: ['笑：寝ちゃった？泣：静かに。', '泣：このまま座ってるだけじゃだめ？'], bossLow: ['泣：立てない。笑：寄りかかって。', '笑：泣かないで。'],
+  qpre: ['笑：手をつかまえて！泣：……つかまえた。', '泣：動くともっと痛いよ。'], qwin: ['笑：ぐるぐる巻き！泣：ごめん……', '笑：これであなたも人形！'], qlose: ['笑：私の糸が！泣：切られた……', '泣：……速いね。'],
+  tbl: ['笑：飴だよ！泣：最後の一つは私にね。', '泣：一人一びん、約束だよ。'], tblwin: ['笑：最後の一つ！泣：……本当は飴、好きじゃない。'], tbllose: ['笑：ずるい！泣：計算しただけだよ。'], tblno: ['泣：遊んでくれないんだって。']};
+VOICE.twins = {f: 240, ty: 'triangle', v: 0.16, jit: 0.4, pitch: 1.4, rate: 1.05};
+(() => {
+  const sw = (L, a, b) => { for (const k of Object.keys(TEXT[L])) { const v = TEXT[L][k]; if (Array.isArray(v)) TEXT[L][k] = v.map(x => typeof x === 'string' ? x.replace(a, b) : x); } };
+  sw('zh', '告解神父、爬行者中随机抽', '告解神父、爬行者、双子中随机抽'); sw('en', 'Collector, Confessor and Crawler at random', 'Collector, Confessor, Crawler and Twins at random'); sw('ja', '告解神父、這い寄る者から', '告解神父、這い寄る者、双子から');
+  sw('zh', '爬行者走廊（只有你有枪，别让它爬到面前）', '爬行者走廊（只有你有枪，别让它爬到面前）、双子双簧（一个倒下，另一个会扶她起来）');
+})();
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -5247,7 +5325,7 @@ function setBoss(id) {
   try {
     const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64; const c = cv.getContext('2d');
     c.fillStyle = '#0c0b0a'; c.fillRect(0, 0, 64, 64);
-    render3D(c, 64, 64, [B.root], {pos: [0.18, 1.7, -0.62], tgt: [0, 1.6, -1.45], fov: 0.62}, {amb: [0.22, 0.2, 0.22], lights: [{pos: [0.6, 2.2, -0.6], c: [1, 0.88, 0.7], i: 2.4, k: 0.3}, {pos: [-0.8, 1.7, -2.2], c: [0.5, 0.6, 0.9], i: 1.3, k: 0.3}]});
+    render3D(c, 64, 64, [B.root], B.pcam || {pos: [0.18, 1.7, -0.62], tgt: [0, 1.6, -1.45], fov: 0.62}, {amb: [0.22, 0.2, 0.22], lights: [{pos: [0.6, 2.2, -0.6], c: [1, 0.88, 0.7], i: 2.4, k: 0.3}, {pos: [-0.8, 1.7, -2.2], c: [0.5, 0.6, 0.9], i: 1.3, k: 0.3}]});
     $('avatar').style.backgroundImage = `url(${cv.toDataURL()})`; $('avatar').textContent = '';
   } catch (e) {}
 }
@@ -5369,15 +5447,15 @@ function drawScene() {
     const p = project(SC.cam, SC.temp.pos, W, H);
     if (p) { const r = 26 * SC.k, cc = SC.temp.c.map(v => Math.round(v * 255)), g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); g.addColorStop(0, `rgba(${cc},.85)`); g.addColorStop(1, `rgba(${cc},0)`); c.fillStyle = g; c.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); }
   }
-  if (SC.boss && S && S.maxHp[2] && !S.over) {
-    const hp = SC.dying ? null : project(SC.cam, [0, 2.12, -1.45], W, H);
+  if (SC.boss && S && S.maxHp[2] && !S.over) for (const tb of SC.twBars || [null]) { /* v68: one bar each when there are two of them */
+    const hp = SC.dying ? null : project(SC.cam, tb ? tb.at : [0, 2.12, -1.45], W, H), mx = tb ? tb.max : S.maxHp[2];
     if (hp) {
-      const bw = 70 * SC.k, bh2 = 6 * SC.k, x0 = hp[0] - bw / 2, y0 = hp[1], frac = Math.max(0, S.hp[2] / S.maxHp[2]);
+      const bw = (tb ? 46 : 70) * SC.k, bh2 = 6 * SC.k, x0 = hp[0] - bw / 2, y0 = hp[1], frac = Math.max(0, tb ? tb.hp / tb.max : S.hp[2] / S.maxHp[2]);
       c.globalCompositeOperation = 'source-over';
       c.fillStyle = 'rgba(0,0,0,.65)'; c.fillRect(x0 - 2 * SC.k, y0 - 2 * SC.k, bw + 4 * SC.k, bh2 + 4 * SC.k);
-      c.fillStyle = 'rgba(255,240,220,.85)'; c.fillRect(x0, y0, bw * SC.hpGhost, bh2);
-      c.fillStyle = SC.rage ? '#ff3b2f' : frac < 0.35 ? '#ff6a3d' : '#e5383b'; c.fillRect(x0, y0, bw * frac, bh2);
-      c.fillStyle = 'rgba(0,0,0,.55)'; for (let i = 1; i < S.maxHp[2]; i++) c.fillRect(x0 + bw * i / S.maxHp[2], y0, SC.k, bh2);
+      c.fillStyle = 'rgba(255,240,220,.85)'; c.fillRect(x0, y0, bw * (tb ? frac : SC.hpGhost), bh2);
+      c.fillStyle = tb ? tb.col : SC.rage ? '#ff3b2f' : frac < 0.35 ? '#ff6a3d' : '#e5383b'; c.fillRect(x0, y0, bw * frac, bh2);
+      c.fillStyle = 'rgba(0,0,0,.55)'; for (let i = 1; i < mx; i++) c.fillRect(x0 + bw * i / mx, y0, SC.k, bh2);
       c.globalCompositeOperation = 'lighter';
     }
   }
@@ -5928,7 +6006,7 @@ function showCodex() {
 }
 function renderPortrait(cv, id) {
   const B = BOSS_BUILD[id](), c = cv.getContext('2d'); c.fillStyle = '#0c0b0a'; c.fillRect(0, 0, cv.width, cv.height);
-  render3D(c, cv.width, cv.height, [B.root], {pos: [0.18, 1.7, -0.62], tgt: [0, 1.6, -1.45], fov: 0.62}, {amb: [0.22, 0.2, 0.22], lights: [{pos: [0.6, 2.2, -0.6], c: [1, 0.88, 0.7], i: 2.4, k: 0.3}, {pos: [-0.8, 1.7, -2.2], c: [0.5, 0.6, 0.9], i: 1.3, k: 0.3}]});
+  render3D(c, cv.width, cv.height, [B.root], B.pcam || {pos: [0.18, 1.7, -0.62], tgt: [0, 1.6, -1.45], fov: 0.62}, {amb: [0.22, 0.2, 0.22], lights: [{pos: [0.6, 2.2, -0.6], c: [1, 0.88, 0.7], i: 2.4, k: 0.3}, {pos: [-0.8, 1.7, -2.2], c: [0.5, 0.6, 0.9], i: 1.3, k: 0.3}]});
 }
 function achReward(id) { for (const cat in COS) for (const o of COS[cat]) if (o.ach === id) return t('cos_' + cat) + '·' + t('cos_' + cat + '_' + o.id); return ''; }
 function showAch() {
@@ -6171,7 +6249,7 @@ function newRun(mode, talent, fate, gunmod) {
   };
   if (mode === 'pve' && (S.diff === 'easy' || !stats.clears)) {
     /* the demons with the most to read wait until stages 3–4 for newcomers */
-    const hardIds = ['tactician', 'priest', 'crawler'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
+    const hardIds = ['tactician', 'priest', 'crawler', 'twins'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
     while (late.length > 2) { const x = late.pop(), k = pick(BOSS_POOL.filter(b => !hardIds.includes(b) && !S.order.includes(b))); S.order[S.order.indexOf(x)] = k; }
     if (late.length) { const rest = S.order.slice(0, 4).filter(b => !hardIds.includes(b)); S.order = rest.slice(0, 2).concat(shuffle(rest.slice(2).concat(late)), S.order.slice(4)); }
   }
@@ -7114,7 +7192,7 @@ function peekShow(html) {
   el.innerHTML = html; el.className = 'show';
 }
 function peekHide() { const el = $('peek'); if (el) el.className = ''; }
-const PEEK_SEL = '#b-self,#b-enemy,#evt,#fatep,#boss,#hand .it[data-k],#oppitems .oi[data-k]';
+const PEEK_SEL = '#b-self,#b-enemy,#b-enemy2,#evt,#fatep,#boss,#hand .it[data-k],#oppitems .oi[data-k]';
 $('app').addEventListener('pointerdown', e => {
   const el = e.target.closest(PEEK_SEL); PEEK.fired = false; clearTimeout(PEEK.tm);
   if (!el || e.pointerType === 'mouse') return;
@@ -8831,7 +8909,7 @@ function atkFace(cv, el) {
     if (!document.body.contains(cv) || !SC.boss) { mgReact = null; return; }
     if (now - last > 33) {
       last = now; c.fillStyle = '#100c0b'; c.fillRect(0, 0, W, H);
-      render3D(c, W, H, [SC.boss.root], {pos: [0.12, 1.66, -0.78], tgt: [0, 1.6, -1.45], fov: 0.6}, {amb: [0.2, 0.18, 0.2], lights: [{pos: [0.6, 2.2, -0.6], c: [1, 0.86, 0.7], i: 2.4, k: 0.3}, {pos: [0, 1.9, -2.6], c: [1, 0.2, 0.15], i: 1.4, k: 0.3}]});
+      render3D(c, W, H, [SC.boss.root], SC.boss.pcam || {pos: [0.12, 1.66, -0.78], tgt: [0, 1.6, -1.45], fov: 0.6}, {amb: [0.2, 0.18, 0.2], lights: [{pos: [0.6, 2.2, -0.6], c: [1, 0.86, 0.7], i: 2.4, k: 0.3}, {pos: [0, 1.9, -2.6], c: [1, 0.2, 0.15], i: 1.4, k: 0.3}]});
     }
     requestAnimationFrame(f);
   };
@@ -11817,6 +11895,7 @@ function tgApply(win) {
     case 'items': { const k = takeItems(n); if (k) out.push(t('tg_r_lostitem', {n: k})); if (k < n) loseHp(1); break; }
     case 'maxhp': { const k = Math.min(n, Math.max(0, S.maxHp[1] - 3)); S.maxHp[1] -= k; S.hp[1] = Math.min(S.hp[1], S.maxHp[1]); out.push(t('tg_r_maxhp', {n: k})); if (!k) loseHp(1); break; }
     case 'relic': { const id = tgRelicToTake(); if (id) { if (S.rel[id] > 1) S.rel[id]--; else delete S.rel[id]; out.push(t('tg_r_relic', {r: t('rl_' + id)})); } else loseHp(2); break; }
+    case 'twin': { const k = takeItems(1); if (k) out.push(t('tg_r_lostitem', {n: k})); loseHp(k ? 1 : 2); break; }
     case 'lure': { if (S.cr) S.cr.d = Math.max(1, S.cr.d - 2); out.push(t('tg_r_lure')); loseHp(1); break; }
     case 'sin': { const c = freshCurse(); if (c) { addCurse(c); out.push(t('tg_r_curse', {c: t('cu_' + c)})); } loseHp(1); break; }
     case 'pale': { const c = freshCurse(); if (c) { addCurse(c); out.push(t('tg_r_curse', {c: t('cu_' + c)})); } loseHp(2); break; }
@@ -13818,6 +13897,481 @@ TGAMES.dark = function (done) {
     draw(); tgMsg(t('tg_dark_n', {n: num(i)}));
   };
   tgBtns([]); draw(); tgMsg(t(mark.size ? 'tg_dark_tip' : 'tg_dark_go', {n}));
+};
+if (devUnlocked()) devUnlockAll();
+/* ---------- v68: the Twins (双子) — two lives, one act ----------
+   Two puppets on one set of strings: one wears the laughing mask, one the weeping mask. They share a hand of items and one arm, and take turns.
+     laughing: her live shots deal +1        weeping: when her turn comes, the other one heals 1 (nothing once she is alone)
+   You choose whom to shoot. When one falls, the other picks her up again after two of her own turns — so both have to go down close together.
+   Cuffs (or a stagger) hold the count for a turn. At half of their combined HP they swap masks, and again on every load after that. ---------- */
+BOSSES.twins = {icon: '🎭', style: 'standard'};
+BOSS_IDS.splice(BOSS_IDS.indexOf('dealer'), 0, 'twins'); BOSS_POOL.push('twins');
+const TW_CD = 2; /* turns the survivor needs */
+const LAUGH = 0, WEEP = 1, twOther = i => 1 - i;
+const twOn = () => !!(dm('twins') && S.tw);
+const twMask = i => (S.tw.mask[i] === LAUGH ? 'laugh' : 'weep');
+const twName = i => t('tw_' + twMask(i));
+const twSum = () => S.tw.hp[0] + S.tw.hp[1];
+const twAlive = i => S.tw.hp[i] > 0;
+/* both together: early on no more than a single demon of that stage would have, later 1.2 times that */
+const twTotal = h => S.stage <= 2 ? Math.max(4, h) : 2 * Math.ceil(h * 0.6);
+const _bossHp68 = bossHp;
+bossHp = function () { const h = _bossHp68.apply(this, arguments); return S.boss && S.boss.id === 'twins' ? twTotal(h) : h; };
+const _startDuel68 = startDuel;
+startDuel = function () {
+  if (S) { S.tw = null; S.cat9 = false; S.snare = null; S.snareOn = false; S.turnUse = {}; }
+  const r = _startDuel68.apply(this, arguments);
+  if (dm('twins')) { const m = S.maxHp[2], h = [Math.ceil(m / 2), Math.floor(m / 2)]; S.tw = {hp: h.slice(), max: h, mask: [LAUGH, WEEP], act: 0, fresh: true, aim: 0, cd: 0, revs: 0, falls: 0, hitI: 0}; if (S.boss.elite === 'regen') S.boss.elite = 'armored'; if (!BOT) store.set('br_new_twins', true); }
+  return r;
+};
+/* which of the two takes what is coming: your target on your turn, the one acting on theirs */
+function twHit() { const i = S.turn === 1 ? S.tw.aim : S.tw.act; return twAlive(i) ? i : twOther(i); }
+function twWith(i, f) { const h = S.hp[2], m = S.maxHp[2]; S.hp[2] = S.tw.hp[i]; S.maxHp[2] = S.tw.max[i]; try { return f(); } finally { S.hp[2] = h; S.maxHp[2] = m; } }
+function twFall(i) {
+  const c = S.tw; if (!twAlive(twOther(i))) return;
+  c.cd = TW_CD; c.falls++; addLog('log_tw_fall', {a: '$tw_' + twMask(i), b: '$tw_' + twMask(twOther(i)), n: c.cd});
+  if (S.turn === 1) S.stagger = true; /* the other one freezes for a turn */
+  if (!BOT) { sfx('tw_fall'); SC.shake = Math.max(SC.shake || 0, 0.05); later(() => taunt('sib', undefined, true), 700); }
+}
+const _hurt68 = hurt;
+hurt = function (pid, dmg, pierce) {
+  if (pid !== 2 || !twOn()) return _hurt68.apply(this, arguments);
+  const c = S.tw, i = twHit(), was = c.hp[i], full = was >= c.max[i]; if (was <= 0) return 0;
+  S.hp[2] = was; const r = _hurt68.call(this, 2, dmg, pierce); c.hp[i] = Math.max(0, S.hp[2]); S.hp[2] = twSum(); c.hitI = i;
+  if (S.turn === 1 && full && c.hp[i] === 1 && c.lim) { S.stagger = true; addLog('log_stagger', {tg: '@2'}); }
+  if (was > 0 && c.hp[i] <= 0) twFall(i);
+  return r;
+};
+const _heal68 = heal;
+heal = function (pid, n) {
+  if (pid !== 2 || !twOn()) return _heal68.apply(this, arguments);
+  const c = S.tw, L = [0, 1].filter(i => twAlive(i) && c.hp[i] < c.max[i]).sort((a, b) => c.hp[a] - c.hp[b]); if (L.length) c.hp[L[0]] = Math.min(c.max[L[0]], c.hp[L[0]] + n);
+  S.hp[2] = twSum();
+};
+/* anything that changed the total directly (a table game, a rule) is shared out here */
+function twSync() { const c = S.tw; let d = S.hp[2] - twSum(); while (d < 0) { const i = c.hp[0] >= c.hp[1] ? 0 : 1; if (c.hp[i] <= 0) break; c.hp[i]--; d++; if (c.hp[i] <= 0) twFall(i); } if (d > 0) heal(2, d); S.hp[2] = twSum(); }
+
+/* ---- turns: they alternate; the one whose turn it is counts, heals, shoots ---- */
+function twStart() {
+  const c = S.tw, skip = S.stagger || (S.cuffed === 2 && !(S.alert > 0)), o = twOther(c.act); if (twAlive(o)) c.act = o; const i = c.act, j = twOther(i);
+  if (skip) return;
+  if (!twAlive(j)) {
+    c.cd--;
+    if (c.cd <= 0) { c.hp[j] = Math.ceil(c.max[j] / 2); c.revs++; S.hp[2] = twSum(); addLog('log_tw_up', {a: '$tw_' + twMask(j), b: '$tw_' + twMask(i), n: c.hp[j]}); if (!BOT) { sfx('tw_up'); taunt('up', undefined, true); } return; }
+    addLog('log_tw_count', {a: '$tw_' + twMask(j), n: c.cd});
+  }
+  if (c.mask[i] === WEEP && twAlive(j) && c.hp[j] < c.max[j]) { c.hp[j]++; S.hp[2] = twSum(); addLog('log_tw_heal'); }
+}
+const _beginTurn68 = beginTurn;
+beginTurn = function (pid) {
+  if (twOn() && !S.over && S.hp[1] > 0 && S.hp[2] > 0) { if (pid === 1) S.tw.fresh = true; else if (S.tw.fresh) { S.tw.fresh = false; twStart(); } }
+  if (S && pid === 1) { S.turnUse = {}; S.snare = null; }
+  const sn = S && S.snareOn, r = _beginTurn68.apply(this, arguments);
+  if (sn && pid === 2 && S && !S.over && S.turn === 2 && !S.resume) { S.snareOn = false; S.noItems = 2; trig('rel', 'snare', t('tx_snare2')); render(); }
+  return r;
+};
+function twSwap() { const c = S.tw; c.mask = [c.mask[1], c.mask[0]]; addLog('log_tw_swap'); if (!BOT) sfx('mg_swish'); }
+const _demonLoad68 = demonLoad;
+demonLoad = function () { _demonLoad68.apply(this, arguments); if (twOn() && S.boss.phase2 && S.loadNo > 1) twSwap(); };
+const _enrage68 = enrage;
+enrage = function () { if (twOn()) twSwap(); return _enrage68.apply(this, arguments); };
+
+/* ---- shots ---- */
+let CTX68 = null;
+const _dmgCalc68 = dmgCalc;
+dmgCalc = function (pid, target, real) {
+  if (!twOn()) return _dmgCalc68.apply(this, arguments);
+  if (pid === 1 && target === 'enemy') { const r = twWith(twHit(), () => _dmgCalc68.call(this, pid, target, real)); if (real) S.tw.lim = r.steps.some(s => s[0] === '-limit'); return r; }
+  if (pid === 2 && target === 'enemy' && S.tw.mask[S.tw.act] === LAUGH) { CTX68 = 1; try { return _dmgCalc68.apply(this, arguments); } finally { CTX68 = null; } }
+  return _dmgCalc68.apply(this, arguments);
+};
+const _calcDamage68 = calcDamage;
+calcDamage = function (o) { return _calcDamage68(CTX68 ? Object.assign({}, o, {adds: (o.adds || []).concat([['twlaugh', CTX68]])}) : o); };
+/* the balance bot: 'smart' keeps the two level and drops them together, 'focus' hammers one until she falls */
+function twBotAim() {
+  const c = S.tw, a = c.hp[0], b = c.hp[1]; if (a <= 0) return 1; if (b <= 0) return 0;
+  if (window.__TWB === 'focus') return c.focus === undefined ? (c.focus = c.mask[0] === WEEP ? 0 : 1) : c.focus;
+  if (window.__TWB === 'random') return rnd(2);
+  return a === b ? (c.mask[0] === WEEP ? 0 : 1) : a > b ? 0 : 1;
+}
+const _fire68 = fire;
+fire = function (target) {
+  if (twOn() && S.turn === 1) { if (BOT) S.tw.aim = twBotAim(); if (!twAlive(S.tw.aim)) S.tw.aim = twOther(S.tw.aim); }
+  /* nine lives: once a duel, a shell that would kill you by your own hand turns out blank */
+  if (S && pve() && S.turn === 1 && target === 'self' && R('cat9') && !S.cat9 && !dm('crawler') && S.mag[S.mag.length - 1] === 1 && !(ev('misfire') && S.jamFirst) && dmgCalc(1, 'self').net >= S.hp[1]) {
+    S.cat9 = true; const i = S.mag.length - 1; S.mag[i] = 0; if (S.know[1][i]) S.know[1][i] = 2; if (S.know[2] && S.know[2][i]) S.know[2][i] = 2; if (S.mods) S.mods[i] = 0; trig('rel', 'cat9', t('tx_cat9'));
+  }
+  return _fire68.apply(this, arguments);
+};
+/* which one a button or key means */
+$('b-enemy').addEventListener('click', () => { if (twOn()) S.tw.aim = 0; }, true);
+$('b-enemy2').onclick = () => { if (twOn() && canAct() && twAlive(1)) { S.tw.aim = 1; fire('enemy'); } };
+document.addEventListener('keydown', e => {
+  if (e.repeat || !twOn() || !canAct() || document.querySelector('#qte')) return;
+  if (e.code === 'KeyE' || e.code === 'KeyX') { if (twAlive(0)) S.tw.aim = 0; else { e.stopImmediatePropagation(); } }
+  if (e.code === 'KeyR' || e.code === 'KeyC') { if (twAlive(1)) { S.tw.aim = 1; fire('enemy'); } e.preventDefault(); }
+}, true);
+const _endDuel68 = endDuel;
+endDuel = function () { if (S && !S.over && twOn() && S.hp[1] > 0 && !S.tw.revs) unlock(48); return _endDuel68.apply(this, arguments); };
+const _pickOrder68 = pickOrder;
+pickOrder = function () {
+  const o = _pickOrder68.apply(this, arguments);
+  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_twins', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('twins')) { const keep = [['priest', 'br_new_priest'], ['crawler', 'br_new_crawler']].filter(x => !store.get(x[1], false)).map(x => x[0]); const i = [3, 2, 1, 0].filter(j => !keep.includes(o[j])); o[i[0]] = 'twins'; }
+  return o;
+};
+/* their attack: cut the right strings */
+const _applyQte68 = applyQte;
+applyQte = function (q, res) {
+  let line = _applyQte68.apply(this, arguments);
+  if (q.id === 'tangle' && S) {
+    if (res === 'fail') { qteHurt(1); const k = stealItem(1, 2); line = t(k ? 'qr_tangle_f' : 'qr_tangle_f0', {it: k ? ICON[k] : ''}); }
+    if (res === 'perfect') deal(1, 1);
+  }
+  return line;
+};
+
+/* ---- the panel over your hand: one card each ---- */
+(() => {
+  const s = document.createElement('style');
+  s.textContent = `#twp{display:none}#twp.on{display:block}
+#twp .tw2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#twp .tc{border-radius:12px;border:1px solid #6b3440;background:linear-gradient(180deg,#2b161c,#180c10);padding:6px 8px 7px;position:relative;min-width:0;overflow:hidden}
+#twp .tc.w{border-color:#33506e;background:linear-gradient(180deg,#152230,#0c141c)}
+#twp .tc.now{box-shadow:0 0 0 2px #ffd36b inset}
+#twp .tc.dn{filter:saturate(.35) brightness(.72)}
+#twp .th{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;color:#ffb3a6;white-space:nowrap}
+#twp .w .th{color:#a9d2f5}
+#twp .th svg{width:24px;height:24px;flex:none}
+#twp .th em{font-style:normal;font-size:10.5px;font-weight:700;color:#1a1208;background:#ffd36b;border-radius:99px;padding:1px 7px;margin-left:auto}
+#twp .pp{display:flex;gap:3px;margin-top:5px}
+#twp .pp i{height:8px;flex:1;max-width:26px;border-radius:3px;background:#3a2a2c}#twp .pp i.o{background:#e2473b}#twp .w .pp i{background:#22303c}#twp .w .pp i.o{background:#4f9fdc}
+#twp .rl{font-size:11.5px;color:#cdb9b0;margin-top:5px;line-height:1.3;min-height:15px}#twp .w .rl{color:#a9bccb}
+#twp .rl b{color:#ffd36b}
+#twp .ft{font-size:11.5px;color:#b8a9a0;margin-top:5px;line-height:1.35}
+body.twd #controls{gap:7px}.fine #b-enemy2::after{content:'R';position:absolute;top:5px;right:8px;font-size:11px;opacity:.6;font-family:Oswald,system-ui,sans-serif}body.twd .act{font-size:15.5px}body.twd #b-enemy.w,body.twd #b-enemy2.w{background:linear-gradient(160deg,#3f82b8,#234d73)}body.twd .act .ragew{display:block;font-size:9.5px;font-weight:800;color:#ffe08a;margin-top:0}#b-enemy2.ragehit{box-shadow:0 0 0 2px #ffcc66,0 0 16px rgba(255,180,80,.45)}
+@media (orientation:landscape) and (max-height:500px){#twp .tc{padding:3px 7px 4px}#twp .th{font-size:12.5px}#twp .th svg{width:18px;height:18px}#twp .pp{margin-top:3px}#twp .pp i{height:6px}#twp .rl{font-size:10.5px;margin-top:3px}#twp .ft{display:none}body.twd .act{font-size:13px}}
+@media (orientation:portrait) and (max-height:700px){#twp .tc{padding:4px 7px 5px}#twp .th{font-size:13.5px}#twp .th svg{width:20px;height:20px}#twp .rl{font-size:11px;margin-top:3px}#twp .ft{font-size:11px;margin-top:4px}#twp .ft.old{display:none}body.twd .act{font-size:14px}}`;
+  document.head.appendChild(s);
+  const d = document.createElement('div'); d.id = 'twp'; $('dock').insertBefore(d, $('dock').firstChild);
+})();
+/* the two masks as small drawings, so they never depend on an emoji font */
+const TW_SVG = {
+  laugh: '<svg viewBox="0 0 24 24"><path d="M3 4c6-2 12-2 18 0 0 9-3 16-9 18C6 20 3 13 3 4z" fill="#f4e3cf" stroke="#c9483c" stroke-width="1.4"/><path d="M6 10q2-3 4 0M14 10q2-3 4 0" fill="none" stroke="#5a1410" stroke-width="1.6" stroke-linecap="round"/><path d="M6.5 13.5q5.5 1.6 11 0-1.5 5.5-5.5 5.500t-5.5-5.500z" fill="#a8261e"/></svg>',
+  weep: '<svg viewBox="0 0 24 24"><path d="M3 4c6-2 12-2 18 0 0 9-3 16-9 18C6 20 3 13 3 4z" fill="#d5e2ee" stroke="#3f7fb5" stroke-width="1.4"/><path d="M6 9l4 1.800M18 9l-4 1.8" fill="none" stroke="#16324a" stroke-width="1.6" stroke-linecap="round"/><path d="M8 12v5M16 12v5" stroke="#3f9be0" stroke-width="1.7" stroke-linecap="round"/><path d="M9 19q3-3.4 6 0" fill="none" stroke="#16324a" stroke-width="1.7" stroke-linecap="round"/></svg>'
+};
+/* whose turn comes next */
+function twNext() { const c = S.tw; if (S.turn === 2) return c.act; const o = twOther(c.act); return twAlive(o) ? o : c.act; }
+function twRender() {
+  const el = $('twp'), on = twOn() && S.phase === 'play' && !S.over && S.loadNo > 0 && !BOT, b2 = $('b-enemy2'), b1 = $('b-enemy');
+  el.className = on ? 'on' : ''; document.body.classList.toggle('twd', on); b2.style.display = on ? '' : 'none';
+  if (!on) { el.innerHTML = ''; b1.classList.remove('w'); return; }
+  const c = S.tw, nx = twNext(), ok = canAct(), alone = !(twAlive(0) && twAlive(1));
+  const card = i => {
+    const up = twAlive(i), k = twMask(i), role = !up ? t(c.cd <= 1 ? 'tw_cd1' : 'tw_cd', {n: c.cd}) : k === 'laugh' ? t('tw_r_laugh') : t(alone ? 'tw_r_weep1' : 'tw_r_weep');
+    return `<div class="tc ${k === 'weep' ? 'w' : ''} ${up ? '' : 'dn'} ${i === nx && up ? 'now' : ''}"><div class="th">${TW_SVG[k]}<span>${t('tw_' + k)}</span>${i === nx && up ? `<em>${t(S.turn === 2 ? 'tw_now' : 'tw_next')}</em>` : ''}</div><div class="pp">${Array.from({length: c.max[i]}, (_, n) => `<i class="${n < c.hp[i] ? 'o' : ''}"></i>`).join('')}</div><div class="rl">${role}</div></div>`;
+  };
+  const old = store.get('br_twp', false);
+  el.innerHTML = `<div class="tw2">${card(0)}${card(1)}</div><div class="ft ${old ? 'old' : ''}">${t(alone ? 'tw_ft_down' : S.boss.phase2 ? 'tw_ft_swap' : old ? 'tw_ft' : 'tw_ft_new')}</div>`;
+  if (S.loadNo > 1 && !old) store.set('br_twp', true);
+  $('hp2n').textContent = `${c.hp[0]}+${c.hp[1]}${S.armor[2] ? ' 🛡' + S.armor[2] : ''}`;
+  [[b1, 't-enemy', 's-enemy', 0], [b2, 't-enemy2', 's-enemy2', 1]].forEach(([b, tt, st, i]) => {
+    let rage = false; b.classList.toggle('w', twMask(i) === 'weep'); b.disabled = !ok || !twAlive(i); $(tt).textContent = t('tw_shoot', {who: twName(i)});
+    const a0 = c.aim; if (ok && twAlive(i)) { c.aim = i; const e = dmgCalc(1, 'enemy'); $(st).textContent = t('tw_sub', {d: e.net}) + (e.absorbed ? ' ' + t('pv_armor', {n: e.absorbed}) : ''); c.aim = a0; rage = !S.boss.phase2 && S.hp[2] - Math.min(e.net, c.hp[i]) <= rageAt() && e.net > 0 && S.hp[2] - Math.min(e.net, c.hp[i]) > 0; } else $(st).textContent = twAlive(i) ? '' : t('tw_sub_dn');
+    let w = b.querySelector('.ragew'); if (rage && !w) { w = document.createElement('span'); w.className = 'ragew'; b.appendChild(w); } if (w) { if (rage) { w.textContent = t('rage_btn'); w.style.display = ''; } else w.remove(); } b.classList.toggle('ragehit', rage);
+  });
+}
+const _render68 = render;
+render = function () { if (S && twOn()) twSync(); const r = _render68.apply(this, arguments); try { twRender(); } catch (e) { console.warn('twp', e); } return r; };
+const _peekHtml68 = peekHtml;
+peekHtml = function (el) {
+  if (el && el.id === 'b-enemy2') { if (!twOn()) return ''; const a = S.tw.aim; S.tw.aim = 1; try { return _peekHtml68.call(this, {id: 'b-enemy', dataset: {}, closest: () => null}); } finally { S.tw.aim = a; } }
+  if (el && el.id === 'b-enemy' && twOn()) { const a = S.tw.aim; S.tw.aim = 0; try { return _peekHtml68.apply(this, arguments); } finally { S.tw.aim = a; } }
+  return _peekHtml68.apply(this, arguments);
+};
+for (const k of ['fall', 'up', 'count', 'heal', 'swap']) TRIG_LOG['log_tw_' + k] = ['boss', 'twins'];
+
+/* ---------- loot ---------- */
+Object.assign(REL, {
+  twobarrel: {icon: '🔱', tag: 'fire', r: 2, loot: 'twins'}, snare: {icon: '🪤', tag: 'ctrl', r: 2, loot: 'twins'},
+  echocan: {icon: '🥫', tag: 'ctrl', r: 1, loot: 'twins'}, cat9: {icon: '🐱', tags: ['tank', 'luck'], r: 4, loot: 'twins'}
+});
+/* two barrels: the first live shot that lands each load fires again for 1 (against the Twins the second one gets it) */
+const _demonShot68 = demonShot;
+demonShot = function (pid, target, live) {
+  const r = _demonShot68.apply(this, arguments);
+  if (pid === 1 && target === 'enemy' && live && S && pve() && R('twobarrel') && S.hp[2] > 0 && oncePerLoad('twobarrel')) {
+    if (twOn()) { const a = S.tw.aim, o = twOther(a); if (twAlive(o)) S.tw.aim = o; const d = hurt(2, 1); S.tw.aim = a; if (d) trig('rel', 'twobarrel', t('tx_two', {n: d})); }
+    else { const d = hurt(2, 1); trig('rel', 'twobarrel', t('tx_two', {n: d})); }
+  }
+  return r;
+};
+/* snare: an item stolen with the mirror and used the same turn costs the demon its items next turn · echo can: two of the same item in a turn, one comes back */
+const _useItem68 = useItem;
+useItem = function (name, pid) {
+  const r = _useItem68.apply(this, arguments);
+  if (pid === 1 && S && pve() && r && r.st === 'used') {
+    if (name === 'mirror' && r.fx && r.fx.stolen) S.snare = r.fx.stolen;
+    else if (S.snare === name) { S.snare = null; if (R('snare')) { S.snareOn = true; trig('rel', 'snare', t('tx_snare')); } }
+    const U = S.turnUse || (S.turnUse = {}); U[name] = (U[name] || 0) + 1;
+    if (U[name] === 2 && R('echocan') && oncePerLoad('echocan')) { give(1, name); trig('rel', 'echocan', t('tx_echocan', {it: ICON[name]})); render(); }
+  }
+  return r;
+};
+/* ---------- v68: the Twins' bodies, theatre, entrance, attack and table game ---------- */
+/* two porcelain puppets in one long coat, joined by the arm between them; masks can change places */
+const TW_X = 0.255;
+function twMaskMesh(parent, eye) {
+  const L = O(mesh(), parent), W = O(mesh(), parent), l = L.mesh, w = W.mesh;
+  /* laughing: warm porcelain, arched eyes, a grin too wide for the face */
+  add(l, gSphere(0.158, 16, 12), X(mT(0, 0.205, 0.022), mS(0.9, 1.16, 0.93)), [214, 196, 172]);
+  for (const s of [-1, 1]) { for (let i = 0; i < 6; i++) { const a = Math.PI * (0.12 + i * 0.152), x = s * 0.056 + Math.cos(a) * 0.03, y = 0.235 + Math.sin(a) * 0.022; add(l, gBox(0.026, 0.027, 0.006), X(mT(x, y, 0.163 - Math.abs(x) * 0.16), mRZ(a + Math.PI / 2)), [46, 14, 16], 0, 0.02); add(l, gBox(0.019, 0.012, 0.008), X(mT(x, y, 0.168 - Math.abs(x) * 0.16), mRZ(a + Math.PI / 2)), eye, 0.75, 0.03); } add(l, gDisc(0.026, 0.022, 10, 1), X(mT(s * 0.09, 0.172, 0.142), mRY(s * 0.6)), [206, 70, 62], 0, 0.03); }
+  add(l, gDisc(0.079, 0.012, 14, 1), mT(0, 0.156, 0.158), [96, 14, 14], 0, 0.02);
+  for (let i = 0; i < 11; i++) { const x = (i - 5) * 0.0142, d = 0.05 * Math.sqrt(Math.max(0, 1 - (x / 0.082) ** 2)); if (d > 0.012) { add(l, gQuad(0.0118, d * 0.42), mT(x, 0.154 - d * 0.21, 0.176 - Math.abs(x) * 0.1), [250, 240, 214], 0.45, 0.05); add(l, gQuad(0.0118, d * 0.3), mT(x, 0.156 - d * 0.82, 0.176 - Math.abs(x) * 0.1), [236, 222, 190], 0.4, 0.05); } }
+  for (let i = 0; i < 12; i++) { const a = Math.PI + Math.PI * i / 11, x = Math.cos(a) * 0.082, y = 0.156 + Math.sin(a) * 0.054; add(l, gBox(0.026, 0.009, 0.006), X(mT(x, y, 0.173 - Math.abs(x) * 0.12), mRZ(a + Math.PI / 2)), [150, 26, 24], 0, 0.04); }
+  add(l, gCyl(0.006, 0.02, 0.05, 6), X(mT(0, 0.2, 0.172), mRX(-0.2)), [206, 186, 162]);
+  add(l, gQuad(0.02, 0.034), X(mT(0, 0.315, 0.142), mRZ(0.785), mRX(-0.4)), [196, 40, 40], 0, 0.03);
+  /* weeping: blue-white porcelain, fallen eyes, painted tears that glow, a small bent mouth */
+  add(w, gSphere(0.158, 16, 12), X(mT(0, 0.205, 0.022), mS(0.9, 1.16, 0.93)), [172, 188, 206]);
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 5; i++) { const k = i / 4, x = s * (0.03 + k * 0.056), y = 0.246 - k * k * 0.03; add(w, gBox(0.026, 0.03, 0.006), X(mT(x, y, 0.163 - Math.abs(x) * 0.17), mRZ(-s * (0.15 + k * 0.7))), [18, 28, 48], 0, 0.02); add(w, gBox(0.02, 0.013, 0.008), X(mT(x, y, 0.168 - Math.abs(x) * 0.17), mRZ(-s * (0.15 + k * 0.7))), eye, 0.75, 0.03); }
+    add(w, gBox(0.009, 0.1, 0.005), X(mT(s * 0.06, 0.176, 0.156), mRX(0.1)), [70, 150, 235], 0.9, 0.03); add(w, gSphere(0.011, 6, 5), X(mT(s * 0.061, 0.122, 0.148), mS(1, 1.35, 0.6)), [96, 176, 250], 1.0, 0.04);
+  }
+  for (let i = 0; i < 7; i++) { const a = Math.PI * (0.14 + i * 0.12), x = Math.cos(a) * 0.034, y = 0.098 + Math.sin(a) * 0.026; add(w, gBox(0.016, 0.009, 0.006), X(mT(x, y, 0.157), mRZ(a + Math.PI / 2)), [40, 58, 84], 0, 0.04); }
+  add(w, gCyl(0.006, 0.019, 0.05, 6), X(mT(0, 0.2, 0.172), mRX(-0.2)), [160, 176, 194]);
+  add(w, gQuad(0.02, 0.034), X(mT(0, 0.315, 0.142), mRZ(0.785), mRX(-0.4)), [58, 110, 176], 0, 0.03);
+  return [L, W];
+}
+function twPerson(B, body, head, col, side) {
+  const bm = body.mesh, hm = head.mesh, gold = [206, 164, 76], ivory = [214, 206, 190];
+  /* tunic: harlequin diamonds, buttons, a ruff */
+  add(bm, gLathe([[0.3, 0.74], [0.27, 0.95], [0.24, 1.18], [0.15, 1.34], [0, 1.37]], 14), mS(1, 1, 0.72), col.coat);
+  for (let r = 0; r < 4; r++) for (let i = -1; i <= 1; i++) { const x = (i + (r % 2 ? 0.5 : 0)) * 0.105, y = 0.84 + r * 0.115; if (Math.abs(x) > 0.17) continue; add(bm, gQuad(0.064, 0.064), X(mT(x, y, 0.205 - r * 0.012 - Math.abs(x) * 0.22), mRY(x * 1.6), mS(0.72, 1.12, 1), mRZ(0.785)), (r + i + 4) % 2 ? col.dia : ivory, 0, 0.02); }
+  for (let i = 0; i < 3; i++) add(bm, gSphere(0.013, 7, 5), mT(0, 1.0 + i * 0.09, 0.205 - i * 0.018), gold, 0.35, 0.04);
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; add(bm, gBox(0.05, 0.1, 0.012), X(mT(Math.sin(a) * 0.135, 1.372, Math.cos(a) * 0.125), mRY(a), mRX(1.05 + (i % 2) * 0.3)), i % 2 ? ivory : [190, 182, 168]); }
+  add(hm, gCyl(0.045, 0.055, 0.12, 9), mT(0, 0.02, 0), [150, 128, 104]);
+  add(hm, gSphere(0.15, 14, 10), X(mT(0, 0.205, -0.03), mS(0.98, 1.12, 0.9)), [48, 34, 30]);
+  /* cap and bells: two horns falling to either side */
+  add(hm, gSphere(0.172, 14, 8), X(mT(0, 0.3, -0.006), mS(1, 0.74, 1)), col.coat); add(hm, gTorus(0.17, 0.018, 20, 5), X(mT(0, 0.312, 0.0), mRX(0.14)), gold, 0.35);
+  for (const s of [-1, 1]) { const c1 = s * side > 0 ? col.dia : col.coat; let p = [s * 0.06, 0.37, -0.01]; for (let i = 0; i < 5; i++) { const q = [s * (0.06 + 0.055 * (i + 1)), 0.37 + [0.07, 0.085, 0.06, 0.0, -0.075][i], -0.01]; add(hm, gCyl(0.052 - i * 0.0085, 0.06 - i * 0.0085, V3.len(V3.sub(q, p)) + 0.012, 7), mLimb(p, q), c1); p = q; } add(hm, gSphere(0.024, 8, 6), mT(p[0], p[1] - 0.02, p[2]), gold, 0.5); }
+  B.wood = [168, 140, 110];
+}
+function bTwins() {
+  const red = {coat: [142, 30, 38], dia: [60, 18, 26]}, blue = {coat: [34, 62, 116], dia: [18, 28, 58]};
+  const wood = [170, 142, 112], c = {w: 0.7, coat: red.coat, sleeve: red.coat, skin: wood, hand: wood, eye: [255, 196, 84]}, B = bossShell(c);
+  const body2 = O(mesh(), B.root), head2 = O(mesh(), B.root); bodyParts(body2.mesh, {w: 0.7, coat: blue.coat, skin: wood}); head2.pos = [0, 1.4, 0];
+  const T = {root: B.root, body: body2, head: head2, eye: B.eye, parts: {}}; armSetup(T, {w: 0.7, coat: blue.coat, sleeve: blue.coat, skin: wood, hand: wood});
+  B.two = T; B.handCol = wood;
+  twPerson(B, B.body, B.head, red, -1); twPerson(T, body2, head2, blue, 1);
+  B.masks = [twMaskMesh(B.head, B.eye), twMaskMesh(head2, B.eye)];
+  /* one coat skirt across both, and the shared arm: half her sleeve, half hers */
+  add(B.root.mesh || (B.root.mesh = mesh()), gLathe([[0.4, 0.6], [0.38, 0.8], [0.3, 0.86], [0, 0.87]], 14), mS(1.5, 1, 0.72), [70, 24, 44]);
+  T.arm.sides = T.arm.sides.filter(a => a.s > 0); const sh = B.arm.sides[1]; sh.ccol = red.coat.map(v => v * 0.85); sh.scol = blue.coat.map(v => v * 0.95);
+  B.arm.sides[0].rest = [-0.52, 0.8, 0.56]; sh.rest = [0.02, 0.8, 0.68]; T.arm.sides[0].rest = [0.52, 0.8, 0.56];
+  /* strings, going up out of the light */
+  B.strings = [0, 1].map(i => { const o = O(mesh(), B.root); for (const [x, y, z] of [[0, 1.74, -0.02], [(i ? 1 : -1) * 0.2, 1.24, 0]]) add(o.mesh, gBox(0.004, 1.7, 0.004), mT((i ? TW_X : -TW_X) + x, y + 0.85, z), [196, 186, 168], 0.12); return o; });
+  dHands(B, wood, {len: 0.06, w: 0.018, rings: [], knuckle: [120, 96, 74]}); dHands(T, wood, {len: 0.06, w: 0.018, knuckle: [120, 96, 74]});
+  bakeShade(body2, 0.55, 1.45, 0.4); bakeShade(head2, -0.1, 0.45, 0.14);
+  B.pcam = {pos: [0.16, 1.66, -0.02], tgt: [0, 1.6, -1.45], fov: 0.62};
+  B.st = [0, 1].map(() => ({dn: 0, ld: 0, flash: 0})); twPlace(B, 0, null);
+  return B;
+}
+{ const f = bTwins; BOSS_BUILD.twins = () => { HI_RES = LOWPOWER ? 0 : 1.5; try { return f(); } finally { HI_RES = 0; } }; }
+/* puts both where they belong: mirrored sway, the one acting leans in, the fallen one hangs with her strings cut */
+function twPlace(B, dt, live) {
+  const T = B.two, t = SC.t || 0, L = B.body.rot[0] || 0, Sw = B.body.rot[2] || 0, hr = B.head.rot.slice(), by = B.body.pos[1] || 0, e = r => 1 - Math.exp(-Math.min(0.1, dt || 0) * r);
+  [0, 1].forEach(i => {
+    const N = i ? T : B, m = i ? 1 : -1, st = B.st[i], down = live ? (live.hp[i] <= 0 ? 1 : 0) : 0, lead = live && live.lead === i && !down ? 1 : 0;
+    st.dn += (down - st.dn) * e(down ? 7 : 3.2); st.ld += (lead - st.ld) * e(5); const d = st.dn, k = sm(d), jerk = down ? 0 : d > 0.03 ? Math.sin(t * 34) * 0.12 * d : 0;
+    const l = L + 0.09 * st.ld * (1 - k) + 0.16 * k, s = m * (Math.abs(Sw) > 0.001 ? Sw : 0) + m * 0.02 * Math.sin(t * 0.8 + i) - m * 0.24 * k + jerk, y = by - 0.36 * k + 0.012 * Math.sin(t * 1.6 + i * 1.7) * (1 - k), x = m * TW_X + m * 0.05 * k;
+    N.body.rot = [l, 0, s]; N.body.pos = [x, y, -0.02 * k]; N.body.scl[1] = 1 + Math.sin(t * 2.1 + i) * 0.007;
+    N.head.pos = [x - 1.4 * Math.sin(s), y + 1.4 * Math.cos(l) * Math.cos(s), 1.4 * Math.sin(l)];
+    N.head.rot = [hr[0] * (1 - k) + 0.05 * st.ld - 0.95 * k, (i ? -hr[1] * 0.8 + 0.1 * Math.sin(t * 0.7 + 2) : hr[1]) * (1 - k) - m * 0.1 * (1 - k), (i ? -hr[2] : hr[2]) * (1 - k) - m * 0.05 - m * 0.35 * k + jerk * 2];
+    if (B.strings) B.strings[i].vis = d < 0.5;
+    const mask = live ? live.mask[i] : i; B.masks[i][0].vis = mask === 0; B.masks[i][1].vis = mask === 1;
+  });
+}
+function twArms(B, dt, id, live) {
+  const T = B.two; T.act = B.act; T.flags = T.flags || {}; T.props = null;
+  _armTick68(B, dt, id); _armTick68(T, dt, id);
+  [[B, 0, 0], [B, 1, 0], [T, 0, 1]].forEach(([N, a, i]) => { const k = B.st[i].dn; if (k > 0.05) { const sd = N.arm.sides[a]; sd.wr = V3.lerp(sd.wr, [sd.s * 0.3, 0.62, 0.22], Math.min(1, k * 0.5)); sd.grip = 0.1; } });
+  armBuild(B); armBuild(T);
+}
+const _armTick68 = armTick;
+armTick = function (B, dt, bid) {
+  if ((bid || SC.bossId) !== 'twins' || !B || !B.two) return _armTick68.apply(this, arguments);
+  if (bid) { B.body.rot = [0, 0, 0]; B.body.pos = [0, 0, 0]; twPlace(B, dt, null); return twArms(B, dt, bid); } /* the menu */
+};
+const _bossActs68 = bossActs;
+bossActs = function (B, dt, frac, noSched) {
+  const r = _bossActs68.apply(this, arguments);
+  if (SC.bossId !== 'twins' || !B || !B.two) { SC.twBars = null; return r; }
+  if (SC.dying) { SC.twBars = null; return r; }
+  const live = twOn() && !noSched && S.loadNo > 0 && !$('cine').classList.contains('show') ? S.tw : null;
+  if (live) live.lead = S.turn === 2 ? live.act : -1;
+  twPlace(B, dt, live); twArms(B, dt, 'twins', live);
+  const hx = i => (i ? B.two.head : B.head), tint = B.root.tint;
+  /* only the one who is hit flashes */
+  B.root.tint = null; [0, 1].forEach(i => { const N = i ? B.two : B, k = B.st[i].dn, tt = live && SC.hit > 0.02 && live.hitI === i ? tint : k > 0.3 ? [14, 12, 20, 0.45 * k] : null; N.body.tint = tt; N.head.tint = tt; });
+  if (!live) { SC.twBars = null; SC.headAt = null; return r; }
+  SC.twBars = [0, 1].map(i => ({at: [hx(i).pos[0] * 1.12, 2.13 - 0.3 * B.st[i].dn, -1.45], hp: live.hp[i], max: live.max[i], col: live.mask[i] === 0 ? '#e2473b' : '#4f9fdc'}));
+  const a = S.turn === 1 ? live.aim : live.act, h = hx(a); SC.headAt = [h.pos[0], h.pos[1] + 0.2, h.pos[2] - 1.45];
+  return r;
+};
+
+Object.assign(ACTS, {
+  tw_bow: [2.0, (B, k, s, o) => { o.L = 0.26 * sm(s * 1.8); o.hx = -0.3 * sm(s * 1.8); }],
+  tw_gossip: [2.3, (B, k, s, o) => { o.hz = -0.3 * sm(s * 2); o.hy = 0.55 * sm(s * 2); o.hx = 0.04 * Math.sin(k * 40) * s; }],
+  tw_jerk: [1.6, (B, k, s, o) => { const j = Math.floor(k * 9) % 2; o.by = 0.035 * j * s; o.hz = 0.3 * (j ? 1 : -1) * s; o.Sw = 0.07 * (j ? 1 : -1) * s; o.eyeK = 0.4 * j; }],
+  tw_sway: [2.6, (B, k, s, o) => { o.Sw = 0.12 * Math.sin(k * Math.PI * 4) * s; o.hz = 0.16 * Math.sin(k * Math.PI * 4 + 0.6) * s; }],
+  tw_raise: [1.45, (B, k, s, o, a) => { const r = seg(k, 0, 0.6), l = bump(k, 0.62, 1); o.L = -0.1 * r + 0.3 * l; o.hx = 0.2 * r - 0.3 * l; o.hz = 0.2 * r; o.eyeK = 1.2 * r; if (k > 0.62 && !a.fired) { a.fired = true; mgTone(988, 0.3, 'triangle', 0.16); mgTone(740, 0.4, 'triangle', 0.12); } }],
+  tw_clap: [1.9, (B, k, s, o) => { o.L = 0.08 * Math.abs(Math.sin(k * 22)) * s; o.hx = 0.22 * s; o.hz = 0.14 * Math.sin(k * 24) * s; o.eyeK = 0.9 * s; }],
+  tw_snarl: [1.8, (B, k, s, o) => { o.by = -0.06 * s; o.Sw = 0.16 * Math.sin(k * 36) * s; o.hz = 0.4 * Math.sin(k * 30) * s; o.hx = -0.25 * s; o.eyeK = -0.7 * s; }]
+});
+for (const k of ['tw_bow', 'tw_gossip', 'tw_jerk', 'tw_sway', 'tw_raise', 'tw_clap', 'tw_snarl']) ACT_DUR[k] = ACTS[k][0];
+Object.assign(GEST, {
+  tw_bow: both((k, s, sd) => ({t: [sd * 0.34, 0.98, 0.34], w: sm(s * 1.5), g: 0})),
+  tw_jerk: both((k, s, sd) => ({t: [sd * 0.4, 1.25 + 0.12 * (Math.floor(k * 9) % 2), 0.36], w: sm(s * 1.7), g: 0.2})),
+  tw_raise: both((k, s, sd) => ({t: [sd * 0.36, k < 0.62 ? 1.66 : 1.0, k < 0.62 ? 0.24 : 0.8], w: sm(s * 2), g: 0})),
+  tw_clap: both((k, s, sd) => ({t: [sd * (0.07 + 0.09 * Math.abs(Math.sin(k * 22))), 1.2, 0.42], w: sm(s * 1.8), g: 0})),
+  tw_snarl: both((k, s, sd) => ({t: [sd * 0.2, 1.5 + 0.05 * Math.sin(k * 40 + sd), 0.3], w: sm(s * 1.7), g: 0.5}))
+});
+PERSONA.twins = {idle: [['tw_gossip', 3], ['tw_sway', 3], ['tw_jerk', 2], ['tw_bow', 1]], gloat: 'tw_clap', pre: 'tw_raise', fail: 'tw_clap', good: 'stagger', perfect: 'tw_snarl', ms: 'tw_bow'};
+ACT_SIG.twins = 'tw_bow';
+FOCUS.twins = (B, o, t) => { o.L += 0.12; o.hz += 0.16 * Math.sin(t * 2); o.eyeK = 0.5 + 0.4 * Math.sin(t * 5); };
+MANGA.twins = {sfx: ['カタ…', 'カタカタ'], p2: 'tw_gossip', roll: 0};
+
+/* ---- the little theatre ---- */
+BG.twins = (w, m, anim) => {
+  bgWall(w, [34, 30, 52]);
+  /* painted flat: a moon, stars, two hills, a paper town */
+  add(w, gDisc(0.46, 0.46, 24, 2), mT(0, 2.32, WALL_Z + 0.06), [214, 196, 140], 0.5); add(w, gDisc(0.4, 0.4, 22, 1), mT(0.16, 2.4, WALL_Z + 0.065), [34, 30, 52], 0, 0.01);
+  for (let i = 0; i < 26; i++) { const x = -1.9 + (i * 0.71 % 3.8), y = 1.7 + (i * 0.37 % 1.35); if (Math.hypot(x, y - 2.32) < 0.55) continue; bgB(m, x, y, WALL_Z + 0.07, 0.03, 0.03, 0.01, [236, 220, 160], 0.7, 0.785); }
+  for (const [x, r, c] of [[-1.1, 1.3, [38, 50, 70]], [1.2, 1.5, [30, 42, 62]]]) add(w, gDisc(r, 0.62, 26, 1), mT(x, 0.98, WALL_Z + 0.08), c, 0, 0.01);
+  for (let i = 0; i < 9; i++) { const x = -1.35 + i * 0.34, h = 0.3 + (i * 5 % 4) * 0.11; bgB(m, x, 1.05 + h / 2, WALL_Z + 0.12, 0.26, h, 0.02, [58, 46, 66]); add(m, gCyl(0, 0.17, 0.2, 4), X(mT(x, 1.15 + h, WALL_Z + 0.12), mS(1, 1, 0.1), mRY(0.785)), [90, 48, 58]); bgB(m, x, 1.12 + h / 2, WALL_Z + 0.135, 0.05, 0.07, 0.01, [250, 206, 110], (i * 7) % 3 ? 0.9 : 0); }
+  /* curtains drawn to the sides, a scalloped pelmet, gold ropes */
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 9; i++) { const x = s * (1.42 + i * 0.235), c = i % 2 ? [120, 18, 30] : [84, 12, 24]; add(m, gCyl(0.13, 0.15 + (i < 3 ? 0.05 : 0), 2.5, 7), mT(x - s * (i < 3 ? 0.05 : 0), 1.85, WALL_Z + 0.3 + (i % 2) * 0.05), c); }
+    add(m, gTorus(0.19, 0.028, 12, 5), X(mT(s * 1.5, 1.35, WALL_Z + 0.36), mS(1.2, 1, 0.8)), [206, 160, 70], 0.3); bgS(m, s * 1.38, 1.16, WALL_Z + 0.46, 0.05, [206, 160, 70], 0.3, 1, 1.7, 1);
+  }
+  for (let i = 0; i < 13; i++) { const x = -3.3 + i * 0.55; add(m, gDisc(0.3, 0.36, 14, 1), mT(x, 3.0, WALL_Z + 0.44 + (i % 2) * 0.03), i % 2 ? [132, 20, 34] : [98, 14, 26], 0, 0.01); bgS(m, x, 2.62, WALL_Z + 0.48, 0.035, [206, 160, 70], 0.4); }
+  /* footlights along the edge of the stage */
+  bgB(m, 0, 0.86, WALL_Z + 0.52, 3.0, 0.1, 0.12, [66, 40, 26]); for (let i = 0; i < 9; i++) { const x = -1.3 + i * 0.325; add(m, gDisc(0.07, 0.07, 10, 1), X(mT(x, 0.95, WALL_Z + 0.57), mRX(0.5)), [170, 132, 64], 0.2); bgS(m, x, 0.95, WALL_Z + 0.53, 0.035, [255, 214, 130], 1.7); }
+  /* a paper cloud and a star on threads, swinging */
+  for (const [x, y, k] of [[-0.86, 2.86, 0], [0.92, 2.92, 1]]) { const o = O(mesh(), null); o.pos = [x, 3.3, WALL_Z + 0.34]; o.sway = k * 2.1; bgB(o.mesh, 0, (y - 3.3) / 2 - 0.2, 0, 0.005, 0.8, 0.005, [170, 160, 140]); if (k) for (const r of [0, 0.785]) bgB(o.mesh, 0, y - 3.75, 0, 0.13, 0.13, 0.01, [240, 206, 110], 0.6, r); else for (const [dx, dy, rr] of [[-0.12, 0, 0.09], [0, 0.05, 0.12], [0.13, 0, 0.09]]) add(o.mesh, gDisc(rr, rr * 0.8, 12, 1), mT(dx, y - 3.75 + dy, 0), [190, 196, 214]); anim.push(o); }
+};
+
+/* ---- the entrance: two halves of a stage, then both together ---- */
+Object.assign(MANGA_SHOT, {
+  twl: {pos: [-0.2, 1.62, -0.62], tgt: [-TW_X, 1.6, -1.45], fov: 0.6, fovH: 0.62}, twr: {pos: [0.2, 1.62, -0.62], tgt: [TW_X, 1.6, -1.45], fov: 0.6, fovH: 0.62},
+  twfull: {pos: [0, 1.42, 0.35], tgt: [0, 1.46, -1.45], fov: 0.82, fovH: 1.0}});
+MG2.twins = {acc: [226, 42, 70], tone: 'dotsFine', layout: 'stage', bub: 'round', name: 'bill', exit: 'fog', paper: 'twins',
+  beats: [{shot: 'twl', lines: 'burst', act: 'tw_gossip', ms: 760, line: true, sfx: ['ケラケラ', 'sx-stage', 60, 88, 0.72], snd: 'mg_chime'},
+    {shot: 'twr', lines: 'rain', act: 'tw_gossip', ms: 760, sfx: ['シクシク', 'sx-stage b', 44, 12, 0.72], snd: 'mg_hiss'},
+    {shot: 'twfull', lines: 'focusHi', act: 'tw_bow', sig: 1, sfx: ['カタカタッ', 'sx-stage big', 32, 30, 0.95], snd: 'mg_cards', fx: 'sparkle'}]};
+MG_LAYOUT.stage = {ph: [LP([0, 0], [49, 0], [49, 40], [0, 46]), LP([51, 0], [100, 0], [100, 46], [51, 40]), LP([0, 48.5], [50, 42.5], [100, 48.5], [100, 100], [0, 100])],
+  la: [LP([0, 0], [21, 0], [24, 50], [21, 100], [0, 100]), LP([79, 0], [100, 0], [100, 100], [79, 100], [76, 50]), LP([22.5, 0], [77.5, 0], [74.5, 50], [77.5, 100], [22.5, 100], [25.5, 50])]};
+NAME_HTML.bill = (id, ep) => `<div class="ep">★ ${ep} ★</div><div class="nm h">${t('b_' + id)}</div>`;
+(() => { const s = document.createElement('style'); s.textContent = `
+#cine.mgs-twins{background:repeating-linear-gradient(90deg,#5a0f1a 0 16px,#7c1626 16px 30px,#4a0b15 30px 38px)}
+#cine.mgs-twins .skip{color:#f1d9b0}
+#cine.mg2 .sx-stage{color:#ffe08a!important;-webkit-text-stroke:5px #4a0b15!important;--sr:-6deg;font-family:"Hiragino Mincho ProN","Noto Serif CJK JP",serif!important;letter-spacing:0!important}
+#cine.mg2 .sx-stage.b{color:#a9d8ff!important;-webkit-text-stroke:5px #12263c!important;--sr:6deg}
+#cine.mg2 .sx-stage.big{font-size:clamp(32px,10vw,72px)}#cine.land .sx-stage.big{font-size:calc(clamp(34px,5.6vw,86px) * var(--fs,1))!important}
+#cine.mg2 .nm-bill{background:#f3e4c2;border:3px solid #4a0b15;outline:2px solid #c9a24a;outline-offset:3px;padding:8px 22px 11px;align-items:center!important;clip-path:none}
+#cine.mg2 .nm-bill .nm{color:#7c1626;padding:0!important;letter-spacing:.22em;text-indent:.22em;font-family:Georgia,"Hiragino Mincho ProN","Noto Serif CJK SC",serif}
+#cine.mg2 .nm-bill .ep{color:#4a3018;padding:0!important;font-size:12px!important;letter-spacing:.12em}
+.tg-cd{display:flex;gap:12px;width:100%;justify-content:center}
+.tg-cd .pl{flex:1;max-width:165px;min-height:132px;border-radius:12px;padding:8px 6px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:6px;border:2px solid #6b3440;background:#2b161c}
+.tg-cd .pl.w{border-color:#33506e;background:#152230}.tg-cd .pl .lb{width:100%;text-align:center;font-size:13px;font-weight:800;color:#ffb3a6}.tg-cd .pl.w .lb{color:#a9d2f5}
+.tg-cd button{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #0004;background:radial-gradient(circle at 35% 30%,#ffb7a8,#d23c34 60%,#8d1f1b);cursor:pointer;transition:transform .12s,opacity .25s}
+.tg-cd .w button{background:radial-gradient(circle at 35% 30%,#cfeaff,#3f8fd2 60%,#1d4a78)}
+.tg-cd button.s{transform:scale(.8);box-shadow:0 0 0 3px #ffd36b}.tg-cd button.go{opacity:.12;transform:scale(.4)}.tg-cd button:disabled{cursor:default}
+@media (orientation:landscape) and (max-height:500px){.tg-cd .pl{min-height:84px;padding:4px}.tg-cd button{width:25px;height:25px}}`; document.head.appendChild(s); })();
+
+/* ---- voice, sounds and score ---- */
+VOICE2.twins = {f0: 236, src: 'square', dur: 0.075, fk: 1.3, dual: 0.749, vib: [7, 0.05], lp: 4600, rev: 0.35, glide: 0.12, jit: 0.4, vol: 0.34};
+TTS_PREF.twins = ['f', 1.5, 1.05];
+VO_FX.twins = {gain: 1.0, rate: 1.03, double: 1.26, chorus: 1, lp: 8500, rev: 0.32};
+DMP.twins = {gain: 2.0, root: 98, sc: [0, 2, 4, 5, 7, 8, 11], bpm: 132, bar: 6, drone: ['triangle', 640, 0.014, 1], waltz: 1, tick: 1, bass: [0], lead: ['box', 0.62, 2]};
+Object.assign(SFX2, {
+  tw_fall: t => { [988, 880, 740, 587, 440].forEach((f, i) => sO(t + i * 0.09, 'triangle', f, f * 0.94, 0.3, 0.2, {rev: 0.5})); for (let i = 0; i < 5; i++) sN(t + 0.38 + i * 0.06, 0.05, 'bandpass', 900 - i * 90, 300, 0.45, {q: 3, rev: 0.3}); sO(t + 0.4, 'sine', 90, 42, 0.35, 0.5); },
+  tw_up: t => { for (let i = 0; i < 9; i++) sN(t + i * 0.055, 0.03, 'bandpass', 2300, 1500, 0.3, {q: 6}); [440, 587, 740, 880, 1175].forEach((f, i) => sO(t + 0.42 + i * 0.1, 'triangle', f, f, 0.4, 0.2, {rev: 0.6})); },
+  tw_snip: t => { sN(t, 0.05, 'highpass', 3800, 6000, 0.4, {q: 1}); sO(t, 'square', 2600, 1300, 0.04, 0.12); sN(t + 0.05, 0.04, 'highpass', 5200, 3000, 0.35); sO(t + 0.06, 'triangle', 330, 180, 0.35, 0.25, {rev: 0.4}); }
+});
+for (const k of ['tw_fall', 'tw_up', 'tw_snip']) SFX_TRIM[k] = SFX_TRIM[k] || 1;
+
+/* ---- their attack: they have their strings on you — cut the ones of the colour called, in the lower half ----
+   round one shows every string in colour; after that only the top is coloured, so you have to follow it down */
+BOSS_QTE.twins = {id: 'tangle', icon: '✂️', kind: 'snip'};
+MG_IDS.push('snip');
+MG.snip = {
+  init(g) { g.T = 17000 * Math.sqrt(g.k); g.rd = 0; g.err = 0; this.deal(g); },
+  deal(g) {
+    const n = 5 + g.rd, want = g.rd < 2 ? 2 : 3, top = Array.from({length: n}, (_, i) => i), bot = shuffle(top.slice());
+    g.col = rnd(2); const cs = shuffle(top.map((_, i) => (i < want ? g.col : 1 - g.col)));
+    g.s = top.map(i => ({a: i, b: bot[i], c: cs[i], cut: 0, w: R01() * 6})); g.n = n; g.left = want; g.vis = g.easy ? [200, 120, 95][g.rd] : [200, 88, 64][g.rd]; g.born = g.e; if (g.rd) mgPop(g, t(g.col ? 'mg_cut_b' : 'mg_cut_r'), 150, 120, g.col ? '#8fd0ff' : '#ff8a7a');
+  },
+  sx(g, i) { return 150 + (i - (g.n - 1) / 2) * (252 / (g.n - 1)); },
+  at(g, s, y) { const k = clampN((y - 26) / 146, 0, 1), e = k * k * (3 - 2 * k); return this.sx(g, s.a) + (this.sx(g, s.b) - this.sx(g, s.a)) * e + Math.sin(k * 3.14) * Math.sin(g.e * 0.0016 + s.w) * 3; },
+  cutS(g, s, y) {
+    if (!s || s.cut || g.e < (g.mute || 0)) return; const x = this.at(g, s, y);
+    s.cut = g.e; s.cy = y; sfx('tw_snip');
+    if (s.c === g.col) { g.left--; mgOk(2 + g.rd * 2); mgPop(g, '✓', x, y - 10); if (!g.left) { g.rd++; if (g.rd >= 3) return g.end(g.err === 0 && g.e < g.T * 0.85 ? 'perfect' : 'good'); g.next = g.e + 480; } }
+    else { g.err++; g.mute = g.e + 420; mgBad(); mgPop(g, '✕', x, y - 10, '#ff6b5a'); if (g.err >= 3) g.end('fail'); }
+  },
+  step(g) { if (g.next && g.e > g.next) { g.next = 0; this.deal(g); } },
+  down(g, x, y) { if (g.next || y < 92) return; let b = null, bd = 16; const yy = clampN(y, 96, 170); for (const s of g.s) { if (s.cut) continue; const d = Math.abs(this.at(g, s, yy) - x); if (d < bd) { bd = d; b = s; } } this.cutS(g, b, yy); },
+  key(g, c, dn) { if (!dn || g.next) return; const n = digit(c); if (n >= 1 && n <= g.n) this.cutS(g, g.s.find(s => s.b === n - 1), 150); },
+  timeout: () => 'fail',
+  draw(g, c) {
+    mgBg(c, '#2a1420', '#0b060a'); const col = [['#ff6a58', '#8f2a24'], ['#62b6f5', '#1f4f78']];
+    c.fillStyle = '#5a3a22'; mgRR(c, 14, 14, 272, 9, 3); c.fill(); c.fillStyle = 'rgba(255,214,120,.07)'; c.fillRect(0, 92, MGW, 82); c.strokeStyle = 'rgba(255,214,120,.35)'; c.setLineDash([5, 5]); c.lineWidth = 1; c.beginPath(); c.moveTo(8, 92); c.lineTo(292, 92); c.stroke(); c.setLineDash([]);
+    for (const s of g.s) {
+      const seg = (y0, y1, st, lw) => { c.strokeStyle = st; c.lineWidth = lw; c.beginPath(); for (let y = y0; y <= y1; y += 6) { const x = this.at(g, s, y); y === y0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.lineTo(this.at(g, s, y1), y1); c.stroke(); }, V = Math.min(172, g.vis);
+      c.lineCap = 'round'; const drop = s.cut ? Math.min(60, (g.e - s.cut) * 0.12) : 0, end = s.cut ? s.cy : 172;
+      seg(26, end, 'rgba(0,0,0,.45)', 4.4); seg(26, end, '#a59a8c', 2.4); seg(26, Math.min(V, end), col[s.c][0], 2.8);
+      if (s.cut) { c.save(); c.translate(0, drop); c.globalAlpha = Math.max(0, 1 - drop / 60); seg(s.cy, 172, col[s.c][0], 2.4); c.restore(); }
+      const tx = this.sx(g, s.a); c.fillStyle = col[s.c][1]; c.strokeStyle = col[s.c][0]; c.lineWidth = 2; c.beginPath(); c.arc(tx, 22, 7, 0, 7); c.fill(); c.stroke();
+      const bx = this.sx(g, s.b); c.fillStyle = s.cut ? '#3a2f2a' : '#c9b48e'; c.beginPath(); c.arc(bx, 176, 6, 0, 7); c.fill(); mgTx(c, String(s.b + 1), bx, 176, 8, '#1b120c');
+    }
+    const cc = col[g.col][0]; c.fillStyle = 'rgba(0,0,0,.55)'; mgRR(c, 78, 183, 144, 17, 8); c.fill(); c.strokeStyle = cc; c.lineWidth = 1.5; mgRR(c, 78, 183, 144, 17, 8); c.stroke(); mgTx(c, t(g.col ? 'mg_cut_b' : 'mg_cut_r') + ' ×' + g.left, 150, 192, 13, '#fff');
+    for (let i = 0; i < 3; i++) mgTx(c, '✕', 266 + i * 11, 7, 10, i < g.err ? '#ff6b5a' : 'rgba(255,255,255,.18)');
+    mgTx(c, Math.min(3, g.rd + 1) + '/3', 16, 7, 10, '#ffd36b');
+  }
+};
+
+/* ---- their table game: two jars of sweets. Take any number from one jar, or the same number from both; whoever takes the last one wins ---- */
+TG_SIG.twins = 'candy'; TG_ICON.candy = '🍬'; TG_BOTP.candy = 0.58; TG_PEN.twins = 'twin';
+TG_ALL.splice(TG_ALL.indexOf(TG_COMMON[0]), 0, 'candy');
+/* a position is lost for whoever has to move when no move reaches another lost one */
+const CD_LOST = (() => { const M = 13, L = {}; for (let s = 0; s <= 2 * M; s++) for (let a = 0; a <= Math.min(s, M); a++) { const b = s - a; if (b > M) continue; let win = false; for (let k = 1; k <= a && !win; k++) if (L[(a - k) + ',' + b]) win = true; for (let k = 1; k <= b && !win; k++) if (L[a + ',' + (b - k)]) win = true; for (let k = 1; k <= Math.min(a, b) && !win; k++) if (L[(a - k) + ',' + (b - k)]) win = true; L[a + ',' + b] = !win; } return L; })();
+const cdMoves = (a, b) => { const o = []; for (let k = 1; k <= a; k++) o.push([k, 0]); for (let k = 1; k <= b; k++) o.push([0, k]); for (let k = 1; k <= Math.min(a, b); k++) o.push([k, k]); return o; };
+const cdBest = (a, b) => cdMoves(a, b).filter(([x, y]) => CD_LOST[(a - x) + ',' + (b - y)]);
+TGAMES.candy = function (done) {
+  const area = tgEl('area'), lv = tgS(), hi = lv >= 5 ? 10 : lv >= 3 ? 8 : 6, lo = lv >= 3 ? 4 : 3; let P; do { P = [lo + rnd(hi - lo + 1), lo + rnd(hi - lo + 1)]; } while (P[0] === P[1] || CD_LOST[P.join()]);
+  let pickd = [0, 0], turn = 1, end = false, hint = tgIntel(); window.__cd = {P, best: () => cdBest(P[0], P[1]), take: (a, b) => take([a, b])};
+  const ok = () => { const [a, b] = pickd; return (a || b) && (!a || !b || a === b); };
+  const draw = gone => {
+    area.innerHTML = `<div class="tg-cd">${[0, 1].map(j => `<div class="pl ${j ? 'w' : ''}"><div class="lb">${t(j ? 'tw_weep' : 'tw_laugh')} · ${P[j]}</div>${Array.from({length: P[j]}, (_, i) => { const s = i >= P[j] - pickd[j]; return `<button data-j="${j}" data-i="${i}" class="${s ? (gone ? 'go' : 's') : ''}" ${turn === 1 && !end ? '' : 'disabled'} aria-label="${i + 1}"></button>`; }).join('')}</div>`).join('')}</div>`;
+    area.querySelectorAll('button').forEach(b => b.onclick = () => { const j = +b.dataset.j, n = P[j] - +b.dataset.i; pickd[j] = pickd[j] === n ? 0 : n; sfx('tick'); draw(); btn(); });
+  };
+  const btn = () => {
+    if (end || turn !== 1) return tgBtns([]);
+    const [a, b] = pickd; tgMsg(!a && !b ? t('tg_candy_go') : ok() ? t(a && b ? 'tg_candy_both' : 'tg_candy_one', {n: Math.max(a, b)}) : t('tg_candy_bad'), ok() || (!a && !b) ? '' : 'bad');
+    tgBtns([[t('tg_candy_take'), () => (ok() ? take(pickd.slice()) : btn()), 'go']].concat(hint ? [[t('tg_candy_hint'), () => { hint = false; const m = cdBest(P[0], P[1]); if (m.length) pickd = m[0].slice(); draw(); btn(); if (!m.length) tgMsg(t('tg_candy_none')); }]] : []));
+    const g = tgEl('btns').querySelector('button'); if (g) g.disabled = !ok();
+  };
+  const take = m => {
+    if (end) return; pickd = m; draw(true); sfx('clink'); tgBtns([]); const who = turn;
+    later(() => {
+      P[0] -= m[0]; P[1] -= m[1]; pickd = [0, 0];
+      if (!P[0] && !P[1]) { end = true; draw(); const win = who === 1; sfx(win ? 'coin' : 'empty'); tgMsg(t(win ? 'tg_candy_yes' : 'tg_candy_no'), win ? 'good' : 'bad'); return tgBtns([[t('tb_next'), () => done(win), 'go']]); }
+      turn = 3 - who; draw(); if (turn === 1) return btn();
+      tgMsg(t('tg_candy_them')); const best = cdBest(P[0], P[1]), all = cdMoves(P[0], P[1]), sharp = lv >= 5 ? 0.92 : lv >= 3 ? 0.8 : 0.5, last = best.find(x => x[0] === P[0] && x[1] === P[1]);
+      const mv = last || (best.length && Math.random() < sharp ? pick(best) : pick(all)); later(() => { tgMsg(t('tg_candy_took', {a: mv[0], b: mv[1]})); take(mv); }, 850);
+    }, 420);
+  };
+  draw(); btn();
 };
 if (devUnlocked()) devUnlockAll();
 /* ---------- v29: curses, special ammo, demon memory, dealer phases, route map, daily, challenges, history ---------- */

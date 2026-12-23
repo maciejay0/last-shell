@@ -4,14 +4,14 @@
 
 > **One shotgun. One demon. Your life on the table.**
 >
-> A turn-based, bet-your-life roguelite for the browser: you and nine demons, each with its own mechanic, take turns firing the same shotgun — and you survive on items, relics and nerve until the last shell. One HTML file, playable in a mobile browser.
+> A turn-based, bet-your-life roguelite for the browser: you and twelve demons, each with its own mechanic, take turns firing the same shotgun — and you survive on items, relics and nerve until the last shell. One HTML file, playable in a mobile browser.
 
 <p align="center"><img src="docs/shots_en.png" width="860" alt="Last Shell screenshots: main menu, duel, manga intro, route"></p>
 
 **▶ Play online:** https://maciejay0.github.io/last-shell/web/
 (Offline: download [`web/index.html`](web/index.html) together with the `vo/` folder next to it and open `index.html` in a browser)
 
-Current version: **v67** · see [CHANGELOG.md](CHANGELOG.md)
+Current version: **v68** · see [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30-second trailer
 
@@ -38,7 +38,7 @@ Whoever drops the other to 0 HP wins. Around that, a run is a roguelite campaign
 
 ## ✨ Features
 
-### Nine demons, nine ways to play
+### Twelve demons, twelve ways to play
 Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature mechanic** that changes how you play, its own manga intro, voiced lines and QTE attack.
 
 | Demon | Signature mechanic |
@@ -51,6 +51,7 @@ Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature m
 | 🏺 The Collector | Display case: hit the curio with a live shell to take it, or it keeps it |
 | ⛪ The Confessor | Confession: two statements a load, one true; name it before the booth shuts and he bleeds, name wrong and you do (new in v66) |
 | 🕷️ The Crawler | The corridor: it has no gun and crawls at you along floor or ceiling; live shells where it is, blanks where it isn't (new in v67) |
+| 🎭 The Twins | Double act: two lives taking turns, you pick the target; when one falls the other picks her up again (new in v68) |
 | 🃏 Dealer (stage 5) | Copies your relics; in rage it fires two events at once and announces a new rule |
 | 🪞 The Mirror (stage 5, instead of the Dealer) | Copies your relics and gets every item you get |
 | 👁 The Pale One (hidden stage 6) | Every live shell it fires is a random special shell; it never misses |
@@ -68,7 +69,7 @@ Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature m
 - **One event per stage:** golden shell, overheat, time bomb, thieves, payback and more — it changes when the stage does.
 - **Special shells:** explosive, piercing, freezing, poison, cursed.
 - **Courage meter and demon pacts** reward shooting yourself.
-- **Table games:** mid-duel, the demon puts the gun down and deals you a game. Each of the nine has its own (Sic Bo, find the vial, rock-paper-scissors, short straw, high-low, 21 and more) and they also play big-or-small, coin toss and odd-or-even. From stage 3 you can't refuse, and losing costs what that demon cares about — HP, a relic, a curse…
+- **Table games:** mid-duel, the demon puts the gun down and deals you a game. Each of the twelve has its own (Sic Bo, find the vial, rock-paper-scissors, short straw, high-low, 21 and more) and they also play big-or-small, coin toss and odd-or-even. From stage 3 you can't refuse, and losing costs what that demon cares about — HP, a relic, a curse…
 
 ### QTE mini-games
 Table events on your turn, demon attacks on theirs: 15 short mini-games, from shell catching and lock picking to knife hopping, shell games, tug of war, card memory and mirror tracking. Failing costs you, but a QTE never takes you to 0 HP. You can make them lenient or automatic in Settings, or practise them in Collection → Mini-game Arcade.
@@ -109,7 +110,7 @@ cd web && ./build.sh
 ## 📁 Layout
 | Path | Contents |
 | :--- | :--- |
-| `web/` | **Current web version v67**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
+| `web/` | **Current web version v68**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
 | `archive/godot-prototype/` | Early Godot prototype |
 | `archive/early-web-devlog/` | Early web builds, design notes, assets |
 
