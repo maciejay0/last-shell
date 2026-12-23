@@ -350,7 +350,7 @@ async function atkPost(q, res, line) {
 /* ---------- v35: jammer odds, and a swap you can see ---------- */
 
 async function swapItems() {
-  const take = pid => { const out = []; for (let i = 0; i < 2; i++) { const own = ITEMS.filter(k => S.items[pid][k] > 0); if (!own.length) break; const k = pick(own); S.items[pid][k]--; out.push(k); } return out; };
+  const take = pid => { const out = []; for (let i = 0; i < 1; i++) { const own = ITEMS.filter(k => S.items[pid][k] > 0); if (!own.length) break; const k = pick(own); S.items[pid][k]--; out.push(k); } return out; };
   const a = take(1), b = take(2);
   if (!BOT) {
     toast('🎁 ' + t('swap_go')); sfx('shuffle');

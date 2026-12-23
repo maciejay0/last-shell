@@ -118,11 +118,12 @@ MG.mirror = {
 
 /* ---------- v39: soul upgrades — three one-time buys on the reward screen, paid with soul chips ---------- */
 const SOUL_UP = [['tough', '🫀', 4], ['insight', '👁', 5], ['greed', '💠', 3]];
+const soulList = () => SOUL_UP.filter(([id]) => !(id === 'insight' && S.fate === 'blind'));
 function soulRow(i) {
   const own = S.soul || {};
-  return `<div class="soulup" style="--i:${i}"><div class="msec">${t('soul_t')}</div><div class="row">${SOUL_UP.map(([id, ic, c]) =>
+  return `<div class="soulup" style="--i:${i}"><div class="msec">${t('soul_t')}</div><div class="row">${soulList().map(([id, ic, c]) =>
     `<button class="chip ${own[id] ? 'on' : ''}" data-soul="${id}" ${own[id] || S.chips < c ? 'disabled' : ''}>${ic} ${t('su_' + id)} ${own[id] ? '✓' : c + '💠'}</button>`).join('')}</div>
-    <small>${SOUL_UP.map(([id]) => t('su_' + id) + '：' + t('sud_' + id)).join('　')}</small></div>`;
+    <small>${soulList().map(([id]) => t('su_' + id) + '：' + t('sud_' + id)).join('　')}</small></div>`;
 }
 function soulBind() {
   const ov = $('ov-reward'); if (!ov) return;

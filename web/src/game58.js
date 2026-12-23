@@ -6,7 +6,7 @@
 const COIN_N = 2;
 const _addLog58 = addLog;
 addLog = function (k) {
-  if (S && (k === 'log_coin' || k === 'log_coin_b')) { S.coinJust = k === 'log_coin' ? 1 : 2; if (k === 'log_coin' && !BOT) try { toast(t('coin_toast', {n: Math.max(0, COIN_N - (S.coinUsed | 0))})); } catch (e) {} }
+  if (S && (k === 'log_coin' || k === 'log_coin_b')) { S.coinJust = k === 'log_coin' ? 1 : 2; }
   return _addLog58.apply(this, arguments);
 };
 const _ammoHit58 = ammoHit;

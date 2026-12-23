@@ -368,7 +368,7 @@ function tgStakeText(win) {
   const g = S.tg, n = tgN();
   if (g.tier === 1) return win ? t('tg_w1') : t('tg_l1');
   if (win) return t('tg_w2', {n});
-  return t('tg_lp_' + g.pen, {n, c: 3 * n, k: n + 1});
+  return t('tg_lp_' + g.pen, {n, c: 3 * n, k: g.pen === 'items' ? n : n + 1});
 }
 function takeItems(k) {
   let got = 0;
@@ -401,7 +401,7 @@ function tgApply(win) {
     case 'hp': loseHp(n); break;
     case 'chips': { const c = 3 * n, paid = Math.min(S.chips, c); S.chips -= paid; out.push(t('tg_r_chips', {n: paid})); if (paid < c) loseHp(1); break; }
     case 'poison': S.poison[1] = Math.max(S.poison[1] || 0, n + 1); out.push(t('tg_r_poison', {n: n + 1})); break;
-    case 'items': { const k = takeItems(n + 1); if (k) out.push(t('tg_r_lostitem', {n: k})); if (k < n + 1) loseHp(1); break; }
+    case 'items': { const k = takeItems(n); if (k) out.push(t('tg_r_lostitem', {n: k})); if (k < n) loseHp(1); break; }
     case 'maxhp': { const k = Math.min(n, Math.max(0, S.maxHp[1] - 3)); S.maxHp[1] -= k; S.hp[1] = Math.min(S.hp[1], S.maxHp[1]); out.push(t('tg_r_maxhp', {n: k})); if (!k) loseHp(1); break; }
     case 'relic': { const id = tgRelicToTake(); if (id) { if (S.rel[id] > 1) S.rel[id]--; else delete S.rel[id]; out.push(t('tg_r_relic', {r: t('rl_' + id)})); } else loseHp(2); break; }
     case 'pale': { const c = freshCurse(); if (c) { addCurse(c); out.push(t('tg_r_curse', {c: t('cu_' + c)})); } loseHp(2); break; }

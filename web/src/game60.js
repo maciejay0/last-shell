@@ -2,7 +2,7 @@
    animation and the log still showed every shell, and its reward was one extra seen shell — a cost that was not real
    and a small bonus. Now:
    - the load shows only how many shells went in (every shell a "?", the log says the total), and the corner line stays hidden;
-   - you still see 1 shell per load;
+   - (v64.1: the free look at 1 shell per load is gone, see game64)
    - a live shell you had not seen that hits the demon does +1 (shown in the preview and formula as 盲射);
    - a blank you had not seen, fired at yourself, gives you 1 item.
    Seeing a shell (magnifier, phone…) gives up its blind bonus. The demon still knows the counts. ---------- */
@@ -29,7 +29,7 @@ const _addLog60 = addLog;
 addLog = function (k, p) {
   if (blindOn()) {
     if (k === 'log_loaded') return _addLog60.call(this, 'log_loaded_blind', {n: (p.l | 0) + (p.b | 0)});
-    if ((k === 'log_blank_self' || k === 'log_blank_blood') && p && p.who === '@1' && BLIND_SEEN60 === false) {
+    if ((k === 'log_blank_self' || k === 'log_blank_blood') && p && p.who === '@1' && BLIND_SEEN60 === false && oncePerLoad('blind')) {
       BLIND_SEEN60 = null; const r = _addLog60.apply(this, arguments); give(1, rollItem(1)); _addLog60.call(this, 'log_blind_blank'); return r;
     }
   }

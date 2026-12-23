@@ -1007,7 +1007,8 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v63';
+const VERSION = 'v64.1';
+let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
 const ITEMS = ['magnifier','beer','saw','smoke','cuffs','inverter','phone','pills','jammer','mirror'];
@@ -1021,9 +1022,9 @@ const ITEM_CHANCE = (() => { const tot = ITEMS.reduce((s, k) => s + ITEM_W[k], 0
 
 /* ---------- difficulty table (also printed in the rules) ---------- */
 const DIFF = {
-  easy:   {php: 10, boss: [3, 4, 5, 6, 7],  heal: 99, pItems: 4, bItems: [1, 1, 1, 1, 1], mist: [0.34, 0.28, 0.24, 0.2, 0.17], smartFrom: 3},
-  normal: {php: 9,  boss: [4, 5, 6, 7, 9],  heal: 3,  pItems: 3, bItems: [2, 2, 2, 2, 2], mist: [0.22, 0.16, 0.12, 0.08, 0.05], smartFrom: 2},
-  hard:   {php: 7,  boss: [4, 6, 7, 7, 10], heal: 3,  pItems: 3, bItems: [2, 2, 2, 3, 3], mist: [0.16, 0.12, 0.08, 0.06, 0.04], smartFrom: 1}
+  easy:   {php: 11, boss: [3, 4, 5, 6, 7],  heal: 99, pItems: '2', bItems: [1, 1, 1, 1, 1], mist: [0.34, 0.28, 0.24, 0.2, 0.17], smartFrom: 3},
+  normal: {php: 10, boss: [4, 5, 6, 7, 9],  heal: 4,  pItems: '2·1', bItems: [1, 1, 1, 1, 1], mist: [0.22, 0.16, 0.12, 0.08, 0.05], smartFrom: 2},
+  hard:   {php: 8,  boss: [4, 6, 7, 7, 10], heal: 3,  pItems: '2·1', bItems: [1, 1, 1, '2·1', '2·1'], mist: [0.16, 0.12, 0.08, 0.06, 0.04], smartFrom: 1}
 };
 const DEAL_BASE = 0.18;
 
@@ -4012,6 +4013,88 @@ Object.assign(TEXT.ja, {sub: 'LAST SHELL · v62', mg_wait: '準備ができた�
 Object.assign(TEXT.zh, {sub: 'LAST SHELL · v63', talent_sub: '整场战役生效 · 每局随机出 3 个'});
 Object.assign(TEXT.en, {sub: 'LAST SHELL · v63', talent_sub: 'Lasts the whole run · 3 at random each run'});
 Object.assign(TEXT.ja, {sub: 'LAST SHELL · v63', talent_sub: 'このラン中ずっと有効 · 毎回ランダムに 3 つ'});
+/* ---------- v64 text: half the items; every trigger is named ---------- */
+Object.assign(TEXT.zh, {ammo_fog: '剩余弹药未知', sub: 'LAST SHELL · v64.1',
+  tk_rel: '遗物', tk_copy: '恶魔复制的遗物', tk_curse: '诅咒', tk_talent: '天赋', tk_fate: '命运', tk_set: '套装', tk_gun: '改装', tk_ev: '事件', tk_boss: '恶魔', tk_bossdeal: '恶魔拿道具', tk_elite: '精英', tk_mem: '恶魔记忆', tk_ammo: '特殊弹', tk_deal: '你拿道具', tk_dmg: '伤害算式', tk_pact: '恶魔契约', tk_soul: '灵魂强化', tk_rule: '规则', tk_guts: '胆识', tk_pieces: '{n} 件套',
+  tx_deal: '{n} 件（{s}）', tx_dmg: '{who} → {tg}：{f}', tx_plus1: '+1 道具', tx_plusn: '+{n} 道具', tx_jackpot: '契约奖励再 +1 道具，回复 2 HP', tx_leech: '吸血，回复 1 HP', tx_thorns: '反伤，恶魔 −1 HP', tx_coin: '挡下这发实弹，伤害变 0（本场还剩 {n} 次）',
+  tx_adren: '你的 HP 降到 2 或以下，+1 道具', tx_adren_b: '它的 HP 降到 2 或以下，拿了 1 件道具', tx_keys: '恶魔被铐住跳过回合，+1 道具', tx_phoenix: '致命一击，你满血复活（只有这一次）', tx_chainsaw: '打空了，锯子的效果留到下一枪', tx_puppet: '装填时自动铐住恶魔', tx_hp1: '回复 1 HP', tx_ar1: '+1 护甲', tx_arn: '+{n} 护甲',
+  tx_plant: '第 {n} 发变成了{a}', tx_take_curse: '代价：你背上了「{c}」', tx_undying: '挡住致命伤害，保留 1 HP（本场用掉了）', tx_dicegod: '对自己开出空弹，恶魔 −2 HP', tx_free: '25% 触发：{it}没有消耗', tx_martyr: '挡住致命伤害：烧掉「{c}」，保留 1 HP',
+  tx_cblood: '掉血时多掉 1 HP', tx_cblind: '打伤了恶魔，+1 道具', tx_lucky: '你打中自己的这发实弹无效', tx_lucky_b: '恶魔打中自己的这发实弹无效', tx_bloodblank: '空弹也要交出回合', tx_dealwin: '对自己开出空弹，+1 道具', tx_deallose: '对自己开出实弹，伤害翻倍', tx_luck2: '契约下打中自己，伤害没有翻倍', tx_dealon: '这回合打自己：空弹 +1 道具，实弹伤害 ×2', tx_why: '（概率提高：{s}）',
+  tx_leech_b: '恶魔吸血，回复 1 HP', tx_thorns_b: '反伤，你 −1 HP', tx_coin_b: '挡下了它打中自己的实弹', tx_stole: '拿走了你的{it}', tx_dcopy: '这次装填复制了你的「{r}」', tx_saw: '白送 1 把锯子', tx_saw_b: '多拿 1 把锯子', tx_supply: '双方各 +1 道具', tx_box: '军火库的存货：+{n} 道具', tx_see: '看穿 {n} 发子弹', tx_chain: '这根烟回复 {n} HP（多 1）', tx_pharma: '过期药好结果的概率是 75%（原本 60%）', tx_gunsmith: '卡壳事件更常见，而且只有你开枪会卡壳', tx_fire2: '抽到了锯子（出现率 ×3）', tx_forge2: '这次装填第 2 次用熔炉', tx_next1: '你受伤了：下一发打中恶魔的实弹 +1 伤害',
+  tx_c_cblood: '你的实弹 +1 伤害，但每次掉血多掉 1', tx_c_ctime: '本场第一发打中恶魔的实弹 ×2，但单数次装填少拿 1 件道具', tx_c_cblind: '看不到实弹和空弹的数量，打伤恶魔可拿 1 件道具', tx_c_csoul: '这只恶魔 +3 HP，打赢多选 1 件遗物', tx_pact: '你签过的契约：恶魔 +{n} HP', tx_smith: '铁匠打的护甲：开局 +{n} 护甲', tx_elite: '+2 HP；{d}', tx_gamblerlast: '最后一发必定是实弹，双方都知道', tx_russian: '弹舱里只有 1 发实弹，基础伤害是 3', tx_chaos: '必定有事件，这场是「{e}」', tx_bigmag: '多装了 1 发空弹',
+  tx_pick1: '+1 件可选遗物', tx_battle: '硬仗奖励：+1 件可选遗物，+3💠', tx_casino: '遗物 4 选 1', tx_pawn: '剩余道具换的筹码翻倍（+{n}💠）', tx_load: '第 {n} 次装填', trlog_t: '本场触发记录', trlog_none: '这场对决还没有东西触发',
+  td_pack: '第 1、3、5… 次装填多拿 1 件道具', td_luck: '每次装填第一次对自己开出空弹时 +1 道具；恶魔契约出现率翻倍；每次装填第一次对自己开出实弹，伤害 −1',
+  rd_bag: '第 1、3、5… 次装填多拿 1 件道具；拿 2 个则每次装填都多拿', rld_bag: '第 1、3、5… 次装填多拿 1 件道具；拿第 2 个后，每次装填都多拿 1 件', rld_keys: '恶魔被铐跳过回合时，你获得 1 件道具', rd_adren: '每场对决第一次降到 2 HP 或以下时，获得 1 件道具', rld_adren: '每场对决第一次降到 2 HP 或以下时，获得 1 件道具', rd_box: '下一场对决首次装填额外 +2 道具',
+  rld_jackpot: '赢下恶魔契约时，奖励变成 2 件道具，并回复 2 HP', rld_streak: '每次装填第一次对自己开出空弹时 +1 道具', rld_thief: '第 1、3、5… 次装填时，从恶魔手里偷 1 件道具', rld_stock: '每场对决第一次装填额外 +2 道具', rld_slaughter: '第 1、3、5… 次装填时获得一把锯子', rld_quake: '你的特殊弹命中恶魔后，拿 1 件道具（每次装填最多 1 件）。', rld_mass: '在恶魔契约或胆识契约下对自己开出空弹：身上有诅咒就多拿 1 件道具，并回 1 HP。', rld_combo: '两次开枪之间用满 2 件道具后，下一发打恶魔的实弹伤害 +1',
+  fd_arsenal: '双方每次装填 +1 道具；背包上限 10', fd_chaos: '每次装填必定触发特殊事件；第 1、3、5… 次装填你多拿 1 件道具', fd_blind: '装填时只知道总发数，实弹 / 空弹各几发都看不到；你没看穿过的实弹打中恶魔 +1 伤害，每次装填第一次对自己开出没看穿过的空弹 +1 道具。这局不会出现情报类遗物',
+  gmd_longbarrel: '你打恶魔的实弹 +1 伤害；第 1、3、5… 次装填你少拿 1 个道具。', eld_stocked: '第 1、3、5… 次装填多拿 1 个道具。', cud_ctime: '第 1、3、5… 次装填你少拿 1 个道具；每场对决你第一次打中恶魔的实弹 ×2。', cud_cblind: '看不到实弹/空弹数量；但每次装填你第一次打伤恶魔时，额外拿 1 个道具。', chd_feast: '第 1、3、5… 次装填时，恶魔多拿 1 个道具。',
+  p_tactician: '第 1、3、5… 次装填时，你用的第一件道具失效；会抢先逆转你放大镜看过的子弹。战术板：你的回合里，它会看局势亮出下回合要先用的道具；手里没有就从袖子里变出来（每次装填最多变 1 次）', mx_tactician: '战术板：你的回合里，它会看局势亮出下回合要先用的道具；手里没有就从袖子里变出来（每次装填最多变 1 次）',
+  p_pale: '它开枪时，每一发实弹都是随机特殊弹（你开枪时这些弹头不起作用）；不受冰冻和毒；从不失误，每次装填多拿 1 个道具', p_butcher: '第 1、3、5… 次装填额外拿一把锯子。砧板：每次装填的第一发实弹 +1 伤害，打中谁都算', p_collector: '第 1、3、5… 次装填复制你手里一个随机道具。展柜：每次装填展柜里放一件珍品，用实弹打中它就归你；这一轮没打中就归它',
+  en_dealer: '暴走：改写规则——之后每次装填同时触发两个事件，并立刻拿 1 件道具', en_collector: '暴走：从你手里拿走 1 个道具', ai_hoard: '囤积：道具不到 2 个时舍不得用（烟、放大镜除外）',
+  evd_supply: '双方额外获得 1 件道具', evd_golden: '有一发子弹镀了金（★）：实弹伤害 +2；空弹则开枪者 +1 道具', evd_swap: '双方随机交换 1 件道具，然后各自再抽 1 件', evd_echo: '每次装填，双方各自第一次打出空弹时获得 1 件道具', evd_payback: '每次装填，双方各自第一次挨实弹时获得 1 件道具',
+  eo_armory_a: '搬走：下一场对决首次装填 +2 道具', eo_armory_haul: '搬走：下一场对决首次装填 +2 道具', res_box: '下一场对决开局 +2 道具', sub_deal: '😈 契约：空弹+1道具 / 实弹×2', syd_deal: '你的回合偶尔出现：这回合打自己时，空弹拿 1 件道具，实弹伤害翻倍。赌圣天赋、赌运遗物会提高出现率。', syd_gun: '开局给 2 种改装 + 原厂三选一，比如加长枪管（伤害 +1 但道具变少）。关掉就用原厂枪。',
+  qd_shellcatch: '弹壳一枚接一枚地从桌上弹起，有时两枚一起，中间还混着点燃的爆竹。弹壳全接、一个爆竹都没碰是完美（+1 道具、+1 灵魂筹码）；漏 2 枚以内、最多碰 1 个爆竹算成功（+1 道具）；否则什么也不发生。', qr_shellcatch_p: '接得漂亮：+1 道具，+1💠',
+  diffd_easy: '你 11 HP，恶魔 3→7 HP；每关回满，每次装填你拿 2 件道具、恶魔 1 件，恶魔经常失误', diffd_normal: '推荐：你 10 HP，恶魔 4→9 HP；关间回复 4，恶魔从第 2 关开始算牌', diffd_hard: '你 8 HP，恶魔 4→10 HP；恶魔从第 1 关就算牌，后两关拿的道具更多',
+  chips_rule: '每打赢一场得 1 枚灵魂筹码；这场造成的伤害每 3 点 +1（最多 +4）；剩余道具按稀有度记分（普通 1、少见 2、稀有 3），每 2 分 +1（最多 +3）；满血 +1。',
+  log_adren: '💉 肾上腺素！获得 1 件道具', log_keys: '🗝️ 万能钥匙：+1 道具', log_deal_win: '😈 契约达成：+1 道具', log_golden_blank: '★ 黄金空弹：{who} +1 道具', log_swap2: '🎁 盲盒置换：你交出 {a}，换来 {b}，双方再各抽 1 件', swap_go: '盲盒置换：双方各交出 1 件道具！',
+  th_items: '每次装填道具 你/魔（2·1 = 单数次 2 件、双数次 1 件）', amd_hex: '下一次装填双方都少拿 1 个道具。'});
+Object.assign(TEXT.en, {ammo_fog: 'Count unknown', sub: 'LAST SHELL · v64.1',
+  tk_rel: 'Relic', tk_copy: 'Relic the demon copied', tk_curse: 'Curse', tk_talent: 'Talent', tk_fate: 'Fate', tk_set: 'Set', tk_gun: 'Gun mod', tk_ev: 'Event', tk_boss: 'Demon', tk_bossdeal: 'Demon draws', tk_elite: 'Elite', tk_mem: 'Demon memory', tk_ammo: 'Special shell', tk_deal: 'You draw', tk_dmg: 'Damage', tk_pact: "Devil's deal", tk_soul: 'Soul upgrade', tk_rule: 'Rule', tk_guts: 'Courage', tk_pieces: '{n}-set',
+  tx_deal: '{n} ({s})', tx_dmg: '{who} → {tg}: {f}', tx_plus1: '+1 item', tx_plusn: '+{n} items', tx_jackpot: '1 more item from the deal, heal 2', tx_leech: 'heal 1', tx_thorns: 'demon −1 HP', tx_coin: 'stops this live shell, 0 damage ({n} left this duel)',
+  tx_adren: 'you fell to 2 HP or less: +1 item', tx_adren_b: 'it fell to 2 HP or less: draws 1 item', tx_keys: 'the cuffed demon skipped: +1 item', tx_phoenix: 'lethal hit — back to full HP (only once)', tx_chainsaw: 'blank — the saw stays on for the next shot', tx_puppet: 'cuffs the demon on this load', tx_hp1: 'heal 1', tx_ar1: '+1 armor', tx_arn: '+{n} armor',
+  tx_plant: 'shell #{n} is now {a}', tx_take_curse: 'its price: you now carry “{c}”', tx_undying: 'survives a lethal hit at 1 HP (used up this duel)', tx_dicegod: 'blank into yourself: demon −2 HP', tx_free: '25% hit: {it} not used up', tx_martyr: 'survives a lethal hit at 1 HP by burning “{c}”',
+  tx_cblood: 'you lose 1 more HP', tx_cblind: 'you wounded the demon: +1 item', tx_lucky: 'your live shell into yourself does nothing', tx_lucky_b: "the demon's live shell into itself does nothing", tx_bloodblank: 'a blank passes the turn too', tx_dealwin: 'blank into yourself: +1 item', tx_deallose: 'live into yourself: double damage', tx_luck2: 'live into yourself under a deal: not doubled', tx_dealon: 'this turn, into yourself: blank +1 item, live ×2', tx_why: ' (more likely: {s})',
+  tx_leech_b: 'the demon heals 1', tx_thorns_b: 'you −1 HP', tx_coin_b: 'stops the live shell it fired at itself', tx_stole: 'takes your {it}', tx_dcopy: 'copies your “{r}” for this load', tx_saw: 'a free saw', tx_saw_b: 'an extra saw', tx_supply: 'both sides +1 item', tx_box: 'armory crate: +{n} items', tx_see: '{n} shell(s) seen', tx_chain: 'this cigarette heals {n} (1 more)', tx_pharma: 'pills go well 75% of the time (not 60%)', tx_gunsmith: 'jams come up more often, and only on your pull', tx_fire2: 'drew a saw (3× as likely)', tx_forge2: 'second forge this load', tx_next1: 'you got hurt: your next live hit on the demon +1',
+  tx_c_cblood: 'your live shells +1, but you lose 1 more HP each time', tx_c_ctime: 'first live hit on the demon ×2, but 1 fewer item on odd loads', tx_c_cblind: 'live/blank counts hidden; wounding the demon gives 1 item', tx_c_csoul: 'this demon has +3 HP; 1 more relic pick if you win', tx_pact: 'the pact you signed: demon +{n} HP', tx_smith: "the smith's armor: start with +{n}", tx_elite: '+2 HP; {d}', tx_gamblerlast: 'the last shell is live, and both sides know', tx_russian: 'only 1 live shell, base damage 3', tx_chaos: 'always an event — this duel: {e}', tx_bigmag: '1 extra blank loaded',
+  tx_pick1: '+1 relic pick', tx_battle: 'Hard fight: +1 relic pick, +3💠', tx_casino: '4 relics to pick from', tx_pawn: 'chips from leftovers doubled (+{n}💠)', tx_load: 'load {n}', trlog_t: 'Triggered this duel', trlog_none: 'Nothing has triggered yet',
+  td_pack: '+1 item on loads 1, 3, 5…', td_luck: "The first blank into yourself each load gives +1 item; devil's deals twice as often; your first live shot into yourself each load deals 1 less",
+  rd_bag: '+1 item on loads 1, 3, 5…; with 2 of them, every load', rld_bag: '+1 item on loads 1, 3, 5…; with a second one, +1 item every load', rld_keys: 'When the cuffed demon skips, you get 1 item', rd_adren: 'First time each duel you drop to 2 HP or less, draw 1 item', rld_adren: 'First time each duel you drop to 2 HP or less, draw 1 item', rd_box: '+2 items on the next duel\'s first load',
+  rld_jackpot: 'Win a deal: 2 items instead of 1, and heal 2', rld_streak: 'The first blank into yourself each load gives +1 item', rld_thief: 'Steal 1 item from the demon on loads 1, 3, 5…', rld_stock: '+2 items on the first load of each duel', rld_slaughter: 'Get a saw on loads 1, 3, 5…', rld_quake: 'When your special shell hits the demon, gain 1 item (once per load).', rld_mass: "A blank into yourself under a devil's deal or guts deal: if you carry a curse, +1 item and heal 1.", rld_combo: 'After 2 items between two shots, your next live shot at the demon deals +1',
+  fd_arsenal: 'Both sides +1 item per load; bag holds 10', fd_chaos: 'Every load has a special event; you get +1 item on loads 1, 3, 5…', fd_blind: "You only learn how many shells are loaded, never how many are live; a live shell you hadn't seen does +1 to the demon, and the first unseen blank fired at yourself each load gives you 1 item. No intel relics this run",
+  gmd_longbarrel: 'Your live shots at the demon deal +1; you get 1 fewer item on loads 1, 3, 5…', eld_stocked: 'Gets 1 extra item on loads 1, 3, 5…', cud_ctime: '1 fewer item on loads 1, 3, 5…; your first live hit on the demon each duel ×2.', cud_cblind: 'The live/blank count is hidden, but the first time each load you wound the demon you get 1 item.', chd_feast: 'The demon gets 1 extra item on loads 1, 3, 5…',
+  p_tactician: "On loads 1, 3, 5… your first item fails; flips the shell you just magnified. Battle plan: during your turn it reads the table and announces the item it will use first next turn — if it doesn't have it, it pulls one from its sleeve (once per load)", mx_tactician: "Battle plan: during your turn it reads the table and announces the item it will use first next turn — if it doesn't have it, it pulls one from its sleeve (once per load)",
+  p_pale: 'When it pulls the trigger, every live shell is random special ammo (inert when you fire); immune to freeze and poison; never misplays and gets +1 item per load', p_butcher: 'Gets an extra saw on loads 1, 3, 5… Chopping block: the first live shell of every load does +1, whoever it hits', p_collector: 'On loads 1, 3, 5… it copies a random item from your hand. Display case: a curio sits in its case each load — hit it with a live shell to take it, or it keeps it',
+  en_dealer: 'Enrage: rewrites the rules — every load now has two events, and it draws 1 item', en_collector: 'Enrage: takes 1 item from your hand', ai_hoard: "Hoarder: won't spend items below 2 (except cigarettes and the magnifier)",
+  evd_supply: 'Both sides get 1 extra item', evd_golden: 'One shell is gilded (★): live +2 dmg; blank gives the shooter +1 item', evd_swap: 'Both sides trade 1 random item, then each draws 1 more', evd_echo: "Each side's first blank of a load gives it 1 item", evd_payback: 'The first live shell each side takes in a load gives it 1 item',
+  eo_armory_a: "Haul it: +2 items on the next duel's first load", eo_armory_haul: "Haul: +2 items on the next duel's first load", res_box: '+2 items next duel', sub_deal: '😈 Deal: blank +1 item / live ×2', syd_deal: 'Sometimes on your turn: that turn, a blank into yourself gives 1 item and a live one deals double. The luck talent and luck relics make it more common.',
+  qd_shellcatch: 'Shells bounce off the table one after another, sometimes two at once, with lit firecrackers mixed in. Catch every shell and no firecracker for perfect (+1 item, +1 soul chip); miss at most 2 and touch at most 1 firecracker for success (+1 item); otherwise nothing.', qr_shellcatch_p: 'Clean catch: +1 item, +1💠',
+  diffd_easy: 'You 11 HP, demons 3→7 HP; full heal between stages, you draw 2 items per load, demons 1, and they fumble often', diffd_normal: 'Recommended: you 10 HP, demons 4→9 HP; +4 HP between stages, demons count shells from stage 2', diffd_hard: 'You 8 HP, demons 4→10 HP; demons count shells from stage 1 and draw more items in the last two stages',
+  chips_rule: 'Each win gives 1 soul chip; +1 per 3 damage dealt that duel (max +4); leftover items score by rarity (common 1, uncommon 2, rare 3), +1 per 2 points (max +3); +1 at full HP.',
+  log_adren: '💉 Adrenaline! +1 item', log_keys: '🗝️ Skeleton key: +1 item', log_deal_win: '😈 Deal met: +1 item', log_golden_blank: '★ Golden blank: {who} +1 item', swap_go: 'Blind swap: both sides hand over 1 item!',
+  th_items: 'Items per load you/demon (2·1 = 2 on odd loads, 1 on even)'});
+Object.assign(TEXT.ja, {ammo_fog: '残弾数は不明', sub: 'LAST SHELL · v64.1',
+  tk_rel: '遺物', tk_copy: '悪魔がコピーした遺物', tk_curse: '呪い', tk_talent: '才能', tk_fate: '運命', tk_set: 'セット', tk_gun: '改造', tk_ev: 'イベント', tk_boss: '悪魔', tk_bossdeal: '悪魔のアイテム', tk_elite: 'エリート', tk_mem: '悪魔の記憶', tk_ammo: '特殊弾', tk_deal: 'アイテム獲得', tk_dmg: 'ダメージ計算', tk_pact: '悪魔の契約', tk_soul: '魂の強化', tk_rule: 'ルール', tk_guts: '度胸', tk_pieces: '{n}個セット',
+  tx_deal: '{n}個（{s}）', tx_dmg: '{who} → {tg}：{f}', tx_plus1: 'アイテム+1', tx_plusn: 'アイテム+{n}', tx_jackpot: '契約の報酬にアイテムもう1個、HP+2', tx_leech: '吸血、HP+1', tx_thorns: '反撃、悪魔 HP−1', tx_coin: 'この実弾を防いだ、ダメージ0（この対戦であと{n}回）',
+  tx_adren: 'HPが2以下になった：アイテム+1', tx_adren_b: 'HPが2以下になり、アイテムを1個引いた', tx_keys: '手錠の悪魔が番を飛ばした：アイテム+1', tx_phoenix: '致命傷から全回復（1回だけ）', tx_chainsaw: '空砲だったので、ノコギリの効果が次の一発に残る', tx_puppet: '装填時に悪魔へ手錠', tx_hp1: 'HP+1', tx_ar1: 'アーマー+1', tx_arn: 'アーマー+{n}',
+  tx_plant: '{n}発目が{a}になった', tx_take_curse: '代償：「{c}」を背負った', tx_undying: '致命傷を HP1で耐えた（この対戦では使い切り）', tx_dicegod: '自分に空砲：悪魔 HP−2', tx_free: '25%発動：{it}は消費されない', tx_martyr: '「{c}」を焼いて、致命傷を HP1で耐えた',
+  tx_cblood: 'HPをさらに1失う', tx_cblind: '悪魔を傷つけた：アイテム+1', tx_lucky: '自分に当てた実弾を無効化', tx_lucky_b: '悪魔が自分に当てた実弾を無効化', tx_bloodblank: '空砲でも番が移る', tx_dealwin: '自分に空砲：アイテム+1', tx_deallose: '自分に実弾：ダメージ2倍', tx_luck2: '契約中に自分へ実弾、でも2倍にならない', tx_dealon: 'この番に自分を撃つと、空砲でアイテム+1、実弾は×2', tx_why: '（出やすい理由：{s}）',
+  tx_leech_b: '悪魔が吸血、HP+1', tx_thorns_b: '反撃、あなた HP−1', tx_coin_b: '悪魔が自分に当てた実弾を防いだ', tx_stole: 'あなたの{it}を奪った', tx_dcopy: 'この装填の間「{r}」をコピー', tx_saw: 'ノコギリを1本獲得', tx_saw_b: 'ノコギリを1本追加', tx_supply: '双方アイテム+1', tx_box: '武器庫の荷物：アイテム+{n}', tx_see: '{n}発を見抜いた', tx_chain: 'このタバコで HP+{n}（1多い）', tx_pharma: '薬の当たり確率は75%（通常60%）', tx_gunsmith: 'ジャムが起きやすく、しかもあなたが撃つ時だけ', tx_fire2: 'ノコギリを引いた（出現率×3）', tx_forge2: 'この装填で2回目の溶鉱炉', tx_next1: '傷ついた：次に悪魔へ当てる実弾+1',
+  tx_c_cblood: '実弾+1、ただし HPを失うたびにもう1失う', tx_c_ctime: '最初に悪魔へ当てた実弾×2、ただし奇数回の装填でアイテム−1', tx_c_cblind: '実弾と空砲の数が見えない。悪魔を傷つけるとアイテム+1', tx_c_csoul: 'この悪魔は HP+3。勝てば遺物をもう1つ選べる', tx_pact: '結んだ契約：悪魔 HP+{n}', tx_smith: '鍛冶屋のアーマー：開始時+{n}', tx_elite: 'HP+2。{d}', tx_gamblerlast: '最後の1発は必ず実弾（双方が知っている）', tx_russian: '実弾は1発だけ、基礎ダメージ3', tx_chaos: '必ずイベント発生。今回は「{e}」', tx_bigmag: '空砲を1発多く装填',
+  tx_pick1: '遺物の選択+1', tx_battle: '激戦の報酬：遺物の選択+1、+3💠', tx_casino: '遺物は4つから選択', tx_pawn: '残りアイテム分のチップ2倍（+{n}💠）', tx_load: '装填{n}回目', trlog_t: 'この対戦で発動したもの', trlog_none: 'まだ何も発動していない',
+  td_pack: '奇数回（1・3・5…）の装填でアイテム+1', td_luck: '各装填で最初に自分へ空砲を撃つとアイテム+1。悪魔の契約が2倍出やすい。各装填で最初に自分に当たった実弾のダメージ −1',
+  rd_bag: '奇数回の装填でアイテム+1。2個あれば毎回', rld_bag: '奇数回（1・3・5…）の装填でアイテム+1。2個目を取ると毎回の装填で+1', rld_keys: '手錠の悪魔が番を飛ばすたび、アイテムを1個得る', rd_adren: '各対戦で初めて HP2以下になったとき、アイテムを1個得る', rld_adren: '各対戦で初めて HP2以下になったとき、アイテムを1個得る', rd_box: '次の対戦の最初の装填でアイテム+2',
+  rld_jackpot: '契約に勝つとアイテムが1個でなく2個、さらに HP+2', rld_streak: '各装填で最初に自分へ空砲を撃つとアイテム+1', rld_thief: '奇数回（1・3・5…）の装填で悪魔からアイテムを1個盗む', rld_stock: '各対戦の最初の装填でアイテム+2', rld_slaughter: '奇数回（1・3・5…）の装填でノコギリを得る', rld_quake: 'あなたの特殊弾が悪魔に当たると、アイテムを1つ得る（装填ごとに1回）。', rld_mass: '悪魔の契約か度胸の契約の中で自分を撃って空砲：呪いがあればアイテム+1、HP1回復。', rld_combo: '2回の射撃の間にアイテムを2個使うと、次の実弾は悪魔に+1',
+  fd_arsenal: '双方とも装填ごとにアイテム+1。バッグ上限10', fd_chaos: '毎回の装填で必ず特別なイベントが起きる。奇数回（1・3・5…）の装填であなたはアイテム+1', fd_blind: '装填数だけ分かり、実弾と空砲の内訳は見えない。見抜いていない実弾が悪魔に当たるとダメージ +1、各装填で最初に見抜いていない空砲を自分に撃つとアイテム +1。この局では情報系の遺物は出ない',
+  gmd_longbarrel: '悪魔に撃つ実弾のダメージ+1。奇数回（1・3・5…）の装填でもらえるアイテムが1個減る。', eld_stocked: '奇数回（1・3・5…）の装填でアイテムを1個多くもらう。', cud_ctime: '奇数回（1・3・5…）の装填でアイテム−1。各対戦で最初に悪魔に当てた実弾は×2。', cud_cblind: '実弾と空砲の数が見えない。そのかわり、各装填で最初に悪魔を傷つけたときアイテムを1個得る。', chd_feast: '奇数回（1・3・5…）の装填で、悪魔はアイテムを1個多くもらう。',
+  p_tactician: '奇数回（1・3・5…）の装填で最初に使ったアイテムが無効。虫眼鏡で見た弾を反転させてくる。作戦盤：あなたのターン中、状況を読んで次のターンに最初に使うアイテムを予告する。持っていなければ袖から取り出す（装填ごとに1回）', mx_tactician: '作戦盤：あなたのターン中、状況を読んで次のターンに最初に使うアイテムを予告する。持っていなければ袖から取り出す（装填ごとに1回）',
+  p_pale: '蒼白き者が撃つとき、実弾はすべてランダムな特殊弾（あなたが撃つときは効果なし）。冷凍と毒が効かない。ミスをせず、装填ごとにアイテム+1', p_butcher: '奇数回（1・3・5…）の装填でノコギリを1本追加で得る。まな板：各装填の最初の実弾はダメージ +1（誰に当たっても）', p_collector: '奇数回（1・3・5…）の装填で、あなたの手札からランダムなアイテムを1つ複製する。陳列ケース：各装填でケースに逸品が入る。実弾を当てれば自分のものに、当てられなければ相手のものに',
+  en_dealer: '暴走：ルールを書き換え、以後は装填ごとにイベントが2つ起き、すぐにアイテムを1個得る', en_collector: '暴走：あなたの手札からアイテムを1つ奪う', ai_hoard: '溜め込み：2個未満のときはアイテムを使い渋る（タバコと虫眼鏡を除く）',
+  evd_supply: '双方がアイテムを1個追加で得る', evd_golden: '1発が金メッキ（★）：実弾ならダメージ+2、空砲なら撃った側がアイテム+1', evd_swap: '双方がランダムにアイテムを1個交換し、それぞれ1個引く', evd_echo: '各装填で、それぞれが最初に空砲を撃ったときアイテムを1個得る', evd_payback: '各装填で、それぞれが最初に実弾を受けたときアイテムを1個得る',
+  eo_armory_a: '運び出す：次の対戦の最初の装填でアイテム+2', eo_armory_haul: '運び出す：次の対戦の最初の装填でアイテム+2', res_box: '次の対戦でアイテム+2', sub_deal: '😈 契約：空砲でアイテム+1 / 実弾は×2', syd_deal: '自分のターンにときどき出る。そのターンに自分を撃つと、空砲ならアイテム 1 個、実弾ならダメージ 2 倍。賭聖や運の遺物で出やすくなる。',
+  qd_shellcatch: '薬莢が次々と卓から跳ね、ときどき2つ同時に、火のついた爆竹も混ざる。薬莢を全部受けて爆竹に触れなければパーフェクト（アイテム+1、ソウルチップ+1）、取り逃し2つ以内・爆竹1つまでなら成功（アイテム+1）、それ以外は何も起きない。', qr_shellcatch_p: '見事にキャッチ：アイテム+1、+1💠',
+  diffd_easy: 'あなた 11 HP、悪魔 3→7 HP。ステージ間で全回復、装填ごとにあなたは2個、悪魔は1個。悪魔はミスも多い', diffd_normal: 'おすすめ：あなた 10 HP、悪魔 4→9 HP。ステージ間で HP+4、悪魔はステージ2から弾を数える', diffd_hard: 'あなた 8 HP、悪魔 4→10 HP。悪魔はステージ1から弾を数え、最後の2ステージではアイテムが増える',
+  chips_rule: '勝利ごとにソウルチップ1枚。その対戦で与えたダメージ3ごとに+1（最大+4）、残りアイテムは希少度で点数化（コモン1、アンコモン2、レア3）し2点ごとに+1（最大+3）、HP満タンで+1。',
+  log_adren: '💉 アドレナリン！アイテム+1', log_keys: '🗝️ マスターキー：アイテム+1', log_deal_win: '😈 契約成立：アイテム+1', log_golden_blank: '★ 黄金の空砲：{who}アイテム+1', swap_go: 'ブラインド交換：双方がアイテムを1つ差し出す！',
+  th_items: '装填ごとのアイテム 自分/悪魔（2·1＝奇数回2個、偶数回1個）'});
+(() => {
+  const sw = (L, k, i, a, b) => { const x = TEXT[L][k]; if (x && x[i]) x[i] = x[i].replace(a, b); };
+  sw('zh', 'rb_dmg', 5, '空弹 +2 道具', '空弹 +1 道具'); sw('en', 'rb_dmg', 5, 'blank +2 items', 'blank +1 item'); sw('ja', 'rb_dmg', 5, 'アイテム+2', 'アイテム+1');
+  sw('zh', 'rb_more', 3, '剩余道具每 3 件 +1（最多 +2）', '剩余道具按稀有度记分（普通 1、少见 2、稀有 3），每 2 分 +1（最多 +3）'); sw('en', 'rb_more', 3, '+1 per 3 leftover items (max +2)', 'leftover items score by rarity (common 1, uncommon 2, rare 3), +1 per 2 points (max +3)'); sw('ja', 'rb_more', 3, '残りアイテム3個ごとに+1（最大+2）', '残りアイテムは希少度で点数化（コモン1、アンコモン2、レア3）し2点ごとに+1（最大+3）');
+  sw('zh', 'rb_basic', 1, '双方各拿若干道具。', '双方各拿道具：你在第 1、3、5… 次装填拿 2 件，第 2、4、6… 次拿 1 件（简单难度每次 2 件），恶魔通常每次 1 件。'); sw('en', 'rb_basic', 1, 'Both sides draw items.', 'Both sides draw items: you get 2 on loads 1, 3, 5… and 1 on loads 2, 4, 6… (Easy: always 2), the demon usually 1.'); sw('ja', 'rb_basic', 1, '双方がアイテムを引く。', '双方がアイテムを引く：あなたは奇数回の装填で2個、偶数回で1個（イージーは毎回2個）、悪魔はふつう1個。');
+  TEXT.zh.rb_basic.push('<b>触发提示</b>（v64）：遗物、诅咒、天赋、命运、套装、改装、事件、恶魔特性只要起作用，桌子左侧就会写出是谁触发、做了什么；伤害有加成时会列出整条算式。点 🧬 可以看本场对决的全部触发记录。');
+  TEXT.en.rb_basic.push('<b>Trigger notes</b> (v64): whenever a relic, curse, talent, fate, set, gun mod, event or demon trait does something, the left side of the table says what fired and what it did; a boosted shot shows its whole damage formula. Tap 🧬 for everything that triggered this duel.');
+  TEXT.ja.rb_basic.push('<b>発動の表示</b>（v64）：遺物・呪い・才能・運命・セット・改造・イベント・悪魔の特性が働くたびに、卓の左側に何が発動して何が起きたかを表示する。ダメージに補正があれば計算式も出る。🧬 でこの対戦の発動記録を全部見られる。');
+})();
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -5474,7 +5557,9 @@ function give(pid, it) {
 function rollItem(pid) {
   const boost = pid === 1 && pve() && tagCount('fire') >= 2, ban = (pid === 1 && S.rules && S.rules.ban) || [];
   const pool = ITEMS.filter(k => !ban.includes(k));
-  return weighted(pool.map(k => [k, ITEM_W[k] * (boost && k === 'saw' ? 3 : 1)]));
+  const k0 = weighted(pool.map(k => [k, ITEM_W[k] * (boost && k === 'saw' ? 3 : 1)]));
+  if (boost && k0 === 'saw') trig('set', 'fire:2', t('tx_fire2'));
+  return k0;
 }
 function deal(pid, n) { for (let i = 0; i < n; i++) give(pid, rollItem(pid)); }
 function tagCount(tag) {
@@ -5514,15 +5599,6 @@ function bossHp() {
   return h + (S.pact || 0);
 }
 const stageHeal = () => DIFF[S.diff].heal;
-function dealCount(pid) {
-  if (S.mode === 'pvp') return 3;
-  const ars = S.fate === 'arsenal' ? 2 : 0;
-  const hex = S.hexOn ? 1 : 0;
-  if (pid === 1) { let n = DIFF[S.diff].pItems; if (S.talent === 'pack') n++; if (S.fate === 'chaos') n++; if (S.gunmod === 'longbarrel') n--; if (curse('ctime')) n--; return Math.max(1, n + (S.rel.bag || 0) + ars - hex); }
-  let n = DIFF[S.diff].bItems[si()]; if (BR('bag')) n++; if (BR('stock') && S.loadNo === 1) n += 2;
-  if (S.rules && S.rules.bossItem) n += S.rules.bossItem; if (S.boss.elite === 'stocked') n++; if (S.boss.id === 'pale') n += 2;
-  return Math.max(1, n + ars - hex);
-}
 const sawMult = pid => ((pid === 1 && pve() && R('sharp')) || (isAI(pid) && (BR('sharp') || (S.boss && S.boss.elite === 'sharp')))) ? 3 : 2;
 const fateHp = f => f === 'bloodmoon' ? 2 : f === 'glass' ? -2 : 0;
 function hurt(pid, dmg, pierce) {
@@ -5541,8 +5617,8 @@ function rescue() {
 }
 function adrenCheck() {
   if (!pve()) return;
-  if (R('adren') && !S.adrenUsed && S.hp[1] > 0 && S.hp[1] <= 2) { S.adrenUsed = true; deal(1, 2); addLog('log_adren'); }
-  if (BR('adren') && !S.adrenB && S.hp[2] > 0 && S.hp[2] <= 2) { S.adrenB = true; deal(2, 2); }
+  if (R('adren') && !S.adrenUsed && S.hp[1] > 0 && S.hp[1] <= 2) { S.adrenUsed = true; deal(1, 1); addLog('log_adren'); }
+  if (BR('adren') && !S.adrenB && S.hp[2] > 0 && S.hp[2] <= 2) { S.adrenB = true; deal(2, 1); trig('copy', 'adren', t('tx_adren_b')); }
 }
 
 /* ---------- log ---------- */
@@ -5684,13 +5760,13 @@ function showTalents() {
 function showFates(talent, cb) {
   pendingTalent = talent;
   /* v61: two random fates plus 「无」 (no fate at all, the same as switching fates off) — was three random fates */
-  const opts = shuffle(Object.keys(FATES).filter(f => !S || !cb || f !== S.fate)).slice(0, 2);
+  const opts = shuffle(Object.keys(FATES).filter(f => (!S || !cb || f !== S.fate) && !(f === 'blind' && seesShells(talent, cb)))).slice(0, 2);
   opts.forEach(f => see('fate', f));
   if (!(cb && S && !S.fate)) opts.push('none');
   let i = 0;
   show('ov-fate', `<h2 class="h" style="color:#d6b4ff;--i:${i++}">${t('fate_title')}</h2><p style="--i:${i++}">${t('fate_sub')}</p>
     ${opts.map(f => `<button class="card fate${f === 'none' ? ' fnone' : ''}" style="--i:${i++}" data-f="${f}"><span class="ci">${f === 'none' ? FATE_NONE : FATES[f]}</span><span><b>${t('f_' + f)}</b><span>${t('fd_' + f)}</span></span></button>`).join('')}`);
-  $('ov-fate').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { hide('ov-fate'); sfx('relic'); const f = b.dataset.f === 'none' ? null : b.dataset.f; if (cb) cb(f); else if (runCfg && runCfg.sys && !runCfg.sys.gun) newRun('pve', pendingTalent, f, 'none'); else showGunMods(g => newRun('pve', pendingTalent, f, g)); });
+  $('ov-fate').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { hide('ov-fate'); sfx('relic'); const f = b.dataset.f === 'none' ? null : b.dataset.f; if (cb) cb(f); else if (runCfg && runCfg.sys && !runCfg.sys.gun) newRun('pve', pendingTalent, f, 'none'); else pendingFate = f, showGunMods(g => newRun('pve', pendingTalent, f, g)); });
   if (BOT && cb) later(() => { hide('ov-fate'); cb(opts[0]); }, 5);
 }
 
@@ -5967,34 +6043,35 @@ function startLoad() {
     if (S.talent === 'eye') { const j = rnd(total); S.know[1][j] = m[j] ? 1 : 2; addLog('log_eye', {n: total - j, r: m[j] ? '$live' : '$blank'}, 1); }
     if (R('prophet')) { S.know[1][0] = m[0] ? 1 : 2; addLog('log_prophet', {r: m[0] ? '$live' : '$blank'}, 1); }
     let extra = 0;
-    if (S.fate === 'blind') extra += 1;
-    if (R('thirdeye')) extra += 1;
-    if (S.soul && S.soul.insight) extra += 1;
-    if (set4('intel')) extra += 2;
-    if (S.gunmod === 'scope') extra += 1;
-    if (S.seerNext) { S.seerNext = false; extra += total; }
+    const see1 = (kind, id, n) => { extra += n; trig(kind, id, t('tx_see', {n: n >= total ? total : n})); };
+    if (R('thirdeye')) see1('rel', 'thirdeye', 1);
+    if (S.soul && S.soul.insight) see1('soul', 'insight', 1);
+    if (set4('intel')) see1('set', 'intel:4', 2);
+    if (S.gunmod === 'scope') see1('gun', 'scope', 1);
+    if (S.seerNext) { S.seerNext = false; see1('rule', '', total); }
     if (set2('intel') || R('thirdeye')) { const half = Math.ceil(total / 2); let l = 0; for (let j = total - 1; j >= total - half; j--) l += m[j]; S.hint = {n: half, l}; addLog('log_hint', {n: half, l}, 1); }
     if (extra) { const n = revealRandom(1, extra); if (n) addLog('log_reveal', {n}, 1); }
   }
+  if (ev('misfire') && R('gunsmith')) trig('rel', 'gunsmith', t('tx_gunsmith'));
   if (S.boss.id === 'dealer') {
     let pool = DEALER_COPY.filter(id => S.rel[id]); if (!pool.length) pool = DEALER_COPY;
     S.dcopy = pick(pool); addLog('log_dcopy', {r: '$rl_' + S.dcopy});
   }
-  S.trap = S.boss.id === 'tactician';
+  S.trap = S.boss.id === 'tactician' && oddLoad();
   if (S.boss.id === 'mimic') mimicDeal(); else { deal(1, dealCount(1)); deal(2, dealCount(2)); }
-  if (S.boss.id === 'butcher') give(2, 'saw');
+  if (S.boss.id === 'butcher' && oddLoad()) { give(2, 'saw'); trig('boss', 'butcher', t('tx_saw_b')); }
   bossLoadPerks();
   demonLoad();
-  if (ev('supply')) { deal(1, 2); deal(2, 2); }
+  if (ev('supply')) { deal(1, 1); deal(2, 1); trig('ev', 'supply', t('tx_supply')); }
   if (pve()) {
-    if (S.box && S.loadNo === 1) { deal(1, S.box); S.box = 0; }
-    if (R('slaughter')) give(1, 'saw');
-    if (R('stock') && S.loadNo === 1) deal(1, 3);
-    if (R('thief') && dealerResist() && count(2) <= 2) addLog('log_thief_block');
-    else if (R('thief')) { const own = ITEMS.filter(k => S.items[2][k] > 0); if (own.length && count(1) < capOf(1)) { const k = pick(own); S.items[2][k]--; S.items[1][k]++; addLog('log_thief', {it: '#' + k}); } }
+    if (S.box && S.loadNo === 1) { deal(1, S.box); trig('rule', '', t('tx_box', {n: S.box})); S.box = 0; }
+    if (R('slaughter') && oddLoad()) { give(1, 'saw'); trig('rel', 'slaughter', t('tx_saw')); }
+    if (R('stock') && S.loadNo === 1) { deal(1, 2); trig('rel', 'stock', t('tx_plusn', {n: 2})); }
+    if (R('thief') && oddLoad() && dealerResist() && count(2) <= 1) addLog('log_thief_block');
+    else if (R('thief') && oddLoad()) { const own = ITEMS.filter(k => S.items[2][k] > 0); if (own.length && count(1) < capOf(1)) { const k = pick(own); S.items[2][k]--; S.items[1][k]++; addLog('log_thief', {it: '#' + k}); } }
     if (R('puppet') && S.cuffed === 0) { S.cuffed = 2; addLog('log_puppet'); }
-    if (BR('slaughter')) give(2, 'saw');
-    if (BR('thief')) { const own = ITEMS.filter(k => S.items[1][k] > 0); if (own.length) { const k = pick(own); S.items[1][k]--; give(2, k); addLog('log_stolen_d', {it: '#' + k}); } }
+    if (BR('slaughter') && oddLoad()) { give(2, 'saw'); trig('copy', 'slaughter', t('tx_saw_b')); }
+    if (BR('thief') && oddLoad()) { const own = ITEMS.filter(k => S.items[1][k] > 0); if (own.length) { const k = pick(own); S.items[1][k]--; give(2, k); addLog('log_stolen_d', {it: '#' + k}); } }
   }
   render();
   /* v35: the swap happens after the load is shown, so you can watch the items change hands */
@@ -6022,7 +6099,7 @@ function beginTurn(pid) {
     S.cuffed = 0; S.turn = pid; S.busy = true; S.resume = op;
     addLog('log_skip', {who: '@' + pid});
     if (pve() && pid === 2) { S.alert = (S.alert || 0) + 1; addLog('log_alert_gain'); unlock(26); }
-    if (pid === 2 && pve() && R('keys')) { deal(1, 2); addLog('log_keys'); }
+    if (pid === 2 && pve() && R('keys')) { deal(1, 1); addLog('log_keys'); }
     render(); sfx('clank');
     return later(() => { S.busy = false; beginTurn(op); }, 1200);
   }
@@ -6035,7 +6112,7 @@ function beginTurn(pid) {
     if (pve()) { if (S.talent === 'luck') ch *= 2; if (R('dice')) ch *= 2; if (S.fate === 'casino') ch *= 2; if (set2('luck')) ch *= 1.5; if (R('horn')) ch = 1; }
     S.deal = Math.random() < Math.min(1, ch);
     if (S.deal && pid === 1 && S.boss.learned === 'deal') { const k = rollItem(2); if (give(2, k)) addLog('log_mem_deal'); }
-    if (S.deal) { sfx('deal'); if (pid === 1 && pve()) later(() => taunt('deal', 0.5), 400); if (pve() && pid === 1 && R('readbet') && S.mag.length) { const i = S.mag.length - 1; S.know[1][i] = S.mag[i] ? 1 : 2; addLog('log_readbet', {r: S.mag[i] ? '$live' : '$blank'}, 1); } }
+    if (S.deal) { if (pid === 1 && pve()) trig('pact', '', t('tx_dealon') + dealWhy()); sfx('deal'); if (pid === 1 && pve()) later(() => taunt('deal', 0.5), 400); if (pve() && pid === 1 && R('readbet') && S.mag.length) { const i = S.mag.length - 1; S.know[1][i] = S.mag[i] ? 1 : 2; addLog('log_readbet', {r: S.mag[i] ? '$live' : '$blank'}, 1); } }
   }
   const q = qteRoll(pid); if (q) return runQte(q, () => awaitAction());
   awaitAction();
@@ -6124,6 +6201,7 @@ async function fire(target) {
     const meHit = pve() && pid === 1 && target === 'enemy', dealOn = S.deal || S.sharedDeal;
     if (live) {
       dmg = calc.dmg;
+      trigDmg(pid, victim, calc);
       if (ev('overheat')) S.heat++;
       if (meHit && R('golden') && !S.goldUsed) S.goldUsed = true;
       if (meHit && R('reactive') && S.reactive) S.reactive = false;
@@ -6143,7 +6221,7 @@ async function fire(target) {
       if (mod) ammoHit(mod, victim);
       if (victim === 1 && dealt && curse('cblood')) { hurt(1, 1); addLog('log_cblood'); }
       if (meHit) { if (curse('ctime')) S.ctimeUsed = true; if (S.gunmod === 'trigger') S.trigUsed = true; }
-      if (meHit && dealt && curse('cblind')) { deal(1, 1); addLog('log_cblind'); }
+      if (meHit && dealt && curse('cblind') && oncePerLoad('cblind')) { deal(1, 1); addLog('log_cblind'); }
       if (pid === 1 && dealt > (S.maxHit || 0) && victim === 2) S.maxHit = dealt;
       if (target === 'self' && dealOn) addLog('log_deal_lose');
       addLog(target === 'self' ? 'log_live_self' : 'log_live_enemy', {who: '@' + pid, tg: '@' + victim, d: dealt});
@@ -6154,7 +6232,7 @@ async function fire(target) {
         if (BR('leech') && !S.leechB) { S.leechB = true; heal(2, 1); addLog('log_leech_b'); }
         if (R('thorns')) { hurt(2, 1); addLog('log_thorns', {who: '@2'}); }
       }
-      if (pve() && victim === 1 && dealt && R('reactive')) S.reactive = true;
+      if (pve() && victim === 1 && dealt && R('reactive')) { if (!S.reactive) trig('rel', 'reactive', t('tx_next1')); S.reactive = true; }
       if (meHit && dealt && BR('thorns')) { hurt(1, 1); addLog('log_thorns_b'); }
       rescue();
       if (victim === 1 && pve() && dealt) buzz([40, 30, 90]);
@@ -6164,14 +6242,14 @@ async function fire(target) {
     } else {
       S.heat = 0;
       if (pve() && S.boss.id === 'digger') digBlank();
-      if (calc.gold) { deal(pid, 2); addLog('log_golden_blank', {who: '@' + pid}); }
-      if (ev('echo')) { deal(pid, 1); addLog('log_echo', {who: '@' + pid}); }
+      if (calc.gold) { deal(pid, 1); addLog('log_golden_blank', {who: '@' + pid}); }
+      if (ev('echo') && oncePerLoad('echo' + pid)) { deal(pid, 1); addLog('log_echo', {who: '@' + pid}); }
       if (target === 'self') {
         S.streak[pid]++; if (human(pid) && S.streak[pid] >= 2) unlock(3);
         if (pid === 1 && pve() && !knewIt) S.blindSelf = (S.blindSelf || 0) + 1;
         if (dealOn) {
-          if (pid === 1 && pve() && R('jackpot')) { deal(1, 3); heal(1, 2); } else deal(pid, 2);
-          addLog('log_deal_win'); if (human(pid)) unlock(14);
+          const jp = pid === 1 && pve() && R('jackpot'); deal(pid, jp ? 2 : 1); if (jp) heal(1, 2);
+          addLog('log_deal_win'); if (jp) trig('rel', 'jackpot', t('tx_jackpot')); if (human(pid)) unlock(14);
         } else if (S.mini[pid]) {
           S.mini[pid] = false; S.guts[pid] = 0; deal(pid, 1); addLog('log_mini_win', {who: '@' + pid});
         } else if (human(pid)) {
@@ -6179,8 +6257,8 @@ async function fire(target) {
           if (S.guts[pid] >= 3) { S.mini[pid] = true; addLog('log_guts_full', {who: '@' + pid}); unlock(19); }
         }
         if (pid === 1 && pve()) {
-          if (S.talent === 'luck') deal(1, 1);
-          if (R('streak')) deal(1, 1);
+          if (S.talent === 'luck' && oncePerLoad('luck')) { deal(1, 1); trig('talent', 'luck', t('tx_plus1')); }
+          if (R('streak') && oncePerLoad('streak')) { deal(1, 1); trig('rel', 'streak', t('tx_plus1')); }
           if (R('gshield') && S.armor[1] < 3) { S.armor[1]++; addLog('log_gshield'); if (S.armor[1] >= 3) unlock(20); }
           if (set4('luck')) { hurt(2, 2); addLog('log_gambler_god', {who: '@2'}); }
         }
@@ -6245,10 +6323,10 @@ function enrage(cb) {
   if (id === 'tactician') { give(2, 'cuffs'); S.jam[1] = 1; }
   if (id === 'dealer') {
     S.doubleEv = true; const pr = pick(EV_COMBOS); S.event = pr[0]; S.event2 = pr[1];
-    eventStart(S.event, S.mag); eventStart(S.event2, S.mag); deal(2, 2); addLog('log_double');
+    eventStart(S.event, S.mag); eventStart(S.event2, S.mag); deal(2, 1); addLog('log_double');
     S.boss.rule = pick(DEALER_RULES); addLog('log_rule_next', {r: '$dr_' + S.boss.rule});
   }
-  if (id === 'collector') { for (let n = 0; n < 2; n++) { const own = ITEMS.filter(k => S.items[1][k] > 0); if (!own.length) break; const k = pick(own); S.items[1][k]--; give(2, k); addLog('log_stolen', {it: '#' + k}); } }
+  if (id === 'collector') { for (let n = 0; n < 1; n++) { const own = ITEMS.filter(k => S.items[1][k] > 0); if (!own.length) break; const k = pick(own); S.items[1][k]--; give(2, k); addLog('log_stolen', {it: '#' + k}); } }
   if (id === 'pale') { heal(2, 2); addLog('log_pale_rage'); }
   if (id === 'mimic') mimicRage();
   hl(['E', 'enrage']);
@@ -6312,7 +6390,7 @@ function useItem(name, pid) {
     case 'saw': S.saw = pid; S.sawKeep = false; addLog('log_saw', {who}); break;
     case 'smoke': {
       const n = 1 + ((pid === 1 && pve() && R('chain')) || (isAI(pid) && BR('chain')) ? 1 : 0);
-      heal(pid, n); addLog('log_smoke', {who, n}); curePoison(pid); if (hum) unlock(2); break;
+      heal(pid, n); addLog('log_smoke', {who, n}); if (n > 1) trig(pid === 1 ? 'rel' : 'copy', 'chain', t('tx_chain', {n})); curePoison(pid); if (hum) unlock(2); break;
     }
     case 'cuffs': S.cuffed = op; S.cuffLock[pid] = true; addLog('log_cuffs', {who, tg: '@' + op}); break;
     case 'inverter':
@@ -6336,7 +6414,7 @@ function useItem(name, pid) {
       break;
     case 'pills':
       curePoison(pid);
-      if (Math.random() < (pid === 1 && pve() && R('pharma') ? 0.75 : 0.6)) { fx.good = true; heal(pid, 2); addLog('log_pills_good', {who}); if (hum) unlock(15); }
+      if (Math.random() < (pid === 1 && pve() && R('pharma') ? 0.75 : 0.6)) { fx.good = true; heal(pid, 2); addLog('log_pills_good', {who}); if (pid === 1 && pve() && R('pharma')) trig('rel', 'pharma', t('tx_pharma')); if (hum) unlock(15); }
       else {
         hurt(pid, 1); addLog('log_pills_bad', {who}); sfx('hurt');
         if (pid === 1 && curse('cblood')) { hurt(1, 1); addLog('log_cblood'); }
@@ -6387,6 +6465,7 @@ async function doForge() {
   if (g0 !== gen || !S) return;
   const it = rollItem(pid); S.items[pid][it]++; if (human(pid)) see('items', it);
   addLog('log_forge', {a: '#' + a, b: '#' + b, c: '#' + it});
+  if (pid === 1 && S.forgeUsed[1] === 2 && set2('ctrl')) trig('set', 'ctrl:2', t('tx_forge2'));
   if (pid === 1 && pve() && R('recycler')) { heal(1, 1); addLog('log_recycler'); }
   if (!BOT) { stats.forges++; saveStats(); if (stats.forges >= 5) unlock(17); }
   sfx('relic'); S.busy = false; prevHand = null; render(); save();
@@ -6455,7 +6534,7 @@ async function aiStep() {
       else if (P.smart && has('mirror') && count(op) > 0 && count(me) < capOf(me)) pickIt = 'mirror';
       else if (P.smart && p >= 0.75 && has('saw') && sawReady) pickIt = 'saw';
     }
-    if (pickIt && st === 'hoard' && count(me) < 4 && !(pickIt === 'smoke' || pickIt === 'magnifier' || (pickIt === 'saw' && p === 1))) pickIt = null;
+    if (pickIt && st === 'hoard' && count(me) < 2 && !(pickIt === 'smoke' || pickIt === 'magnifier' || (pickIt === 'saw' && p === 1))) pickIt = null;
   }
   if (pickIt) {
     S.aiUses++; if (isAI(me)) taunt('bossItem', 0.3);
@@ -6556,7 +6635,7 @@ function endDuel() {
   /* v36: chips were 1 per leftover item (+2 at full HP) — hoarding gave 8–10 a fight. Now: 1 for the win, 1 per 3 leftover items (max 2), 1 at full HP */
   /* v36b: + 1 per 3 damage the demon took this duel (max 4); hard difficulty adds 3 more per win */
   /* v46: leftover items are worth points by rarity (common 1, uncommon 2, rare 3); every 4 points is a chip, up to 3 (pawnshop doubles it) */
-  const lp = ITEMS.reduce((a, k) => a + (S.items[1][k] || 0) * [1, 2, 3, 3][ITEM_TIER[k]], 0), left = Math.min(3, Math.floor(lp / 4)) * (R('pawn') ? 2 : 1), full = S.hp[1] === S.maxHp[1] ? 1 : 0, dmg = Math.min(4, Math.floor((S.dmgDuel || 0) / 3)), hard = S.diff === 'hard' ? 3 : 0;
+  const lp = ITEMS.reduce((a, k) => a + (S.items[1][k] || 0) * [1, 2, 3, 3][ITEM_TIER[k]], 0), left = Math.min(3, Math.floor(lp / 2)) * (R('pawn') ? 2 : 1), full = S.hp[1] === S.maxHp[1] ? 1 : 0, dmg = Math.min(4, Math.floor((S.dmgDuel || 0) / 3)), hard = S.diff === 'hard' ? 3 : 0;
   const gain = 1 + left + full + dmg + hard + (S.soul && S.soul.greed ? 1 : 0);
   S.lastGain = {n: gain, i: left, lp, f: full, d: dmg, h: hard, dd: S.dmgDuel || 0}; S.chips += gain; S.dmgDuel = 0; if (S.chips >= 10) unlock(18);
   // the duel is over: clear per-duel state (overtime, heat, saw, cuffs, event, shells) so nothing carries into the next demon
@@ -6669,7 +6748,7 @@ function resolveEnc(o) {
   }
   if (e === 'clinic') { if (o === 'heal') { S.hp[1] = S.maxHp[1]; return encResult(t('res_heal')); } heal(1, stageHeal()); S.maxHp[1]++; heal(1, 1); return encResult(t('res_maxhp_heal')); }
   if (e === 'pact') { S.pact = (S.pact || 0) + 1; return relPick('legend'); }
-  if (e === 'armory') { if (o === 'haul') { S.box += 4; return encResult(t('res_box')); } const r = rollRelics(1, {common: true})[0]; if (r) { applyRelic(r); return encResult(t('res_got', {r: t('rl_' + r)})); } S.box += 4; return encResult(t('res_box')); }
+  if (e === 'armory') { if (o === 'haul') { S.box += 2; return encResult(t('res_box')); } const r = rollRelics(1, {common: true})[0]; if (r) { applyRelic(r); return encResult(t('res_got', {r: t('rl_' + r)})); } S.box += 2; return encResult(t('res_box')); }
   if (e === 'shrine') {
     if (o === 'purge') { pay(3); if (S.curses.length) { const c = dropCurse(); return encResult(t('res_purge_c', {c: t('cu_' + c)})); } if (S.pact > 0) { S.pact--; return encResult(t('res_purge')); } S.maxHp[1]++; heal(1, 1); return encResult(t('res_bless')); }
     S.maxHp[1] = Math.max(3, S.maxHp[1] - 2); S.hp[1] = Math.min(S.hp[1], S.maxHp[1]); return relPick('legend');
@@ -7119,7 +7198,7 @@ function applyQte(q, res) {
   const id = q.id, P = res === 'perfect', G = res === 'good', F = res === 'fail';
   let it = null;
   switch (id) {
-    case 'shellcatch': if (P) deal(1, 2); else if (G) deal(1, 1); break;
+    case 'shellcatch': if (P) { deal(1, 1); S.chips = (S.chips || 0) + 1; } else if (G) deal(1, 1); break;
     case 'rat': if (F) { const own = ITEMS.filter(k => S.items[1][k] > 0); if (own.length) { it = pick(own); S.items[1][it]--; } } if (P) deal(1, 1); break;
     case 'crate': if (P || G) { if (S.armor[1] < 3) S.armor[1]++; if (S.armor[1] >= 3) unlock(20); } if (P) deal(1, 1); break;
     case 'chandelier': if (F) qteHurt(1); if (P) deal(1, 1); break;
@@ -8565,7 +8644,7 @@ async function atkPost(q, res, line) {
 /* ---------- v35: jammer odds, and a swap you can see ---------- */
 
 async function swapItems() {
-  const take = pid => { const out = []; for (let i = 0; i < 2; i++) { const own = ITEMS.filter(k => S.items[pid][k] > 0); if (!own.length) break; const k = pick(own); S.items[pid][k]--; out.push(k); } return out; };
+  const take = pid => { const out = []; for (let i = 0; i < 1; i++) { const own = ITEMS.filter(k => S.items[pid][k] > 0); if (!own.length) break; const k = pick(own); S.items[pid][k]--; out.push(k); } return out; };
   const a = take(1), b = take(2);
   if (!BOT) {
     toast('🎁 ' + t('swap_go')); sfx('shuffle');
@@ -8944,11 +9023,12 @@ MG.mirror = {
 
 /* ---------- v39: soul upgrades — three one-time buys on the reward screen, paid with soul chips ---------- */
 const SOUL_UP = [['tough', '🫀', 4], ['insight', '👁', 5], ['greed', '💠', 3]];
+const soulList = () => SOUL_UP.filter(([id]) => !(id === 'insight' && S.fate === 'blind'));
 function soulRow(i) {
   const own = S.soul || {};
-  return `<div class="soulup" style="--i:${i}"><div class="msec">${t('soul_t')}</div><div class="row">${SOUL_UP.map(([id, ic, c]) =>
+  return `<div class="soulup" style="--i:${i}"><div class="msec">${t('soul_t')}</div><div class="row">${soulList().map(([id, ic, c]) =>
     `<button class="chip ${own[id] ? 'on' : ''}" data-soul="${id}" ${own[id] || S.chips < c ? 'disabled' : ''}>${ic} ${t('su_' + id)} ${own[id] ? '✓' : c + '💠'}</button>`).join('')}</div>
-    <small>${SOUL_UP.map(([id]) => t('su_' + id) + '：' + t('sud_' + id)).join('　')}</small></div>`;
+    <small>${soulList().map(([id]) => t('su_' + id) + '：' + t('sud_' + id)).join('　')}</small></div>`;
 }
 function soulBind() {
   const ov = $('ov-reward'); if (!ov) return;
@@ -8997,7 +9077,7 @@ function tacticianPlan() {
   if (r >= 0.6 && n >= 3 && !S.cuffed) return 'cuffs';                       /* mostly live: lock you out and shoot twice */
   if (r >= 0.5 || (S.hp[1] <= 2 && l > 0)) return 'saw';                     /* likely live, or you are low: go for the kill */
   if (r <= 0.34 && n >= 2) return 'inverter';                                /* mostly blank: turn one live */
-  if (count(1) >= 4 && !S.jam[1]) return 'jammer';                           /* your hand is full: shut it down */
+  if (count(1) >= 3 && !S.jam[1]) return 'jammer';                           /* your hand is full: shut it down */
   if (count(1) >= 2 && count(2) < capOf(2)) return 'mirror';                 /* take something of yours */
   return 'magnifier';                                                        /* a coin flip: read it */
 }
@@ -9061,6 +9141,8 @@ function demonTurn(pid) {
   }
   if (pid === 1 && dm('tactician')) {
     const prev = S.plan; S.plan = tacticianPlan();
+    /* v64: the sleeve gives one item per load; after that it can only plan with what it holds */
+    if (S.plan && !(S.items[2][S.plan] > 0) && S.once && S.once.n === (S.totLoads || 0) && S.once.sleeve) S.plan = null;
     if (S.plan && S.plan !== prev) addLog('log_plan', {it: '#' + S.plan});
   }
   return false;
@@ -9069,7 +9151,7 @@ function demonTurn(pid) {
 function demonPlan(me) {
   if (me !== 2 || !S.plan || !dm('tactician')) return null;
   const k = S.plan; S.plan = null;
-  if (!(S.items[2][k] > 0)) { S.items[2][k] = 1; addLog('log_plan_sleeve', {it: '#' + k}); }
+  if (!(S.items[2][k] > 0)) { if (!oncePerLoad('sleeve')) return null; S.items[2][k] = 1; addLog('log_plan_sleeve', {it: '#' + k}); }
   return k;
 }
 /* cigarettes and pills cure poison */
@@ -10252,7 +10334,7 @@ useItem = function (name, pid) {
     }
     if (name === 'smoke' && R('ashtray') && fullBefore && S.armor[1] < 3) { S.armor[1]++; addLog('log_ashtray'); }
   }
-  if (R('combo')) { S.comboN = (S.comboN || 0) + 1; if (S.comboN === 3 && !S.comboArmed) { S.comboArmed = true; addLog('log_combo'); } }
+  if (R('combo')) { S.comboN = (S.comboN || 0) + 1; if (S.comboN === 2 && !S.comboArmed) { S.comboArmed = true; addLog('log_combo'); } }
   return r;
 };
 /* ---------- v47: fate × demon combos, one event per duel and three new events, a calmer duel screen, route animations ---------- */
@@ -10293,7 +10375,7 @@ demonShot = function (pid, target, live) {
       const has = ITEMS.filter(k => S.items[op][k] > 0);
       if (has.length) { const k = pick(has); S.items[op][k]--; if (!give(pid, k)) {} addLog('log_thieves', {who: '@' + pid, tg: '@' + op, it: '#' + k}); sfx('u_mirror'); }
     }
-    if (ev('payback') && live && S.hp[victim] > 0) { const k = rollItem(victim); if (give(victim, k)) addLog('log_payback', {who: '@' + victim, it: '#' + k}); }
+    if (ev('payback') && live && S.hp[victim] > 0 && oncePerLoad('payback' + victim)) { const k = rollItem(victim); if (give(victim, k)) addLog('log_payback', {who: '@' + victim, it: '#' + k}); }
   } catch (e) {}
   return r;
 };
@@ -11052,7 +11134,7 @@ hurt = function (pid, dmg, pierce) {
   if (pid === 1 && pierce && suitOn() && ctx50 === null && S.mods) pierce = false;
   const lost = _hurt50(pid, dmg, pierce);
   if (lost && pid === 1 && pve()) {
-    if (R('stigma')) S.stig = true;
+    if (R('stigma')) { if (!S.stig) trig('rel', 'stigma', t('tx_next1')); S.stig = true; }
     if (R('penance') && !S.penUsed && (S.armor[1] || 0) < 3) { S.penUsed = true; S.armor[1] = (S.armor[1] || 0) + 1; addLog('log_penance'); }
   }
   return lost;
@@ -11071,13 +11153,13 @@ hl = function (e) {
   const [, , self, live, dealt, mod] = e;
   if (!self && live && S.stig) S.stig = false;
   if (!self && live && dealt && mod) {
-    if (R('quake')) { deal(1, 1); addLog('log_quake'); }
+    if (R('quake') && oncePerLoad('quake')) { deal(1, 1); addLog('log_quake'); }
     if (R('chainrx') && BLAST_AMMO.includes(mod)) {
       const js = S.mag.map((x, j) => j).filter(j => S.mag[j] === 1 && !S.mods[j]);
       if (js.length) { const j = js[js.length - 1]; S.mods[j] = mod; S.know[1][j] = 1; addLog('log_chainrx', {n: S.mag.length - j, a: '$am_' + mod}, 1); }
     }
   }
-  if (self && !live && R('mass') && (S.deal || S.sharedDeal || S.miniWin50) && nCurse()) { const k = Math.min(2, nCurse()); deal(1, k); heal(1, 1); addLog('log_mass', {n: k}); }
+  if (self && !live && R('mass') && (S.deal || S.sharedDeal || S.miniWin50) && nCurse()) { const k = 1; deal(1, k); heal(1, 1); addLog('log_mass', {n: k}); }
   S.miniWin50 = false;
 };
 /* the guts mini-deal is spent inside fire(); note it before the shot so Black Mass can see it */
@@ -11486,7 +11568,7 @@ function tgStakeText(win) {
   const g = S.tg, n = tgN();
   if (g.tier === 1) return win ? t('tg_w1') : t('tg_l1');
   if (win) return t('tg_w2', {n});
-  return t('tg_lp_' + g.pen, {n, c: 3 * n, k: n + 1});
+  return t('tg_lp_' + g.pen, {n, c: 3 * n, k: g.pen === 'items' ? n : n + 1});
 }
 function takeItems(k) {
   let got = 0;
@@ -11519,7 +11601,7 @@ function tgApply(win) {
     case 'hp': loseHp(n); break;
     case 'chips': { const c = 3 * n, paid = Math.min(S.chips, c); S.chips -= paid; out.push(t('tg_r_chips', {n: paid})); if (paid < c) loseHp(1); break; }
     case 'poison': S.poison[1] = Math.max(S.poison[1] || 0, n + 1); out.push(t('tg_r_poison', {n: n + 1})); break;
-    case 'items': { const k = takeItems(n + 1); if (k) out.push(t('tg_r_lostitem', {n: k})); if (k < n + 1) loseHp(1); break; }
+    case 'items': { const k = takeItems(n); if (k) out.push(t('tg_r_lostitem', {n: k})); if (k < n) loseHp(1); break; }
     case 'maxhp': { const k = Math.min(n, Math.max(0, S.maxHp[1] - 3)); S.maxHp[1] -= k; S.hp[1] = Math.min(S.hp[1], S.maxHp[1]); out.push(t('tg_r_maxhp', {n: k})); if (!k) loseHp(1); break; }
     case 'relic': { const id = tgRelicToTake(); if (id) { if (S.rel[id] > 1) S.rel[id]--; else delete S.rel[id]; out.push(t('tg_r_relic', {r: t('rl_' + id)})); } else loseHp(2); break; }
     case 'pale': { const c = freshCurse(); if (c) { addCurse(c); out.push(t('tg_r_curse', {c: t('cu_' + c)})); } loseHp(2); break; }
@@ -12116,7 +12198,7 @@ calcDamage = function (c) {
 const COIN_N = 2;
 const _addLog58 = addLog;
 addLog = function (k) {
-  if (S && (k === 'log_coin' || k === 'log_coin_b')) { S.coinJust = k === 'log_coin' ? 1 : 2; if (k === 'log_coin' && !BOT) try { toast(t('coin_toast', {n: Math.max(0, COIN_N - (S.coinUsed | 0))})); } catch (e) {} }
+  if (S && (k === 'log_coin' || k === 'log_coin_b')) { S.coinJust = k === 'log_coin' ? 1 : 2; }
   return _addLog58.apply(this, arguments);
 };
 const _ammoHit58 = ammoHit;
@@ -12147,7 +12229,7 @@ render = function () {
    animation and the log still showed every shell, and its reward was one extra seen shell — a cost that was not real
    and a small bonus. Now:
    - the load shows only how many shells went in (every shell a "?", the log says the total), and the corner line stays hidden;
-   - you still see 1 shell per load;
+   - (v64.1: the free look at 1 shell per load is gone, see game64)
    - a live shell you had not seen that hits the demon does +1 (shown in the preview and formula as 盲射);
    - a blank you had not seen, fired at yourself, gives you 1 item.
    Seeing a shell (magnifier, phone…) gives up its blind bonus. The demon still knows the counts. ---------- */
@@ -12174,7 +12256,7 @@ const _addLog60 = addLog;
 addLog = function (k, p) {
   if (blindOn()) {
     if (k === 'log_loaded') return _addLog60.call(this, 'log_loaded_blind', {n: (p.l | 0) + (p.b | 0)});
-    if ((k === 'log_blank_self' || k === 'log_blank_blood') && p && p.who === '@1' && BLIND_SEEN60 === false) {
+    if ((k === 'log_blank_self' || k === 'log_blank_blood') && p && p.who === '@1' && BLIND_SEEN60 === false && oncePerLoad('blind')) {
       BLIND_SEEN60 = null; const r = _addLog60.apply(this, arguments); give(1, rollItem(1)); _addLog60.call(this, 'log_blind_blank'); return r;
     }
   }
@@ -12232,6 +12314,290 @@ const _newRun63 = newRun;
 newRun = function () { TAL_OFFER = null; return _newRun63.apply(this, arguments); };
 const _renderMenu63 = renderMenu;
 renderMenu = function () { TAL_OFFER = null; return _renderMenu63.apply(this, arguments); };
+/* ---------- v64: half the items, and everything that triggers says so ----------
+   A. Items. Bots on Normal drew 5.8 items per load; now about half. The base deal is 2 / 1 / 2 / 1… (Easy: 2 every load),
+      every relic, curse, event and mod that gives or takes items was cut with it, and gifts that could fire on every shot
+      now fire at most once per load. The demon's draw was cut the same way.
+   B. Triggers. Whatever fires — relic, curse, talent, fate, school set, gun mod, event, demon trait — puts a chip on the
+      left of the table: what fired and what it did. The build page (🧬) keeps the list for the whole duel. ---------- */
+function oddLoad() { return (S.loadNo % 2) === 1; }
+function oncePerLoad(k) {
+  const n = S.totLoads || 0;
+  if (!S.once || S.once.n !== n) S.once = {n};
+  if (S.once[k]) return false;
+  return (S.once[k] = true);
+}
+/* the deal, as [source, amount] parts: the first is the base */
+function dealParts(pid) {
+  const odd = oddLoad(), P = [];
+  const add = (kind, id, n) => { if (n) P.push([kind, id, n]); };
+  if (pid === 1) {
+    add('base', '', S.diff === 'easy' ? 2 : odd ? 2 : 1);
+    if (odd) {
+      if (S.talent === 'pack') add('talent', 'pack', 1);
+      if (S.fate === 'chaos') add('fate', 'chaos', 1);
+      if (S.gunmod === 'longbarrel') add('gun', 'longbarrel', -1);
+      if (curse('ctime')) add('curse', 'ctime', -1);
+    }
+    if (S.rel.bag && (odd || S.rel.bag > 1)) add('rel', 'bag', 1);
+  } else {
+    add('base', '', S.diff === 'hard' && si() >= 3 && odd ? 2 : 1);
+    if (odd) {
+      if (BR('bag')) add('copy', 'bag', 1);
+      if (S.rules && S.rules.bossItem) add('rule', S.chal ? 'ch_' + S.chal : '', Math.ceil(S.rules.bossItem / 2));
+      if (S.boss.elite === 'stocked') add('elite', 'stocked', 1);
+    }
+    if (BR('stock') && S.loadNo === 1) add('copy', 'stock', 1);
+    if (S.boss.id === 'pale') add('boss', 'pale', 1);
+  }
+  if (S.fate === 'arsenal') add('fate', 'arsenal', 1);
+  if (S.hexOn) add('ammo', 'hex', -1);
+  return P;
+}
+function dealCount(pid) {
+  if (S.mode === 'pvp') return 3;
+  const P = dealParts(pid), n = Math.max(0, P.reduce((a, p) => a + p[2], 0));
+  if (P.length > 1 || pid === 1) trig(pid === 1 ? 'deal' : 'bossdeal', '', t('tx_deal', {n, s: P.map(p => (p[0] === 'base' ? t('fx_base') : trigName(p[0], p[1])) + (p[0] === 'base' ? ' ' : p[2] > 0 ? ' +' : ' −') + Math.abs(p[2])).join(lang === 'en' ? ', ' : '、')}));
+  return n;
+}
+
+/* ---------- names and icons of whatever can trigger ---------- */
+const TK_COL = {rel: '#f0c94a', copy: '#ff8a7a', curse: '#c79bff', talent: '#7fd6ff', fate: '#d6b4ff', set: '#7fe0a8', gun: '#ffb36b', ev: '#ffd98a', boss: '#ff8a7a', bossdeal: '#ff8a7a', elite: '#ff8a7a', mem: '#ff8a7a', ammo: '#ff9f6b', deal: '#cfc6b4', dmg: '#ffb0a0', pact: '#d6a0ff', soul: '#9fe8ff', rule: '#cfc6b4', guts: '#ffb36b'};
+function trigName(kind, id) {
+  switch (kind) {
+    case 'rel': case 'copy': return t('rl_' + id);
+    case 'curse': return t('cu_' + id);
+    case 'talent': return t('t_' + id);
+    case 'fate': return t('f_' + id);
+    case 'set': { const [g, n] = id.split(':'); return t('tag_' + g) + ' ' + t('tk_pieces', {n}); }
+    case 'gun': return t('gm_' + id);
+    case 'ev': return t('ev_' + id);
+    case 'elite': return t('el_' + id);
+    case 'mem': return t('mem_' + id);
+    case 'boss': return t('b_' + (id || S.boss.id));
+    case 'ammo': return t('am_' + id);
+    case 'soul': return t('su_' + id);
+    case 'rule': return id ? t(id) : '';
+    default: return '';
+  }
+}
+function trigIcon(kind, id) {
+  try {
+    switch (kind) {
+      case 'rel': case 'copy': return REL[id].icon;
+      case 'curse': return CURSES[id];
+      case 'talent': return TALENTS.find(x => x.id === id).icon;
+      case 'fate': return FATES[id];
+      case 'set': return TAGS[id.split(':')[0]].icon;
+      case 'gun': return GUN_MODS[id];
+      case 'ev': return EV_ICON[id];
+      case 'boss': return BOSSES[id || S.boss.id].icon;
+      case 'bossdeal': case 'elite': return BOSSES[S.boss.id].icon;
+    }
+  } catch (e) {}
+  return {mem: '🧠', ammo: '💥', deal: '🎒', dmg: '💢', pact: '😈', soul: '💠', rule: '📜', guts: '🔥'}[kind] || '✦';
+}
+/* kind of source, its id, what it did */
+let TRQ = [], trTick = 0;
+function trig(kind, id, text) {
+  if (!S || S.mode !== 'pve' || (BOT && !window.__TRIG)) return;
+  const nm = trigName(kind, id), e = {k: kind, i: trigIcon(kind, id), s: t('tk_' + kind) + (nm ? ' · ' + nm : ''), x: text, l: S.loadNo};
+  (S.trigs || (S.trigs = [])).push(e); if (S.trigs.length > 60) S.trigs.shift();
+  TRQ.push(e); if (TRQ.length > 20) TRQ.shift();
+  if (!trTick) trTick = setInterval(trigPump, 180);
+}
+/* room above the shells: on a small table the chips are one-liners and only as many as fit show at once */
+function trigRoom() { const T = $('table').getBoundingClientRect(), H = $('turn').getBoundingClientRect(); return (H.height ? H.top : T.bottom) - T.top - 46 - 4; }
+let loadShow64 = false;
+function trigHeld() { return loadShow64 || anyOverlay() || $('table').classList.contains('cine') || !!document.querySelector('#qte,#ovf,#doorcine,#rcine'); }
+function trigPump() {
+  const box = $('trigs');
+  if (!S || S.phase !== 'play') { TRQ = []; if (box) box.innerHTML = ''; clearInterval(trTick); trTick = 0; return; }
+  if (!box || trigHeld()) return;
+  const now = Date.now(), room = trigRoom(), small = room < 150, max = 4, wait_ = TRQ.length;
+  box.classList.toggle('sm', small);
+  /* the demon's speech bubble can lie over a chip: that time doesn't count as reading time */
+  if ($('taunt')) [...box.children].forEach(c => { if (now - c._t0 < 12000) c._rd += 120; });
+  const live = [...box.children].filter(c => !c.classList.contains('out'));
+  /* read time grows with the text; when others are waiting it is a little shorter */
+  live.forEach(c => { const need = wait_ ? c._rd * 0.62 : c._rd; if (now - c._t0 > need) { c.classList.add('out'); setTimeout(() => c.remove(), 260); } });
+  if (TRQ.length && box.children.length < max) {
+    const e = TRQ.shift(), d = document.createElement('div');
+    d.className = 'tr'; d.style.setProperty('--k', TK_COL[e.k] || '#cfc6b4');
+    d.innerHTML = `<i>${e.i}</i><span><b>${esc(e.s)}</b>${esc(e.x)}</span>`;
+    d._t0 = now; d._rd = Math.min(8000, 3600 + e.x.length * (lang === 'en' ? 32 : 70)); box.appendChild(d);
+    if (box.children.length > 1 && box.offsetHeight > room) { d.remove(); TRQ.unshift(e); }
+  }
+  if (!TRQ.length && !box.children.length) { clearInterval(trTick); trTick = 0; }
+}
+(() => {
+  const s = document.createElement('style');
+  s.textContent = `#trigs{position:absolute;left:8px;top:46px;width:min(54%,300px);z-index:4;display:flex;flex-direction:column;gap:4px;pointer-events:none;text-align:left}
+#trigs .tr{display:flex;gap:6px;align-items:flex-start;padding:4px 8px 5px 6px;border-radius:8px;border-left:3px solid var(--k);background:rgba(12,10,9,.84);font-size:12px;line-height:1.32;color:#f2ebdf;animation:trin .22s ease-out;transition:opacity .25s;overflow-wrap:anywhere}
+#trigs .tr.out{opacity:0}
+#trigs .tr i{font-style:normal;font-size:14px;line-height:1.2;flex:none}
+#trigs .tr b{display:block;font-size:11px;color:var(--k);font-weight:700}
+#trigs.sm{width:auto;max-width:calc(100% - 16px);align-items:flex-start}
+#trigs.sm .tr{padding:2px 8px 3px 5px;font-size:11.5px}
+#trigs.sm .tr b{display:inline;margin-right:5px}
+@keyframes trin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+#app.atkcam #trigs,#table.cine>#trigs{opacity:0}
+.trlog{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;font-size:13px;line-height:1.4}
+.trlog p{margin:0;padding:3px 0 3px 8px;border-left:3px solid var(--k)}
+.trlog b{color:var(--k)}
+.trlog small{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){#trigs .tr{animation:none}}`;
+  document.head.appendChild(s);
+  const d = document.createElement('div'); d.id = 'trigs'; d.setAttribute('aria-live', 'polite');
+  $('table').appendChild(d);
+})();
+
+/* ---------- log lines that are triggers → [kind, id] or a function(p) giving [kind, id, text?] ---------- */
+const bossCopy = (id, x) => p => ['copy', id, t(x, p)];
+const own1 = p => p && p.who === '@1';
+const TRIG_LOG = {
+  /* talents, fates */
+  log_eye: ['talent', 'eye'], log_luck_save: ['talent', 'luck'], log_blind_blank: ['fate', 'blind'],
+  /* relics */
+  log_prophet: ['rel', 'prophet'], log_scope: ['rel', 'scope'], log_oracle: ['rel', 'oracle'], log_insight: ['rel', 'insight'], log_readbet: ['rel', 'readbet'],
+  log_warhead: ['rel', 'warhead'], log_leech: p => ['rel', 'leech', t('tx_leech')], log_thorns: p => p.who === '@2' ? ['rel', 'thorns', t('tx_thorns')] : null,
+  log_coin: p => ['rel', 'coin', t('tx_coin', {n: Math.max(0, COIN_N - (S.coinUsed | 0))})],
+  log_adren: p => ['rel', 'adren', t('tx_adren')], log_keys: p => ['rel', 'keys', t('tx_keys')], log_thief: ['rel', 'thief'], log_thief_block: ['rel', 'thief'],
+  log_phoenix: p => ['rel', 'phoenix', t('tx_phoenix')], log_jamsteal: ['rel', 'jamsteal'], log_chainsaw: p => ['rel', 'chainsaw', t('tx_chainsaw')], log_puppet: p => ['rel', 'puppet', t('tx_puppet')],
+  log_recycler: p => ['rel', 'recycler', t('tx_hp1')], log_gshield: p => ['rel', 'gshield', t('tx_ar1')], log_bartender: ['rel', 'bartender'], log_flip: ['rel', 'flip'], log_redial: ['rel', 'redial'],
+  log_detective: ['rel', 'detective'], log_ashtray: ['rel', 'ashtray'], log_signal: ['rel', 'signal'], log_combo: ['rel', 'combo'], log_funhouse: ['rel', 'funhouse'],
+  log_spotter: ['rel', 'spotter'], log_penance: p => ['rel', 'penance', t('tx_ar1')], log_bombsuit: ['rel', 'bombsuit'], log_quake: p => ['rel', 'quake', t('tx_plus1')], log_chainrx: ['rel', 'chainrx'], log_mass: ['rel', 'mass'],
+  log_plant: p => { const r = String(p.r), x = t('tx_plant', p); return r.startsWith('$t_') ? ['talent', r.slice(3), x] : r.startsWith('$rl_') ? ['rel', r.slice(4), x] : ['set', 'blast:4', x]; },
+  log_take_curse: p => { const r = String(p.r); return r.startsWith('$rl_') ? ['rel', r.slice(4), t('tx_take_curse', p)] : null; },
+  /* sets */
+  log_undying: p => ['set', 'tank:4', t('tx_undying')], log_gambler_god: p => ['set', 'luck:4', t('tx_dicegod')], log_free: p => ['set', 'ctrl:4', t('tx_free', p)], log_martyr: p => ['set', 'sac:4', t('tx_martyr', p)], log_fuse: ['set', 'blast:2'],
+  log_hint: p => [R('thirdeye') ? 'rel' : 'set', R('thirdeye') ? 'thirdeye' : 'intel:2', trigText('log_hint', p)],
+  /* curses, gun mods */
+  log_cblood: p => ['curse', 'cblood', t('tx_cblood')], log_cblind: p => ['curse', 'cblind', t('tx_cblind')],
+  log_lucky: p => ['gun', 'lucky', t('tx_lucky')], log_lucky_b: p => ['gun', 'lucky', t('tx_lucky_b')],
+  /* events */
+  log_misfire: ['ev', 'misfire'], log_golden_blank: ['ev', 'golden'], log_echo: ['ev', 'echo'], log_payback: ['ev', 'payback'], log_thieves: ['ev', 'thieves'], log_swap2: ['ev', 'swap'],
+  log_ammo_ev: ['ev', 'ammo'], log_bomb_set: ['ev', 'bomb'], log_bomb_hit: ['ev', 'bomb'], log_bomb_armor: ['ev', 'bomb'], log_blank_blood: p => ['ev', 'blood', t('tx_bloodblank')],
+  /* deals, guts */
+  log_deal_win: p => ['pact', '', t('tx_dealwin')], log_deal_lose: p => S.coinJust === 1 ? null : set2('luck') && S.turn === 1 ? ['set', 'luck:2', t('tx_luck2')] : ['pact', '', t('tx_deallose')], log_shared_deal: ['boss', ''],
+  log_mini_win: ['guts', ''], log_guts_full: ['guts', ''],
+  /* special shells */
+  log_am_pierce: ['ammo', 'pierce'], log_am_freeze: ['ammo', 'freeze'], log_am_poison: ['ammo', 'poison'], log_am_hex: ['ammo', 'hex'], log_am_immune: ['boss', ''],
+  log_poison_tick: ['ammo', 'poison'], log_frozen: ['ammo', 'freeze'],
+  /* the demon */
+  log_leech_b: bossCopy('leech', 'tx_leech_b'), log_thorns_b: bossCopy('thorns', 'tx_thorns_b'), log_coin_b: bossCopy('coin', 'tx_coin_b'), log_stolen_d: bossCopy('thief', 'tx_stole'),
+  log_dcopy: p => ['boss', 'dealer', t('tx_dcopy', p)], log_mcopy: ['boss', 'mimic'], log_mdeal: ['boss', 'mimic'], log_mimic_rage: ['boss', 'mimic'], log_dshield: ['boss', ''],
+  log_regen: p => ['elite', 'regen', t('tx_hp1')], log_trap: ['boss', 'tactician'], log_react_inv: ['boss', ''], log_plan: ['boss', ''], log_plan_sleeve: ['boss', ''], log_doctor: ['boss', 'doctor'], log_plague: ['boss', 'doctor'],
+  log_dig: ['boss', 'digger'], log_bell: ['boss', 'digger'], log_bell_ring: ['boss', 'digger'], log_bell_hit: ['boss', 'digger'], log_bell_armor: ['boss', 'digger'],
+  log_collect: ['boss', 'collector'], log_case: ['boss', 'collector'], log_case_keep: ['boss', 'collector'], log_case_break: ['boss', 'collector'],
+  log_bet_win: ['boss', 'gambler'], log_bet_lose: ['boss', 'gambler'], log_bet_lose0: ['boss', 'gambler'], log_stolen: p => ['boss', '', t('tx_stole', p)],
+  log_block: ['boss', 'butcher'], log_double: ['boss', 'dealer'], log_rule_next: ['boss', 'dealer'], log_phase3: ['boss', 'dealer'], log_rule_firstlive: ['boss', 'dealer'], log_rule_special: ['boss', 'dealer'], log_rule_noselfkeep: ['boss', 'dealer'], log_rule_armorfeed: ['boss', 'dealer'],
+  log_pale_ammo: ['boss', 'pale'], log_pale_rage: ['boss', 'pale'],
+  log_mem_self: ['mem', 'self'], log_mem_saw: ['mem', 'saw'], log_mem_heal: ['mem', 'heal'], log_mem_deal: ['mem', 'deal'], log_mem_shuffle: ['mem', 'mag'],
+  log_alert_gain: ['boss', ''], log_alert_use: ['boss', ''], log_stagger: ['boss', ''],
+  log_twist: p => S.boss && S.boss.id === 'gambler' && S.boss.phase2 ? ['boss', 'gambler'] : ['rule', ''], log_ot: ['rule', ''], log_overflow: ['rule', '']
+};
+/* "🦇 Leech +1" → "+1" when the chip already names the source */
+function trigText(k, p, name) {
+  let s = t(k, p).replace(/^[^\p{L}\p{N}「『"+−-]+/u, '');
+  if (name && s.startsWith(name)) { const r = s.slice(name.length).replace(/^\s*[：:!！]\s*/, ''); if (r && r !== s.slice(name.length)) s = r; }
+  return s;
+}
+const _addLog64 = addLog;
+addLog = function (k, p, priv) {
+  const r = _addLog64.apply(this, arguments);
+  try {
+    if (S && S.mode === 'pve' && priv !== 2 && TRIG_LOG[k]) {
+      const m = TRIG_LOG[k], v = typeof m === 'function' ? m(p || {}) : m;
+      if (v) trig(v[0], v[1], v[2] || trigText(k, p, trigName(v[0], v[1])));
+    }
+  } catch (e) {}
+  return r;
+};
+
+/* ---------- things that never had a line of their own ---------- */
+/* a deal appeared: what made it likelier */
+function dealWhy() {
+  if (R('horn')) return t('tx_why', {s: t('rl_horn') + ' 100%'});
+  const w = [];
+  if (S.talent === 'luck') w.push(t('t_luck') + ' ×2'); if (R('dice')) w.push(t('rl_dice') + ' ×2'); if (S.fate === 'casino') w.push(t('f_casino') + ' ×2'); if (set2('luck')) w.push(trigName('set', 'luck:2') + ' ×1.5');
+  return w.length ? t('tx_why', {s: w.join(lang === 'en' ? ', ' : '、')}) : '';
+}
+/* the shot: every bonus that went into the number */
+function trigDmg(pid, victim, c) {
+  if (!c || c.steps.length < 2 && !(c.steps[0] && c.steps[0][1] > 1)) return;
+  trig('dmg', '', t('tx_dmg', {who: '@' + pid, tg: '@' + victim, f: dmgFormula(c)}));
+}
+/* what you carry into the duel, said once on its first load */
+function trigDuelStart() {
+  const cs = {cblood: 'tx_c_cblood', ctime: 'tx_c_ctime', cblind: 'tx_c_cblind', csoul: 'tx_c_csoul'};
+  (S.curses || []).forEach(c => trig('curse', c, t(cs[c])));
+  if (S.pact) trig('rule', '', t('tx_pact', {n: S.pact}));
+  if (set2('tank')) trig('set', 'tank:2', t('tx_ar1'));
+  if (set2('sac') && nCurse()) trig('set', 'sac:2', t('tx_arn', {n: nCurse() >= 3 ? 2 : 1}));
+  if (S.smithArmor) trig('rule', '', t('tx_smith', {n: S.smithArmor}));
+  if (S.boss.elite) trig('elite', S.boss.elite, t('tx_elite', {d: t('eld_' + S.boss.elite)}));
+  if (S.boss.id === 'gambler') trig('boss', 'gambler', t('tx_gamblerlast'));
+  if (S.fate === 'russian') trig('fate', 'russian', t('tx_russian'));
+  if (S.fate === 'chaos' && S.event !== 'normal') trig('fate', 'chaos', t('tx_chaos', {e: '$ev_' + S.event}));
+}
+/* (hooked on the load animation, which every load goes through — also the first one, after the table game) */
+const _loadCine64 = loadCine;
+loadCine = function (live, blank, done) {
+  loadShow64 = true; const g0 = gen;
+  try {
+    if (S && pve()) {
+      const keep = TRQ; TRQ = [];
+      if (S.loadNo === 1) trigDuelStart();
+      if (S.gunmod === 'bigmag') trig('gun', 'bigmag', t('tx_bigmag'));
+      TRQ = TRQ.concat(keep);
+    }
+  } catch (e) {}
+  return _loadCine64.call(this, live, blank, function () { if (g0 === gen) loadShow64 = false; return done.apply(this, arguments); });
+};
+const _startDuel64 = startDuel;
+startDuel = function () { TRQ = []; loadShow64 = false; if (S) S.trigs = []; $('trigs').innerHTML = ''; return _startDuel64.apply(this, arguments); };
+
+/* the build page keeps the whole duel's list */
+const _showBuild64 = showBuild;
+showBuild = function () {
+  const r = _showBuild64.apply(this, arguments);
+  try {
+    if (!S || !pve()) return r;
+    const L = (S.trigs || []).slice().reverse(), list = $('ov-build').querySelector('.list');
+    const html = L.length ? L.map(e => `<p style="--k:${TK_COL[e.k] || '#cfc6b4'}">${e.i} <b>${esc(e.s)}</b> ${esc(e.x)} <small>${t('tx_load', {n: e.l})}</small></p>`).join('') : `<p class="stats" style="border:0">${t('trlog_none')}</p>`;
+    list.insertAdjacentHTML('beforeend', `<div class="ver h" style="margin-top:6px">${t('trlog_t')} · ${L.length}</div><div class="trlog">${html}</div>`);
+  } catch (e) {}
+  return r;
+};
+/* the reward page says where extra picks and chips came from */
+const _showReward64 = showReward;
+showReward = function () {
+  const r = _showReward64.apply(this, arguments);
+  try {
+    if (!S || !pve() || S.after !== 'stage') return r;
+    const w = [], g = S.lastGain || {};
+    if (S.fate === 'greedy') w.push(t('f_greedy') + ' ' + t('tx_pick1')); if (curse('csoul')) w.push(t('cu_csoul') + ' ' + t('tx_pick1')); if (g.b) w.push(t('tx_battle'));
+    if (S.fate === 'casino') w.push(t('f_casino') + ' ' + t('tx_casino'));
+    if (R('pawn') && g.i) w.push(t('rl_pawn') + ' ' + t('tx_pawn', {n: g.i / 2})); if (g.ind) w.push(t('rl_indulge') + ' +' + g.ind + '💠'); if (S.soul && S.soul.greed) w.push(t('su_greed') + ' +1💠');
+    if (w.length) { const h = $('ov-reward').querySelector('.chipgain') || $('ov-reward').querySelector('.stats'); if (h) h.insertAdjacentHTML('afterend', `<p class="chipgain">${w.map(esc).join(' · ')}</p>`); }
+  } catch (e) {}
+  return r;
+};
+
+/* ---------- v64.1: Blind Fire and the intel school no longer overlap ----------
+   Blind Fire used to show you 1 shell per load, the same thing Eagle Eye does, and every shell you see loses Blind Fire's bonus —
+   so together they were both a repeat and at odds. Now Blind Fire gives no free look (its bonus covers more shells instead), it is not
+   offered to someone who already sees shells, and a Blind Fire run is not offered intel. Items (magnifier, phone…) stay. */
+function seesShells(talent, midRun) {
+  if (!midRun) return talent === 'eye';
+  return !!S && (tagCount('intel') > 0 || S.gunmod === 'scope' || !!(S.soul && S.soul.insight));
+}
+const _eligible64 = eligible;
+eligible = function () {
+  const ids = _eligible64.apply(this, arguments);
+  return S && pve() && S.fate === 'blind' ? ids.filter(id => id === 'gunsmith' || !relTags(id).includes('intel')) : ids;
+};
 /* ---------- v29: curses, special ammo, demon memory, dealer phases, route map, daily, challenges, history ---------- */
 let runCfg = {kind: 'camp'};
 const si = () => Math.max(0, Math.min(4, S.stage - 1));
@@ -12270,7 +12636,7 @@ function bossLoadPerks() {
     const own = ['smoke', 'pills'].filter(k => S.items[1][k] > 0);
     if (own.length) { const k = pick(own); S.items[1][k]--; give(2, k); addLog('log_mem_heal', {it: '#' + k}); }
   }
-  if (b.id === 'collector') {
+  if (b.id === 'collector' && oddLoad()) {
     const own = ITEMS.filter(k => S.items[1][k] > 0);
     if (own.length) { const k = pick(own); if (give(2, k)) addLog('log_collect', {it: '#' + k}); }
   }
@@ -12325,7 +12691,7 @@ function ruleNames(r) {
 function showGunMods(cb) {
   let i = 0;
   show('ov-gun', `<h2 class="h" style="color:var(--gold);--i:${i++}">${t('gun_title')}</h2><p style="--i:${i++}">${t('gun_sub')}</p>
-    ${shuffle(Object.keys(GUN_MODS).filter(g => g !== 'none')).slice(0, 2).concat('none').map(g => `<button class="card" style="--i:${i++}" data-g="${g}"><span class="ci">${GUN_MODS[g]}</span><span><b>${t('gm_' + g)}</b><span>${t('gmd_' + g)}</span></span></button>`).join('')}`);
+    ${shuffle(Object.keys(GUN_MODS).filter(g => g !== 'none' && !(g === 'scope' && pendingFate === 'blind'))).slice(0, 2).concat('none').map(g => `<button class="card" style="--i:${i++}" data-g="${g}"><span class="ci">${GUN_MODS[g]}</span><span><b>${t('gm_' + g)}</b><span>${t('gmd_' + g)}</span></span></button>`).join('')}`);
   $('ov-gun').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { hide('ov-gun'); sfx('cock'); cb(b.dataset.g); });
 }
 
@@ -12373,7 +12739,7 @@ function seededRng(str) {
 }
 function dailyCfg(key) {
   const r = seededRng('br29:' + key), pk = a => a[Math.floor(r() * a.length)];
-  const diff = pk(['normal', 'normal', 'hard']), hpd = pk([-1, 0, 0, 1]), fate = pk(Object.keys(FATES)), talent = pk(TALENTS).id;
+  const diff = pk(['normal', 'normal', 'hard']), hpd = pk([-1, 0, 0, 1]), fate0 = pk(Object.keys(FATES)), talent = pk(TALENTS).id, fate = fate0 === 'blind' && talent === 'eye' ? 'glass' : fate0;
   const pool = DAILY_RULES.slice(), ids = [], n = r() < 0.5 ? 1 : 2;
   while (ids.length < n) ids.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
   const rules = {};
@@ -12400,7 +12766,7 @@ function showDaily() {
   $('d-go').onclick = () => {
     hide('ov-mode'); store.del(SAVE_KEY);
     runCfg = {kind: 'daily', diff: c.diff, hpd: c.hpd, rules: c.rules, date: key};
-    showGunMods(g => newRun('pve', c.talent, c.fate, g));
+    pendingFate = c.fate; showGunMods(g => newRun('pve', c.talent, c.fate, g));
   };
   $('d-back').onclick = () => { hide('ov-mode'); renderMenu(); };
 }
