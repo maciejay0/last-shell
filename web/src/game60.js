@@ -29,7 +29,7 @@ const _addLog60 = addLog;
 addLog = function (k, p) {
   if (blindOn()) {
     if (k === 'log_loaded') return _addLog60.call(this, 'log_loaded_blind', {n: (p.l | 0) + (p.b | 0)});
-    if ((k === 'log_blank_self' || k === 'log_blank_blood') && p && p.who === '@1' && BLIND_SEEN60 === false) {
+    if ((k === 'log_blank_self' || k === 'log_blank_blood') && p && p.who === '@1' && BLIND_SEEN60 === false && oncePerLoad('blind')) {
       BLIND_SEEN60 = null; const r = _addLog60.apply(this, arguments); give(1, rollItem(1)); _addLog60.call(this, 'log_blind_blank'); return r;
     }
   }

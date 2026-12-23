@@ -36,7 +36,7 @@ function bossLoadPerks() {
     const own = ['smoke', 'pills'].filter(k => S.items[1][k] > 0);
     if (own.length) { const k = pick(own); S.items[1][k]--; give(2, k); addLog('log_mem_heal', {it: '#' + k}); }
   }
-  if (b.id === 'collector') {
+  if (b.id === 'collector' && oddLoad()) {
     const own = ITEMS.filter(k => S.items[1][k] > 0);
     if (own.length) { const k = pick(own); if (give(2, k)) addLog('log_collect', {it: '#' + k}); }
   }

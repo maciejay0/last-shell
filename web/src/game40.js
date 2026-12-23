@@ -14,7 +14,7 @@ function tacticianPlan() {
   if (r >= 0.6 && n >= 3 && !S.cuffed) return 'cuffs';                       /* mostly live: lock you out and shoot twice */
   if (r >= 0.5 || (S.hp[1] <= 2 && l > 0)) return 'saw';                     /* likely live, or you are low: go for the kill */
   if (r <= 0.34 && n >= 2) return 'inverter';                                /* mostly blank: turn one live */
-  if (count(1) >= 4 && !S.jam[1]) return 'jammer';                           /* your hand is full: shut it down */
+  if (count(1) >= 3 && !S.jam[1]) return 'jammer';                           /* your hand is full: shut it down */
   if (count(1) >= 2 && count(2) < capOf(2)) return 'mirror';                 /* take something of yours */
   return 'magnifier';                                                        /* a coin flip: read it */
 }
@@ -78,6 +78,8 @@ function demonTurn(pid) {
   }
   if (pid === 1 && dm('tactician')) {
     const prev = S.plan; S.plan = tacticianPlan();
+    /* v64: the sleeve gives one item per load; after that it can only plan with what it holds */
+    if (S.plan && !(S.items[2][S.plan] > 0) && S.once && S.once.n === (S.totLoads || 0) && S.once.sleeve) S.plan = null;
     if (S.plan && S.plan !== prev) addLog('log_plan', {it: '#' + S.plan});
   }
   return false;
@@ -86,7 +88,7 @@ function demonTurn(pid) {
 function demonPlan(me) {
   if (me !== 2 || !S.plan || !dm('tactician')) return null;
   const k = S.plan; S.plan = null;
-  if (!(S.items[2][k] > 0)) { S.items[2][k] = 1; addLog('log_plan_sleeve', {it: '#' + k}); }
+  if (!(S.items[2][k] > 0)) { if (!oncePerLoad('sleeve')) return null; S.items[2][k] = 1; addLog('log_plan_sleeve', {it: '#' + k}); }
   return k;
 }
 /* cigarettes and pills cure poison */

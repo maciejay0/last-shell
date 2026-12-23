@@ -134,7 +134,7 @@ function applyQte(q, res) {
   const id = q.id, P = res === 'perfect', G = res === 'good', F = res === 'fail';
   let it = null;
   switch (id) {
-    case 'shellcatch': if (P) deal(1, 2); else if (G) deal(1, 1); break;
+    case 'shellcatch': if (P) { deal(1, 1); S.chips = (S.chips || 0) + 1; } else if (G) deal(1, 1); break;
     case 'rat': if (F) { const own = ITEMS.filter(k => S.items[1][k] > 0); if (own.length) { it = pick(own); S.items[1][it]--; } } if (P) deal(1, 1); break;
     case 'crate': if (P || G) { if (S.armor[1] < 3) S.armor[1]++; if (S.armor[1] >= 3) unlock(20); } if (P) deal(1, 1); break;
     case 'chandelier': if (F) qteHurt(1); if (P) deal(1, 1); break;

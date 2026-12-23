@@ -36,7 +36,7 @@ demonShot = function (pid, target, live) {
       const has = ITEMS.filter(k => S.items[op][k] > 0);
       if (has.length) { const k = pick(has); S.items[op][k]--; if (!give(pid, k)) {} addLog('log_thieves', {who: '@' + pid, tg: '@' + op, it: '#' + k}); sfx('u_mirror'); }
     }
-    if (ev('payback') && live && S.hp[victim] > 0) { const k = rollItem(victim); if (give(victim, k)) addLog('log_payback', {who: '@' + victim, it: '#' + k}); }
+    if (ev('payback') && live && S.hp[victim] > 0 && oncePerLoad('payback' + victim)) { const k = rollItem(victim); if (give(victim, k)) addLog('log_payback', {who: '@' + victim, it: '#' + k}); }
   } catch (e) {}
   return r;
 };

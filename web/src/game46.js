@@ -153,6 +153,6 @@ useItem = function (name, pid) {
     }
     if (name === 'smoke' && R('ashtray') && fullBefore && S.armor[1] < 3) { S.armor[1]++; addLog('log_ashtray'); }
   }
-  if (R('combo')) { S.comboN = (S.comboN || 0) + 1; if (S.comboN === 3 && !S.comboArmed) { S.comboArmed = true; addLog('log_combo'); } }
+  if (R('combo')) { S.comboN = (S.comboN || 0) + 1; if (S.comboN === 2 && !S.comboArmed) { S.comboArmed = true; addLog('log_combo'); } }
   return r;
 };

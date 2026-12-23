@@ -108,7 +108,7 @@ hurt = function (pid, dmg, pierce) {
   if (pid === 1 && pierce && suitOn() && ctx50 === null && S.mods) pierce = false;
   const lost = _hurt50(pid, dmg, pierce);
   if (lost && pid === 1 && pve()) {
-    if (R('stigma')) S.stig = true;
+    if (R('stigma')) { if (!S.stig) trig('rel', 'stigma', t('tx_next1')); S.stig = true; }
     if (R('penance') && !S.penUsed && (S.armor[1] || 0) < 3) { S.penUsed = true; S.armor[1] = (S.armor[1] || 0) + 1; addLog('log_penance'); }
   }
   return lost;
@@ -127,13 +127,13 @@ hl = function (e) {
   const [, , self, live, dealt, mod] = e;
   if (!self && live && S.stig) S.stig = false;
   if (!self && live && dealt && mod) {
-    if (R('quake')) { deal(1, 1); addLog('log_quake'); }
+    if (R('quake') && oncePerLoad('quake')) { deal(1, 1); addLog('log_quake'); }
     if (R('chainrx') && BLAST_AMMO.includes(mod)) {
       const js = S.mag.map((x, j) => j).filter(j => S.mag[j] === 1 && !S.mods[j]);
       if (js.length) { const j = js[js.length - 1]; S.mods[j] = mod; S.know[1][j] = 1; addLog('log_chainrx', {n: S.mag.length - j, a: '$am_' + mod}, 1); }
     }
   }
-  if (self && !live && R('mass') && (S.deal || S.sharedDeal || S.miniWin50) && nCurse()) { const k = Math.min(2, nCurse()); deal(1, k); heal(1, 1); addLog('log_mass', {n: k}); }
+  if (self && !live && R('mass') && (S.deal || S.sharedDeal || S.miniWin50) && nCurse()) { const k = 1; deal(1, k); heal(1, 1); addLog('log_mass', {n: k}); }
   S.miniWin50 = false;
 };
 /* the guts mini-deal is spent inside fire(); note it before the shot so Black Mass can see it */
