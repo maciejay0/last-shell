@@ -216,7 +216,7 @@ function showCodex() {
   const tab = tabSel.codex; let body = '', n = 0, m = 0;
   const unk = `<div class="row2 unk"><span class="ri">❔</span><div><b>${t('cx_unknown')}</b></div></div>`;
   if (tab === 'items') { m = ITEMS.length; body = ITEMS.map(k => { if (!seen.items.includes(k)) return unk; n++; return `<div class="row2 tierbg" style="--tc:${tierCol(ITEM_TIER[k])}"><span class="ri">${ICON[k]}</span><div><b>${t('i_' + k)}</b> ${tierBadge(ITEM_TIER[k])}<span class="d">${t('d_' + k)}</span></div></div>`; }).join(''); }
-  if (tab === 'rel') { const ids = Object.keys(REL).sort((a, b) => relTier(a) - relTier(b)); m = ids.length; body = ids.map(id => { if (!seen.rel.includes(id)) return unk; n++; return `<div class="row2 tierbg" style="--tc:${tierCol(relTier(id))}"><span class="ri">${REL[id].icon}</span><div><b>${t('rl_' + id)}</b> ${tierBadge(relTier(id))}<span class="d">${t('rld_' + id)}</span></div></div>`; }).join(''); }
+  if (tab === 'rel') { const ids = Object.keys(REL).sort((a, b) => relTier(a) - relTier(b)); m = ids.length; body = ids.map(id => { if (!seen.rel.includes(id)) return REL[id].loot && seen.boss.includes(REL[id].loot) ? unk.replace('</b>', `</b><span class="d">${t('loot_tag', {b: t('b_' + REL[id].loot)})}</span>`) : unk; n++; return `<div class="row2 tierbg" style="--tc:${tierCol(relTier(id))}"><span class="ri">${REL[id].icon}</span><div><b>${t('rl_' + id)}</b> ${tierBadge(relTier(id))}<span class="d">${REL[id].loot ? t('loot_tag', {b: t('b_' + REL[id].loot)}) + ' · ' : ''}${t('rld_' + id)}</span></div></div>`; }).join(''); }
   if (tab === 'boss') { m = BOSS_IDS.length; body = BOSS_IDS.map(b => { if (!seen.boss.includes(b)) return unk; n++; return `<div class="row2 bossrow"><canvas class="cxp" data-b="${b}" width="72" height="72"></canvas><div><b>${t('b_' + b)}</b> <span class="pc">${t('cx_kills', {n: (stats.bk || {})[b] || 0})}</span><span class="d">${t('p_' + b)}</span><span class="d">${t('en_' + b)}</span><span class="d lore">${t('lore_' + b)}</span></div></div>`; }).join(''); }
   if (tab === 'ev') { m = EVENTS.length; body = EVENTS.map(([id]) => { if (!seen.ev.includes(id)) return unk; n++; return `<div class="row2"><span class="ri">${EV_ICON[id]}</span><div><b>${t('ev_' + id)}</b><span class="d">${t('evd_' + id)}</span></div></div>`; }).join(''); }
   if (tab === 'fate') { const ids = Object.keys(FATES); m = ids.length; body = ids.map(f => { if (!seen.fate.includes(f)) return unk; n++; return `<div class="row2"><span class="ri">${FATES[f]}</span><div><b>${t('f_' + f)}</b><span class="d">${t('fd_' + f)}</span></div></div>`; }).join(''); }
@@ -468,8 +468,9 @@ function newRun(mode, talent, fate, gunmod) {
     stats: {dmg: 0, shots: 0}, log: [], phase: 'play', busy: false, viewer: 1, aiUses: 0, rewards: null, picks: 0, after: 'stage', enc: null, over: false, resume: 0
   };
   if (mode === 'pve' && (S.diff === 'easy' || !stats.clears)) {
-    const i = S.order.indexOf('tactician');
-    if (i === 0 || i === 1) { const j = 2 + rnd(2); [S.order[i], S.order[j]] = [S.order[j], S.order[i]]; }
+    /* the two demons with the most to read wait until stages 3–4 for newcomers */
+    const hardIds = ['tactician', 'priest'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
+    if (late.length) { const rest = S.order.slice(0, 4).filter(b => !hardIds.includes(b)); S.order = rest.slice(0, 2).concat(shuffle(rest.slice(2).concat(late)), S.order.slice(4)); }
   }
   let mh = Math.max(4, DIFF[S.diff].php + fateHp(fate) + (cfg.hpd || 0));
   if (S.rules.maxHp) mh = S.rules.maxHp;
@@ -1151,7 +1152,7 @@ function endDuel() {
   S.over = false;
   S.picks = (S.fate === 'greedy' ? 2 : 1) + (curse('csoul') ? 1 : 0); S.after = 'stage'; S.rerolled = false;
   if (S.battleBonus) { S.battleBonus = false; S.picks++; S.chips += 3; S.lastGain.n += 3; S.lastGain.b = 3; }
-  S.rewards = rollRelics(S.fate === 'casino' ? 4 : 3);
+  S.rewards = withLoot(rollRelics(S.fate === 'casino' ? 4 : 3));
   S.phase = 'reward'; store.set(SAVE_KEY, S);
   showReward();
 }
@@ -1172,7 +1173,7 @@ function showReward() {
     </div>${S.after === 'stage' && sysOn('soul') ? soulRow(i++) : ''}`);
   $('ov-reward').querySelectorAll('[data-r]').forEach(b => b.onclick = () => chooseReward(b.dataset.r));
   const sk = $('rw-skip'); if (sk) sk.onclick = () => { heal(1, 2); S.picks = 1; chooseReward(null); };
-  const rr = $('rw-reroll'); if (rr) rr.onclick = () => { if (S.chips < 3 || S.rerolled) return; S.chips -= 3; S.rerolled = true; sfx('coin'); S.rewards = rollRelics(S.fate === 'casino' ? 4 : 3); store.set(SAVE_KEY, S); showReward(); };
+  const rr = $('rw-reroll'); if (rr) rr.onclick = () => { if (S.chips < 3 || S.rerolled) return; S.chips -= 3; S.rerolled = true; sfx('coin'); S.rewards = withLoot(rollRelics(S.fate === 'casino' ? 4 : 3)); store.set(SAVE_KEY, S); showReward(); };
   const rf = $('rw-refresh'); if (rf) rf.onclick = () => { if (S.chips < 1) return; S.chips--; sfx('coin'); S.rewards = rollRelics(3, {rare: true}); store.set(SAVE_KEY, S); showReward(); };
   $('rw-build').onclick = () => showBuild(true);
   soulBind();
