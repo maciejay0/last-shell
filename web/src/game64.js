@@ -116,10 +116,10 @@ function trigPump() {
 }
 (() => {
   const s = document.createElement('style');
-  s.textContent = `#trigs{position:absolute;left:8px;top:46px;width:min(54%,300px);z-index:4;display:flex;flex-direction:column;gap:4px;pointer-events:none;text-align:left}
-#trigs .tr{display:flex;gap:6px;align-items:flex-start;padding:4px 8px 5px 6px;border-radius:8px;border-left:3px solid var(--k);background:rgba(12,10,9,.84);font-size:12px;line-height:1.32;color:#f2ebdf;animation:trin .22s ease-out;transition:opacity .25s;overflow-wrap:anywhere}
+  s.textContent = `#trigs{position:absolute;left:8px;top:46px;width:min(46%,300px);z-index:4;display:flex;flex-direction:column;gap:4px;align-items:flex-start;pointer-events:none;text-align:left}
+#trigs .tr{display:flex;gap:6px;align-items:flex-start;padding:4px 8px 5px 6px;border-radius:8px;border-left:2px solid var(--k);background:rgba(12,10,9,.32);font-size:12px;line-height:1.32;color:rgba(246,240,228,.92);text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px rgba(0,0,0,.7);animation:trin .22s ease-out;transition:opacity .25s;overflow-wrap:anywhere}
 #trigs .tr.out{opacity:0}
-#trigs .tr i{font-style:normal;font-size:14px;line-height:1.2;flex:none}
+#trigs .tr i{opacity:.8;text-shadow:none;font-style:normal;font-size:14px;line-height:1.2;flex:none}
 #trigs .tr b{display:block;font-size:11px;color:var(--k);font-weight:700}
 #trigs.sm{width:auto;max-width:calc(100% - 16px);align-items:flex-start}
 #trigs.sm .tr{padding:2px 8px 3px 5px;font-size:11.5px}

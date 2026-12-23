@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v64.1';
+const VERSION = 'v64.2';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -4014,7 +4014,7 @@ Object.assign(TEXT.zh, {sub: 'LAST SHELL · v63', talent_sub: '整场战役生�
 Object.assign(TEXT.en, {sub: 'LAST SHELL · v63', talent_sub: 'Lasts the whole run · 3 at random each run'});
 Object.assign(TEXT.ja, {sub: 'LAST SHELL · v63', talent_sub: 'このラン中ずっと有効 · 毎回ランダムに 3 つ'});
 /* ---------- v64 text: half the items; every trigger is named ---------- */
-Object.assign(TEXT.zh, {ammo_fog: '剩余弹药未知', sub: 'LAST SHELL · v64.1',
+Object.assign(TEXT.zh, {ammo_fog: '剩余弹药未知', sub: 'LAST SHELL · v64.2',
   tk_rel: '遗物', tk_copy: '恶魔复制的遗物', tk_curse: '诅咒', tk_talent: '天赋', tk_fate: '命运', tk_set: '套装', tk_gun: '改装', tk_ev: '事件', tk_boss: '恶魔', tk_bossdeal: '恶魔拿道具', tk_elite: '精英', tk_mem: '恶魔记忆', tk_ammo: '特殊弹', tk_deal: '你拿道具', tk_dmg: '伤害算式', tk_pact: '恶魔契约', tk_soul: '灵魂强化', tk_rule: '规则', tk_guts: '胆识', tk_pieces: '{n} 件套',
   tx_deal: '{n} 件（{s}）', tx_dmg: '{who} → {tg}：{f}', tx_plus1: '+1 道具', tx_plusn: '+{n} 道具', tx_jackpot: '契约奖励再 +1 道具，回复 2 HP', tx_leech: '吸血，回复 1 HP', tx_thorns: '反伤，恶魔 −1 HP', tx_coin: '挡下这发实弹，伤害变 0（本场还剩 {n} 次）',
   tx_adren: '你的 HP 降到 2 或以下，+1 道具', tx_adren_b: '它的 HP 降到 2 或以下，拿了 1 件道具', tx_keys: '恶魔被铐住跳过回合，+1 道具', tx_phoenix: '致命一击，你满血复活（只有这一次）', tx_chainsaw: '打空了，锯子的效果留到下一枪', tx_puppet: '装填时自动铐住恶魔', tx_hp1: '回复 1 HP', tx_ar1: '+1 护甲', tx_arn: '+{n} 护甲',
@@ -4038,7 +4038,7 @@ Object.assign(TEXT.zh, {ammo_fog: '剩余弹药未知', sub: 'LAST SHELL · v64.
   chips_rule: '每打赢一场得 1 枚灵魂筹码；这场造成的伤害每 3 点 +1（最多 +4）；剩余道具按稀有度记分（普通 1、少见 2、稀有 3），每 2 分 +1（最多 +3）；满血 +1。',
   log_adren: '💉 肾上腺素！获得 1 件道具', log_keys: '🗝️ 万能钥匙：+1 道具', log_deal_win: '😈 契约达成：+1 道具', log_golden_blank: '★ 黄金空弹：{who} +1 道具', log_swap2: '🎁 盲盒置换：你交出 {a}，换来 {b}，双方再各抽 1 件', swap_go: '盲盒置换：双方各交出 1 件道具！',
   th_items: '每次装填道具 你/魔（2·1 = 单数次 2 件、双数次 1 件）', amd_hex: '下一次装填双方都少拿 1 个道具。'});
-Object.assign(TEXT.en, {ammo_fog: 'Count unknown', sub: 'LAST SHELL · v64.1',
+Object.assign(TEXT.en, {ammo_fog: 'Count unknown', sub: 'LAST SHELL · v64.2',
   tk_rel: 'Relic', tk_copy: 'Relic the demon copied', tk_curse: 'Curse', tk_talent: 'Talent', tk_fate: 'Fate', tk_set: 'Set', tk_gun: 'Gun mod', tk_ev: 'Event', tk_boss: 'Demon', tk_bossdeal: 'Demon draws', tk_elite: 'Elite', tk_mem: 'Demon memory', tk_ammo: 'Special shell', tk_deal: 'You draw', tk_dmg: 'Damage', tk_pact: "Devil's deal", tk_soul: 'Soul upgrade', tk_rule: 'Rule', tk_guts: 'Courage', tk_pieces: '{n}-set',
   tx_deal: '{n} ({s})', tx_dmg: '{who} → {tg}: {f}', tx_plus1: '+1 item', tx_plusn: '+{n} items', tx_jackpot: '1 more item from the deal, heal 2', tx_leech: 'heal 1', tx_thorns: 'demon −1 HP', tx_coin: 'stops this live shell, 0 damage ({n} left this duel)',
   tx_adren: 'you fell to 2 HP or less: +1 item', tx_adren_b: 'it fell to 2 HP or less: draws 1 item', tx_keys: 'the cuffed demon skipped: +1 item', tx_phoenix: 'lethal hit — back to full HP (only once)', tx_chainsaw: 'blank — the saw stays on for the next shot', tx_puppet: 'cuffs the demon on this load', tx_hp1: 'heal 1', tx_ar1: '+1 armor', tx_arn: '+{n} armor',
@@ -4062,7 +4062,7 @@ Object.assign(TEXT.en, {ammo_fog: 'Count unknown', sub: 'LAST SHELL · v64.1',
   chips_rule: 'Each win gives 1 soul chip; +1 per 3 damage dealt that duel (max +4); leftover items score by rarity (common 1, uncommon 2, rare 3), +1 per 2 points (max +3); +1 at full HP.',
   log_adren: '💉 Adrenaline! +1 item', log_keys: '🗝️ Skeleton key: +1 item', log_deal_win: '😈 Deal met: +1 item', log_golden_blank: '★ Golden blank: {who} +1 item', swap_go: 'Blind swap: both sides hand over 1 item!',
   th_items: 'Items per load you/demon (2·1 = 2 on odd loads, 1 on even)'});
-Object.assign(TEXT.ja, {ammo_fog: '残弾数は不明', sub: 'LAST SHELL · v64.1',
+Object.assign(TEXT.ja, {ammo_fog: '残弾数は不明', sub: 'LAST SHELL · v64.2',
   tk_rel: '遺物', tk_copy: '悪魔がコピーした遺物', tk_curse: '呪い', tk_talent: '才能', tk_fate: '運命', tk_set: 'セット', tk_gun: '改造', tk_ev: 'イベント', tk_boss: '悪魔', tk_bossdeal: '悪魔のアイテム', tk_elite: 'エリート', tk_mem: '悪魔の記憶', tk_ammo: '特殊弾', tk_deal: 'アイテム獲得', tk_dmg: 'ダメージ計算', tk_pact: '悪魔の契約', tk_soul: '魂の強化', tk_rule: 'ルール', tk_guts: '度胸', tk_pieces: '{n}個セット',
   tx_deal: '{n}個（{s}）', tx_dmg: '{who} → {tg}：{f}', tx_plus1: 'アイテム+1', tx_plusn: 'アイテム+{n}', tx_jackpot: '契約の報酬にアイテムもう1個、HP+2', tx_leech: '吸血、HP+1', tx_thorns: '反撃、悪魔 HP−1', tx_coin: 'この実弾を防いだ、ダメージ0（この対戦であと{n}回）',
   tx_adren: 'HPが2以下になった：アイテム+1', tx_adren_b: 'HPが2以下になり、アイテムを1個引いた', tx_keys: '手錠の悪魔が番を飛ばした：アイテム+1', tx_phoenix: '致命傷から全回復（1回だけ）', tx_chainsaw: '空砲だったので、ノコギリの効果が次の一発に残る', tx_puppet: '装填時に悪魔へ手錠', tx_hp1: 'HP+1', tx_ar1: 'アーマー+1', tx_arn: 'アーマー+{n}',
@@ -12432,10 +12432,10 @@ function trigPump() {
 }
 (() => {
   const s = document.createElement('style');
-  s.textContent = `#trigs{position:absolute;left:8px;top:46px;width:min(54%,300px);z-index:4;display:flex;flex-direction:column;gap:4px;pointer-events:none;text-align:left}
-#trigs .tr{display:flex;gap:6px;align-items:flex-start;padding:4px 8px 5px 6px;border-radius:8px;border-left:3px solid var(--k);background:rgba(12,10,9,.84);font-size:12px;line-height:1.32;color:#f2ebdf;animation:trin .22s ease-out;transition:opacity .25s;overflow-wrap:anywhere}
+  s.textContent = `#trigs{position:absolute;left:8px;top:46px;width:min(46%,300px);z-index:4;display:flex;flex-direction:column;gap:4px;align-items:flex-start;pointer-events:none;text-align:left}
+#trigs .tr{display:flex;gap:6px;align-items:flex-start;padding:4px 8px 5px 6px;border-radius:8px;border-left:2px solid var(--k);background:rgba(12,10,9,.32);font-size:12px;line-height:1.32;color:rgba(246,240,228,.92);text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px rgba(0,0,0,.7);animation:trin .22s ease-out;transition:opacity .25s;overflow-wrap:anywhere}
 #trigs .tr.out{opacity:0}
-#trigs .tr i{font-style:normal;font-size:14px;line-height:1.2;flex:none}
+#trigs .tr i{opacity:.8;text-shadow:none;font-style:normal;font-size:14px;line-height:1.2;flex:none}
 #trigs .tr b{display:block;font-size:11px;color:var(--k);font-weight:700}
 #trigs.sm{width:auto;max-width:calc(100% - 16px);align-items:flex-start}
 #trigs.sm .tr{padding:2px 8px 3px 5px;font-size:11.5px}
