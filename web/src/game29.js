@@ -91,7 +91,7 @@ function ruleNames(r) {
 function showGunMods(cb) {
   let i = 0;
   show('ov-gun', `<h2 class="h" style="color:var(--gold);--i:${i++}">${t('gun_title')}</h2><p style="--i:${i++}">${t('gun_sub')}</p>
-    ${shuffle(Object.keys(GUN_MODS).filter(g => g !== 'none')).slice(0, 2).concat('none').map(g => `<button class="card" style="--i:${i++}" data-g="${g}"><span class="ci">${GUN_MODS[g]}</span><span><b>${t('gm_' + g)}</b><span>${t('gmd_' + g)}</span></span></button>`).join('')}`);
+    ${shuffle(Object.keys(GUN_MODS).filter(g => g !== 'none' && !(g === 'scope' && pendingFate === 'blind'))).slice(0, 2).concat('none').map(g => `<button class="card" style="--i:${i++}" data-g="${g}"><span class="ci">${GUN_MODS[g]}</span><span><b>${t('gm_' + g)}</b><span>${t('gmd_' + g)}</span></span></button>`).join('')}`);
   $('ov-gun').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { hide('ov-gun'); sfx('cock'); cb(b.dataset.g); });
 }
 
@@ -139,7 +139,7 @@ function seededRng(str) {
 }
 function dailyCfg(key) {
   const r = seededRng('br29:' + key), pk = a => a[Math.floor(r() * a.length)];
-  const diff = pk(['normal', 'normal', 'hard']), hpd = pk([-1, 0, 0, 1]), fate = pk(Object.keys(FATES)), talent = pk(TALENTS).id;
+  const diff = pk(['normal', 'normal', 'hard']), hpd = pk([-1, 0, 0, 1]), fate0 = pk(Object.keys(FATES)), talent = pk(TALENTS).id, fate = fate0 === 'blind' && talent === 'eye' ? 'glass' : fate0;
   const pool = DAILY_RULES.slice(), ids = [], n = r() < 0.5 ? 1 : 2;
   while (ids.length < n) ids.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
   const rules = {};
@@ -166,7 +166,7 @@ function showDaily() {
   $('d-go').onclick = () => {
     hide('ov-mode'); store.del(SAVE_KEY);
     runCfg = {kind: 'daily', diff: c.diff, hpd: c.hpd, rules: c.rules, date: key};
-    showGunMods(g => newRun('pve', c.talent, c.fate, g));
+    pendingFate = c.fate; showGunMods(g => newRun('pve', c.talent, c.fate, g));
   };
   $('d-back').onclick = () => { hide('ov-mode'); renderMenu(); };
 }

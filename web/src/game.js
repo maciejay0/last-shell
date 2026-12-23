@@ -264,13 +264,13 @@ function showTalents() {
 function showFates(talent, cb) {
   pendingTalent = talent;
   /* v61: two random fates plus 「无」 (no fate at all, the same as switching fates off) — was three random fates */
-  const opts = shuffle(Object.keys(FATES).filter(f => !S || !cb || f !== S.fate)).slice(0, 2);
+  const opts = shuffle(Object.keys(FATES).filter(f => (!S || !cb || f !== S.fate) && !(f === 'blind' && seesShells(talent, cb)))).slice(0, 2);
   opts.forEach(f => see('fate', f));
   if (!(cb && S && !S.fate)) opts.push('none');
   let i = 0;
   show('ov-fate', `<h2 class="h" style="color:#d6b4ff;--i:${i++}">${t('fate_title')}</h2><p style="--i:${i++}">${t('fate_sub')}</p>
     ${opts.map(f => `<button class="card fate${f === 'none' ? ' fnone' : ''}" style="--i:${i++}" data-f="${f}"><span class="ci">${f === 'none' ? FATE_NONE : FATES[f]}</span><span><b>${t('f_' + f)}</b><span>${t('fd_' + f)}</span></span></button>`).join('')}`);
-  $('ov-fate').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { hide('ov-fate'); sfx('relic'); const f = b.dataset.f === 'none' ? null : b.dataset.f; if (cb) cb(f); else if (runCfg && runCfg.sys && !runCfg.sys.gun) newRun('pve', pendingTalent, f, 'none'); else showGunMods(g => newRun('pve', pendingTalent, f, g)); });
+  $('ov-fate').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { hide('ov-fate'); sfx('relic'); const f = b.dataset.f === 'none' ? null : b.dataset.f; if (cb) cb(f); else if (runCfg && runCfg.sys && !runCfg.sys.gun) newRun('pve', pendingTalent, f, 'none'); else pendingFate = f, showGunMods(g => newRun('pve', pendingTalent, f, g)); });
   if (BOT && cb) later(() => { hide('ov-fate'); cb(opts[0]); }, 5);
 }
 
@@ -548,7 +548,6 @@ function startLoad() {
     if (R('prophet')) { S.know[1][0] = m[0] ? 1 : 2; addLog('log_prophet', {r: m[0] ? '$live' : '$blank'}, 1); }
     let extra = 0;
     const see1 = (kind, id, n) => { extra += n; trig(kind, id, t('tx_see', {n: n >= total ? total : n})); };
-    if (S.fate === 'blind') see1('fate', 'blind', 1);
     if (R('thirdeye')) see1('rel', 'thirdeye', 1);
     if (S.soul && S.soul.insight) see1('soul', 'insight', 1);
     if (set4('intel')) see1('set', 'intel:4', 2);

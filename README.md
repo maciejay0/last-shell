@@ -11,7 +11,7 @@
 **▶ 在线试玩：** https://maciejay0.github.io/last-shell/web/
 （离线玩：下载 [`web/index.html`](web/index.html) 和同目录的 `vo/` 文件夹，用浏览器打开 `index.html`）
 
-当前版本：**v64** · 更新记录见 [CHANGELOG.md](CHANGELOG.md)
+当前版本：**v64.1** · 更新记录见 [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30 秒宣传片
 
@@ -105,7 +105,7 @@ cd web && ./build.sh
 ## 📁 仓库结构
 | 路径 | 内容 |
 | :--- | :--- |
-| `web/` | **当前网页版 v64**：`index.html`、`src/` 源码、`vo/` 配音、`tools/` 工具 |
+| `web/` | **当前网页版 v64.1**：`index.html`、`src/` 源码、`vo/` 配音、`tools/` 工具 |
 | `archive/godot-prototype/` | 早期 Godot 原型 |
 | `archive/early-web-devlog/` | 早期网页版本、玩法笔记、素材 |
 

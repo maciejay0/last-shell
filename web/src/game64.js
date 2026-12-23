@@ -268,3 +268,17 @@ showReward = function () {
   } catch (e) {}
   return r;
 };
+
+/* ---------- v64.1: Blind Fire and the intel school no longer overlap ----------
+   Blind Fire used to show you 1 shell per load, the same thing Eagle Eye does, and every shell you see loses Blind Fire's bonus —
+   so together they were both a repeat and at odds. Now Blind Fire gives no free look (its bonus covers more shells instead), it is not
+   offered to someone who already sees shells, and a Blind Fire run is not offered intel. Items (magnifier, phone…) stay. */
+function seesShells(talent, midRun) {
+  if (!midRun) return talent === 'eye';
+  return !!S && (tagCount('intel') > 0 || S.gunmod === 'scope' || !!(S.soul && S.soul.insight));
+}
+const _eligible64 = eligible;
+eligible = function () {
+  const ids = _eligible64.apply(this, arguments);
+  return S && pve() && S.fate === 'blind' ? ids.filter(id => id === 'gunsmith' || !relTags(id).includes('intel')) : ids;
+};

@@ -1007,7 +1007,8 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v64';
+const VERSION = 'v64.1';
+let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
 const ITEMS = ['magnifier','beer','saw','smoke','cuffs','inverter','phone','pills','jammer','mirror'];
@@ -4013,7 +4014,7 @@ Object.assign(TEXT.zh, {sub: 'LAST SHELL · v63', talent_sub: '整场战役生�
 Object.assign(TEXT.en, {sub: 'LAST SHELL · v63', talent_sub: 'Lasts the whole run · 3 at random each run'});
 Object.assign(TEXT.ja, {sub: 'LAST SHELL · v63', talent_sub: 'このラン中ずっと有効 · 毎回ランダムに 3 つ'});
 /* ---------- v64 text: half the items; every trigger is named ---------- */
-Object.assign(TEXT.zh, {sub: 'LAST SHELL · v64',
+Object.assign(TEXT.zh, {ammo_fog: '剩余弹药未知', sub: 'LAST SHELL · v64.1',
   tk_rel: '遗物', tk_copy: '恶魔复制的遗物', tk_curse: '诅咒', tk_talent: '天赋', tk_fate: '命运', tk_set: '套装', tk_gun: '改装', tk_ev: '事件', tk_boss: '恶魔', tk_bossdeal: '恶魔拿道具', tk_elite: '精英', tk_mem: '恶魔记忆', tk_ammo: '特殊弹', tk_deal: '你拿道具', tk_dmg: '伤害算式', tk_pact: '恶魔契约', tk_soul: '灵魂强化', tk_rule: '规则', tk_guts: '胆识', tk_pieces: '{n} 件套',
   tx_deal: '{n} 件（{s}）', tx_dmg: '{who} → {tg}：{f}', tx_plus1: '+1 道具', tx_plusn: '+{n} 道具', tx_jackpot: '契约奖励再 +1 道具，回复 2 HP', tx_leech: '吸血，回复 1 HP', tx_thorns: '反伤，恶魔 −1 HP', tx_coin: '挡下这发实弹，伤害变 0（本场还剩 {n} 次）',
   tx_adren: '你的 HP 降到 2 或以下，+1 道具', tx_adren_b: '它的 HP 降到 2 或以下，拿了 1 件道具', tx_keys: '恶魔被铐住跳过回合，+1 道具', tx_phoenix: '致命一击，你满血复活（只有这一次）', tx_chainsaw: '打空了，锯子的效果留到下一枪', tx_puppet: '装填时自动铐住恶魔', tx_hp1: '回复 1 HP', tx_ar1: '+1 护甲', tx_arn: '+{n} 护甲',
@@ -4025,7 +4026,7 @@ Object.assign(TEXT.zh, {sub: 'LAST SHELL · v64',
   td_pack: '第 1、3、5… 次装填多拿 1 件道具', td_luck: '每次装填第一次对自己开出空弹时 +1 道具；恶魔契约出现率翻倍；每次装填第一次对自己开出实弹，伤害 −1',
   rd_bag: '第 1、3、5… 次装填多拿 1 件道具；拿 2 个则每次装填都多拿', rld_bag: '第 1、3、5… 次装填多拿 1 件道具；拿第 2 个后，每次装填都多拿 1 件', rld_keys: '恶魔被铐跳过回合时，你获得 1 件道具', rd_adren: '每场对决第一次降到 2 HP 或以下时，获得 1 件道具', rld_adren: '每场对决第一次降到 2 HP 或以下时，获得 1 件道具', rd_box: '下一场对决首次装填额外 +2 道具',
   rld_jackpot: '赢下恶魔契约时，奖励变成 2 件道具，并回复 2 HP', rld_streak: '每次装填第一次对自己开出空弹时 +1 道具', rld_thief: '第 1、3、5… 次装填时，从恶魔手里偷 1 件道具', rld_stock: '每场对决第一次装填额外 +2 道具', rld_slaughter: '第 1、3、5… 次装填时获得一把锯子', rld_quake: '你的特殊弹命中恶魔后，拿 1 件道具（每次装填最多 1 件）。', rld_mass: '在恶魔契约或胆识契约下对自己开出空弹：身上有诅咒就多拿 1 件道具，并回 1 HP。', rld_combo: '两次开枪之间用满 2 件道具后，下一发打恶魔的实弹伤害 +1',
-  fd_arsenal: '双方每次装填 +1 道具；背包上限 10', fd_chaos: '每次装填必定触发特殊事件；第 1、3、5… 次装填你多拿 1 件道具', fd_blind: '装填时只知道总发数，实弹 / 空弹各几发都看不到（每次装填仍看穿 1 发）；你没看穿过的实弹打中恶魔 +1 伤害，每次装填第一次对自己开出没看穿过的空弹 +1 道具',
+  fd_arsenal: '双方每次装填 +1 道具；背包上限 10', fd_chaos: '每次装填必定触发特殊事件；第 1、3、5… 次装填你多拿 1 件道具', fd_blind: '装填时只知道总发数，实弹 / 空弹各几发都看不到；你没看穿过的实弹打中恶魔 +1 伤害，每次装填第一次对自己开出没看穿过的空弹 +1 道具。这局不会出现情报类遗物',
   gmd_longbarrel: '你打恶魔的实弹 +1 伤害；第 1、3、5… 次装填你少拿 1 个道具。', eld_stocked: '第 1、3、5… 次装填多拿 1 个道具。', cud_ctime: '第 1、3、5… 次装填你少拿 1 个道具；每场对决你第一次打中恶魔的实弹 ×2。', cud_cblind: '看不到实弹/空弹数量；但每次装填你第一次打伤恶魔时，额外拿 1 个道具。', chd_feast: '第 1、3、5… 次装填时，恶魔多拿 1 个道具。',
   p_tactician: '第 1、3、5… 次装填时，你用的第一件道具失效；会抢先逆转你放大镜看过的子弹。战术板：你的回合里，它会看局势亮出下回合要先用的道具；手里没有就从袖子里变出来（每次装填最多变 1 次）', mx_tactician: '战术板：你的回合里，它会看局势亮出下回合要先用的道具；手里没有就从袖子里变出来（每次装填最多变 1 次）',
   p_pale: '它开枪时，每一发实弹都是随机特殊弹（你开枪时这些弹头不起作用）；不受冰冻和毒；从不失误，每次装填多拿 1 个道具', p_butcher: '第 1、3、5… 次装填额外拿一把锯子。砧板：每次装填的第一发实弹 +1 伤害，打中谁都算', p_collector: '第 1、3、5… 次装填复制你手里一个随机道具。展柜：每次装填展柜里放一件珍品，用实弹打中它就归你；这一轮没打中就归它',
@@ -4037,7 +4038,7 @@ Object.assign(TEXT.zh, {sub: 'LAST SHELL · v64',
   chips_rule: '每打赢一场得 1 枚灵魂筹码；这场造成的伤害每 3 点 +1（最多 +4）；剩余道具按稀有度记分（普通 1、少见 2、稀有 3），每 2 分 +1（最多 +3）；满血 +1。',
   log_adren: '💉 肾上腺素！获得 1 件道具', log_keys: '🗝️ 万能钥匙：+1 道具', log_deal_win: '😈 契约达成：+1 道具', log_golden_blank: '★ 黄金空弹：{who} +1 道具', log_swap2: '🎁 盲盒置换：你交出 {a}，换来 {b}，双方再各抽 1 件', swap_go: '盲盒置换：双方各交出 1 件道具！',
   th_items: '每次装填道具 你/魔（2·1 = 单数次 2 件、双数次 1 件）', amd_hex: '下一次装填双方都少拿 1 个道具。'});
-Object.assign(TEXT.en, {sub: 'LAST SHELL · v64',
+Object.assign(TEXT.en, {ammo_fog: 'Count unknown', sub: 'LAST SHELL · v64.1',
   tk_rel: 'Relic', tk_copy: 'Relic the demon copied', tk_curse: 'Curse', tk_talent: 'Talent', tk_fate: 'Fate', tk_set: 'Set', tk_gun: 'Gun mod', tk_ev: 'Event', tk_boss: 'Demon', tk_bossdeal: 'Demon draws', tk_elite: 'Elite', tk_mem: 'Demon memory', tk_ammo: 'Special shell', tk_deal: 'You draw', tk_dmg: 'Damage', tk_pact: "Devil's deal", tk_soul: 'Soul upgrade', tk_rule: 'Rule', tk_guts: 'Courage', tk_pieces: '{n}-set',
   tx_deal: '{n} ({s})', tx_dmg: '{who} → {tg}: {f}', tx_plus1: '+1 item', tx_plusn: '+{n} items', tx_jackpot: '1 more item from the deal, heal 2', tx_leech: 'heal 1', tx_thorns: 'demon −1 HP', tx_coin: 'stops this live shell, 0 damage ({n} left this duel)',
   tx_adren: 'you fell to 2 HP or less: +1 item', tx_adren_b: 'it fell to 2 HP or less: draws 1 item', tx_keys: 'the cuffed demon skipped: +1 item', tx_phoenix: 'lethal hit — back to full HP (only once)', tx_chainsaw: 'blank — the saw stays on for the next shot', tx_puppet: 'cuffs the demon on this load', tx_hp1: 'heal 1', tx_ar1: '+1 armor', tx_arn: '+{n} armor',
@@ -4049,7 +4050,7 @@ Object.assign(TEXT.en, {sub: 'LAST SHELL · v64',
   td_pack: '+1 item on loads 1, 3, 5…', td_luck: "The first blank into yourself each load gives +1 item; devil's deals twice as often; your first live shot into yourself each load deals 1 less",
   rd_bag: '+1 item on loads 1, 3, 5…; with 2 of them, every load', rld_bag: '+1 item on loads 1, 3, 5…; with a second one, +1 item every load', rld_keys: 'When the cuffed demon skips, you get 1 item', rd_adren: 'First time each duel you drop to 2 HP or less, draw 1 item', rld_adren: 'First time each duel you drop to 2 HP or less, draw 1 item', rd_box: '+2 items on the next duel\'s first load',
   rld_jackpot: 'Win a deal: 2 items instead of 1, and heal 2', rld_streak: 'The first blank into yourself each load gives +1 item', rld_thief: 'Steal 1 item from the demon on loads 1, 3, 5…', rld_stock: '+2 items on the first load of each duel', rld_slaughter: 'Get a saw on loads 1, 3, 5…', rld_quake: 'When your special shell hits the demon, gain 1 item (once per load).', rld_mass: "A blank into yourself under a devil's deal or guts deal: if you carry a curse, +1 item and heal 1.", rld_combo: 'After 2 items between two shots, your next live shot at the demon deals +1',
-  fd_arsenal: 'Both sides +1 item per load; bag holds 10', fd_chaos: 'Every load has a special event; you get +1 item on loads 1, 3, 5…', fd_blind: "You only learn how many shells are loaded, never how many are live (you still see 1 shell per load); a live shell you hadn't seen does +1 to the demon, and the first unseen blank fired at yourself each load gives you 1 item",
+  fd_arsenal: 'Both sides +1 item per load; bag holds 10', fd_chaos: 'Every load has a special event; you get +1 item on loads 1, 3, 5…', fd_blind: "You only learn how many shells are loaded, never how many are live; a live shell you hadn't seen does +1 to the demon, and the first unseen blank fired at yourself each load gives you 1 item. No intel relics this run",
   gmd_longbarrel: 'Your live shots at the demon deal +1; you get 1 fewer item on loads 1, 3, 5…', eld_stocked: 'Gets 1 extra item on loads 1, 3, 5…', cud_ctime: '1 fewer item on loads 1, 3, 5…; your first live hit on the demon each duel ×2.', cud_cblind: 'The live/blank count is hidden, but the first time each load you wound the demon you get 1 item.', chd_feast: 'The demon gets 1 extra item on loads 1, 3, 5…',
   p_tactician: "On loads 1, 3, 5… your first item fails; flips the shell you just magnified. Battle plan: during your turn it reads the table and announces the item it will use first next turn — if it doesn't have it, it pulls one from its sleeve (once per load)", mx_tactician: "Battle plan: during your turn it reads the table and announces the item it will use first next turn — if it doesn't have it, it pulls one from its sleeve (once per load)",
   p_pale: 'When it pulls the trigger, every live shell is random special ammo (inert when you fire); immune to freeze and poison; never misplays and gets +1 item per load', p_butcher: 'Gets an extra saw on loads 1, 3, 5… Chopping block: the first live shell of every load does +1, whoever it hits', p_collector: 'On loads 1, 3, 5… it copies a random item from your hand. Display case: a curio sits in its case each load — hit it with a live shell to take it, or it keeps it',
@@ -4061,7 +4062,7 @@ Object.assign(TEXT.en, {sub: 'LAST SHELL · v64',
   chips_rule: 'Each win gives 1 soul chip; +1 per 3 damage dealt that duel (max +4); leftover items score by rarity (common 1, uncommon 2, rare 3), +1 per 2 points (max +3); +1 at full HP.',
   log_adren: '💉 Adrenaline! +1 item', log_keys: '🗝️ Skeleton key: +1 item', log_deal_win: '😈 Deal met: +1 item', log_golden_blank: '★ Golden blank: {who} +1 item', swap_go: 'Blind swap: both sides hand over 1 item!',
   th_items: 'Items per load you/demon (2·1 = 2 on odd loads, 1 on even)'});
-Object.assign(TEXT.ja, {sub: 'LAST SHELL · v64',
+Object.assign(TEXT.ja, {ammo_fog: '残弾数は不明', sub: 'LAST SHELL · v64.1',
   tk_rel: '遺物', tk_copy: '悪魔がコピーした遺物', tk_curse: '呪い', tk_talent: '才能', tk_fate: '運命', tk_set: 'セット', tk_gun: '改造', tk_ev: 'イベント', tk_boss: '悪魔', tk_bossdeal: '悪魔のアイテム', tk_elite: 'エリート', tk_mem: '悪魔の記憶', tk_ammo: '特殊弾', tk_deal: 'アイテム獲得', tk_dmg: 'ダメージ計算', tk_pact: '悪魔の契約', tk_soul: '魂の強化', tk_rule: 'ルール', tk_guts: '度胸', tk_pieces: '{n}個セット',
   tx_deal: '{n}個（{s}）', tx_dmg: '{who} → {tg}：{f}', tx_plus1: 'アイテム+1', tx_plusn: 'アイテム+{n}', tx_jackpot: '契約の報酬にアイテムもう1個、HP+2', tx_leech: '吸血、HP+1', tx_thorns: '反撃、悪魔 HP−1', tx_coin: 'この実弾を防いだ、ダメージ0（この対戦であと{n}回）',
   tx_adren: 'HPが2以下になった：アイテム+1', tx_adren_b: 'HPが2以下になり、アイテムを1個引いた', tx_keys: '手錠の悪魔が番を飛ばした：アイテム+1', tx_phoenix: '致命傷から全回復（1回だけ）', tx_chainsaw: '空砲だったので、ノコギリの効果が次の一発に残る', tx_puppet: '装填時に悪魔へ手錠', tx_hp1: 'HP+1', tx_ar1: 'アーマー+1', tx_arn: 'アーマー+{n}',
@@ -4073,7 +4074,7 @@ Object.assign(TEXT.ja, {sub: 'LAST SHELL · v64',
   td_pack: '奇数回（1・3・5…）の装填でアイテム+1', td_luck: '各装填で最初に自分へ空砲を撃つとアイテム+1。悪魔の契約が2倍出やすい。各装填で最初に自分に当たった実弾のダメージ −1',
   rd_bag: '奇数回の装填でアイテム+1。2個あれば毎回', rld_bag: '奇数回（1・3・5…）の装填でアイテム+1。2個目を取ると毎回の装填で+1', rld_keys: '手錠の悪魔が番を飛ばすたび、アイテムを1個得る', rd_adren: '各対戦で初めて HP2以下になったとき、アイテムを1個得る', rld_adren: '各対戦で初めて HP2以下になったとき、アイテムを1個得る', rd_box: '次の対戦の最初の装填でアイテム+2',
   rld_jackpot: '契約に勝つとアイテムが1個でなく2個、さらに HP+2', rld_streak: '各装填で最初に自分へ空砲を撃つとアイテム+1', rld_thief: '奇数回（1・3・5…）の装填で悪魔からアイテムを1個盗む', rld_stock: '各対戦の最初の装填でアイテム+2', rld_slaughter: '奇数回（1・3・5…）の装填でノコギリを得る', rld_quake: 'あなたの特殊弾が悪魔に当たると、アイテムを1つ得る（装填ごとに1回）。', rld_mass: '悪魔の契約か度胸の契約の中で自分を撃って空砲：呪いがあればアイテム+1、HP1回復。', rld_combo: '2回の射撃の間にアイテムを2個使うと、次の実弾は悪魔に+1',
-  fd_arsenal: '双方とも装填ごとにアイテム+1。バッグ上限10', fd_chaos: '毎回の装填で必ず特別なイベントが起きる。奇数回（1・3・5…）の装填であなたはアイテム+1', fd_blind: '装填数だけ分かり、実弾と空砲の内訳は見えない（毎装填 1 発は見抜く）。見抜いていない実弾が悪魔に当たるとダメージ +1、各装填で最初に見抜いていない空砲を自分に撃つとアイテム +1',
+  fd_arsenal: '双方とも装填ごとにアイテム+1。バッグ上限10', fd_chaos: '毎回の装填で必ず特別なイベントが起きる。奇数回（1・3・5…）の装填であなたはアイテム+1', fd_blind: '装填数だけ分かり、実弾と空砲の内訳は見えない。見抜いていない実弾が悪魔に当たるとダメージ +1、各装填で最初に見抜いていない空砲を自分に撃つとアイテム +1。この局では情報系の遺物は出ない',
   gmd_longbarrel: '悪魔に撃つ実弾のダメージ+1。奇数回（1・3・5…）の装填でもらえるアイテムが1個減る。', eld_stocked: '奇数回（1・3・5…）の装填でアイテムを1個多くもらう。', cud_ctime: '奇数回（1・3・5…）の装填でアイテム−1。各対戦で最初に悪魔に当てた実弾は×2。', cud_cblind: '実弾と空砲の数が見えない。そのかわり、各装填で最初に悪魔を傷つけたときアイテムを1個得る。', chd_feast: '奇数回（1・3・5…）の装填で、悪魔はアイテムを1個多くもらう。',
   p_tactician: '奇数回（1・3・5…）の装填で最初に使ったアイテムが無効。虫眼鏡で見た弾を反転させてくる。作戦盤：あなたのターン中、状況を読んで次のターンに最初に使うアイテムを予告する。持っていなければ袖から取り出す（装填ごとに1回）', mx_tactician: '作戦盤：あなたのターン中、状況を読んで次のターンに最初に使うアイテムを予告する。持っていなければ袖から取り出す（装填ごとに1回）',
   p_pale: '蒼白き者が撃つとき、実弾はすべてランダムな特殊弾（あなたが撃つときは効果なし）。冷凍と毒が効かない。ミスをせず、装填ごとにアイテム+1', p_butcher: '奇数回（1・3・5…）の装填でノコギリを1本追加で得る。まな板：各装填の最初の実弾はダメージ +1（誰に当たっても）', p_collector: '奇数回（1・3・5…）の装填で、あなたの手札からランダムなアイテムを1つ複製する。陳列ケース：各装填でケースに逸品が入る。実弾を当てれば自分のものに、当てられなければ相手のものに',
@@ -5759,13 +5760,13 @@ function showTalents() {
 function showFates(talent, cb) {
   pendingTalent = talent;
   /* v61: two random fates plus 「无」 (no fate at all, the same as switching fates off) — was three random fates */
-  const opts = shuffle(Object.keys(FATES).filter(f => !S || !cb || f !== S.fate)).slice(0, 2);
+  const opts = shuffle(Object.keys(FATES).filter(f => (!S || !cb || f !== S.fate) && !(f === 'blind' && seesShells(talent, cb)))).slice(0, 2);
   opts.forEach(f => see('fate', f));
   if (!(cb && S && !S.fate)) opts.push('none');
   let i = 0;
   show('ov-fate', `<h2 class="h" style="color:#d6b4ff;--i:${i++}">${t('fate_title')}</h2><p style="--i:${i++}">${t('fate_sub')}</p>
     ${opts.map(f => `<button class="card fate${f === 'none' ? ' fnone' : ''}" style="--i:${i++}" data-f="${f}"><span class="ci">${f === 'none' ? FATE_NONE : FATES[f]}</span><span><b>${t('f_' + f)}</b><span>${t('fd_' + f)}</span></span></button>`).join('')}`);
-  $('ov-fate').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { hide('ov-fate'); sfx('relic'); const f = b.dataset.f === 'none' ? null : b.dataset.f; if (cb) cb(f); else if (runCfg && runCfg.sys && !runCfg.sys.gun) newRun('pve', pendingTalent, f, 'none'); else showGunMods(g => newRun('pve', pendingTalent, f, g)); });
+  $('ov-fate').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { hide('ov-fate'); sfx('relic'); const f = b.dataset.f === 'none' ? null : b.dataset.f; if (cb) cb(f); else if (runCfg && runCfg.sys && !runCfg.sys.gun) newRun('pve', pendingTalent, f, 'none'); else pendingFate = f, showGunMods(g => newRun('pve', pendingTalent, f, g)); });
   if (BOT && cb) later(() => { hide('ov-fate'); cb(opts[0]); }, 5);
 }
 
@@ -6043,7 +6044,6 @@ function startLoad() {
     if (R('prophet')) { S.know[1][0] = m[0] ? 1 : 2; addLog('log_prophet', {r: m[0] ? '$live' : '$blank'}, 1); }
     let extra = 0;
     const see1 = (kind, id, n) => { extra += n; trig(kind, id, t('tx_see', {n: n >= total ? total : n})); };
-    if (S.fate === 'blind') see1('fate', 'blind', 1);
     if (R('thirdeye')) see1('rel', 'thirdeye', 1);
     if (S.soul && S.soul.insight) see1('soul', 'insight', 1);
     if (set4('intel')) see1('set', 'intel:4', 2);
@@ -9023,11 +9023,12 @@ MG.mirror = {
 
 /* ---------- v39: soul upgrades — three one-time buys on the reward screen, paid with soul chips ---------- */
 const SOUL_UP = [['tough', '🫀', 4], ['insight', '👁', 5], ['greed', '💠', 3]];
+const soulList = () => SOUL_UP.filter(([id]) => !(id === 'insight' && S.fate === 'blind'));
 function soulRow(i) {
   const own = S.soul || {};
-  return `<div class="soulup" style="--i:${i}"><div class="msec">${t('soul_t')}</div><div class="row">${SOUL_UP.map(([id, ic, c]) =>
+  return `<div class="soulup" style="--i:${i}"><div class="msec">${t('soul_t')}</div><div class="row">${soulList().map(([id, ic, c]) =>
     `<button class="chip ${own[id] ? 'on' : ''}" data-soul="${id}" ${own[id] || S.chips < c ? 'disabled' : ''}>${ic} ${t('su_' + id)} ${own[id] ? '✓' : c + '💠'}</button>`).join('')}</div>
-    <small>${SOUL_UP.map(([id]) => t('su_' + id) + '：' + t('sud_' + id)).join('　')}</small></div>`;
+    <small>${soulList().map(([id]) => t('su_' + id) + '：' + t('sud_' + id)).join('　')}</small></div>`;
 }
 function soulBind() {
   const ov = $('ov-reward'); if (!ov) return;
@@ -12228,7 +12229,7 @@ render = function () {
    animation and the log still showed every shell, and its reward was one extra seen shell — a cost that was not real
    and a small bonus. Now:
    - the load shows only how many shells went in (every shell a "?", the log says the total), and the corner line stays hidden;
-   - you still see 1 shell per load;
+   - (v64.1: the free look at 1 shell per load is gone, see game64)
    - a live shell you had not seen that hits the demon does +1 (shown in the preview and formula as 盲射);
    - a blank you had not seen, fired at yourself, gives you 1 item.
    Seeing a shell (magnifier, phone…) gives up its blind bonus. The demon still knows the counts. ---------- */
@@ -12583,6 +12584,20 @@ showReward = function () {
   } catch (e) {}
   return r;
 };
+
+/* ---------- v64.1: Blind Fire and the intel school no longer overlap ----------
+   Blind Fire used to show you 1 shell per load, the same thing Eagle Eye does, and every shell you see loses Blind Fire's bonus —
+   so together they were both a repeat and at odds. Now Blind Fire gives no free look (its bonus covers more shells instead), it is not
+   offered to someone who already sees shells, and a Blind Fire run is not offered intel. Items (magnifier, phone…) stay. */
+function seesShells(talent, midRun) {
+  if (!midRun) return talent === 'eye';
+  return !!S && (tagCount('intel') > 0 || S.gunmod === 'scope' || !!(S.soul && S.soul.insight));
+}
+const _eligible64 = eligible;
+eligible = function () {
+  const ids = _eligible64.apply(this, arguments);
+  return S && pve() && S.fate === 'blind' ? ids.filter(id => id === 'gunsmith' || !relTags(id).includes('intel')) : ids;
+};
 /* ---------- v29: curses, special ammo, demon memory, dealer phases, route map, daily, challenges, history ---------- */
 let runCfg = {kind: 'camp'};
 const si = () => Math.max(0, Math.min(4, S.stage - 1));
@@ -12676,7 +12691,7 @@ function ruleNames(r) {
 function showGunMods(cb) {
   let i = 0;
   show('ov-gun', `<h2 class="h" style="color:var(--gold);--i:${i++}">${t('gun_title')}</h2><p style="--i:${i++}">${t('gun_sub')}</p>
-    ${shuffle(Object.keys(GUN_MODS).filter(g => g !== 'none')).slice(0, 2).concat('none').map(g => `<button class="card" style="--i:${i++}" data-g="${g}"><span class="ci">${GUN_MODS[g]}</span><span><b>${t('gm_' + g)}</b><span>${t('gmd_' + g)}</span></span></button>`).join('')}`);
+    ${shuffle(Object.keys(GUN_MODS).filter(g => g !== 'none' && !(g === 'scope' && pendingFate === 'blind'))).slice(0, 2).concat('none').map(g => `<button class="card" style="--i:${i++}" data-g="${g}"><span class="ci">${GUN_MODS[g]}</span><span><b>${t('gm_' + g)}</b><span>${t('gmd_' + g)}</span></span></button>`).join('')}`);
   $('ov-gun').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { hide('ov-gun'); sfx('cock'); cb(b.dataset.g); });
 }
 
@@ -12724,7 +12739,7 @@ function seededRng(str) {
 }
 function dailyCfg(key) {
   const r = seededRng('br29:' + key), pk = a => a[Math.floor(r() * a.length)];
-  const diff = pk(['normal', 'normal', 'hard']), hpd = pk([-1, 0, 0, 1]), fate = pk(Object.keys(FATES)), talent = pk(TALENTS).id;
+  const diff = pk(['normal', 'normal', 'hard']), hpd = pk([-1, 0, 0, 1]), fate0 = pk(Object.keys(FATES)), talent = pk(TALENTS).id, fate = fate0 === 'blind' && talent === 'eye' ? 'glass' : fate0;
   const pool = DAILY_RULES.slice(), ids = [], n = r() < 0.5 ? 1 : 2;
   while (ids.length < n) ids.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
   const rules = {};
@@ -12751,7 +12766,7 @@ function showDaily() {
   $('d-go').onclick = () => {
     hide('ov-mode'); store.del(SAVE_KEY);
     runCfg = {kind: 'daily', diff: c.diff, hpd: c.hpd, rules: c.rules, date: key};
-    showGunMods(g => newRun('pve', c.talent, c.fate, g));
+    pendingFate = c.fate; showGunMods(g => newRun('pve', c.talent, c.fate, g));
   };
   $('d-back').onclick = () => { hide('ov-mode'); renderMenu(); };
 }

@@ -2,7 +2,7 @@
    animation and the log still showed every shell, and its reward was one extra seen shell — a cost that was not real
    and a small bonus. Now:
    - the load shows only how many shells went in (every shell a "?", the log says the total), and the corner line stays hidden;
-   - you still see 1 shell per load;
+   - (v64.1: the free look at 1 shell per load is gone, see game64)
    - a live shell you had not seen that hits the demon does +1 (shown in the preview and formula as 盲射);
    - a blank you had not seen, fired at yourself, gives you 1 item.
    Seeing a shell (magnifier, phone…) gives up its blind bonus. The demon still knows the counts. ---------- */
