@@ -8,7 +8,7 @@ BOSS_IDS.splice(BOSS_IDS.indexOf('dealer'), 0, 'weigher'); BOSS_POOL.push('weigh
 const WG_NOEV = ['swap', 'thieves', 'blood', 'payback', 'misfire', 'overheat', 'golden', 'ammo'];
 const WG_LIM = 8, WG_LIVE = 3, WG_BLANK = -1;
 const WG_W = {smoke: 1, pills: 1, magnifier: 1, phone: 1, beer: 2, inverter: 2, jammer: 2, mirror: 2, saw: 3, cuffs: 3};
-const WG_BASE = {easy: 4, normal: 3, hard: 2}, WG_HP = {easy: 0, normal: 3, hard: 4};
+const WG_BASE = {easy: 4, normal: 3, hard: 2}, WG_HP = {easy: 0, normal: 4, hard: 4};
 const wgOn = () => !!(S && S.wg && dm('weigher'));
 const wgNew = () => ({me: [], him: [], heart: 0, falls: 0, his: 0});
 const wgSum = L => L.reduce((a, x) => a + x.w, 0);
@@ -70,7 +70,7 @@ async function wgFall(d, n) {
     rescue(); adrenCheck(); render(); return {dmg: h};
   });
   if (g0 !== gen || !S || S.over) return;
-  if (S.hp[1] <= 0) { S.busy = true; S.winLine = taunt('win', undefined, true) || bossLine('win'); await wait(1500); if (g0 !== gen || !S) return; return endDuel(); }
+  if (S.hp[1] <= 0) { S.busy = true; S.winLine = lastWords('win'); await wait(exOK() ? 500 : 1500); if (g0 !== gen || !S) return; return endDuel(); }
   if (S.hp[2] <= 0) { S.busy = true; await bossDeathAnim(); if (g0 !== gen) return; return endDuel(); }
   taunt('hit', 0.7); WGSKIP = true; proceed(n);
 }

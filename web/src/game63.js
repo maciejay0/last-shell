@@ -1,12 +1,12 @@
-/* ---------- v63: the talent page offers 3 of the 5 talents instead of all of them, so players try other schools.
+/* ---------- v63: the talent page offers a few of the 5 talents instead of all of them, so players try other schools (3 at first, 2 since v78).
    The last talents picked (br_tal, up to 4) are less likely to come up: weight 1 / (1 + 1.5 × times picked in that window).
-   The 3 shown are kept while the player goes back and forth inside the same setup (fate page, gun page), and drawn again
+   The two shown are kept while the player goes back and forth inside the same setup (fate page, gun page), and drawn again
    for the next run. Automated tests (navigator.webdriver) still see all five unless window.__TAL3 is set. ---------- */
 let TAL_OFFER = null;
 function talentOffer() {
   const hist = store.get('br_tal', []), pool = TALENTS.map(x => x.id), out = [];
   const w = id => 1 / (1 + 1.5 * hist.filter(h => h === id).length);
-  while (out.length < Math.min(3, pool.length)) {
+  while (out.length < Math.min(2, pool.length)) {
     const left = pool.filter(id => !out.includes(id)), tot = left.reduce((a, id) => a + w(id), 0);
     let r = Math.random() * tot, pick = left[left.length - 1];
     for (const id of left) { r -= w(id); if (r <= 0) { pick = id; break; } }

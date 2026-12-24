@@ -42,8 +42,8 @@ async def main():
                 rel=await js("S.rel")
                 await ev("void (unlock(6),save(),saveStats(),S.hp[2]=0,endDuel())"); await pg.wait_for_timeout(500)
                 await pg.screenshot(path=f'/tmp/t69_{lang}{w}_end.png'); ck('progress untouched in storage',await snap()==s0)
-                await pg.evaluate("document.getElementById('e-again').click()"); await pg.wait_for_timeout(900); x=await js("[S.rel,S.boss.id,S.stage]"); ck('same kit again',x==[rel,boss,st],[x,rel])
-                await ev("void (S.hp[1]=0,endDuel())"); await pg.wait_for_timeout(300); rec=await pg.evaluate("k=>localStorage['br_trial:'+k]",f'{boss}|{st}|hard'); ck('own record 1–1',rec=='[1,1]',rec)
+                await pg.wait_for_function("document.querySelector('#ov-end.show #e-again')",timeout=30000); await pg.evaluate("document.getElementById('e-again').click()"); await pg.wait_for_timeout(900); x=await js("[S.rel,S.boss.id,S.stage]"); ck('same kit again',x==[rel,boss,st],[x,rel])
+                await ev("void (S.hp[1]=0,endDuel())"); await pg.wait_for_function("document.querySelector('#ov-end.show')",timeout=30000); await pg.wait_for_timeout(300); rec=await pg.evaluate("k=>localStorage['br_trial:'+k]",f'{boss}|{st}|hard'); ck('own record 1–1',rec=='[1,1]',rec)
                 await pg.evaluate("document.getElementById('e-menu').click()"); await pg.wait_for_timeout(300)
                 ck('back in the codex, all as before',await js("[stats,seen,ach]")==mem0 and await snap()==s0 and await pg.evaluate("document.getElementById('ov-codex').classList.contains('show')") and await ev("!S&&!TRIAL&&runCfg.kind==='camp'"))
             # leaving in the middle

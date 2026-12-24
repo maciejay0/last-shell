@@ -1,0 +1,28 @@
+/* ---------- v78 text: the execution manga, two talents to choose from, the balance pass ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v78', talent_sub: '整场战役生效 · 每局随机出 2 个，二选一', ex_seal: '処刑', ex_you: '死亡', ex_by: '行刑者', ex_see_boss: '看它被处决', ex_see_you: '看你被处决',
+  td_pack: '每次装填多拿 1 件道具',
+  td_demo: '第 1、3、5… 次装填，一发随机实弹变成特殊弹（穿甲 / 冰冻 / 毒），你知道它在哪。它打谁都算，别让恶魔拿它打你。',
+  fd_casino: '恶魔契约出现率 ×2，你在契约里打出空弹拿 2 件道具（平时 1 件）；每次奖励多一个选项',
+  bet_sub: '弹舱里 {l} 发实弹、{b} 发空弹。押中：+1 道具、+1 灵魂筹码；押错：你 −1 HP（不会致死），它再拿走你 1 件道具。',
+  p_gambler: '最后一发必定是实弹（双方可见）。押注：每次装填前可以押第一发是实是空，押中 +1 道具 +1 灵魂筹码，押错 −1 HP（不会致死），它再拿走你 1 件道具',
+  mx_gambler: '押注：每次装填前可以押第一发是实是空，押中 +1 道具 +1 灵魂筹码，押错 −1 HP 并被拿走 1 件道具',
+  p_tactician: '第 1、3、5… 次装填时，你用的第一件道具失效；会抢先逆转你放大镜看过的子弹。战术板：你的回合里，它会看局势亮出下回合要先用的道具；手里没有的话，第 2、4、6… 次装填能从袖子里变出来 1 次',
+  en_digger: '暴走：立刻 +1 护甲，护甲上限变 3；之后每打出 1 发空弹就 +1 护甲'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v78', talent_sub: 'Lasts the whole run · 2 at random, take one', ex_seal: 'EXECUTED', ex_you: 'YOU DIED', ex_by: 'Your executioner', ex_see_boss: 'See it executed', ex_see_you: 'See yourself executed',
+  td_pack: '+1 item every load',
+  td_demo: 'On loads 1, 3, 5… one random live shell becomes a special shell (Pierce / Freeze / Poison) and you know where it is. It hits whoever it is fired at — don\'t let the demon use it on you.',
+  fd_casino: 'Devil\'s deals come twice as often and a blank on one gives you 2 items instead of 1; one more reward option',
+  bet_sub: '{l} live, {b} blank. Right: +1 item and +1 soul chip; wrong: −1 HP (never your last) and it takes 1 of your items.',
+  p_gambler: 'The last shell is always live (both see it). Side bet: before each load you may bet on the first shell. Right: +1 item, +1 soul chip. Wrong: −1 HP (never your last) and it takes 1 of your items',
+  mx_gambler: 'Side bet: before each load you may bet on the first shell. Right: +1 item, +1 soul chip; wrong: −1 HP and it takes 1 item',
+  p_tactician: 'On loads 1, 3, 5… your first item fails; flips the shell you just magnified. Battle board: on your turn it shows the item it will use first next turn; if it does not hold it, on loads 2, 4, 6… it can pull it from its sleeve once',
+  en_digger: 'Enrage: +1 armor at once and armor cap 3; from now on every blank fired gives +1 armor'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v78', talent_sub: 'このラン中ずっと有効 · ランダムな 2 つから 1 つ', ex_seal: '処刑', ex_you: '死亡', ex_by: '執行人', ex_see_boss: '処刑を見る', ex_see_you: '処刑されるところを見る',
+  td_pack: '装填ごとにアイテム+1',
+  td_demo: '奇数回（1・3・5…）の装填で、ランダムな実弾1発が特殊弾（徹甲 / 凍結 / 毒）に変わり、その位置がわかる。誰に撃っても効くので、悪魔に使わせないこと。',
+  fd_casino: '悪魔の契約が2倍出やすく、契約中の空砲でアイテムが1個ではなく2個。報酬の選択肢が1つ増える',
+  bet_sub: '実弾 {l} 発、空砲 {b} 発。当たり：アイテム +1・魂チップ +1、外れ：HP −1（最後の1は減らない）、さらにアイテムを 1 個取られる。',
+  p_gambler: '最後の1発は必ず実弾（双方に公開）。賭け：各装填の前に最初の弾が実弾か空砲か賭けられる。当たりでアイテム +1・魂チップ +1、外れは HP −1（最後の1は減らない）とアイテム 1 個',
+  mx_gambler: '賭け：各装填の前に最初の弾が実弾か空砲か賭けられる。当たりでアイテム +1・魂チップ +1、外れは HP −1 とアイテム 1 個',
+  p_tactician: '奇数回（1・3・5…）の装填で最初に使ったアイテムが無効。虫眼鏡で見た弾を反転させてくる。作戦盤：あなたのターン中、次のターンに最初に使うアイテムを予告する。持っていなければ、偶数回（2・4・6…）の装填で1回だけ袖から取り出す',
+  en_digger: '暴走：すぐにアーマー+1、上限が3に。以後は空砲1発ごとにアーマー+1'});

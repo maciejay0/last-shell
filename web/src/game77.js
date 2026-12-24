@@ -7,7 +7,7 @@
 BOSSES.writer = {icon: '✒️', style: 'write'};
 BOSS_IDS.splice(BOSS_IDS.indexOf('dealer'), 0, 'writer'); BOSS_POOL.push('writer');
 const WR_NOEV = ['swap', 'thieves', 'blood', 'payback', 'misfire', 'overheat', 'ammo'];
-const WR_SW = {easy: 3, normal: 2, hard: 2}, WR_HP = {easy: 1, normal: 5, hard: 5};
+const WR_SW = {easy: 3, normal: 2, hard: 2}, WR_HP = {easy: 1, normal: 6, hard: 6};
 const WR_MIR = {yh: 'hy', hy: 'yh', yy: 'hh', hh: 'yy', hd: 'yd', yd: 'hd', hs: 'ys', ys: 'hs'};
 const WR_SHOT = {yh: [1, 'enemy'], hy: [2, 'enemy'], yy: [1, 'self'], hh: [2, 'self']};
 const WR_PICK = ['mirror', 'cuffs', 'saw', 'inverter'];
@@ -183,6 +183,9 @@ startDuel = function () {
 };
 const _demonLoad77 = demonLoad;
 demonLoad = function () { _demonLoad77.apply(this, arguments); if (dm('writer')) { if (!S.sc) S.sc = wrNew(); S.sc.acts = []; S.sc.at = -1; } };
+/* v78: the two demons that lost almost every duel, and the one that copies you, are a little tougher */
+const HP78 = {gambler: 1, collector: 1, mimic: 1}, _bossHp78 = bossHp;
+bossHp = function () { return _bossHp78.apply(this, arguments) + (S.boss && S.diff !== 'easy' ? HP78[S.boss.id] || 0 : 0); };
 const _bossHp77 = bossHp;
 bossHp = function () { return _bossHp77.apply(this, arguments) + (S.boss && S.boss.id === 'writer' ? WR_HP[S.diff] || 0 : 0); };
 const _enrage77 = enrage;

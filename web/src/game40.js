@@ -60,6 +60,7 @@ function shellOut(v) {
   else {
     const own = ITEMS.filter(k => S.items[1][k] > 0);
     if (own.length) { const k = pick(own); S.items[1][k]--; give(2, k); addLog('log_bet_lose', {it: '#' + k}); } else addLog('log_bet_lose0');
+    if (S.hp[1] > 1) { hurt(1, 1); sfx('hurt'); } /* v78: a lost bet also costs 1 HP, never the last one */
   }
 }
 /* fire(), after the shot is resolved */
@@ -81,7 +82,7 @@ function demonTurn(pid) {
   if (pid === 1 && dm('tactician')) {
     const prev = S.plan; S.plan = tacticianPlan();
     /* v64: the sleeve gives one item per load; after that it can only plan with what it holds */
-    if (S.plan && !(S.items[2][S.plan] > 0) && S.once && S.once.n === (S.totLoads || 0) && S.once.sleeve) S.plan = null;
+    if (S.plan && !(S.items[2][S.plan] > 0) && (oddLoad() || S.once && S.once.n === (S.totLoads || 0) && S.once.sleeve)) S.plan = null; /* v78: the trap on odd loads, the sleeve on even ones */
     if (S.plan && S.plan !== prev) addLog('log_plan', {it: '#' + S.plan});
   }
   return false;
@@ -90,7 +91,7 @@ function demonTurn(pid) {
 function demonPlan(me) {
   if (me !== 2 || !S.plan || !dm('tactician')) return null;
   const k = S.plan; S.plan = null;
-  if (!(S.items[2][k] > 0)) { if (!oncePerLoad('sleeve')) return null; S.items[2][k] = 1; addLog('log_plan_sleeve', {it: '#' + k}); }
+  if (!(S.items[2][k] > 0)) { if (oddLoad() || !oncePerLoad('sleeve')) return null; S.items[2][k] = 1; addLog('log_plan_sleeve', {it: '#' + k}); }
   return k;
 }
 /* cigarettes and pills cure poison */

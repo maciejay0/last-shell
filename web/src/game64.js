@@ -17,8 +17,8 @@ function dealParts(pid) {
   const add = (kind, id, n) => { if (n) P.push([kind, id, n]); };
   if (pid === 1) {
     add('base', '', S.diff === 'easy' ? 2 : odd ? 2 : 1);
+    if (S.talent === 'pack') add('talent', 'pack', 1); /* v78: every load again */
     if (odd) {
-      if (S.talent === 'pack') add('talent', 'pack', 1);
       if (S.fate === 'chaos') add('fate', 'chaos', 1);
       if (S.gunmod === 'longbarrel') add('gun', 'longbarrel', -1);
       if (curse('ctime')) add('curse', 'ctime', -1);
