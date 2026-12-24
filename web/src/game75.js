@@ -15,10 +15,10 @@ const GL_ICON = {hot: '🌶️', light: '🫧', bitter: '🥃', hard: '🔩'};
 /* fed only: used the normal way these two would do nothing here */
 const GL_FEEDONLY = ['saw', 'jammer'];
 function glWant() {
-  const c = S.gl, own = k => ITEMS.some(i => S.items[1][i] > 0 && GL_TASTE[i] === k), w = [['hot', 34], ['light', 24]];
+  const c = S.gl, own = k => ITEMS.some(i => S.items[1][i] > 0 && GL_TASTE[i] === k), ru = S.fate === 'russian', w = [['light', 24]]; if (!ru || S.mag.some(v => v)) w.unshift(['hot', ru ? 14 : 34]); /* v82: one live shell a load — no craving for another once it is gone */
   if (own('bitter')) w.push(['bitter', 24]); if (own('hard')) w.push(['hard', 24]);
   const last = c.want[0], a = weighted(w.map(x => [x[0], x[0] === last ? x[1] * 0.45 : x[1]])); c.want = [a];
-  if (glTwo()) c.want.push(weighted(w.filter(x => x[0] !== a)));
+  if (glTwo() && w.length > 1) c.want.push(weighted(w.filter(x => x[0] !== a)));
 }
 /* two cravings once he is enraged, and from stage 4 on (3 on Hard) from the start */
 const glTwo = () => S.boss.phase2 || (S.diff !== 'easy' && S.stage >= (S.diff === 'hard' ? 3 : 4));

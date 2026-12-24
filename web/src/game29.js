@@ -31,7 +31,7 @@ function bossLoadPerks() {
   if (b.elite === 'armored') S.armor[2] = Math.max(S.armor[2] || 0, 1);
   if (b.elite === 'regen' && S.hp[2] < S.maxHp[2]) { heal(2, 1); addLog('log_regen'); }
   if (b.learned === 'self') { if (give(2, 'inverter')) addLog('log_mem_self'); }
-  if (b.learned === 'saw') { S.armor[2] = Math.max(S.armor[2] || 0, 1); addLog('log_mem_saw'); }
+  if (b.learned === 'saw' && S.loadNo <= 2) { S.armor[2] = Math.max(S.armor[2] || 0, 1); addLog('log_mem_saw'); }
   if (b.learned === 'heal' && Math.random() < 0.5) {
     const own = ['smoke', 'pills'].filter(k => S.items[1][k] > 0);
     if (own.length) { const k = pick(own); S.items[1][k]--; give(2, k); addLog('log_mem_heal', {it: '#' + k}); }

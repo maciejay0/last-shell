@@ -5,6 +5,14 @@
 ## 一键生成（推荐）
 `gen_vo_gemini.py` 是自带全部台词的独立脚本，直接调 Gemini TTS API。默认每只恶魔调用 1 次、一口气念完全部台词再按停顿切句（中文 9 次调用，免费层每个 TTS 模型每天 10 次，够用）；`--per-line` 一句一次调用（需要付费额度，或用来补录个别句子）。可中断续跑，一个模型当天额度用完会换下一个。产出 `vo_raw_zh.zip`，然后 `python3 build_pack.py lines.json zh vo_raw_zh.zip 输出文件夹/`。脚本里的台词来自 `lines_ev.json`（`dump_lines_ev.py` 导出，带场合，用于给每句加语气），改了台词要重新生成脚本。
 
+## 切句、核对、加进现有录音包（v82 起推荐）
+需要 `pip install sherpa-onnx pypinyin pykakasi rapidfuzz` 和 SenseVoice 模型（GitHub k2-fsa/sherpa-onnx 的 asr-models，`sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17`）。
+- `split_asr.py`：听出每句在哪里再切，不只靠停顿；`err` 是念的和台词的差距。
+- `trim_directions.py`：接口生成的录音有时会把风格说明也念出来，先裁掉开头那段。
+- `add_pack.py`：新恶魔单独成一个 mp3，补录的台词接到原来的 mp3 后面，音量统一。
+- `check_pack.py`：按游戏的取法逐句回听成品；`reindex.py`：录音不动，只重新对时间。
+- `aistudio_runner.js` + `jobs_*.json`：在 AI Studio 的 Generate speech 页面里批量生成，额度和 API 分开算，也不会念出风格说明。`jobs_tbl.json` 里 `x_en_*`、`x_ja_*` 是还没录的赌桌台词。
+
 ## 手动制作步骤（AI Studio 网页）
 1. `python3 dump_lines.py ../../index.html lines.json` —— 从构建好的游戏导出全部台词（去掉只有省略号的台词）。
 2. `python3 make_scripts.py lines.json zh > scripts_zh.md` —— 生成配音稿：每只恶魔分 2 段，每段写好声音、风格说明和台词。

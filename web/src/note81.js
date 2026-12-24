@@ -40,7 +40,7 @@ function noteRender() {
   if (!on) { el.className = ''; document.body.classList.remove('bnopen'); if (!S || S.over || !NOTE_IDS.includes(id)) NOTE.id = NOTE.html = ''; return; }
   const fresh = NOTE.id !== id; if (fresh) { NOTE.id = id; NOTE.open = noteSeen(id) < 2; NOTE.html = ''; }
   let now = null; try { now = NOTE_NOW[id](); } catch (e) { console.warn('note', e); }
-  const html = `<div class="pp" role="note"><h4>${t('nt_t')}</h4><button class="cl" aria-label="${t('nt_fold')}">✕</button><ol>${[1, 2, 3].map(i => `<li><i>${i}</i><span>${t('nt_' + id + i)}</span></li>`).join('')}</ol>${now ? `<div class="nw ${now[1]}">${t('nt_now')}${now[0]}</div>` : ''}</div><button class="tab" aria-expanded="${!!NOTE.open}">? ${t('nt_t')}</button>`;
+  const html = `<div class="pp" role="note"><h4>${t('nt_t')}</h4><button class="cl" aria-label="${t('nt_fold')}">✕</button><ol>${[1, 2, 3].map(i => `<li><i>${i}</i><span>${t('nt_' + id + i, {l: id === 'weigher' ? wgLive() : ''})}</span></li>`).join('')}</ol>${now ? `<div class="nw ${now[1]}">${t('nt_now')}${now[0]}</div>` : ''}</div><button class="tab" aria-expanded="${!!NOTE.open}">? ${t('nt_t')}</button>`;
   if (html !== NOTE.html) { NOTE.html = html; el.innerHTML = html; el.querySelector('.cl').onclick = e => { e.stopPropagation(); NOTE.open = false; noteMark(id, 9); sfx('tick'); noteRender(); }; el.querySelector('.tab').onclick = e => { e.stopPropagation(); NOTE.open = true; sfx('tick'); noteRender(); }; }
   el.className = 'on' + (NOTE.open ? '' : ' min') + (fresh && NOTE.open ? ' in' : ''); if (fresh && NOTE.open) setTimeout(() => el.classList.remove('in'), 600);
   /* a scene too low for the tall note gets a flat one across the top */
