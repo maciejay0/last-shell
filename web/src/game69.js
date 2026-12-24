@@ -9,7 +9,7 @@ const trialOn = () => !!(TRIAL && TRIAL.on);
   store.del = function (k) { if (trialOn() && TR_KEYS.includes(k)) return; return dl.apply(store, arguments); }; }
 const _unlock69 = unlock;
 unlock = function () { if (trialOn()) return; return _unlock69.apply(this, arguments); };
-const trialStages = b => b === 'pale' ? [6] : BOSS_POOL.includes(b) ? [1, 2, 3, 4] : [5];
+const trialStages = b => b === 'pale' ? [6] : [1, 2, 3, 4, 5];
 const trialOpen = b => b !== 'pale' || seen.boss.includes('pale'); /* the hidden one stays a secret until it has been met */
 const trialKey = T => 'br_trial:' + [T.boss, T.stage, T.diff].join('|');
 /* a kit like the one a run would have by then: one relic per demon beaten, the talent's school first; none that brings a curse */

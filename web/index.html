@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v78';
+const VERSION = 'v79';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -1023,8 +1023,8 @@ const ITEM_CHANCE = (() => { const tot = ITEMS.reduce((s, k) => s + ITEM_W[k], 0
 /* ---------- difficulty table (also printed in the rules) ---------- */
 const DIFF = {
   easy:   {php: 11, boss: [3, 4, 5, 6, 7],  heal: 99, pItems: '2', bItems: [1, 1, 1, 1, 1], mist: [0.34, 0.28, 0.24, 0.2, 0.17], smartFrom: 3},
-  normal: {php: 10, boss: [4, 5, 6, 7, 10],  heal: 4,  pItems: '2·1', bItems: [1, 1, 1, 1, 1], mist: [0.22, 0.16, 0.12, 0.08, 0.05], smartFrom: 2},
-  hard:   {php: 8,  boss: [4, 6, 7, 7, 11], heal: 3,  pItems: '2·1', bItems: [1, 1, 1, '2·1', '2·1'], mist: [0.16, 0.12, 0.08, 0.06, 0.04], smartFrom: 1}
+  normal: {php: 10, boss: [4, 5, 6, 7, 12],  heal: 4,  pItems: '2·1', bItems: [1, 1, 1, 1, 1], mist: [0.22, 0.16, 0.12, 0.08, 0.05], smartFrom: 2},
+  hard:   {php: 8,  boss: [4, 6, 7, 7, 12], heal: 3,  pItems: '2·1', bItems: [1, 1, 1, '2·1', '2·1'], mist: [0.16, 0.12, 0.08, 0.06, 0.04], smartFrom: 1}
 };
 const DEAL_BASE = 0.18;
 
@@ -1034,7 +1034,7 @@ const BOSSES = {
   dealer:{icon:'🃏',style:'card'}, digger:{icon:'⚰️',style:'digger'}, collector:{icon:'🏺',style:'hoard'}, pale:{icon:'👁',style:'card'}, mimic:{icon:'🪞',style:'card'}, p2:{icon:'👤',style:'standard'}
 };
 const BOSS_IDS = ['butcher','gambler','doctor','tactician','digger','collector','dealer','mimic','pale'];
-const BOSS_POOL = ['butcher','gambler','doctor','tactician','digger','collector'];
+const BOSS_POOL = ['butcher','gambler','doctor','tactician','digger','collector','dealer','mimic']; /* v79: every stage from 1 to 5 draws from this pool; the later files add their demons */
 /* v47: fog retired (it only hid a number); bomb, thieves and payback added */
 const EVENTS = [['normal',24],['overheat',8],['blood',6],['supply',8],['vision',8],['golden',9],['swap',6],['stakes',5],['misfire',7],['echo',8],['ammo',7],['bomb',8],['thieves',8],['payback',8]];
 const EV_ICON = {bomb:'💣',thieves:'🦝',payback:'🩹',ammo:'💥',normal:'🌙',overheat:'🔥',blood:'🩸',supply:'📦',vision:'👁️',fog:'🌫️',golden:'⭐',swap:'🎁',stakes:'💰',misfire:'⚙️',echo:'🔔'};
@@ -5376,6 +5376,27 @@ Object.assign(TEXT.ja, {sub: 'LAST SHELL · v78', talent_sub: 'このラン中�
   mx_gambler: '賭け：各装填の前に最初の弾が実弾か空砲か賭けられる。当たりでアイテム +1・魂チップ +1、外れは HP −1 とアイテム 1 個',
   p_tactician: '奇数回（1・3・5…）の装填で最初に使ったアイテムが無効。虫眼鏡で見た弾を反転させてくる。作戦盤：あなたのターン中、次のターンに最初に使うアイテムを予告する。持っていなければ、偶数回（2・4・6…）の装填で1回だけ袖から取り出す',
   en_digger: '暴走：すぐにアーマー+1、上限が3に。以後は空砲1発ごとにアーマー+1'});
+/* ---------- v79 text: any demon on any stage ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v79', lb_stage14: '第 1–5 关随机', tr_lead: '单独打这一只。不影响存档、战绩、成就和图鉴。', run_clear_d: '第五只恶魔也倒下了。门开了。', pale_lose_d: '你打败了五只恶魔，却没能走出最后一道门。战役仍记为通关。', route_final: '最后一只：{b}',
+  setup_camp_d: '5 关连战，每一关的恶魔都随机抽，不重复。选好难度和要开的系统后挑天赋。',
+  rb_final: '第 1–5 关的恶魔全部随机，同一局不重复；路线页会提前显示第 5 关是谁。',
+  diffd_normal: '推荐：你 10 HP，恶魔 4→12 HP；关间回复 4，恶魔从第 2 关开始算牌', diffd_hard: '你 8 HP，恶魔 4→12 HP；恶魔从第 1 关就算牌，后两关拿的道具更多'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v79', lb_stage14: 'Stages 1–5 random', tr_lead: 'Fight just this one. Your save, record, achievements and codex stay as they are.', run_clear_d: 'The fifth demon is down. The door opens.', pale_lose_d: 'You beat five demons but never made it through the last door. The campaign still counts as cleared.', route_final: 'The last one: {b}',
+  setup_camp_d: 'Five duels in a row, every demon drawn at random, none twice. Pick a difficulty and the systems you want, then a talent.',
+  rb_final: 'The demons of all five stages are random, none twice in a run; the route screen shows who waits at stage 5.',
+  diffd_normal: 'Recommended: you 10 HP, demons 4→12 HP; +4 HP between stages, demons count shells from stage 2', diffd_hard: 'You 8 HP, demons 4→12 HP; demons count shells from stage 1 and draw more items in the last two stages'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v79', lb_stage14: 'ステージ1〜5でランダム', tr_lead: 'この悪魔とだけ戦う。セーブ、戦績、実績、図鑑には影響しない。', run_clear_d: '五体目の悪魔も倒れた。扉が開く。', pale_lose_d: '五体の悪魔を倒したが、最後の扉は抜けられなかった。キャンペーンはクリア扱い。', route_final: '最後の相手：{b}',
+  setup_camp_d: '5連戦。どのステージの悪魔もランダムで、同じ悪魔は出ない。難易度と使うシステムを選んだら才能を選ぶ。',
+  rb_final: 'ステージ1〜5の悪魔はすべてランダム（1ランで重複なし）。ステージ5の相手はルート画面で分かる。',
+  diffd_normal: 'おすすめ：あなた 10 HP、悪魔 4→12 HP。ステージ間で HP+4、悪魔はステージ2から弾を数える', diffd_hard: 'あなた 8 HP、悪魔 4→12 HP。悪魔はステージ1から弾を数え、最後の2ステージではアイテムが増える'});
+(() => {
+  const BOSS_IDS_V79 = ['butcher', 'gambler', 'doctor', 'tactician', 'digger', 'collector', 'priest', 'crawler', 'twins', 'glutton', 'weigher', 'writer', 'dealer', 'mimic'];
+  const all = L => BOSS_IDS_V79.map(b => TEXT[L]['b_' + b].replace(/^The /, '')).join(L === 'en' ? ', ' : '、');
+  const R = {zh: () => [/第 1–4 关从[^；]*；第 5 关是.*?显示）。/, `第 1–5 关的恶魔都从${all('zh')}里随机抽，同一局不重复；第 5 关是谁，路线页会提前显示。`],
+    en: () => [/stages 1–4 draw 4 of .*? at random; stage 5 is .*?which\)\./, `each one draws its demon at random from ${all('en')}, none twice in a run; the route screen shows who waits at stage 5.`],
+    ja: () => [/ステージ1〜4は.*?ランダムに4体。ステージ5は.*?分かる）。/, `ステージ1〜5の悪魔は${all('ja')}からランダムに抽選され、1ランで重複しない。ステージ5の相手はルート画面で分かる。`]};
+  for (const L in R) { const a = TEXT[L].rb_basic, [x, y] = R[L](); if (Array.isArray(a)) { if (!x.test(a[0])) console.warn('v79 text', L); a[0] = a[0].replace(x, y); } }
+})();
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -6797,7 +6818,7 @@ function saveStats() { if (!BOT) store.set('br_stats_v23', stats); }
 function see(kind, id) {
   if (BOT || !id || seen[kind].includes(id)) return;
   seen[kind].push(id); store.set('br_seen_v23', seen);
-  if (ITEMS.every(k => seen.items.includes(k)) && BOSS_POOL.concat('dealer').every(b => seen.boss.includes(b))) unlock(30);
+  if (ITEMS.every(k => seen.items.includes(k)) && BOSS_POOL.every(b => b === 'mimic' || seen.boss.includes(b))) unlock(30);
 }
 function toast(msg) {
   const el = $('toast'); el.textContent = msg; el.style.display = 'none'; void el.offsetWidth; el.style.display = 'block';
@@ -6879,7 +6900,7 @@ function revealRandom(pid, k) {
 function bossHp() {
   let h = DIFF[S.diff].boss[si()];
   if (S.twisted) h += 2; if (S.fate === 'greedy') h += 1;
-  if (S.boss.elite) h += 2; if (curse('csoul')) h += 3; if (S.boss.id === 'pale') h += 6;
+  if (S.boss.elite) h += 2; if (curse('csoul')) h += 3; if (S.boss.id === 'pale') h += 4; /* v79: 6 → 4, because stage 5 went up by 2 */
   return h + (S.pact || 0);
 }
 const stageHeal = () => DIFF[S.diff].heal;
@@ -6979,7 +7000,7 @@ function showRules() {
       </tbody></table></div>`;
   }
   if (tab === 'items') body = `<p class="stats">${t('rb_items_lead')} ${t('weight_note')}</p><div class="list">${ITEMS.slice().sort((a, b) => ITEM_TIER[b] - ITEM_TIER[a]).map(k => `<div class="row2 tierbg" style="--tc:${tierCol(ITEM_TIER[k])}"><span class="ri">${ICON[k]}</span><div><b>${t('i_' + k)}</b> ${tierBadge(ITEM_TIER[k])} <span class="pc">${pct1(ITEM_CHANCE[k])} · ${t('weight_n', {n: ITEM_W[k]})}</span><span class="d">${t('d_' + k)}</span></div></div>`).join('')}</div>`;
-  if (tab === 'boss') body = `<div class="list">${BOSS_IDS.map((b, i) => b === 'pale' && !seen.boss.includes('pale') ? `<div class="row2 unk"><span class="ri">❔</span><div><b>${t('cx_unknown')}</b><span class="d">${t('pale_hint')}</span></div></div>` : `<div class="row2"><span class="ri">${BOSSES[b].icon}</span><div><b>${t('b_' + b)}</b> <span class="pc">${b === 'dealer' ? t('lb_final') : b === 'pale' ? t('lb_hidden') : t('lb_stage14')}</span><span class="d">${t('lb_passive')}：${t('p_' + b)}</span><span class="d">${t('en_' + b)}</span><span class="d">${t('lb_style')}：${t('ai_' + BOSSES[b].style)}</span></div></div>`).join('')}</div>`;
+  if (tab === 'boss') body = `<div class="list">${BOSS_IDS.map((b, i) => b === 'pale' && !seen.boss.includes('pale') ? `<div class="row2 unk"><span class="ri">❔</span><div><b>${t('cx_unknown')}</b><span class="d">${t('pale_hint')}</span></div></div>` : `<div class="row2"><span class="ri">${BOSSES[b].icon}</span><div><b>${t('b_' + b)}</b> <span class="pc">${b === 'pale' ? t('lb_hidden') : t('lb_stage14')}</span><span class="d">${t('lb_passive')}：${t('p_' + b)}</span><span class="d">${t('en_' + b)}</span><span class="d">${t('lb_style')}：${t('ai_' + BOSSES[b].style)}</span></div></div>`).join('')}</div>`;
   if (tab === 'ev') { const tot = EVENTS.reduce((s, e) => s + e[1], 0); body = `<div class="list">${EVENTS.map(([id, w]) => `<div class="row2"><span class="ri">${EV_ICON[id]}</span><div><b>${t('ev_' + id)}</b> <span class="pc">${pct1(w / tot)} · ${t('weight_n', {n: w})}</span><span class="d">${t('evd_' + id)}</span></div></div>`).join('')}</div><p class="stats">${t('weight_note')} ${t('rb_ev_note')}</p>`; }
   if (tab === 'build') body = `<p class="stats">${t('rb_build_lead')}</p>
     <h3>${t('talent_lbl')}</h3><div class="list">${TALENTS.map(x => `<div class="row2"><span class="ri">${x.icon}</span><div><b>${t('t_' + x.id)}</b> ${tagChip(TALENT_TAG[x.id], ' +1')}<span class="d">${t('td_' + x.id)}</span></div></div>`).join('')}</div>
@@ -7237,7 +7258,7 @@ function newRun(mode, talent, fate, gunmod) {
     kind: cfg.kind || 'camp', rules: JSON.parse(JSON.stringify(cfg.rules || {})), daily: cfg.date || null, chal: cfg.chal || null, gunmod: gunmod || 'none',
     curses: [], learned: null, mem: null, path: [], elite: null, battleBonus: false, legendNext: false, paleNext: false, routeOpts: null,
     mods: [], poison: {1: 0, 2: 0}, freeze: 0, hexNext: false, hexOn: false, hl: [], maxHit: 0, totLoads: 0, prevBoss: null,
-    stage: 1, order: pickOrder(fate).concat(Math.random() < 0.5 ? 'mimic' : 'dealer'),
+    stage: 1, order: pickOrder(fate),
     boss: null, hp: {1: 0, 2: 0}, maxHp: {1: 0, 2: 0}, armor: {1: 0, 2: 0}, items: {1: emptyInv(), 2: emptyInv()},
     mag: [], gold: [], know: {1: [], 2: []}, tray: [], loadNo: 0, event: 'normal', event2: null, doubleEv: false, turn: 1,
     saw: 0, sawKeep: false, cuffed: 0, cuffLock: {1: false, 2: false}, jam: {1: 0, 2: 0}, trap: false, deal: false, sharedDeal: false, heat: 0,
@@ -7247,12 +7268,6 @@ function newRun(mode, talent, fate, gunmod) {
     alert: 0, noItems: 0, hint: null, dcopy: null, tookDmg: false,
     stats: {dmg: 0, shots: 0}, log: [], phase: 'play', busy: false, viewer: 1, aiUses: 0, rewards: null, picks: 0, after: 'stage', enc: null, over: false, resume: 0
   };
-  if (mode === 'pve' && (S.diff === 'easy' || !stats.clears)) {
-    /* the demons with the most to read wait until stages 3–4 for newcomers */
-    const hardIds = ['tactician', 'priest', 'crawler', 'twins', 'glutton', 'weigher', 'writer'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
-    while (late.length > 2) { const x = late.pop(), k = pick(BOSS_POOL.filter(b => !hardIds.includes(b) && !S.order.includes(b))); S.order[S.order.indexOf(x)] = k; }
-    if (late.length) { const rest = S.order.slice(0, 4).filter(b => !hardIds.includes(b)); S.order = rest.slice(0, 2).concat(shuffle(rest.slice(2).concat(late)), S.order.slice(4)); }
-  }
   let mh = Math.max(4, DIFF[S.diff].php + fateHp(fate) + (cfg.hpd || 0));
   if (S.rules.maxHp) mh = S.rules.maxHp;
   S.maxHp[1] = mh; S.hp[1] = mh;
@@ -11631,11 +11646,11 @@ useItem = function (name, pid) {
 /* ---------- v47: fate × demon combos, one event per duel and three new events, a calmer duel screen, route animations ---------- */
 
 /* some fates make one demon far harder (russian roulette = one live shell and many blanks, which the digger turns into armor);
-   such pairs are drawn less often. Weights multiply the demon's chance of being picked for stages 1–4 */
+   such pairs are drawn less often. Weights multiply the demon's chance of being picked for the run */
 const FATE_BOSS_W = {russian: {digger: 0.15, butcher: 0.6}, blind: {gambler: 0.6}, glass: {butcher: 0.6}};
 function pickOrder(fate) {
   const w = FATE_BOSS_W[fate] || {}, pool = BOSS_POOL.slice(), out = [];
-  while (out.length < 4 && pool.length) { const k = weighted(pool.map(id => [id, w[id] === undefined ? 1 : w[id]])); out.push(k); pool.splice(pool.indexOf(k), 1); }
+  while (out.length < 5 && pool.length) { const k = weighted(pool.map(id => [id, w[id] === undefined ? 1 : w[id]])); out.push(k); pool.splice(pool.indexOf(k), 1); }
   return out;
 }
 
@@ -14168,15 +14183,6 @@ addLog = function (k, p) {
 /* he starts one HP higher than other demons of the same stage (two on Normal and Hard before v78): naming the truth takes HP off him without a shot */
 const _bossHp66 = bossHp;
 bossHp = function () { return _bossHp66.apply(this, arguments) + (S.boss && S.boss.id === 'priest' ? 1 : 0); };
-/* the first campaign after the update is sure to include him (once), so nobody has to wait for the draw */
-const _pickOrder66 = pickOrder;
-pickOrder = function () {
-  const o = _pickOrder66.apply(this, arguments);
-  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_priest', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('priest')) o[1 + rnd(2)] = 'priest';
-  return o;
-};
-const _bossIntro66 = startDuel;
-startDuel = function () { const r = _bossIntro66.apply(this, arguments); if (!BOT && dm('priest')) store.set('br_new_priest', true); return r; };
 /* ---------- v66: the Confessor's body, manner, room, entrance, attack and table game ---------- */
 /* a blindfolded priest with sewn lips and a crown of candles; the one that talks is the mouth behind the confessional lattice in his chest */
 function bPriest() {
@@ -14590,13 +14596,6 @@ const _useItem67 = useItem;
 useItem = function (name, pid) { const r = _useItem67.apply(this, arguments); if (pid === 1 && dm('crawler') && S.cr && r && r.st === 'used') { S.cr.used++; if (S.cr.plan === 'listen') addLog('log_cr_hear'); } return r; };
 const _endDuel67 = endDuel;
 endDuel = function () { if (S && !S.over && dm('crawler') && S.hp[1] > 0 && S.cr && !S.cr.bites) unlock(47); return _endDuel67.apply(this, arguments); };
-const _pickOrder67 = pickOrder;
-pickOrder = function () {
-  const o = _pickOrder67.apply(this, arguments);
-  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_crawler', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('crawler')) { const i = [1, 2].filter(j => o[j] !== 'priest'); o[pick(i)] = 'crawler'; }
-  return o;
-};
-{ const f = startDuel; startDuel = function () { const r = f.apply(this, arguments); if (!BOT && dm('crawler')) store.set('br_new_crawler', true); return r; }; }
 
 /* ---- the panel: what it does next, and where it is on the way to you ---- */
 (() => {
@@ -15112,12 +15111,6 @@ addEventListener('keydown', e => {
 }, true);
 const _endDuel68 = endDuel;
 endDuel = function () { if (S && !S.over && twOn() && S.hp[1] > 0 && !S.tw.revs) unlock(48); return _endDuel68.apply(this, arguments); };
-const _pickOrder68 = pickOrder;
-pickOrder = function () {
-  const o = _pickOrder68.apply(this, arguments);
-  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_twins', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('twins')) { const keep = [['priest', 'br_new_priest'], ['crawler', 'br_new_crawler']].filter(x => !store.get(x[1], false)).map(x => x[0]); const i = [3, 2, 1, 0].filter(j => !keep.includes(o[j])); o[i[0]] = 'twins'; }
-  return o;
-};
 /* ---- the panel over your hand: one card each ---- */
 (() => {
   const s = document.createElement('style');
@@ -15541,7 +15534,7 @@ const trialOn = () => !!(TRIAL && TRIAL.on);
   store.del = function (k) { if (trialOn() && TR_KEYS.includes(k)) return; return dl.apply(store, arguments); }; }
 const _unlock69 = unlock;
 unlock = function () { if (trialOn()) return; return _unlock69.apply(this, arguments); };
-const trialStages = b => b === 'pale' ? [6] : BOSS_POOL.includes(b) ? [1, 2, 3, 4] : [5];
+const trialStages = b => b === 'pale' ? [6] : [1, 2, 3, 4, 5];
 const trialOpen = b => b !== 'pale' || seen.boss.includes('pale'); /* the hidden one stays a secret until it has been met */
 const trialKey = T => 'br_trial:' + [T.boss, T.stage, T.diff].join('|');
 /* a kit like the one a run would have by then: one relic per demon beaten, the talent's school first; none that brings a curse */
@@ -15995,14 +15988,6 @@ endDuel = function () { if (S && !S.over && glOn() && S.hp[1] > 0 && S.gl.made.l
 const _bossHp75 = bossHp;
 bossHp = function () { return _bossHp75.apply(this, arguments) + (S.boss && S.boss.id === 'glutton' ? GL_HP[S.diff] || 0 : 0); };
 const GL_HP = {easy: 2, normal: 5, hard: 5};
-const _pickOrder75 = pickOrder;
-pickOrder = function () {
-  const o = _pickOrder75.apply(this, arguments);
-  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_glutton', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('glutton')) {
-    const keep = [['priest', 'br_new_priest'], ['crawler', 'br_new_crawler'], ['twins', 'br_new_twins']].filter(x => !store.get(x[1], false)).map(x => x[0]), i = [1, 2, 0, 3].filter(j => !keep.includes(o[j])); if (i.length) o[i[0]] = 'glutton';
-  }
-  return o;
-};
 /* the item rules that make no sense without a second pair of hands */
 const _useItem75 = useItem;
 useItem = function (name, pid) { if (pid === 1 && glOn() && GL_FEEDONLY.includes(name)) return {st: 'invalid'}; return _useItem75.apply(this, arguments); };
@@ -16483,14 +16468,6 @@ const _endDuel76 = endDuel;
 endDuel = function () { if (S && !S.over && wgOn() && S.hp[1] > 0 && !S.wg.falls) unlock(50); return _endDuel76.apply(this, arguments); };
 const _bossHp76 = bossHp;
 bossHp = function () { return _bossHp76.apply(this, arguments) + (S.boss && S.boss.id === 'weigher' ? WG_HP[S.diff] || 0 : 0); };
-const _pickOrder76 = pickOrder;
-pickOrder = function () {
-  const o = _pickOrder76.apply(this, arguments);
-  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_weigher', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('weigher')) {
-    const keep = [['priest', 'br_new_priest'], ['crawler', 'br_new_crawler'], ['twins', 'br_new_twins'], ['glutton', 'br_new_glutton']].filter(x => !store.get(x[1], false)).map(x => x[0]), i = [2, 1, 3, 0].filter(j => !keep.includes(o[j])); if (i.length) o[i[0]] = 'weigher';
-  }
-  return o;
-};
 /* the mirror swaps what lies on the two pans */
 function wgSwap() { const c = S.wg, a = c.me; c.me = c.him; c.him = a; addLog('log_wg_swap'); }
 
@@ -16980,14 +16957,6 @@ const _bossHp77 = bossHp;
 bossHp = function () { return _bossHp77.apply(this, arguments) + (S.boss && S.boss.id === 'writer' ? WR_HP[S.diff] || 0 : 0); };
 const _enrage77 = enrage;
 enrage = function () { if (SC.boss && wrOn()) SC.boss.act = null; const r = _enrage77.apply(this, arguments); if (wrOn()) addLog('log_wr_rage'); return r; };
-const _pickOrder77 = pickOrder;
-pickOrder = function () {
-  const o = _pickOrder77.apply(this, arguments);
-  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_writer', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('writer')) {
-    const keep = ['priest', 'crawler', 'twins', 'glutton', 'weigher'].filter(x => !store.get('br_new_' + x, false)), i = [2, 1, 3, 0].filter(j => !keep.includes(o[j])); if (i.length) o[i[0]] = 'writer';
-  }
-  return o;
-};
 
 /* ---------- loot ---------- */
 Object.assign(REL, {
@@ -17606,7 +17575,7 @@ function showRoute() {
   const track = S.path.map(n => `<i>${ROUTE_NODES[n]}</i>`).join('<b>›</b>');
   show('ov-route', `<div class="ver h" style="--i:${i++}">${t('route_kick')} · ${stageLabel()}</div>
     <h2 class="h" style="color:var(--gold);--i:${i++}">${t('route_title')}</h2>
-    <p class="stats" style="--i:${i++}">HP ${S.hp[1]}/${S.maxHp[1]} · ${t('chips_total', {n: S.chips})}${S.stage === 5 ? ' · ' + BOSSES[nextId].icon + ' ' + t('route_final') : ''}</p>
+    <p class="stats" style="--i:${i++}">HP ${S.hp[1]}/${S.maxHp[1]} · ${t('chips_total', {n: S.chips})}${S.stage === 5 ? ' · ' + BOSSES[nextId].icon + ' ' + t('route_final', {b: t('b_' + nextId)}) : ''}</p>
     ${track ? `<div class="track" style="--i:${i++}">${track}<b>›</b><i class="q">?</i></div>` : ''}
     ${S.routeOpts.map(n => `<button class="card node n-${n}" style="--i:${i++}" data-n="${n}"><span class="ci">${ROUTE_NODES[n]}</span><span><b>${t('rn_' + n)}</b><span>${t('rnd_' + n, {h: healTxt})}</span></span></button>`).join('')}
     <div class="row" style="--i:${i++}"><button class="chip" id="rt-build">🧬 ${t('build')}</button></div>`);

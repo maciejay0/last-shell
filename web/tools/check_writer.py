@@ -21,6 +21,7 @@ async def main():
       async def new(): await ev("__game.setCfg({kind:'camp'});__game.newRun('pve','eye','casino','none');__game.forceBoss('writer')"); await rd()
       await new()
       async def st(acts,mag,items='',hp=8,hp2=9,rage=0,know=None,extra=''):
+        await rd(40)  # let the act before this one finish writing the next script
         # mag is written front first: mag[0] goes with panel 1
         m=list(reversed(mag)); k=list(reversed(know)) if know else [1 if x else 2 for x in m]
         A=','.join('{k:"%s"%s}'%(a.split(':')[0],''.join(',%s:1'%f for f in a.split(':')[1:])) for a in acts.split())

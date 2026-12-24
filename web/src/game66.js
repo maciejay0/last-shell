@@ -272,12 +272,3 @@ addLog = function (k, p) {
 /* he starts one HP higher than other demons of the same stage (two on Normal and Hard before v78): naming the truth takes HP off him without a shot */
 const _bossHp66 = bossHp;
 bossHp = function () { return _bossHp66.apply(this, arguments) + (S.boss && S.boss.id === 'priest' ? 1 : 0); };
-/* the first campaign after the update is sure to include him (once), so nobody has to wait for the draw */
-const _pickOrder66 = pickOrder;
-pickOrder = function () {
-  const o = _pickOrder66.apply(this, arguments);
-  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_priest', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('priest')) o[1 + rnd(2)] = 'priest';
-  return o;
-};
-const _bossIntro66 = startDuel;
-startDuel = function () { const r = _bossIntro66.apply(this, arguments); if (!BOT && dm('priest')) store.set('br_new_priest', true); return r; };

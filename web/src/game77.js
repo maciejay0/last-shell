@@ -190,14 +190,6 @@ const _bossHp77 = bossHp;
 bossHp = function () { return _bossHp77.apply(this, arguments) + (S.boss && S.boss.id === 'writer' ? WR_HP[S.diff] || 0 : 0); };
 const _enrage77 = enrage;
 enrage = function () { if (SC.boss && wrOn()) SC.boss.act = null; const r = _enrage77.apply(this, arguments); if (wrOn()) addLog('log_wr_rage'); return r; };
-const _pickOrder77 = pickOrder;
-pickOrder = function () {
-  const o = _pickOrder77.apply(this, arguments);
-  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_writer', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('writer')) {
-    const keep = ['priest', 'crawler', 'twins', 'glutton', 'weigher'].filter(x => !store.get('br_new_' + x, false)), i = [2, 1, 3, 0].filter(j => !keep.includes(o[j])); if (i.length) o[i[0]] = 'writer';
-  }
-  return o;
-};
 
 /* ---------- loot ---------- */
 Object.assign(REL, {

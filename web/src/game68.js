@@ -128,12 +128,6 @@ addEventListener('keydown', e => {
 }, true);
 const _endDuel68 = endDuel;
 endDuel = function () { if (S && !S.over && twOn() && S.hp[1] > 0 && !S.tw.revs) unlock(48); return _endDuel68.apply(this, arguments); };
-const _pickOrder68 = pickOrder;
-pickOrder = function () {
-  const o = _pickOrder68.apply(this, arguments);
-  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_twins', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('twins')) { const keep = [['priest', 'br_new_priest'], ['crawler', 'br_new_crawler']].filter(x => !store.get(x[1], false)).map(x => x[0]); const i = [3, 2, 1, 0].filter(j => !keep.includes(o[j])); o[i[0]] = 'twins'; }
-  return o;
-};
 /* ---- the panel over your hand: one card each ---- */
 (() => {
   const s = document.createElement('style');

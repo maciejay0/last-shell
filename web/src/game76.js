@@ -134,14 +134,6 @@ const _endDuel76 = endDuel;
 endDuel = function () { if (S && !S.over && wgOn() && S.hp[1] > 0 && !S.wg.falls) unlock(50); return _endDuel76.apply(this, arguments); };
 const _bossHp76 = bossHp;
 bossHp = function () { return _bossHp76.apply(this, arguments) + (S.boss && S.boss.id === 'weigher' ? WG_HP[S.diff] || 0 : 0); };
-const _pickOrder76 = pickOrder;
-pickOrder = function () {
-  const o = _pickOrder76.apply(this, arguments);
-  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_weigher', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('weigher')) {
-    const keep = [['priest', 'br_new_priest'], ['crawler', 'br_new_crawler'], ['twins', 'br_new_twins'], ['glutton', 'br_new_glutton']].filter(x => !store.get(x[1], false)).map(x => x[0]), i = [2, 1, 3, 0].filter(j => !keep.includes(o[j])); if (i.length) o[i[0]] = 'weigher';
-  }
-  return o;
-};
 /* the mirror swaps what lies on the two pans */
 function wgSwap() { const c = S.wg, a = c.me; c.me = c.him; c.him = a; addLog('log_wg_swap'); }
 
