@@ -44,7 +44,7 @@ function scResize() {
 SC.base.fov = 0.92;
 new ResizeObserver(scResize).observe($('table'));
 const topSeat = pid => S && (S.mode === 'pvp' ? pid !== (viewer() || S.turn) : pid === 2);
-const HEAD = () => [0, 1.6, -1.45];
+const HEAD = () => SC.headAt || [0, 1.6, -1.45];
 function aimRot(p, t) { const d = V3.sub(t, p); return [0, Math.atan2(-d[2], d[0]), Math.atan2(d[1], Math.hypot(d[0], d[2]))]; }
 function gunPose(kind) {
   const c = SC.base.pos;
@@ -176,7 +176,8 @@ function drawScene() {
     c.drawImage(SC.bgCv, 0, 0);
     roots.unshift(SC.bg.dyn);
   }
-  if (SC.boss) roots.push(SC.boss.root, SC.handShadow);
+  if (SC.boss) { if (!(SC.under && SC.under.includes(SC.boss.root))) roots.push(SC.boss.root); if (!SC.crOn) roots.push(SC.handShadow); }
+  if (SC.over) roots.push(...SC.over);
   roots.push(SC.gun.g, SC.cuffs, ...SC.spent, ...SC.props);
   /* v41: the table (layers 0–0.25) is cached the same way, keyed by camera and lights; everything above it is drawn live.
      A dying demon drops to layer 0 to sort against the table, so then the table is drawn live with it. */
@@ -185,6 +186,7 @@ function drawScene() {
     if (SC.tbKey !== tk || (SC.tbPlain && !camMoving)) { render3D(cacheCv('tbCv', W, H), W, H, [SC.table], cm, camMoving ? plainEnv : env); SC.tbKey = tk; SC.tbPlain = camMoving; }
     const live = roots.filter(r => r !== SC.table);
     if (SC.bg && !LOWPOWER) { render3D(c, W, H, [SC.bg.dyn], SC.cam, env); live.shift(); }
+    if (SC.under && SC.under.length) render3D(c, W, H, SC.under, SC.cam, SC.underL ? Object.assign({}, env, {lights: lights.concat(SC.underL), fog: [4.6, 9]}) : env); /* v67: things standing behind the table */
     c.drawImage(SC.tbCv, 0, 0);
     render3D(c, W, H, live, SC.cam, env);
   } else render3D(c, W, H, roots, SC.cam, env);
