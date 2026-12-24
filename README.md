@@ -11,7 +11,7 @@
 **▶ 在线试玩：** https://maciejay0.github.io/last-shell/web/
 （离线玩：下载 [`web/index.html`](web/index.html) 和同目录的 `vo/` 文件夹，用浏览器打开 `index.html`）
 
-当前版本：**v81** · 更新记录见 [CHANGELOG.md](CHANGELOG.md)
+当前版本：**v82** · 更新记录见 [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30 秒宣传片
 
@@ -96,7 +96,7 @@
 - **Web Audio：** 程序化音效、合成的恶魔语音（没有配音时使用），以及配音的实时音效链。
 - **开发流程：** 源码在 `web/src/`，`web/build.sh` 拼成单文件 `web/index.html`。
 - **测试：** 伤害结算是纯函数模块（`web/src/rules.js`）并有单元测试；平衡用自动对局 bot 大规模模拟（当前普通约 47%、困难约 18% 通关率，只代表 bot，不代表真人）。
-- **配音工具：** `web/tools/vo/` 里有导出台词、调用 Gemini TTS 生成、按停顿和音节切句、打包的脚本。
+- **配音工具：** `web/tools/vo/` 里有导出台词、调用 Gemini TTS 生成、用语音识别切句和核对、打包的脚本。
 
 ## 🚀 如何运行
 ```bash
@@ -111,7 +111,7 @@ cd web && ./build.sh
 ## 📁 仓库结构
 | 路径 | 内容 |
 | :--- | :--- |
-| `web/` | **当前网页版 v81**：`index.html`、`src/` 源码、`vo/` 配音、`tools/` 工具 |
+| `web/` | **当前网页版 v82**：`index.html`、`src/` 源码、`vo/` 配音、`tools/` 工具 |
 | `archive/godot-prototype/` | 早期 Godot 原型 |
 | `archive/early-web-devlog/` | 早期网页版本、玩法笔记、素材 |
 

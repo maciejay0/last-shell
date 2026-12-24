@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v81';
+const VERSION = 'v82';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -5412,7 +5412,7 @@ Object.assign(TEXT.zh, {sub: 'LAST SHELL · v81', nt_t: '这关怎么打',
   nn_tw_laugh: '下一个动手的是「笑」，伤害 +1', nn_tw_weep: '下一个是「哭」，她会给另一个回 1 HP', nn_tw1: '倒下的那个还有 {n} 回合就起来，抓紧打另一个',
   nt_glutton1: '没人开枪。把子弹和道具<b>喂进他肚子</b>', nt_glutton2: '再捶一下，肚里的东西<b>一起炸他</b>', nt_glutton3: '每回合喂他想吃的，不然他咬你',
   nn_gl: '他想吃 {w}，没喂到会咬你 −{n}', nn_gl_ok: '想吃的喂到了，这回合不咬你', nn_gl_calm: '他这回合不会咬你',
-  nt_weigher1: '你和他坐在天平两边，<b>重的会掉下去</b>', nt_weigher2: '每发子弹选一边放：实弹 +3，空弹 −1', nt_weigher3: '你手里的道具也算重量，可以扔给他',
+  nt_weigher1: '你和他坐在天平两边，<b>重的会掉下去</b>', nt_weigher2: '每发子弹选一边放：实弹 +{l}，空弹 −1', nt_weigher3: '你手里的道具也算重量，可以扔给他',
   nn_wg0: '两边一样重', nn_wg_me: '你重 {d}，再重 {n} 就掉下去', nn_wg_him: '他重 {d}，再重 {n} 他就掉下去',
   nt_writer1: '他写好接下来的事，上面是<b>每格的子弹</b>', nt_writer2: '点 ⇄ 换顺序：<b>实弹对准「你打他」</b>，空弹留给「他打你」', nt_writer3: '按「开演」，从左到右发生',
   nn_wr_bad: '第 {n} 格是实弹，打的是你，把它换掉', nn_wr_ok: '第 {n} 格是实弹，打的是他，留住它', nn_wr_q: '还没看到哪格是对着人的实弹', nn_wr_play: '正在上演'});
@@ -5426,7 +5426,7 @@ Object.assign(TEXT.en, {sub: 'LAST SHELL · v81', nt_t: 'How this works',
   nn_tw_laugh: 'Laugh acts next, +1 damage', nn_tw_weep: 'Weep acts next and heals the other 1 HP', nn_tw1: 'the fallen one is back in {n} turns, hurry',
   nt_glutton1: 'Nobody shoots. <b>Feed him</b> shells and items', nt_glutton2: 'Then punch: it all <b>goes off inside him</b>', nt_glutton3: 'Feed what he craves each turn or he bites',
   nn_gl: 'he craves {w}, or bites you −{n}', nn_gl_ok: 'craving fed, no bite this turn', nn_gl_calm: 'he will not bite this turn',
-  nt_weigher1: 'You sit on a scale. <b>The heavy side falls</b>', nt_weigher2: 'Put each shell on a side: live +3, blank −1', nt_weigher3: 'Items in your hand weigh too. Throw them over',
+  nt_weigher1: 'You sit on a scale. <b>The heavy side falls</b>', nt_weigher2: 'Put each shell on a side: live +{l}, blank −1', nt_weigher3: 'Items in your hand weigh too. Throw them over',
   nn_wg0: 'even', nn_wg_me: 'you are {d} heavier, {n} more and you fall', nn_wg_him: 'he is {d} heavier, {n} more and he falls',
   nt_writer1: 'He wrote what happens next. On top: <b>the shell of each scene</b>', nt_writer2: 'Tap ⇄: <b>live shells to “You → him”</b>, blanks to “He → you”', nt_writer3: 'Press Play and it all happens, left to right',
   nn_wr_bad: 'scene {n} is live and aimed at you, move it', nn_wr_ok: 'scene {n} is live and aimed at him, keep it', nn_wr_q: 'no live shell aimed at anyone that you can see', nn_wr_play: 'the show is on'});
@@ -5440,10 +5440,26 @@ Object.assign(TEXT.ja, {sub: 'LAST SHELL · v81', nt_t: 'この悪魔の戦い�
   nn_tw_laugh: '次に動くのは「笑」、ダメージ+1', nn_tw_weep: '次は「泣」、もう一人を1回復', nn_tw1: '倒れた方はあと{n}ターンで起きる。急げ',
   nt_glutton1: '誰も撃たない。弾やアイテムを<b>食べさせる</b>', nt_glutton2: '腹を殴ると<b>中身がまとめて効く</b>', nt_glutton3: '欲しがる味をやらないと噛まれる',
   nn_gl: '欲しいのは{w}。なければ−{n}噛まれる', nn_gl_ok: '満足した。このターンは噛まない', nn_gl_calm: 'このターンは噛まない',
-  nt_weigher1: '二人で天秤に乗る。<b>重い方が落ちる</b>', nt_weigher2: '弾をどちらかに置く：実弾+3、空砲−1', nt_weigher3: '手持ちのアイテムも重さになる。投げ渡せる',
+  nt_weigher1: '二人で天秤に乗る。<b>重い方が落ちる</b>', nt_weigher2: '弾をどちらかに置く：実弾+{l}、空砲−1', nt_weigher3: '手持ちのアイテムも重さになる。投げ渡せる',
   nn_wg0: '釣り合っている', nn_wg_me: 'あなたが{d}重い。あと{n}で落ちる', nn_wg_him: '相手が{d}重い。あと{n}で落ちる',
   nt_writer1: 'これから起きる場面。上は<b>その場面の弾</b>', nt_writer2: '⇄で入れ替え：<b>実弾は「相手を撃つ」に</b>、空砲は「撃たれる」に', nt_writer3: '「開演」で左から順に本当に起きる',
   nn_wr_bad: '{n}コマ目は実弾であなた狙い。動かそう', nn_wr_ok: '{n}コマ目は実弾で彼狙い。残そう', nn_wr_q: '人を狙う実弾はまだ見えていない', nn_wr_play: '上演中'});
+/* ---------- v82 text ---------- */
+Object.assign(TEXT.zh, {fx_press: '加压', sub: 'LAST SHELL · v82', gmd_bigmag: '每次装填多塞 1 发空弹，你知道它在哪。', tx_bigmag: '多装了 1 发空弹，你知道它在哪',
+  gmd_lucky: '每次装填第一次打在自己身上的实弹无效，而且还是你的回合；恶魔每场对决也有一次无效。', tx_lucky: '你打中自己的这发实弹无效，还是你的回合',
+  rld_flip: '每场对决开局得 1 个逆转器；用它把当前子弹变成实弹后，这一发打恶魔伤害 +1', rld_press: '每场对决从第 2 次装填起，你的实弹无视护甲，每次装填第一发打中恶魔的 +1',
+  rld_adren: '每场对决第一次降到 2 HP 或以下时，获得 1 件道具并回复 1 HP', tx_adren: '你的 HP 降到 2 或以下，+1 道具，+1 HP', memd_saw: '第 1、2 次装填开始时它至少有 1 层护甲。'});
+Object.assign(TEXT.en, {fx_press: 'pressure', sub: 'LAST SHELL · v82', gmd_bigmag: 'Each load gets 1 extra blank, and you know where it is.', tx_bigmag: '1 extra blank loaded, and you know where',
+  gmd_lucky: 'The first live shell you fire into yourself each load does nothing and you keep the turn. The demon’s first one each duel does nothing either.', tx_lucky: 'your live shell into yourself does nothing: still your turn',
+  rld_flip: 'Start each duel with an inverter; if it turns the current shell live, that shot deals +1 to the demon', rld_press: 'From the 2nd load of a duel on, your live shells ignore armor and your first hit each load deals +1',
+  rld_adren: 'First time each duel you drop to 2 HP or less: draw 1 item and heal 1', tx_adren: 'you fell to 2 HP or less: +1 item, +1 HP', memd_saw: 'It starts loads 1 and 2 with at least 1 armor.'});
+Object.assign(TEXT.ja, {fx_press: '加圧', sub: 'LAST SHELL · v82', gmd_bigmag: '装填ごとに空砲が1発増え、その位置がわかる。', tx_bigmag: '空砲を1発多く装填。位置がわかる',
+  gmd_lucky: '装填ごとに、自分を撃って最初に当たった実弾は無効になり、番も続く。悪魔も各対戦で1回だけ無効になる。', tx_lucky: '自分に当てた実弾を無効化、番も続く',
+  rld_flip: '各対戦の開始時に反転器を1個得る。それで今の弾が実弾になったら、その一発は悪魔に+1', rld_press: '各対戦の2回目の装填から、実弾がアーマーを無視し、装填ごとの最初の命中が+1',
+  rld_adren: '各対戦で初めてHP2以下になったとき、アイテムを1個得てHPを1回復', tx_adren: 'HPが2以下になった：アイテム+1、HP+1', memd_saw: '1回目と2回目の装填で、最低1のアーマーを持つ。'});
+Object.assign(TEXT.zh, {fd_russian: '每次装填只有 1 发实弹（苍白君王那关 2 发），但它造成 3 点基础伤害（遇到秤心判官时重 6）；每次装填你看穿 1 发子弹'});
+Object.assign(TEXT.en, {fd_russian: 'Every load has just 1 live shell (2 against the Pale Monarch), but it does 3 base damage (and weighs 6 against the Heart Weigher); you see 1 shell each load'});
+Object.assign(TEXT.ja, {fd_russian: '装填ごとに実弾は1発だけ（蒼白の君主戦では2発）、ただし基礎ダメージ3（心を量る判官戦では重さ6）。装填ごとに弾が1発見える'});
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -6969,7 +6985,7 @@ function rescue() {
 }
 function adrenCheck() {
   if (!pve()) return;
-  if (R('adren') && !S.adrenUsed && S.hp[1] > 0 && S.hp[1] <= 2) { S.adrenUsed = true; deal(1, 1); addLog('log_adren'); }
+  if (R('adren') && !S.adrenUsed && S.hp[1] > 0 && S.hp[1] <= 2) { S.adrenUsed = true; deal(1, 1); heal(1, 1); addLog('log_adren'); }
   if (BR('adren') && !S.adrenB && S.hp[2] > 0 && S.hp[2] <= 2) { S.adrenB = true; deal(2, 1); trig('copy', 'adren', t('tx_adren_b')); }
 }
 
@@ -7268,6 +7284,9 @@ function armIdle() {
 }
 const gentleStage = () => !!S && S.mode === 'pve' && S.stage <= 2 && (S.diff === 'easy' || !stats.clears);
 const dealerResist = () => !!S && S.mode === 'pve' && S.boss && S.boss.id === 'dealer' && (S.diff === 'hard' || S.twisted);
+/* events some demons cannot have, for the double-event rule too */
+const evBan = () => !pve() ? [] : dm('crawler') ? CR_NOEV : dm('glutton') ? GL_NOEV : dm('weigher') ? WG_NOEV : dm('writer') ? WR_NOEV : [];
+const evPairs = () => { const no = evBan(); return EV_COMBOS.filter(p => !no.includes(p[0]) && !no.includes(p[1])); };
 const overtime = () => S && S.mag !== undefined ? Math.max(0, (S.loadNo || 0) - 2) : 0;
 
 /* ---------- in-game fx ---------- */
@@ -7360,7 +7379,7 @@ function startLoad() {
   let live = Math.random() < 0.5 ? Math.floor(total / 2) : Math.ceil(total / 2);
   if (Math.random() < 0.25) live += Math.random() < 0.5 ? -1 : 1;
   live = Math.max(1, Math.min(total - 1, live));
-  if (S.fate === 'russian') live = 1;
+  if (S.fate === 'russian') live = dm('pale') ? 2 : 1; /* v82: one special shell a load took the Pale Monarch's whole trick away */
   if (S.gunmod === 'bigmag') total++;
   const m = shuffle(Array.from({length: total}, (_, i) => i < live ? 1 : 0));
   S.know = {1: Array(total).fill(0), 2: Array(total).fill(0)};
@@ -7369,7 +7388,7 @@ function startLoad() {
   if (dRule('firstlive')) { const c = total - 1; if (m[c] !== 1) { const j = m.indexOf(1); m[j] = 0; m[c] = 1; } S.know[1][c] = S.know[2][c] = 1; addLog('log_rule_firstlive'); }
   S.mag = m; S.gold = Array(total).fill(0); S.mods = Array(total).fill(0);
   /* v47: one event per duel — rolled on the first load, kept for every load of that duel, rolled again for the next demon */
-  if (S.doubleEv) { if (!S.duelPair) S.duelPair = pick(EV_COMBOS); S.event = S.duelPair[0]; S.event2 = S.duelPair[1]; }
+  if (S.doubleEv) { if (!S.duelPair) S.duelPair = pick(evPairs()); S.event = S.duelPair[0]; S.event2 = S.duelPair[1]; }
   else if (S.duelEv && S.loadNo > 1) S.event = S.duelEv;
   else {
     const chaos = S.fate === 'chaos';
@@ -7564,7 +7583,7 @@ async function fire(target) {
       if (target === 'self' && isAI(pid) && BR('coin') && !S.coinB) { S.coinB = true; dmg = 0; addLog('log_coin_b'); }
       if (target === 'self' && pid === 1 && pve() && S.talent === 'luck' && !S.luckSave && dmg > 0) { S.luckSave = true; dmg = Math.max(0, dmg - 1); addLog('log_luck_save'); }
       if (dmg && target === 'self' && S.gunmod === 'lucky') {
-        if (pid === 1 && !S.luckyUsed) { S.luckyUsed = true; dmg = 0; addLog('log_lucky'); }
+        if (pid === 1 && S.luckyUsed !== (pve() ? S.loadNo : 1)) { S.luckyUsed = pve() ? S.loadNo : 1; dmg = 0; addLog('log_lucky'); if (pve()) next = pid; }
         else if (isAI(pid) && !S.luckyB) { S.luckyB = true; dmg = 0; addLog('log_lucky_b'); }
       }
       const wasFull = victim === 2 && S.hp[2] >= S.maxHp[2];
@@ -7676,7 +7695,7 @@ function enrage(cb) {
   if (id === 'digger') { S.armor[2] = Math.min(3, (S.armor[2] || 0) + 1); S.dig = 0; addLog('log_dig'); }
   if (id === 'tactician') { give(2, 'cuffs'); S.jam[1] = 1; }
   if (id === 'dealer') {
-    S.doubleEv = true; const pr = pick(EV_COMBOS); S.event = pr[0]; S.event2 = pr[1];
+    S.doubleEv = true; const pr = pick(evPairs()); S.event = pr[0]; S.event2 = pr[1];
     eventStart(S.event, S.mag); eventStart(S.event2, S.mag); deal(2, 1); addLog('log_double');
     S.boss.rule = pick(DEALER_RULES); addLog('log_rule_next', {r: '$dr_' + S.boss.rule});
   }
@@ -7906,7 +7925,7 @@ async function aiStep() {
   else if (p === 0) target = 'self';
   else {
     /* test bot only: a devil's deal doubles a live shell into yourself, so ask for better odds (v78) */
-    target = p >= (BOT && me === 1 && (S.deal || S.sharedDeal) ? Math.min(P.thr, 0.34) : P.thr) ? 'enemy' : 'self';
+    target = p >= (BOT && me === 1 && S.gunmod === 'lucky' && S.luckyUsed !== S.loadNo ? Math.max(P.thr, 0.6) : BOT && me === 1 && (S.deal || S.sharedDeal) ? Math.min(P.thr, 0.34) : P.thr) ? 'enemy' : 'self';
     if (Math.random() < P.mistake) target = target === 'enemy' ? 'self' : 'enemy';
     if (S.saw === me) target = 'enemy';
   }
@@ -14480,7 +14499,7 @@ if (devUnlocked()) devUnlockAll();
    Enraged it sheds its skin: a decoy on the other surface. Only the real one moves. ---------- */
 BOSSES.crawler = {icon: '🕷️', style: 'crawl'};
 BOSS_IDS.splice(BOSS_IDS.indexOf('dealer'), 0, 'crawler'); BOSS_POOL.push('crawler');
-const CR_NOEV = ['swap', 'thieves', 'blood', 'payback']; /* events that need a second pair of hands at the table */
+const CR_NOEV = ['swap', 'thieves', 'blood', 'payback', 'bomb']; /* events that need a second pair of hands at the table */
 const CR_MAX = 6, crOther = l => (l === 'floor' ? 'ceil' : 'floor');
 const crNew = () => ({d: 4, lane: 'floor', plan: 'crawl', skin: null, hit: false, used: 0, bites: 0, last: ''});
 function crBack(n) { const c = S.cr; if (c) c.d = Math.min(CR_MAX, c.d + n); }
@@ -14714,12 +14733,12 @@ Object.assign(REL, {
 /* sledge: +1 in overtime · press: pierces armor in overtime · barrage: two items used this turn → the first live shot bursts (+2) */
 const _dmgCalc67 = dmgCalc;
 let CTX67 = null;
-dmgCalc = function (pid, target) { CTX67 = S && pve() && pid === 1 && target === 'enemy' ? {sledge: R('sledge') && overtime() > 0, press: R('press') && overtime() > 0, barrage: R('barrage') && (S.itemsTurn || 0) >= 2} : null; try { return _dmgCalc67.apply(this, arguments); } finally { CTX67 = null; } };
+dmgCalc = function (pid, target) { CTX67 = S && pve() && pid === 1 && target === 'enemy' ? {sledge: R('sledge') && overtime() > 0, press: R('press') && S.loadNo > 1, barrage: R('barrage') && (S.itemsTurn || 0) >= 2} : null; try { return _dmgCalc67.apply(this, arguments); } finally { CTX67 = null; } };
 const _calcDamage67 = calcDamage;
-calcDamage = function (o) { if (CTX67) { const a = []; if (CTX67.sledge) a.push(['sledge', 1]); if (CTX67.barrage) a.push(['barrage', 2]); o = Object.assign({}, o, {adds: (o.adds || []).concat(a)}); if (CTX67.press) o.armor = 0; } return _calcDamage67(o); };
+calcDamage = function (o) { if (CTX67) { const a = []; if (CTX67.sledge) a.push(['sledge', 1]); if (CTX67.barrage) a.push(['barrage', 2]); o = Object.assign({}, o, {adds: (o.adds || []).concat(a)}); if (CTX67.press) { o.armor = 0; if (!S.loadHit) o.adds.push(['press', 1]); } } return _calcDamage67(o); };
 /* the armor itself is taken off in hurt(): press makes your overtime hits pierce there too */
 const _hurt67 = hurt;
-hurt = function (pid, dmg, pierce) { return _hurt67.call(this, pid, dmg, pierce || (pid === 2 && S && S.turn === 1 && S.firing67 && pve() && R('press') && overtime() > 0)); };
+hurt = function (pid, dmg, pierce) { return _hurt67.call(this, pid, dmg, pierce || (pid === 2 && S && S.turn === 1 && S.firing67 && pve() && R('press') && S.loadNo > 1)); };
 { const f = _fire67, g = fire; fire = async function () { if (S) S.firing67 = S.turn === 1; try { return await g.apply(this, arguments); } finally { if (S) S.firing67 = false; } }; }
 { const f = useItem; useItem = function (name, pid) { const r = f.apply(this, arguments); if (pid === 1 && S && r && r.st === 'used') S.itemsTurn = (S.itemsTurn || 0) + 1; return r; }; }
 { const f = beginTurn; beginTurn = function (pid) { if (S) S.itemsTurn = 0; return f.apply(this, arguments); }; }
@@ -15880,10 +15899,10 @@ const GL_ICON = {hot: '🌶️', light: '🫧', bitter: '🥃', hard: '🔩'};
 /* fed only: used the normal way these two would do nothing here */
 const GL_FEEDONLY = ['saw', 'jammer'];
 function glWant() {
-  const c = S.gl, own = k => ITEMS.some(i => S.items[1][i] > 0 && GL_TASTE[i] === k), w = [['hot', 34], ['light', 24]];
+  const c = S.gl, own = k => ITEMS.some(i => S.items[1][i] > 0 && GL_TASTE[i] === k), ru = S.fate === 'russian', w = [['light', 24]]; if (!ru || S.mag.some(v => v)) w.unshift(['hot', ru ? 14 : 34]); /* v82: one live shell a load — no craving for another once it is gone */
   if (own('bitter')) w.push(['bitter', 24]); if (own('hard')) w.push(['hard', 24]);
   const last = c.want[0], a = weighted(w.map(x => [x[0], x[0] === last ? x[1] * 0.45 : x[1]])); c.want = [a];
-  if (glTwo()) c.want.push(weighted(w.filter(x => x[0] !== a)));
+  if (glTwo() && w.length > 1) c.want.push(weighted(w.filter(x => x[0] !== a)));
 }
 /* two cravings once he is enraged, and from stage 4 on (3 on Hard) from the start */
 const glTwo = () => S.boss.phase2 || (S.diff !== 'easy' && S.stage >= (S.diff === 'hard' ? 3 : 4));
@@ -16391,7 +16410,7 @@ if (devUnlocked()) devUnlockAll();
 BOSSES.weigher = {icon: '⚖️', style: 'weigh'};
 BOSS_IDS.splice(BOSS_IDS.indexOf('dealer'), 0, 'weigher'); BOSS_POOL.push('weigher');
 const WG_NOEV = ['swap', 'thieves', 'blood', 'payback', 'misfire', 'overheat', 'golden', 'ammo'];
-const WG_LIM = 8, WG_LIVE = 3, WG_BLANK = -1;
+const WG_LIM = 8, WG_LIVE = 3, WG_BLANK = -1, wgLive = () => WG_LIVE * (S && S.fate === 'russian' ? 2 : 1); /* v82: the one live shell of the Russian fate is twice as heavy */
 const WG_W = {smoke: 1, pills: 1, magnifier: 1, phone: 1, beer: 2, inverter: 2, jammer: 2, mirror: 2, saw: 3, cuffs: 3};
 const WG_BASE = {easy: 4, normal: 3, hard: 2}, WG_HP = {easy: 0, normal: 4, hard: 4};
 const wgOn = () => !!(S && S.wg && dm('weigher'));
@@ -16407,7 +16426,7 @@ const wgHurt = d => Math.min(4, 1 + Math.floor(Math.abs(d) / 4) + (d > 0 && S.di
 const _fire76 = fire;
 fire = function (target) { if (!wgOn() || S.turn !== 1) return _fire76.apply(this, arguments); return wgPut(target === 'self' ? 'me' : 'him', 1); };
 let WGA = null, WGSKIP = false, WGN = 0, WGD = 0;
-const wgShell = (v, md, dbl) => ({k: v ? 'live' : 'blank', w: (v ? WG_LIVE + (md ? 1 : 0) : WG_BLANK) * (dbl ? 2 : 1), m: md || 0});
+const wgShell = (v, md, dbl) => ({k: v ? 'live' : 'blank', w: (v ? wgLive() + (md ? 1 : 0) : WG_BLANK) * (dbl ? 2 : 1), m: md || 0});
 async function wgPut(side, pid) {
   if (!S.mag.length) return; const g0 = gen, i = S.mag.length - 1, v = S.mag[i], x = wgShell(v, (S.mods || [])[i], S.saw === pid); S.deal = false;
   if (pid === 1 && side === 'me' && !v) { WGA = x; try { return await _fire76('self'); } finally { WGA = null; } } /* a blank for yourself keeps everything it usually gives */
@@ -16555,7 +16574,7 @@ function wgRender() {
   el.innerHTML = `<div class="r"><span class="me">${t('wg_you')}<b>${m}</b></span><em>${say}</em><span class="hi"><b>${h}</b>${t('wg_he')}</span></div><div class="g"><i style="left:${pos}%"></i></div>
     <div class="p"><span><i>🎒 ${wgHand()}</i>${parts(c.me)}</span><span>${parts(c.him)}${S.boss.phase2 ? `<i class="h">🫀 ${c.heart} → ${c.heart ? 0 : 6}</i>` : `<i>⚖️ ${wgOwn()}</i>`}</span></div><div class="ft ${first ? '' : 'old'}">${t(first ? 'wg_ft_new' : 'wg_ft', {n: WG_LIM})}</div>`;
   $('t-self').textContent = t('wg_b_me'); $('t-enemy').textContent = t('wg_b_him');
-  const i = S.mag.length - 1, k = i >= 0 ? S.know[1][i] : 0, q = S.saw === 1 ? 2 : 1, L = WG_LIVE * q, B = WG_BLANK * q;
+  const i = S.mag.length - 1, k = i >= 0 ? S.know[1][i] : 0, q = S.saw === 1 ? 2 : 1, L = wgLive() * q, B = WG_BLANK * q;
   const mine = k === 2 ? t('wg_s_me_b', {n: wgNum(B)}) : k === 1 && d + L < WG_LIM ? t('wg_s_me_l', {n: wgNum(L)}) : d + L >= WG_LIM ? t('wg_s_me_x') : t('wg_s_me', {b: wgNum(B), l: wgNum(L)});
   const his = k === 1 ? (d - L <= -WG_LIM ? t('wg_s_him_win') : t('wg_s_him_l', {n: wgNum(L)})) : k === 2 ? t('wg_s_him_b', {n: wgNum(B)}) : d - L <= -WG_LIM ? t('wg_s_him_w') : t('wg_s_him', {b: wgNum(B), l: wgNum(L)});
   $('s-self').textContent = mine; $('s-enemy').textContent = his; $('b-self').classList.remove('cursed', 'mini');
@@ -17556,7 +17575,7 @@ function noteRender() {
   if (!on) { el.className = ''; document.body.classList.remove('bnopen'); if (!S || S.over || !NOTE_IDS.includes(id)) NOTE.id = NOTE.html = ''; return; }
   const fresh = NOTE.id !== id; if (fresh) { NOTE.id = id; NOTE.open = noteSeen(id) < 2; NOTE.html = ''; }
   let now = null; try { now = NOTE_NOW[id](); } catch (e) { console.warn('note', e); }
-  const html = `<div class="pp" role="note"><h4>${t('nt_t')}</h4><button class="cl" aria-label="${t('nt_fold')}">✕</button><ol>${[1, 2, 3].map(i => `<li><i>${i}</i><span>${t('nt_' + id + i)}</span></li>`).join('')}</ol>${now ? `<div class="nw ${now[1]}">${t('nt_now')}${now[0]}</div>` : ''}</div><button class="tab" aria-expanded="${!!NOTE.open}">? ${t('nt_t')}</button>`;
+  const html = `<div class="pp" role="note"><h4>${t('nt_t')}</h4><button class="cl" aria-label="${t('nt_fold')}">✕</button><ol>${[1, 2, 3].map(i => `<li><i>${i}</i><span>${t('nt_' + id + i, {l: id === 'weigher' ? wgLive() : ''})}</span></li>`).join('')}</ol>${now ? `<div class="nw ${now[1]}">${t('nt_now')}${now[0]}</div>` : ''}</div><button class="tab" aria-expanded="${!!NOTE.open}">? ${t('nt_t')}</button>`;
   if (html !== NOTE.html) { NOTE.html = html; el.innerHTML = html; el.querySelector('.cl').onclick = e => { e.stopPropagation(); NOTE.open = false; noteMark(id, 9); sfx('tick'); noteRender(); }; el.querySelector('.tab').onclick = e => { e.stopPropagation(); NOTE.open = true; sfx('tick'); noteRender(); }; }
   el.className = 'on' + (NOTE.open ? '' : ' min') + (fresh && NOTE.open ? ' in' : ''); if (fresh && NOTE.open) setTimeout(() => el.classList.remove('in'), 600);
   /* a scene too low for the tall note gets a flat one across the top */
@@ -17574,6 +17593,16 @@ render = function () { const r = _render81.apply(this, arguments); try { noteRen
 /* a meeting counts once it is over; a trial from the codex does not (the store is frozen then) */
 const _endDuel81 = endDuel;
 endDuel = function () { if (S && !S.over && !BOT && S.boss && NOTE_IDS.includes(S.boss.id) && noteSeen(S.boss.id) < 9 && NOTE.id === S.boss.id) { noteMark(S.boss.id, noteSeen(S.boss.id) + 1); NOTE.id = ''; } return _endDuel81.apply(this, arguments); };
+/* ---------- v82: what the by-lot trials showed to be worth nothing (a relic or a gun part nobody would miss) ----------
+   bigmag: you know where the extra blank is · lucky: once a load for you, and the turn stays yours (game.js) · flip: you start each duel with an inverter ·
+   press: from the second load on, and +1 on the first hit of a load (game67.js) · adren: also heals 1 (game.js) · the demon that remembers your saw armors up on loads 1 and 2 only (game29.js) */
+{ const f = startLoad; startLoad = function () {
+  const r = f.apply(this, arguments);
+  if (S && pve() && !S.over && S.mag) {
+    if (S.gunmod === 'bigmag') { const L = S.mag.map((v, i) => i).filter(i => !S.mag[i] && !S.know[1][i]); if (L.length) { const i = pick(L); S.know[1][i] = 2; } }
+    if (S.loadNo === 1 && R('flip') && give(1, 'inverter')) trig('rel', 'flip', t('tx_got', {it: ICON.inverter}));
+  }
+  return r; }; }
 /* ---------- v29: curses, special ammo, demon memory, dealer phases, route map, daily, challenges, history ---------- */
 let runCfg = {kind: 'camp'};
 const si = () => Math.max(0, Math.min(4, S.stage - 1));
@@ -17607,7 +17636,7 @@ function bossLoadPerks() {
   if (b.elite === 'armored') S.armor[2] = Math.max(S.armor[2] || 0, 1);
   if (b.elite === 'regen' && S.hp[2] < S.maxHp[2]) { heal(2, 1); addLog('log_regen'); }
   if (b.learned === 'self') { if (give(2, 'inverter')) addLog('log_mem_self'); }
-  if (b.learned === 'saw') { S.armor[2] = Math.max(S.armor[2] || 0, 1); addLog('log_mem_saw'); }
+  if (b.learned === 'saw' && S.loadNo <= 2) { S.armor[2] = Math.max(S.armor[2] || 0, 1); addLog('log_mem_saw'); }
   if (b.learned === 'heal' && Math.random() < 0.5) {
     const own = ['smoke', 'pills'].filter(k => S.items[1][k] > 0);
     if (own.length) { const k = pick(own); S.items[1][k]--; give(2, k); addLog('log_mem_heal', {it: '#' + k}); }

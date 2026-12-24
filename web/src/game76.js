@@ -6,7 +6,7 @@
 BOSSES.weigher = {icon: '⚖️', style: 'weigh'};
 BOSS_IDS.splice(BOSS_IDS.indexOf('dealer'), 0, 'weigher'); BOSS_POOL.push('weigher');
 const WG_NOEV = ['swap', 'thieves', 'blood', 'payback', 'misfire', 'overheat', 'golden', 'ammo'];
-const WG_LIM = 8, WG_LIVE = 3, WG_BLANK = -1;
+const WG_LIM = 8, WG_LIVE = 3, WG_BLANK = -1, wgLive = () => WG_LIVE * (S && S.fate === 'russian' ? 2 : 1); /* v82: the one live shell of the Russian fate is twice as heavy */
 const WG_W = {smoke: 1, pills: 1, magnifier: 1, phone: 1, beer: 2, inverter: 2, jammer: 2, mirror: 2, saw: 3, cuffs: 3};
 const WG_BASE = {easy: 4, normal: 3, hard: 2}, WG_HP = {easy: 0, normal: 4, hard: 4};
 const wgOn = () => !!(S && S.wg && dm('weigher'));
@@ -22,7 +22,7 @@ const wgHurt = d => Math.min(4, 1 + Math.floor(Math.abs(d) / 4) + (d > 0 && S.di
 const _fire76 = fire;
 fire = function (target) { if (!wgOn() || S.turn !== 1) return _fire76.apply(this, arguments); return wgPut(target === 'self' ? 'me' : 'him', 1); };
 let WGA = null, WGSKIP = false, WGN = 0, WGD = 0;
-const wgShell = (v, md, dbl) => ({k: v ? 'live' : 'blank', w: (v ? WG_LIVE + (md ? 1 : 0) : WG_BLANK) * (dbl ? 2 : 1), m: md || 0});
+const wgShell = (v, md, dbl) => ({k: v ? 'live' : 'blank', w: (v ? wgLive() + (md ? 1 : 0) : WG_BLANK) * (dbl ? 2 : 1), m: md || 0});
 async function wgPut(side, pid) {
   if (!S.mag.length) return; const g0 = gen, i = S.mag.length - 1, v = S.mag[i], x = wgShell(v, (S.mods || [])[i], S.saw === pid); S.deal = false;
   if (pid === 1 && side === 'me' && !v) { WGA = x; try { return await _fire76('self'); } finally { WGA = null; } } /* a blank for yourself keeps everything it usually gives */
@@ -170,7 +170,7 @@ function wgRender() {
   el.innerHTML = `<div class="r"><span class="me">${t('wg_you')}<b>${m}</b></span><em>${say}</em><span class="hi"><b>${h}</b>${t('wg_he')}</span></div><div class="g"><i style="left:${pos}%"></i></div>
     <div class="p"><span><i>🎒 ${wgHand()}</i>${parts(c.me)}</span><span>${parts(c.him)}${S.boss.phase2 ? `<i class="h">🫀 ${c.heart} → ${c.heart ? 0 : 6}</i>` : `<i>⚖️ ${wgOwn()}</i>`}</span></div><div class="ft ${first ? '' : 'old'}">${t(first ? 'wg_ft_new' : 'wg_ft', {n: WG_LIM})}</div>`;
   $('t-self').textContent = t('wg_b_me'); $('t-enemy').textContent = t('wg_b_him');
-  const i = S.mag.length - 1, k = i >= 0 ? S.know[1][i] : 0, q = S.saw === 1 ? 2 : 1, L = WG_LIVE * q, B = WG_BLANK * q;
+  const i = S.mag.length - 1, k = i >= 0 ? S.know[1][i] : 0, q = S.saw === 1 ? 2 : 1, L = wgLive() * q, B = WG_BLANK * q;
   const mine = k === 2 ? t('wg_s_me_b', {n: wgNum(B)}) : k === 1 && d + L < WG_LIM ? t('wg_s_me_l', {n: wgNum(L)}) : d + L >= WG_LIM ? t('wg_s_me_x') : t('wg_s_me', {b: wgNum(B), l: wgNum(L)});
   const his = k === 1 ? (d - L <= -WG_LIM ? t('wg_s_him_win') : t('wg_s_him_l', {n: wgNum(L)})) : k === 2 ? t('wg_s_him_b', {n: wgNum(B)}) : d - L <= -WG_LIM ? t('wg_s_him_w') : t('wg_s_him', {b: wgNum(B), l: wgNum(L)});
   $('s-self').textContent = mine; $('s-enemy').textContent = his; $('b-self').classList.remove('cursed', 'mini');

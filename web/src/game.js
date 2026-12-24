@@ -121,7 +121,7 @@ function rescue() {
 }
 function adrenCheck() {
   if (!pve()) return;
-  if (R('adren') && !S.adrenUsed && S.hp[1] > 0 && S.hp[1] <= 2) { S.adrenUsed = true; deal(1, 1); addLog('log_adren'); }
+  if (R('adren') && !S.adrenUsed && S.hp[1] > 0 && S.hp[1] <= 2) { S.adrenUsed = true; deal(1, 1); heal(1, 1); addLog('log_adren'); }
   if (BR('adren') && !S.adrenB && S.hp[2] > 0 && S.hp[2] <= 2) { S.adrenB = true; deal(2, 1); trig('copy', 'adren', t('tx_adren_b')); }
 }
 
@@ -420,6 +420,9 @@ function armIdle() {
 }
 const gentleStage = () => !!S && S.mode === 'pve' && S.stage <= 2 && (S.diff === 'easy' || !stats.clears);
 const dealerResist = () => !!S && S.mode === 'pve' && S.boss && S.boss.id === 'dealer' && (S.diff === 'hard' || S.twisted);
+/* events some demons cannot have, for the double-event rule too */
+const evBan = () => !pve() ? [] : dm('crawler') ? CR_NOEV : dm('glutton') ? GL_NOEV : dm('weigher') ? WG_NOEV : dm('writer') ? WR_NOEV : [];
+const evPairs = () => { const no = evBan(); return EV_COMBOS.filter(p => !no.includes(p[0]) && !no.includes(p[1])); };
 const overtime = () => S && S.mag !== undefined ? Math.max(0, (S.loadNo || 0) - 2) : 0;
 
 /* ---------- in-game fx ---------- */
@@ -512,7 +515,7 @@ function startLoad() {
   let live = Math.random() < 0.5 ? Math.floor(total / 2) : Math.ceil(total / 2);
   if (Math.random() < 0.25) live += Math.random() < 0.5 ? -1 : 1;
   live = Math.max(1, Math.min(total - 1, live));
-  if (S.fate === 'russian') live = 1;
+  if (S.fate === 'russian') live = dm('pale') ? 2 : 1; /* v82: one special shell a load took the Pale Monarch's whole trick away */
   if (S.gunmod === 'bigmag') total++;
   const m = shuffle(Array.from({length: total}, (_, i) => i < live ? 1 : 0));
   S.know = {1: Array(total).fill(0), 2: Array(total).fill(0)};
@@ -521,7 +524,7 @@ function startLoad() {
   if (dRule('firstlive')) { const c = total - 1; if (m[c] !== 1) { const j = m.indexOf(1); m[j] = 0; m[c] = 1; } S.know[1][c] = S.know[2][c] = 1; addLog('log_rule_firstlive'); }
   S.mag = m; S.gold = Array(total).fill(0); S.mods = Array(total).fill(0);
   /* v47: one event per duel — rolled on the first load, kept for every load of that duel, rolled again for the next demon */
-  if (S.doubleEv) { if (!S.duelPair) S.duelPair = pick(EV_COMBOS); S.event = S.duelPair[0]; S.event2 = S.duelPair[1]; }
+  if (S.doubleEv) { if (!S.duelPair) S.duelPair = pick(evPairs()); S.event = S.duelPair[0]; S.event2 = S.duelPair[1]; }
   else if (S.duelEv && S.loadNo > 1) S.event = S.duelEv;
   else {
     const chaos = S.fate === 'chaos';
@@ -716,7 +719,7 @@ async function fire(target) {
       if (target === 'self' && isAI(pid) && BR('coin') && !S.coinB) { S.coinB = true; dmg = 0; addLog('log_coin_b'); }
       if (target === 'self' && pid === 1 && pve() && S.talent === 'luck' && !S.luckSave && dmg > 0) { S.luckSave = true; dmg = Math.max(0, dmg - 1); addLog('log_luck_save'); }
       if (dmg && target === 'self' && S.gunmod === 'lucky') {
-        if (pid === 1 && !S.luckyUsed) { S.luckyUsed = true; dmg = 0; addLog('log_lucky'); }
+        if (pid === 1 && S.luckyUsed !== (pve() ? S.loadNo : 1)) { S.luckyUsed = pve() ? S.loadNo : 1; dmg = 0; addLog('log_lucky'); if (pve()) next = pid; }
         else if (isAI(pid) && !S.luckyB) { S.luckyB = true; dmg = 0; addLog('log_lucky_b'); }
       }
       const wasFull = victim === 2 && S.hp[2] >= S.maxHp[2];
@@ -828,7 +831,7 @@ function enrage(cb) {
   if (id === 'digger') { S.armor[2] = Math.min(3, (S.armor[2] || 0) + 1); S.dig = 0; addLog('log_dig'); }
   if (id === 'tactician') { give(2, 'cuffs'); S.jam[1] = 1; }
   if (id === 'dealer') {
-    S.doubleEv = true; const pr = pick(EV_COMBOS); S.event = pr[0]; S.event2 = pr[1];
+    S.doubleEv = true; const pr = pick(evPairs()); S.event = pr[0]; S.event2 = pr[1];
     eventStart(S.event, S.mag); eventStart(S.event2, S.mag); deal(2, 1); addLog('log_double');
     S.boss.rule = pick(DEALER_RULES); addLog('log_rule_next', {r: '$dr_' + S.boss.rule});
   }
@@ -1058,7 +1061,7 @@ async function aiStep() {
   else if (p === 0) target = 'self';
   else {
     /* test bot only: a devil's deal doubles a live shell into yourself, so ask for better odds (v78) */
-    target = p >= (BOT && me === 1 && (S.deal || S.sharedDeal) ? Math.min(P.thr, 0.34) : P.thr) ? 'enemy' : 'self';
+    target = p >= (BOT && me === 1 && S.gunmod === 'lucky' && S.luckyUsed !== S.loadNo ? Math.max(P.thr, 0.6) : BOT && me === 1 && (S.deal || S.sharedDeal) ? Math.min(P.thr, 0.34) : P.thr) ? 'enemy' : 'self';
     if (Math.random() < P.mistake) target = target === 'enemy' ? 'self' : 'enemy';
     if (S.saw === me) target = 'enemy';
   }

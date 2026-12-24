@@ -10,7 +10,7 @@
    Enraged it sheds its skin: a decoy on the other surface. Only the real one moves. ---------- */
 BOSSES.crawler = {icon: '🕷️', style: 'crawl'};
 BOSS_IDS.splice(BOSS_IDS.indexOf('dealer'), 0, 'crawler'); BOSS_POOL.push('crawler');
-const CR_NOEV = ['swap', 'thieves', 'blood', 'payback']; /* events that need a second pair of hands at the table */
+const CR_NOEV = ['swap', 'thieves', 'blood', 'payback', 'bomb']; /* events that need a second pair of hands at the table */
 const CR_MAX = 6, crOther = l => (l === 'floor' ? 'ceil' : 'floor');
 const crNew = () => ({d: 4, lane: 'floor', plan: 'crawl', skin: null, hit: false, used: 0, bites: 0, last: ''});
 function crBack(n) { const c = S.cr; if (c) c.d = Math.min(CR_MAX, c.d + n); }
@@ -244,12 +244,12 @@ Object.assign(REL, {
 /* sledge: +1 in overtime · press: pierces armor in overtime · barrage: two items used this turn → the first live shot bursts (+2) */
 const _dmgCalc67 = dmgCalc;
 let CTX67 = null;
-dmgCalc = function (pid, target) { CTX67 = S && pve() && pid === 1 && target === 'enemy' ? {sledge: R('sledge') && overtime() > 0, press: R('press') && overtime() > 0, barrage: R('barrage') && (S.itemsTurn || 0) >= 2} : null; try { return _dmgCalc67.apply(this, arguments); } finally { CTX67 = null; } };
+dmgCalc = function (pid, target) { CTX67 = S && pve() && pid === 1 && target === 'enemy' ? {sledge: R('sledge') && overtime() > 0, press: R('press') && S.loadNo > 1, barrage: R('barrage') && (S.itemsTurn || 0) >= 2} : null; try { return _dmgCalc67.apply(this, arguments); } finally { CTX67 = null; } };
 const _calcDamage67 = calcDamage;
-calcDamage = function (o) { if (CTX67) { const a = []; if (CTX67.sledge) a.push(['sledge', 1]); if (CTX67.barrage) a.push(['barrage', 2]); o = Object.assign({}, o, {adds: (o.adds || []).concat(a)}); if (CTX67.press) o.armor = 0; } return _calcDamage67(o); };
+calcDamage = function (o) { if (CTX67) { const a = []; if (CTX67.sledge) a.push(['sledge', 1]); if (CTX67.barrage) a.push(['barrage', 2]); o = Object.assign({}, o, {adds: (o.adds || []).concat(a)}); if (CTX67.press) { o.armor = 0; if (!S.loadHit) o.adds.push(['press', 1]); } } return _calcDamage67(o); };
 /* the armor itself is taken off in hurt(): press makes your overtime hits pierce there too */
 const _hurt67 = hurt;
-hurt = function (pid, dmg, pierce) { return _hurt67.call(this, pid, dmg, pierce || (pid === 2 && S && S.turn === 1 && S.firing67 && pve() && R('press') && overtime() > 0)); };
+hurt = function (pid, dmg, pierce) { return _hurt67.call(this, pid, dmg, pierce || (pid === 2 && S && S.turn === 1 && S.firing67 && pve() && R('press') && S.loadNo > 1)); };
 { const f = _fire67, g = fire; fire = async function () { if (S) S.firing67 = S.turn === 1; try { return await g.apply(this, arguments); } finally { if (S) S.firing67 = false; } }; }
 { const f = useItem; useItem = function (name, pid) { const r = f.apply(this, arguments); if (pid === 1 && S && r && r.st === 'used') S.itemsTurn = (S.itemsTurn || 0) + 1; return r; }; }
 { const f = beginTurn; beginTurn = function (pid) { if (S) S.itemsTurn = 0; return f.apply(this, arguments); }; }
