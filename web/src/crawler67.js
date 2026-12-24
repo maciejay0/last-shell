@@ -196,26 +196,26 @@ for (const k of ['cr_step', 'cr_rush', 'cr_hiss']) SFX_TRIM[k] = SFX_TRIM[k] || 
    in the dark only their eyes glint now and then. One pair of eyes is an empty skin: it never moves, and it only wastes your light */
 BOSS_QTE.crawler = {id: 'grab', icon: '🔦', kind: 'torch'};
 MG_IDS.push('torch'); if (mgBest.pry) delete mgBest.pry;
-const TO_A = 1.22, TO_B = 0.24; /* how far the beam turns to either side, half its width */
+const TO_A = 1.22, TO_B = 0.28; /* how far the beam turns to either side, half its width */
 MG.torch = {
-  init(g) { g.T = 11500; g.a = 0; g.want = 0; g.hit = 0; g.n = 0; g.v = (g.easy ? 0.85 : 1) / (2400 * Math.sqrt(g.k)); g.c = [this.mk(g, -0.75, 1), this.mk(g, 0.65, 1.12)]; g.husk = null; g.red = 0; },
+  init(g) { g.T = 11500; g.a = 0; g.want = 0; g.hit = 0; g.n = 0; g.v = (g.easy ? 0.85 : 1) / (3100 * Math.sqrt(g.k)); g.c = [this.mk(g, -0.75, 1), this.mk(g, 0.65, 1.12)]; g.husk = null; g.red = 0; },
   mk(g, a, d) { return {a, d, to: a, nx: 0, gl: g.e + R01() * 700, lit: 0, back: 0, wob: R01() * 6}; },
   xy(a, d) { const r = 22 + d * 158; return [150 + Math.sin(a) * r, 196 - Math.cos(a) * r]; },
-  /* eyes: seen for a third of a second about once a second, more often the closer they are */
-  glint(g, h) { const per = h.husk ? 1000 : 620 + 620 * h.d; return ((g.e - h.gl) % per + per) % per < 340; },
+  /* eyes: seen for half a second about once a second, more often the closer they are */
+  glint(g, h) { const per = h.husk ? 950 : 640 + 380 * h.d; return ((g.e - h.gl) % per + per) % per < 520; },
   inBeam: (g, a) => Math.abs(a - g.a) < TO_B,
   step(g, dt) {
     const turn = 0.0034 * dt; if (g.hL()) g.want -= turn; if (g.hR()) g.want += turn; g.want = clampN(g.want, -TO_A, TO_A); g.a += (g.want - g.a) * (1 - Math.exp(-dt / 55)); g.red = Math.max(0, g.red - dt / 500);
     const late = g.e / g.T;
-    if (g.c.length < 3 && late > 0.30) g.c.push(this.mk(g, g.a > 0 ? -1.05 : 1.05, 1.1));
-    if (!g.husk && late > 0.24) { let a = 0; do a = (R01() * 2 - 1) * 1.05; while (g.c.some(h => Math.abs(h.a - a) < 0.35)); g.husk = {a, d: 0.55 + R01() * 0.25, husk: true, gl: g.e, lit: 0, wob: 0}; }
+    if (g.c.length < 3 && late > 0.42) g.c.push(this.mk(g, g.a > 0 ? -1.05 : 1.05, 1.1));
+    if (!g.husk && late > 0.34) { let a = 0; do a = (R01() * 2 - 1) * 1.05; while (g.c.some(h => Math.abs(h.a - a) < 0.35)); g.husk = {a, d: 0.55 + R01() * 0.25, husk: true, gl: g.e, lit: 0, wob: 0}; }
     for (const h of g.c) {
-      if (this.inBeam(g, h.a) && h.d < 1.05) { h.lit += dt; if (h.lit > 110) { if (!h.back) { h.back = 1; mgTone(420 + R01() * 160, 0.09, 'sawtooth', 0.045); } h.d += g.v * 3.1 * dt; h.a += (h.a < g.a ? -1 : 1) * 0.00016 * dt; } }
+      if (this.inBeam(g, h.a) && h.d < 1.05) { h.lit += dt; if (h.lit > 70) { if (!h.back) { h.back = 1; mgTone(420 + R01() * 160, 0.09, 'sawtooth', 0.045); } h.d += g.v * 3.6 * dt; h.a += (h.a < g.a ? -1 : 1) * 0.00016 * dt; } }
       else {
         h.lit = 0; h.back = 0;
         /* it comes in rushes: scuttle, stop, listen, scuttle — and never quite straight */
         if (g.e > h.nx) { h.go = !h.go; h.nx = g.e + (h.go ? 420 + R01() * 380 : 160 + R01() * 260); if (h.go) h.to = clampN(h.a + (R01() * 2 - 1) * 0.55, -1.1, 1.1); }
-        if (h.go) { h.d -= g.v * (1.25 + late * 0.5) * dt; h.a += (h.to - h.a) * dt / 900; if (R01() < dt / 260) mgTone(1500 + R01() * 700, 0.012, 'square', 0.02 + 0.03 * (1 - Math.min(1, h.d))); }
+        if (h.go) { h.d -= g.v * (1.2 + late * 0.3) * dt; h.a += (h.to - h.a) * dt / 900; if (R01() < dt / 260) mgTone(1500 + R01() * 700, 0.012, 'square', 0.02 + 0.03 * (1 - Math.min(1, h.d))); }
       }
       if (h.d > 1.12 && h.back) { Object.assign(h, this.mk(g, clampN(-g.a + (R01() - 0.5) * 1.4, -1.1, 1.1), 1.1)); g.n++; mgOk(3); }
       if (h.d <= 0) { g.hit++; g.red = 1; mgBad(); buzz(60); mgPop(g, '✕', 150, 150, '#ff6b5a'); Object.assign(h, this.mk(g, (R01() * 2 - 1) * 1.05, 1.1)); if (g.hit >= 3) return g.end('fail'); }

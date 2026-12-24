@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v70';
+const VERSION = 'v71';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -4120,11 +4120,11 @@ Object.assign(TEXT.ja, {sub: 'LAST SHELL · v65',
 /* ---------- v66 text: the Confessor, demon loot ---------- */
 Object.assign(TEXT.zh, {sub: 'LAST SHELL · v66',
   b_priest: '告解神父', ep_priest: '缝口的听罪人', lore_priest: '他听过一千次忏悔，一次也没有替人保密。眼睛是自己缝的，嘴是信徒缝的。',
-  p_priest: '每次装填说两句弹舱的话，一真一假。指认真话：对，他 −1 HP、下回合不能用道具；错，你 −1 HP 并交出回合；打掉一半多就关门，没指认他回 1 HP。他会照着真话开枪',
+  p_priest: '每次装填说两句弹舱的话，一真一假。指认真话：对，他 −1 HP、下回合不能用道具；错，你 −1 HP 并交出回合；打掉一半就关门，没指认他回 1 HP。他会照着真话开枪',
   mx_priest: '告解：每次装填两句话，一真一假，指认真话', en_priest: '改口，之后三句里只有一句真',
   ps_at1: '第 {a} 发是实弹', ps_at0: '第 {a} 发是空弹', ps_eq: '第 {a} 发和第 {b} 发一样', ps_ne: '第 {a} 发和第 {b} 发不一样', ps_first: '前 {a} 发里正好有 {n} 发实弹', ps_last: '最后 {a} 发里正好有 {n} 发实弹', ps_adj1: '有实弹是挨在一起的', ps_adj0: '没有两发实弹挨在一起', ps_fl: '第一发实弹在第 {a} 发',
   ps_first0: '前 {a} 发全是空弹', ps_firstA: '前 {a} 发全是实弹', ps_last0: '最后 {a} 发全是空弹', ps_lastA: '最后 {a} 发全是实弹', tx_ps_right0: '谎言戳穿：神父 −1 HP，下回合不能用道具',
-  ps_head: '一真一假', ps_head3: '三句只有一句真', ps_strip: '装填时的原始顺序', ps_go: '指认：这句是真话', ps_go2: '指认', ps_ft: '点一句指认真话。关门前没指认，他会回血', ps_ft_new: '只有一句是真的，点你认为真的那句：对，他 −1 HP；错，你 −1 HP 并交出回合。弹舱打掉一半多，告解室就关门，他会回血', ps_ft_shut: '告解室关门了，这次装填不能再指认', ps_shut: '已关门', ps_door: '再打 {n} 发关门', ps_door1: '再打 1 发就关门', log_ps_free0: '⛪ 告解室关门：没人戳穿他', ps_ft_ok: '谎言戳穿了', ps_ft_no: '你信了谎话',
+  ps_head: '一真一假', ps_head3: '三句只有一句真', ps_strip: '装填时的原始顺序', ps_go: '指认：这句是真话', ps_go2: '指认', ps_ft: '点一句指认真话。关门前没指认，他会回血', ps_ft_new: '只有一句是真的，点你认为真的那句：对，他 −1 HP；错，你 −1 HP 并交出回合。弹舱打掉一半，告解室就关门，他会回血', ps_ft_shut: '告解室关门了，这次装填不能再指认', ps_shut: '已关门', ps_door: '再打 {n} 发关门', ps_door1: '再打 1 发就关门', log_ps_free0: '⛪ 告解室关门：没人戳穿他', ps_ft_ok: '谎言戳穿了', ps_ft_no: '你信了谎话',
   log_ps_say: '⛪ 神父说了 {n} 句话，只有一句是真的', log_ps_silent: '⛪ 弹舱里没有悬念，神父无话可说', log_ps_recant: '⛪ 神父改口了：三句话，只有一句是真的', log_ps_right: '⛪ 指认正确：神父 −1 HP，下回合不能用道具', log_ps_wrong: '⛪ 指认错误：你 −1 HP，并交出回合', log_ps_free: '⛪ 告解室关门，没人戳穿他：神父回复 1 HP', log_ps_free2: '⛪ 告解室关门，没人戳穿他：神父 +1 护甲', log_ps_gag: '⛪ 神父的嘴被堵住：这回合不能用道具', log_ps_cut: '🪡 你缝住了一句谎话',
   tx_ps_right: '谎言戳穿：神父 −1 HP，下回合不能用道具，推出了 {n} 发子弹', tx_ps_wrong: '你信了谎话：−1 HP，回合交给他',
   ach_46: '真话', ad_46: '击败告解神父，至少指认对两次且没有指认错过',
@@ -4141,7 +4141,7 @@ Object.assign(TEXT.en, {sub: 'LAST SHELL · v66',
   mx_priest: 'Confession: two statements a load, one true — name it', en_priest: 'he recants; from then on three statements, one true',
   ps_at1: 'Shell {a} is live', ps_at0: 'Shell {a} is blank', ps_eq: 'Shells {a} and {b} are the same', ps_ne: 'Shells {a} and {b} are different', ps_first: 'Exactly {n} of the first {a} are live', ps_last: 'Exactly {n} of the last {a} are live', ps_adj1: 'Two live shells sit side by side', ps_adj0: 'No two live shells are side by side', ps_fl: 'The first live shell is number {a}',
   ps_first0: 'The first {a} are all blank', ps_firstA: 'The first {a} are all live', ps_last0: 'The last {a} are all blank', ps_lastA: 'The last {a} are all live', tx_ps_right0: 'lie exposed: he loses 1 HP, no items next turn',
-  ps_head: 'One true, one false', ps_head3: 'Only one is true', ps_strip: 'The order as loaded', ps_go: 'Name this as the truth', ps_go2: 'Truth!', ps_ft: 'Tap the true one before the booth shuts, or he heals', ps_ft_new: 'Only one is true. Tap the one you believe: right, he loses 1 HP; wrong, you lose 1 HP and the turn. Once over half the load is gone the booth shuts and he heals', ps_ft_shut: 'The booth is shut: no more naming this load', ps_shut: 'shut', ps_door: 'shuts in {n} shots', ps_door1: 'shuts after 1 shot', log_ps_free0: '⛪ The booth shuts: nobody called his lie', ps_ft_ok: 'You saw through him', ps_ft_no: 'You believed the lie',
+  ps_head: 'One true, one false', ps_head3: 'Only one is true', ps_strip: 'The order as loaded', ps_go: 'Name this as the truth', ps_go2: 'Truth!', ps_ft: 'Tap the true one before the booth shuts, or he heals', ps_ft_new: 'Only one is true. Tap the one you believe: right, he loses 1 HP; wrong, you lose 1 HP and the turn. Once half the load is gone the booth shuts and he heals', ps_ft_shut: 'The booth is shut: no more naming this load', ps_shut: 'shut', ps_door: 'shuts in {n} shots', ps_door1: 'shuts after 1 shot', log_ps_free0: '⛪ The booth shuts: nobody called his lie', ps_ft_ok: 'You saw through him', ps_ft_no: 'You believed the lie',
   log_ps_say: '⛪ The Confessor says {n} things; only one is true', log_ps_silent: '⛪ Nothing left to hide: the Confessor is silent', log_ps_recant: '⛪ The Confessor recants: three statements, one true', log_ps_right: '⛪ You named the truth: he loses 1 HP and can\'t use items next turn', log_ps_wrong: '⛪ Wrong: −1 HP and you hand over the turn', log_ps_free: '⛪ The booth shuts, his lie stands: he heals 1', log_ps_free2: '⛪ The booth shuts, his lie stands: he gains 1 armor', log_ps_gag: '⛪ The Confessor is gagged: no items this turn', log_ps_cut: '🪡 You sewed one lie shut',
   tx_ps_right: 'lie exposed: he loses 1 HP, no items next turn, {n} shell(s) worked out', tx_ps_wrong: 'you believed the lie: −1 HP, his turn',
   ach_46: 'Nothing but the Truth', ad_46: 'Beat the Confessor naming the truth at least twice and never wrong',
@@ -4154,11 +4154,11 @@ Object.assign(TEXT.en, {sub: 'LAST SHELL · v66',
   tx_lamp0: 'perfect: its next item fails', tx_lamp: 'attack fended off: {n} shell(s) seen', tx_lamp2: 'perfect: {n} shell(s) seen, its next item fails', tx_assess: 'more blanks: next cigarette or pills heal double', tx_assess2: 'healing doubled, {n} more HP', tx_nerve: '+1 item, heal 1'});
 Object.assign(TEXT.ja, {sub: 'LAST SHELL · v66',
   b_priest: '告解神父', ep_priest: '口を縫われた聴罪師', lore_priest: '千の懺悔を聞き、ひとつも秘密にしなかった。目は自分で、口は信者が縫った。',
-  p_priest: '装填ごとに弾倉について二言、一つだけ本当。本当の方を指名：正解なら神父 HP−1・次はアイテム不可、不正解なら自分 HP−1でターンを渡す、半分を超えて撃つまでに指名しなければ神父 HP+1。神父は真実に従って撃つ',
+  p_priest: '装填ごとに弾倉について二言、一つだけ本当。本当の方を指名：正解なら神父 HP−1・次はアイテム不可、不正解なら自分 HP−1でターンを渡す、半分撃つまでに指名しなければ神父 HP+1。神父は真実に従って撃つ',
   mx_priest: '告解：装填ごとに二言、一つだけ本当。それを指名する', en_priest: '言い直し、以後は三言で本当は一つ',
   ps_at1: '{a}発目は実弾だ', ps_at0: '{a}発目は空砲だ', ps_eq: '{a}発目と{b}発目は同じだ', ps_ne: '{a}発目と{b}発目は違う', ps_first: '最初の{a}発に実弾はちょうど{n}発', ps_last: '最後の{a}発に実弾はちょうど{n}発', ps_adj1: '隣り合う実弾がある', ps_adj0: '隣り合う実弾はない', ps_fl: '最初の実弾は{a}発目だ',
   ps_first0: '最初の{a}発はすべて空砲', ps_firstA: '最初の{a}発はすべて実弾', ps_last0: '最後の{a}発はすべて空砲', ps_lastA: '最後の{a}発はすべて実弾', tx_ps_right0: '嘘を暴いた：神父 HP−1、次のターンはアイテム不可',
-  ps_head: '一つは本当、一つは嘘', ps_head3: '本当は一つだけ', ps_strip: '装填時の並び', ps_go: 'これが本当だと指名する', ps_go2: '指名', ps_ft: '扉が閉まる前に本当の方をタップ。逃すと回復される', ps_ft_new: '本当は一つだけ。信じる方をタップ：正解なら神父 HP−1、不正解なら自分 HP−1でターンを渡す。半分を超えて撃つと扉が閉まり、神父が回復する', ps_ft_shut: '告解室は閉まった。この装填ではもう指名できない', ps_shut: '閉室', ps_door: 'あと{n}発で閉室', ps_door1: 'あと1発で閉室', log_ps_free0: '⛪ 告解室が閉まった：誰も嘘を暴かなかった', ps_ft_ok: '嘘を見破った', ps_ft_no: '嘘を信じてしまった',
+  ps_head: '一つは本当、一つは嘘', ps_head3: '本当は一つだけ', ps_strip: '装填時の並び', ps_go: 'これが本当だと指名する', ps_go2: '指名', ps_ft: '扉が閉まる前に本当の方をタップ。逃すと回復される', ps_ft_new: '本当は一つだけ。信じる方をタップ：正解なら神父 HP−1、不正解なら自分 HP−1でターンを渡す。半分撃つと扉が閉まり、神父が回復する', ps_ft_shut: '告解室は閉まった。この装填ではもう指名できない', ps_shut: '閉室', ps_door: 'あと{n}発で閉室', ps_door1: 'あと1発で閉室', log_ps_free0: '⛪ 告解室が閉まった：誰も嘘を暴かなかった', ps_ft_ok: '嘘を見破った', ps_ft_no: '嘘を信じてしまった',
   log_ps_say: '⛪ 神父が{n}言話した。本当は一つだけ', log_ps_silent: '⛪ 隠すことがなく、神父は黙っている', log_ps_recant: '⛪ 神父が言い直した：三言のうち本当は一つ', log_ps_right: '⛪ 正解：神父 HP−1、次のターンはアイテム不可', log_ps_wrong: '⛪ 不正解：HP−1、ターンを渡す', log_ps_free: '⛪ 告解室が閉まった：神父 HP+1', log_ps_free2: '⛪ 告解室が閉まった：神父アーマー+1', log_ps_gag: '⛪ 神父は口を塞がれ、このターンはアイテム不可', log_ps_cut: '🪡 嘘を一つ縫い留めた',
   tx_ps_right: '嘘を暴いた：神父 HP−1、次のターンはアイテム不可、{n}発が判明', tx_ps_wrong: '嘘を信じた：HP−1、相手のターンへ',
   ach_46: '真実のみ', ad_46: '告解神父を倒す。二回以上正しく指名し、一度も間違えないこと',
@@ -4386,23 +4386,23 @@ Object.assign(TEXT.ja, {sub: 'LAST SHELL · v69',
   tr_kit: '遺物', tr_kit1: 'ステージ相当', tr_kit0: 'なし', tr_kitd1: 'このステージまで進んだ想定で遺物をランダムに{n}個、同じ流派を優先。HP満タンで開始', tr_kitd0: '才能のみ、遺物なし。HP満タンで開始', tr_kitd2: 'ステージ1はもともと遺物なし。HP満タンで開始', tr_go: '戦う',
   tr_win: '勝ち', tr_lose: '負け', tr_res: '{b} · {s} · {d}', tr_nums: '装填{l}回 · あなた HP {h}/{mh} · 悪魔 HP {e}/{me}', tr_rec: '同じ難易度とステージで：{w}勝{x}敗', tr_again: '同じ構成でもう一度', tr_set: '設定を変える', tr_back: '図鑑へ'});
 /* ---------- v70 text: smaller Confessor panel, whom to shoot, the torch, the shell game ---------- */
-Object.assign(TEXT.zh, {sub: 'LAST SHELL · v70',
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v71',
   pz_at1: '{a} 是实弹', pz_at0: '{a} 是空弹', pz_eq: '{a} 和 {b} 一样', pz_ne: '{a} 和 {b} 不同', pz_first: '前 {a} 发 {n} 实', pz_last: '后 {a} 发 {n} 实', pz_first0: '前 {a} 发全空', pz_firstA: '前 {a} 发全实', pz_last0: '后 {a} 发全空', pz_lastA: '后 {a} 发全实', pz_adj1: '有实弹相邻', pz_adj0: '实弹不相邻', pz_fl: '首发实弹在 {a}',
-  ps_ask: '哪句是真的？', ps_left: '还能等 {n} 发', ps_left1: '最后 1 发的机会', ps_help: '规则', ps_go2: '就指认这句', ps_ft_new: '只有一句是真的。点一下选中，再点一下指认：对，他 −1 HP，下回合不能用道具；错，你 −1 HP 并交出回合。弹舱打掉一半多还没指认，他会回血。数字是装填时的第几发。', en_priest: '暴走：改口，之后每次说三句',
+  ps_ask: '哪句是真的？', ps_left: '还能等 {n} 发', ps_left1: '最后 1 发的机会', ps_help: '规则', ps_go2: '就指认这句', ps_ft_new: '只有一句是真的。点一下选中，再点一下指认：对，他 −1 HP，下回合不能用道具；错，你 −1 HP 并交出回合。弹舱打掉一半还没指认，他会回血。数字是装填时的第几发。', en_priest: '暴走：改口，之后每次说三句',
   tx_tw_fall: '「{a}」倒下了', en_twins: '暴走：之后每次装填互换面具', tw_shoot_any: '对双子开枪', tw_sub_any: '点了再选打谁', tw_q: '这次打谁？', tw_q_no: '先不打', tw_q_down: '实弹能打倒她',
   p_twins: '两条命，轮流行动，开枪时问你打谁。笑：打中你 +1 伤害。哭：每次行动给另一个回 1 HP。一个倒下，另一个愣 1 回合，再行动 2 次就把她扶起（半血）。都倒下才赢',
   qt_grab: '灯灭了', qd_grab: '灯灭了，你只有手电。被照到的会往后缩，没照到的一直爬过来。一次都没被抓到：不掉血；1–2 次：−2 HP；3 次：−3 HP。', mg_torch: '手电', qi_torch: '拖动转手电，看眼睛的反光找它们。不动的那双是空皮', qkb_torch: '← → 或 A D 转动', mg_torch_in: '别让它们爬过虚线',
   tgd_cups: '记住药瓶在哪个杯子下。瘟医越换越快，有时三个一起转，还会做假动作。'});
-Object.assign(TEXT.en, {sub: 'LAST SHELL · v70',
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v71',
   pz_at1: '{a} is live', pz_at0: '{a} is blank', pz_eq: '{a} = {b}', pz_ne: '{a} ≠ {b}', pz_first: 'First {a}: {n} live', pz_last: 'Last {a}: {n} live', pz_first0: 'First {a} blank', pz_firstA: 'First {a} live', pz_last0: 'Last {a} blank', pz_lastA: 'Last {a} live', pz_adj1: 'Lives touch', pz_adj0: 'No lives touch', pz_fl: 'First live: {a}',
-  ps_ask: 'Which one is true?', ps_left: '{n} shots left', ps_left1: 'last chance', ps_help: 'Rules', ps_go2: 'Name it', ps_ft_new: 'Only one is true. Tap to pick, tap again to name it: right, he loses 1 HP and can\'t use items next turn; wrong, you lose 1 HP and the turn. Not named by the time over half the load is gone, he heals. Numbers are the order as loaded.', en_priest: 'Enrage: recants, then three claims every load',
+  ps_ask: 'Which one is true?', ps_left: '{n} shots left', ps_left1: 'last chance', ps_help: 'Rules', ps_go2: 'Name it', ps_ft_new: 'Only one is true. Tap to pick, tap again to name it: right, he loses 1 HP and can\'t use items next turn; wrong, you lose 1 HP and the turn. Not named by the time half the load is gone, he heals. Numbers are the order as loaded.', en_priest: 'Enrage: recants, then three claims every load',
   tx_tw_fall: '"{a}" is down', en_twins: 'Enrage: they swap masks every load', tw_shoot_any: 'Shoot the Twins', tw_sub_any: 'then pick which one', tw_q: 'Which one this time?', tw_q_no: 'Not yet', tw_q_down: 'A live shell drops her',
   p_twins: 'Two lives, taking turns; you are asked whom to shoot. Laugh: hits you for +1. Weep: heals the other 1 on her turn. One falls: the other freezes a turn, then after 2 more picks her up (half HP). Drop both to win',
   qt_grab: 'Lights Out', qd_grab: 'What your torch lights shrinks back; the rest crawls on. Never caught: no damage; 1–2 times: −2 HP; 3: −3 HP.', mg_torch: 'Torch', qi_torch: 'Drag to turn the torch; find them by the glint of their eyes. The pair that never moves is an empty skin', qkb_torch: '← → or A D to turn', mg_torch_in: 'Keep them off the dashed line',
   tgd_cups: 'Remember which cup hides the vial. The Doctor gets faster and faster, sometimes moves all three at once, and feints.'});
-Object.assign(TEXT.ja, {sub: 'LAST SHELL · v70',
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v71',
   pz_at1: '{a}は実弾', pz_at0: '{a}は空砲', pz_eq: '{a}と{b}は同じ', pz_ne: '{a}と{b}は違う', pz_first: '前{a}発に実{n}', pz_last: '後{a}発に実{n}', pz_first0: '前{a}発は全部空', pz_firstA: '前{a}発は全部実', pz_last0: '後{a}発は全部空', pz_lastA: '後{a}発は全部実', pz_adj1: '実弾が隣り合う', pz_adj0: '実弾は離れてる', pz_fl: '最初の実弾は{a}',
-  ps_ask: '本当はどっち？', ps_left: 'あと{n}発', ps_left1: '最後の1発', ps_help: 'ルール', ps_go2: 'これを指名', ps_ft_new: '本当は一つだけ。タップで選び、もう一度で指名。正解：神父 HP−1、次のターンはアイテム不可。不正解：自分 HP−1でターンを渡す。半分を超えて撃つまでに指名しないと神父が回復する。数字は装填時の順番。', en_priest: '暴走：言い直し、以後は毎回三言',
+  ps_ask: '本当はどっち？', ps_left: 'あと{n}発', ps_left1: '最後の1発', ps_help: 'ルール', ps_go2: 'これを指名', ps_ft_new: '本当は一つだけ。タップで選び、もう一度で指名。正解：神父 HP−1、次のターンはアイテム不可。不正解：自分 HP−1でターンを渡す。半分撃つまでに指名しないと神父が回復する。数字は装填時の順番。', en_priest: '暴走：言い直し、以後は毎回三言',
   tx_tw_fall: '「{a}」が倒れた', en_twins: '暴走：装填ごとに仮面を交換', tw_shoot_any: '双子を撃つ', tw_sub_any: '押してから相手を選ぶ', tw_q: '今回はどっちを撃つ？', tw_q_no: 'やめておく', tw_q_down: '実弾で倒せる',
   p_twins: '命は二つ、交互に行動。撃つ相手はそのつど選ぶ。笑：命中時+1ダメージ。泣：自分の番に相方を HP 1回復。片方が倒れると、もう片方は1ターン固まり、あと2回行動すると起こす（HP半分）。両方倒せば勝ち',
   qt_grab: '消灯', qd_grab: '頼りは懐中電灯だけ。照らされた奴は縮み、照らさない奴は這ってくる。無傷ならダメージなし、1〜2回で HP−2、3回で HP−3。', mg_torch: '懐中電灯', qi_torch: 'ドラッグで向きを変え、目の光を頼りに探す。動かない目は抜け殻', qkb_torch: '← → か A D で回す', mg_torch_in: '点線を越えさせるな',
@@ -12973,11 +12973,15 @@ function psMake(o, n) {
   return {s: ord.map(i => best[i]), t: ord.indexOf(0)};
 }
 const psLive = () => dm('priest') && S.psm && !S.psm.ans && !S.psm.shut;
-const psDoor = o => Math.floor(o.length / 2) + 1; /* the booth shuts when this many shells of the load are gone */
-const psOn = () => psLive() && S.psm.o.length - S.mag.length < psDoor(S.psm.o);
+/* the booth shuts when this many shells of the load are gone (v71: one earlier than before). If he fired so many before your first turn of the load,
+   it stays open for one more shell: you always get one chance to name the truth */
+const psDoor = q => Math.max(Math.floor(q.o.length / 2), 1, q.ext || 0);
+const psOn = () => psLive() && S.psm.o.length - S.mag.length < psDoor(S.psm);
 /* called whenever a turn starts or you may act: too late to name anything? */
 function psShut(end) {
-  if (!psLive() || (!end && psOn())) return; S.psm.shut = true; psSel = -1;
+  if (!psLive()) return; const q = S.psm;
+  if (!q.had) { if (end || S.turn !== 1) return; q.had = true; const gone = q.o.length - S.mag.length; if (gone >= psDoor(q)) q.ext = gone + 1; }
+  if (!end && psOn()) return; S.psm.shut = true; psSel = -1;
   if (S.hp[2] < S.maxHp[2]) { heal(2, 1); addLog('log_ps_free'); } else if ((S.armor[2] || 0) < 2) { S.armor[2] = (S.armor[2] || 0) + 1; addLog('log_ps_free2'); } else addLog('log_ps_free0');
   if (!BOT) { sfx('mg_thud'); render(); }
 }
@@ -13071,7 +13075,7 @@ awaitAction = function () { if (S && !S.over) psShut(); return _awaitAction66.ap
 const _aiStep66 = aiStep;
 aiStep = async function () {
   if (BOT && !window.__PSN && psOn() && S.turn === 1 && !S.busy && !S.over && S.mag.length) {
-    const q = psCount(1), m = Math.max(...q.c) / (q.tot || 1), last = S.psm.o.length - S.mag.length + 1 >= psDoor(S.psm.o), lim = last ? 0.6 : 0.88;
+    const q = psCount(1), m = Math.max(...q.c) / (q.tot || 1), last = S.psm.o.length - S.mag.length + 1 >= psDoor(S.psm), lim = last ? 0.6 : 0.88;
     if (q.tot && m >= lim) return psAccuse(q.c.indexOf(Math.max(...q.c)));
   }
   return _aiStep66.apply(this, arguments);
@@ -13116,7 +13120,7 @@ function psRender() {
   if (psSel >= n || q.ans || q.shut) psSel = -1;
   el.className = 'on' + (n > 2 ? ' n3' : '') + (q.ans ? ' r' + (q.ans.ok ? 1 : 0) : q.shut ? ' sh' : '') + (psShown !== q.id ? ' in' : '');
   if (psShown !== q.id) { psShown = q.id; psSel = -1; }
-  const left = psDoor(q.o) - cur, over = q.ans || q.shut || left <= 0, head = q.ans ? t(q.ans.ok ? 'ps_ft_ok' : 'ps_ft_no') : t(over ? 'ps_shut' : 'ps_ask');
+  const left = Math.max(psDoor(q) - cur, q.had ? 0 : 1), over = q.ans || q.shut || left <= 0, head = q.ans ? t(q.ans.ok ? 'ps_ft_ok' : 'ps_ft_no') : t(over ? 'ps_shut' : 'ps_ask');
   const strip = s => `<span class="sp">${q.o.map((_, p) => `<i class="${psIn(s, p, N) ? 'o' : ''} ${K[p] === 1 ? 'l' : K[p] === 0 ? 'b' : ''} ${p < cur ? 'x' : ''}">${p + 1}</i>`).join('')}</span>`;
   el.innerHTML = `<div class="ph"><b>⛪ ${head}</b>${over ? '' : `<span class="dr">${t(left === 1 ? 'ps_left1' : 'ps_left', {n: left})}</span>`}<button class="q" id="ps-q" aria-label="${t('ps_help')}">?</button></div>
     <div class="cs">${q.s.map((s, i) => { const sel = psSel === i && can; return `<button class="st ${q.ans ? (q.t === i ? 't' : 'f') : q.cut === i ? 'f' : sel ? 'sel' : ''}" data-ps="${i}" aria-label="${esc(psText(s))}${sel ? ' · ' + t('ps_go') : ''}" ${can && q.cut !== i ? '' : 'disabled'}>${strip(s)}<b>${sel ? t('ps_go2') : esc(psShort(s))}</b></button>`; }).join('')}</div>${psHelp ? `<div class="ft">${t('ps_ft_new')}</div>` : ''}`;
@@ -13856,26 +13860,26 @@ for (const k of ['cr_step', 'cr_rush', 'cr_hiss']) SFX_TRIM[k] = SFX_TRIM[k] || 
    in the dark only their eyes glint now and then. One pair of eyes is an empty skin: it never moves, and it only wastes your light */
 BOSS_QTE.crawler = {id: 'grab', icon: '🔦', kind: 'torch'};
 MG_IDS.push('torch'); if (mgBest.pry) delete mgBest.pry;
-const TO_A = 1.22, TO_B = 0.24; /* how far the beam turns to either side, half its width */
+const TO_A = 1.22, TO_B = 0.28; /* how far the beam turns to either side, half its width */
 MG.torch = {
-  init(g) { g.T = 11500; g.a = 0; g.want = 0; g.hit = 0; g.n = 0; g.v = (g.easy ? 0.85 : 1) / (2400 * Math.sqrt(g.k)); g.c = [this.mk(g, -0.75, 1), this.mk(g, 0.65, 1.12)]; g.husk = null; g.red = 0; },
+  init(g) { g.T = 11500; g.a = 0; g.want = 0; g.hit = 0; g.n = 0; g.v = (g.easy ? 0.85 : 1) / (3100 * Math.sqrt(g.k)); g.c = [this.mk(g, -0.75, 1), this.mk(g, 0.65, 1.12)]; g.husk = null; g.red = 0; },
   mk(g, a, d) { return {a, d, to: a, nx: 0, gl: g.e + R01() * 700, lit: 0, back: 0, wob: R01() * 6}; },
   xy(a, d) { const r = 22 + d * 158; return [150 + Math.sin(a) * r, 196 - Math.cos(a) * r]; },
-  /* eyes: seen for a third of a second about once a second, more often the closer they are */
-  glint(g, h) { const per = h.husk ? 1000 : 620 + 620 * h.d; return ((g.e - h.gl) % per + per) % per < 340; },
+  /* eyes: seen for half a second about once a second, more often the closer they are */
+  glint(g, h) { const per = h.husk ? 950 : 640 + 380 * h.d; return ((g.e - h.gl) % per + per) % per < 520; },
   inBeam: (g, a) => Math.abs(a - g.a) < TO_B,
   step(g, dt) {
     const turn = 0.0034 * dt; if (g.hL()) g.want -= turn; if (g.hR()) g.want += turn; g.want = clampN(g.want, -TO_A, TO_A); g.a += (g.want - g.a) * (1 - Math.exp(-dt / 55)); g.red = Math.max(0, g.red - dt / 500);
     const late = g.e / g.T;
-    if (g.c.length < 3 && late > 0.30) g.c.push(this.mk(g, g.a > 0 ? -1.05 : 1.05, 1.1));
-    if (!g.husk && late > 0.24) { let a = 0; do a = (R01() * 2 - 1) * 1.05; while (g.c.some(h => Math.abs(h.a - a) < 0.35)); g.husk = {a, d: 0.55 + R01() * 0.25, husk: true, gl: g.e, lit: 0, wob: 0}; }
+    if (g.c.length < 3 && late > 0.42) g.c.push(this.mk(g, g.a > 0 ? -1.05 : 1.05, 1.1));
+    if (!g.husk && late > 0.34) { let a = 0; do a = (R01() * 2 - 1) * 1.05; while (g.c.some(h => Math.abs(h.a - a) < 0.35)); g.husk = {a, d: 0.55 + R01() * 0.25, husk: true, gl: g.e, lit: 0, wob: 0}; }
     for (const h of g.c) {
-      if (this.inBeam(g, h.a) && h.d < 1.05) { h.lit += dt; if (h.lit > 110) { if (!h.back) { h.back = 1; mgTone(420 + R01() * 160, 0.09, 'sawtooth', 0.045); } h.d += g.v * 3.1 * dt; h.a += (h.a < g.a ? -1 : 1) * 0.00016 * dt; } }
+      if (this.inBeam(g, h.a) && h.d < 1.05) { h.lit += dt; if (h.lit > 70) { if (!h.back) { h.back = 1; mgTone(420 + R01() * 160, 0.09, 'sawtooth', 0.045); } h.d += g.v * 3.6 * dt; h.a += (h.a < g.a ? -1 : 1) * 0.00016 * dt; } }
       else {
         h.lit = 0; h.back = 0;
         /* it comes in rushes: scuttle, stop, listen, scuttle — and never quite straight */
         if (g.e > h.nx) { h.go = !h.go; h.nx = g.e + (h.go ? 420 + R01() * 380 : 160 + R01() * 260); if (h.go) h.to = clampN(h.a + (R01() * 2 - 1) * 0.55, -1.1, 1.1); }
-        if (h.go) { h.d -= g.v * (1.25 + late * 0.5) * dt; h.a += (h.to - h.a) * dt / 900; if (R01() < dt / 260) mgTone(1500 + R01() * 700, 0.012, 'square', 0.02 + 0.03 * (1 - Math.min(1, h.d))); }
+        if (h.go) { h.d -= g.v * (1.2 + late * 0.3) * dt; h.a += (h.to - h.a) * dt / 900; if (R01() < dt / 260) mgTone(1500 + R01() * 700, 0.012, 'square', 0.02 + 0.03 * (1 - Math.min(1, h.d))); }
       }
       if (h.d > 1.12 && h.back) { Object.assign(h, this.mk(g, clampN(-g.a + (R01() - 0.5) * 1.4, -1.1, 1.1), 1.1)); g.n++; mgOk(3); }
       if (h.d <= 0) { g.hit++; g.red = 1; mgBad(); buzz(60); mgPop(g, '✕', 150, 150, '#ff6b5a'); Object.assign(h, this.mk(g, (R01() * 2 - 1) * 1.05, 1.1)); if (g.hit >= 3) return g.end('fail'); }

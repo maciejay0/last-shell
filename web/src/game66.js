@@ -48,11 +48,15 @@ function psMake(o, n) {
   return {s: ord.map(i => best[i]), t: ord.indexOf(0)};
 }
 const psLive = () => dm('priest') && S.psm && !S.psm.ans && !S.psm.shut;
-const psDoor = o => Math.floor(o.length / 2) + 1; /* the booth shuts when this many shells of the load are gone */
-const psOn = () => psLive() && S.psm.o.length - S.mag.length < psDoor(S.psm.o);
+/* the booth shuts when this many shells of the load are gone (v71: one earlier than before). If he fired so many before your first turn of the load,
+   it stays open for one more shell: you always get one chance to name the truth */
+const psDoor = q => Math.max(Math.floor(q.o.length / 2), 1, q.ext || 0);
+const psOn = () => psLive() && S.psm.o.length - S.mag.length < psDoor(S.psm);
 /* called whenever a turn starts or you may act: too late to name anything? */
 function psShut(end) {
-  if (!psLive() || (!end && psOn())) return; S.psm.shut = true; psSel = -1;
+  if (!psLive()) return; const q = S.psm;
+  if (!q.had) { if (end || S.turn !== 1) return; q.had = true; const gone = q.o.length - S.mag.length; if (gone >= psDoor(q)) q.ext = gone + 1; }
+  if (!end && psOn()) return; S.psm.shut = true; psSel = -1;
   if (S.hp[2] < S.maxHp[2]) { heal(2, 1); addLog('log_ps_free'); } else if ((S.armor[2] || 0) < 2) { S.armor[2] = (S.armor[2] || 0) + 1; addLog('log_ps_free2'); } else addLog('log_ps_free0');
   if (!BOT) { sfx('mg_thud'); render(); }
 }
@@ -146,7 +150,7 @@ awaitAction = function () { if (S && !S.over) psShut(); return _awaitAction66.ap
 const _aiStep66 = aiStep;
 aiStep = async function () {
   if (BOT && !window.__PSN && psOn() && S.turn === 1 && !S.busy && !S.over && S.mag.length) {
-    const q = psCount(1), m = Math.max(...q.c) / (q.tot || 1), last = S.psm.o.length - S.mag.length + 1 >= psDoor(S.psm.o), lim = last ? 0.6 : 0.88;
+    const q = psCount(1), m = Math.max(...q.c) / (q.tot || 1), last = S.psm.o.length - S.mag.length + 1 >= psDoor(S.psm), lim = last ? 0.6 : 0.88;
     if (q.tot && m >= lim) return psAccuse(q.c.indexOf(Math.max(...q.c)));
   }
   return _aiStep66.apply(this, arguments);
@@ -191,7 +195,7 @@ function psRender() {
   if (psSel >= n || q.ans || q.shut) psSel = -1;
   el.className = 'on' + (n > 2 ? ' n3' : '') + (q.ans ? ' r' + (q.ans.ok ? 1 : 0) : q.shut ? ' sh' : '') + (psShown !== q.id ? ' in' : '');
   if (psShown !== q.id) { psShown = q.id; psSel = -1; }
-  const left = psDoor(q.o) - cur, over = q.ans || q.shut || left <= 0, head = q.ans ? t(q.ans.ok ? 'ps_ft_ok' : 'ps_ft_no') : t(over ? 'ps_shut' : 'ps_ask');
+  const left = Math.max(psDoor(q) - cur, q.had ? 0 : 1), over = q.ans || q.shut || left <= 0, head = q.ans ? t(q.ans.ok ? 'ps_ft_ok' : 'ps_ft_no') : t(over ? 'ps_shut' : 'ps_ask');
   const strip = s => `<span class="sp">${q.o.map((_, p) => `<i class="${psIn(s, p, N) ? 'o' : ''} ${K[p] === 1 ? 'l' : K[p] === 0 ? 'b' : ''} ${p < cur ? 'x' : ''}">${p + 1}</i>`).join('')}</span>`;
   el.innerHTML = `<div class="ph"><b>⛪ ${head}</b>${over ? '' : `<span class="dr">${t(left === 1 ? 'ps_left1' : 'ps_left', {n: left})}</span>`}<button class="q" id="ps-q" aria-label="${t('ps_help')}">?</button></div>
     <div class="cs">${q.s.map((s, i) => { const sel = psSel === i && can; return `<button class="st ${q.ans ? (q.t === i ? 't' : 'f') : q.cut === i ? 'f' : sel ? 'sel' : ''}" data-ps="${i}" aria-label="${esc(psText(s))}${sel ? ' · ' + t('ps_go') : ''}" ${can && q.cut !== i ? '' : 'disabled'}>${strip(s)}<b>${sel ? t('ps_go2') : esc(psShort(s))}</b></button>`; }).join('')}</div>${psHelp ? `<div class="ft">${t('ps_ft_new')}</div>` : ''}`;
