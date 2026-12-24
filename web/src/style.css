@@ -942,8 +942,11 @@ body:not(.gpad) .gpfocus{outline:none}
   #controls{position:sticky;bottom:0;z-index:3}
   .ovf{padding:8px}.ovf .obox{width:min(100%,620px);padding:8px 12px;gap:6px}.ovf .ogrid{grid-template-columns:repeat(8,minmax(0,1fr))}.ovf .ogrid button{padding:4px 2px}.ovf .okeep{padding:8px}
 }
-@media (max-width:350px){#hand:has(.it:nth-child(6)) .it{height:38px}}
+@media (max-width:350px){#hand:has(.it:nth-child(5)) .it{height:38px}#hand:has(.it:nth-child(5)) .it .nm{display:none}}
 @media (max-height:600px){#controls{position:sticky;bottom:0;z-index:3}}
 /* the "hands are full" window scrolls inside itself, its last button always stays in reach */
 .ovf .obox{max-height:100%;overflow-y:auto}.ovf .okeep{position:sticky;bottom:0}
 @media (max-width:365px){.fetitle{font-size:clamp(17px,6.2vw,22px)!important;letter-spacing:.04em!important;white-space:normal!important}.ov .fego,.ov .card,.ov .mbtn{min-width:0}}
+#trigs.one{top:40px}#trigs.one .tr{max-width:100%;padding:0 7px 1px 5px;font-size:11px;line-height:1.3}#trigs.one .tr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#trigs.one .tr i{font-size:12px}
+@media (max-width:365px) and (orientation:portrait){.top .stage{font-size:12.5px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .chip{padding:6px 10px}.bname{font-size:16px}#fatep,#evt{font-size:11px;padding-left:7px;padding-right:7px}#fatep{max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#evt{max-width:40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:350px) and (orientation:portrait){.bname{font-size:14.5px}#rageh{font-size:10.5px!important}.act{font-size:14.5px}.act small{font-size:10px}}

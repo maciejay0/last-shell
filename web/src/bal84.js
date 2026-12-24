@@ -49,3 +49,10 @@ const HP84 = {collector: [1, 1, 1], doctor: [0, 1, 1], glutton: [4, 2, 2], write
   return r; }; }
 { const f = startDuel; startDuel = function () { if (S) { S.acted84 = {}; S.solo84 = 0; S.soloSay = 0; } return f.apply(this, arguments); }; }
 { const f = trigIcon; trigIcon = function (k) { return k === 'solo' ? '⏭️' : f.apply(this, arguments); }; }
+/* the table can shrink after a chip is up (three-line fire buttons on a small phone): older chips go, the last one becomes a single line (the log has the whole text), none lies on the turn line */
+{ const f = trigPump; trigPump = function () {
+  const r = f.apply(this, arguments), box = $('trigs'); if (!box) return r;
+  box.classList.remove('one'); if (!box.children.length) return r;
+  while (box.children.length > 1 && box.offsetHeight > trigRoom()) box.firstChild.remove();
+  if (box.offsetHeight > trigRoom()) box.classList.add('one');
+  return r; }; }
