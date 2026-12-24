@@ -1401,6 +1401,7 @@ function peekHtml(el) {
     return card('🧮', t(tg === 'self' ? 'fx_title_self' : 'fx_title_enemy'), `<span class="pk-f">${esc(dmgFormula(c))}</span>${line(t('fx_note'))}`);
   }
   if (el.id === 'evt') { const evs = [S.event, S.event2].filter(Boolean); return card(evs.map(e => EV_ICON[e]).join(''), evs.map(e => t('ev_' + e)).join(' + '), evs.map(e => line(t('evd_' + e))).join('')); }
+  if (el.id === 'fatep' && !S.fate) return runExtras() ? card('🎒', t('run_lbl'), extraRunLines().map(line).join('')) : '';
   if (el.id === 'fatep') return S.fate ? card(FATES[S.fate], t('fate_lbl') + ' · ' + t('f_' + S.fate), line(t('fd_' + S.fate)) + extraRunLines().map(line).join('')) : '';
   if (el.id === 'boss') {
     if (S.mode === 'pvp') return '';
@@ -1437,6 +1438,7 @@ function renderSheet(v) {
   if (!sel || !S || $('table').classList.contains('cine')) { sh.className = ''; sh.innerHTML = ''; return; }
   let icon, title, desc, useBtn = '', tc = '';
   if (sel === 'event') { icon = [S.event, S.event2].filter(Boolean).map(e => EV_ICON[e]).join(''); const evs = [S.event, S.event2].filter(Boolean); title = evs.map(e => t('ev_' + e)).join(' + '); desc = evs.map(e => t('evd_' + e)).join(' / '); }
+  else if (sel === 'fate' && !S.fate && runExtras()) { icon = '🎒'; title = t('run_lbl'); desc = extraRunLines().join(' / '); }
   else if (sel === 'fate') { if (!S.fate) { sel = null; sh.className = ''; return; } icon = FATES[S.fate]; title = t('fate_lbl') + ' · ' + t('f_' + S.fate); desc = [t('fd_' + S.fate)].concat(extraRunLines()).join(' / '); }
   else if (sel === 'boss') {
     const b = S.boss.id; icon = BOSSES[b].icon; title = S.mode === 'pvp' ? t('p' + (3 - v)) : t('b_' + b);
@@ -1479,8 +1481,9 @@ function render() {
   $('evt').textContent = evs.map(e => EV_ICON[e] + ' ' + t('ev_' + e)).join(' + ');
   $('evt').style.visibility = S.loadNo ? 'visible' : 'hidden';
   $('fatep').textContent = S.fate ? FATES[S.fate] + ' ' + t('f_' + S.fate) + (S.curses || []).map(c => ' ' + CURSES[c]).join('') + (S.gunmod && S.gunmod !== 'none' ? ' ' + GUN_MODS[S.gunmod] : '') : '';
-  if (!S.fate && S.sys) $('fatep').textContent = t('sys_tag');
-  $('fatep').style.display = S.fate || S.sys ? '' : 'none';
+  /* v80: a run without a fate used to say "custom systems" here all the time; now the chip names the gun mod and curses, or is gone */
+  const bare = !S.fate && runExtras(); if (bare) $('fatep').textContent = bare;
+  $('fatep').style.display = S.fate || bare ? '' : 'none';
   const seatPip = {[topId]: ['hp2', 'e'], [botId]: ['hp1', 'p']};
   for (const pid of [1, 2]) {
     const [el, c] = seatPip[pid], old = prevHp ? prevHp[pid] : S.hp[pid], cur = S.hp[pid];

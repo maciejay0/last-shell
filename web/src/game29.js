@@ -59,6 +59,7 @@ function migrate(s) {
   if (s.mode !== 'pve') s.mode = 'pve';
   return s;
 }
+const runExtras = () => [(S.gunmod && S.gunmod !== 'none') ? GUN_MODS[S.gunmod] + ' ' + t('gm_' + S.gunmod) : '', (S.curses || []).map(c => CURSES[c]).join(' ')].filter(Boolean).join(' ');
 function extraRunLines() {
   if (!S) return [];
   const out = [];

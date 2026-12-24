@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v79';
+const VERSION = 'v80';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -5397,6 +5397,10 @@ Object.assign(TEXT.ja, {sub: 'LAST SHELL · v79', lb_stage14: 'ステージ1〜5
     ja: () => [/ステージ1〜4は.*?ランダムに4体。ステージ5は.*?分かる）。/, `ステージ1〜5の悪魔は${all('ja')}からランダムに抽選され、1ランで重複しない。ステージ5の相手はルート画面で分かる。`]};
   for (const L in R) { const a = TEXT[L].rb_basic, [x, y] = R[L](); if (Array.isArray(a)) { if (!x.test(a[0])) console.warn('v79 text', L); a[0] = a[0].replace(x, y); } }
 })();
+/* ---------- v80 text: the corner chip without a fate ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v80', run_lbl: '本局改装和诅咒'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v80', run_lbl: 'Gun mod and curses this run'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v80', run_lbl: 'このランの改造と呪い'});
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -8202,6 +8206,7 @@ function peekHtml(el) {
     return card('🧮', t(tg === 'self' ? 'fx_title_self' : 'fx_title_enemy'), `<span class="pk-f">${esc(dmgFormula(c))}</span>${line(t('fx_note'))}`);
   }
   if (el.id === 'evt') { const evs = [S.event, S.event2].filter(Boolean); return card(evs.map(e => EV_ICON[e]).join(''), evs.map(e => t('ev_' + e)).join(' + '), evs.map(e => line(t('evd_' + e))).join('')); }
+  if (el.id === 'fatep' && !S.fate) return runExtras() ? card('🎒', t('run_lbl'), extraRunLines().map(line).join('')) : '';
   if (el.id === 'fatep') return S.fate ? card(FATES[S.fate], t('fate_lbl') + ' · ' + t('f_' + S.fate), line(t('fd_' + S.fate)) + extraRunLines().map(line).join('')) : '';
   if (el.id === 'boss') {
     if (S.mode === 'pvp') return '';
@@ -8238,6 +8243,7 @@ function renderSheet(v) {
   if (!sel || !S || $('table').classList.contains('cine')) { sh.className = ''; sh.innerHTML = ''; return; }
   let icon, title, desc, useBtn = '', tc = '';
   if (sel === 'event') { icon = [S.event, S.event2].filter(Boolean).map(e => EV_ICON[e]).join(''); const evs = [S.event, S.event2].filter(Boolean); title = evs.map(e => t('ev_' + e)).join(' + '); desc = evs.map(e => t('evd_' + e)).join(' / '); }
+  else if (sel === 'fate' && !S.fate && runExtras()) { icon = '🎒'; title = t('run_lbl'); desc = extraRunLines().join(' / '); }
   else if (sel === 'fate') { if (!S.fate) { sel = null; sh.className = ''; return; } icon = FATES[S.fate]; title = t('fate_lbl') + ' · ' + t('f_' + S.fate); desc = [t('fd_' + S.fate)].concat(extraRunLines()).join(' / '); }
   else if (sel === 'boss') {
     const b = S.boss.id; icon = BOSSES[b].icon; title = S.mode === 'pvp' ? t('p' + (3 - v)) : t('b_' + b);
@@ -8280,8 +8286,9 @@ function render() {
   $('evt').textContent = evs.map(e => EV_ICON[e] + ' ' + t('ev_' + e)).join(' + ');
   $('evt').style.visibility = S.loadNo ? 'visible' : 'hidden';
   $('fatep').textContent = S.fate ? FATES[S.fate] + ' ' + t('f_' + S.fate) + (S.curses || []).map(c => ' ' + CURSES[c]).join('') + (S.gunmod && S.gunmod !== 'none' ? ' ' + GUN_MODS[S.gunmod] : '') : '';
-  if (!S.fate && S.sys) $('fatep').textContent = t('sys_tag');
-  $('fatep').style.display = S.fate || S.sys ? '' : 'none';
+  /* v80: a run without a fate used to say "custom systems" here all the time; now the chip names the gun mod and curses, or is gone */
+  const bare = !S.fate && runExtras(); if (bare) $('fatep').textContent = bare;
+  $('fatep').style.display = S.fate || bare ? '' : 'none';
   const seatPip = {[topId]: ['hp2', 'e'], [botId]: ['hp1', 'p']};
   for (const pid of [1, 2]) {
     const [el, c] = seatPip[pid], old = prevHp ? prevHp[pid] : S.hp[pid], cur = S.hp[pid];
@@ -17524,6 +17531,7 @@ function migrate(s) {
   if (s.mode !== 'pve') s.mode = 'pve';
   return s;
 }
+const runExtras = () => [(S.gunmod && S.gunmod !== 'none') ? GUN_MODS[S.gunmod] + ' ' + t('gm_' + S.gunmod) : '', (S.curses || []).map(c => CURSES[c]).join(' ')].filter(Boolean).join(' ');
 function extraRunLines() {
   if (!S) return [];
   const out = [];
