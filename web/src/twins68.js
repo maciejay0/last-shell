@@ -148,10 +148,17 @@ bossActs = function (B, dt, frac, noSched) {
   /* only the one who is hit flashes */
   B.root.tint = null; [0, 1].forEach(i => { const N = i ? B.two : B, k = B.st[i].dn, tt = live && SC.hit > 0.02 && live.hitI === i ? tint : k > 0.3 ? [14, 12, 20, 0.45 * k] : null; N.body.tint = tt; N.head.tint = tt; });
   if (!live) { SC.twBars = null; SC.headAt = null; return r; }
-  SC.twBars = [0, 1].map(i => ({at: [hx(i).pos[0], 2.16 - 0.3 * B.st[i].dn, -1.45], hp: live.hp[i], max: live.max[i], col: live.mask[i] === 0 ? '#e2473b' : '#4f9fdc'}));
-  const a = S.turn === 1 ? live.aim : live.act, h = hx(a); SC.headAt = [h.pos[0], h.pos[1] + 0.2, h.pos[2] - 1.45];
+  SC.twBars = [0, 1].map(i => ({at: [hx(i).pos[0], 2.16 - 0.3 * B.st[i].dn, -1.45], hp: live.hp[i], max: live.max[i], col: i === 0 ? '#e2473b' : '#4f9fdc'}));
+  twLook();
   return r;
 };
+/* v83: the head everything points at. Called every frame and again the moment you pick a target, so the gun never comes up at the last one;
+   a twin who is down is only looked at while the shot that felled her is still playing. */
+function twLook() {
+  const B = SC.boss, c = S && S.tw; if (!c || SC.bossId !== 'twins' || !B || !B.two) return;
+  let i = S.turn === 1 ? c.aim : c.act; if (c.hp[i] <= 0 && !(SC.gunBusy && c.hitI === i)) i = 1 - i;
+  const h = i ? B.two.head : B.head; SC.headAt = [h.pos[0], h.pos[1] + 0.2, h.pos[2] - 1.45];
+}
 
 /* the shared part of each act is only sound and eyes; the poses are in TWA */
 const twSnd = (at, f) => (B, k, s, o, a) => { a.n = a.n || 0; if (!B.two || SC.dying) return; while (a.n < at.length && k >= at[a.n]) { a.n++; if (SC.bossId === 'twins') f(a.n); } };

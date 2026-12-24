@@ -69,7 +69,8 @@ beginTurn = function (pid) {
   if (sn && pid === 2 && S && !S.over && S.turn === 2 && !S.resume) { S.snareOn = false; S.noItems = 2; trig('rel', 'snare', t('tx_snare2')); render(); }
   return r;
 };
-function twSwap() { const c = S.tw; c.mask = [c.mask[1], c.mask[0]]; addLog('log_tw_swap'); if (!BOT) sfx('mg_swish'); }
+let TWSW = 0;
+function twSwap() { const c = S.tw; TWSW = -1; /* shown once the table is back in view */ c.mask = [c.mask[1], c.mask[0]]; addLog('log_tw_swap'); if (!BOT) sfx('mg_swish'); }
 const _demonLoad68 = demonLoad;
 demonLoad = function () { _demonLoad68.apply(this, arguments); if (twOn() && S.boss.phase2 && S.loadNo > 1) twSwap(); };
 const _enrage68 = enrage;
@@ -98,7 +99,7 @@ fire = function (target) {
   /* v70: one button to shoot them, then the question whom; with one of them down there is nothing to ask */
   if (twOn() && S.turn === 1 && target === 'enemy' && !BOT) { if (!TWQ.sure && twAlive(0) && twAlive(1)) { if (canAct()) twAsk(); return Promise.resolve(); } TWQ.sure = false; }
   twAskHide();
-  if (twOn() && S.turn === 1) { if (BOT) S.tw.aim = twBotAim(); if (!twAlive(S.tw.aim)) S.tw.aim = twOther(S.tw.aim); }
+  if (twOn() && S.turn === 1) { if (BOT) S.tw.aim = twBotAim(); if (!twAlive(S.tw.aim)) S.tw.aim = twOther(S.tw.aim); if (!BOT) twLook(); }
   /* nine lives: once a duel, a shell that would kill you by your own hand turns out blank */
   if (S && pve() && S.turn === 1 && target === 'self' && R('cat9') && !S.cat9 && !noDuel() && S.mag[S.mag.length - 1] === 1 && !(ev('misfire') && S.jamFirst) && dmgCalc(1, 'self').net >= S.hp[1]) {
     S.cat9 = true; const i = S.mag.length - 1; S.mag[i] = 0; if (S.know[1][i]) S.know[1][i] = 2; if (S.know[2] && S.know[2][i]) S.know[2][i] = 2; if (S.mods) S.mods[i] = 0; trig('rel', 'cat9', t('tx_cat9'));
@@ -113,7 +114,7 @@ function twAsk() {
   const el = $('twq'), c = S.tw, a0 = c.aim;
   const card = i => {
     c.aim = i; const e = dmgCalc(1, 'enemy'), left = c.hp[i] - Math.min(e.net, c.hp[i]), sum = S.hp[2] - Math.min(e.net, c.hp[i]), k = twMask(i), rage = !S.boss.phase2 && e.net > 0 && sum > 0 && sum <= rageAt();
-    return `<button data-i="${i}" class="${k === 'weep' ? 'w' : ''}">${TW_SVG[k]}<span><b>${t('tw_' + k)} <i>${c.hp[i]}/${c.max[i]}</i></b><small>${left <= 0 ? t('tw_q_down') : t('tw_sub', {d: e.net})}${e.absorbed ? ' ' + t('pv_armor', {n: e.absorbed}) : ''}</small>${rage ? `<em>${t('rage_btn')}</em>` : ''}</span></button>`;
+    return `<button data-i="${i}" class="${i ? 'w' : ''}">${TW_SVG[k]}<span><b>${t('tw_' + k)} <i>${c.hp[i]}/${c.max[i]}</i></b><small>${left <= 0 ? t('tw_q_down') : t('tw_sub', {d: e.net})}${e.absorbed ? ' ' + t('pv_armor', {n: e.absorbed}) : ''}</small>${rage ? `<em>${t('rage_btn')}</em>` : ''}</span></button>`;
   };
   el.innerHTML = `<div class="hd"><b>${t('tw_q')}</b><button class="no" aria-label="${t('tw_q_no')}">✕</button></div><div class="tw2">${card(0)}${card(1)}</div>`; c.aim = a0;
   TWQ.on = true; TWQ.t0 = performance.now(); el.className = 'on'; for (const id of ['hand', 'controls']) $(id).inert = true; sfx('click');
@@ -146,6 +147,8 @@ endDuel = function () { if (S && !S.over && twOn() && S.hp[1] > 0 && !S.tw.revs)
 #twp .rl{font-size:11.5px;color:#cdb9b0;margin-top:5px;line-height:1.3;min-height:15px}#twp .w .rl{color:#a9bccb}
 #twp .rl b{color:#ffd36b}
 #twp .ft.old{display:none}#twp .ft{font-size:11.5px;color:#b8a9a0;margin-top:5px;line-height:1.35}
+#twp .tc:has(.sw){overflow:visible}#twp svg.sw{position:relative;z-index:3;animation:twsw .9s cubic-bezier(.5,0,.2,1) both}
+@keyframes twsw{0%,15%{transform:translateX(calc(var(--d)*min(47vw,250px)))}55%{transform:translateX(calc(var(--d)*min(23vw,120px))) translateY(-9px) scale(1.5)}100%{transform:none}}
 #dock{position:relative}
 @media (orientation:portrait){body.twd #trigs{top:auto;bottom:40px;width:31%}}
 #twq{display:none}#twq.on{display:block;position:absolute;left:0;right:0;bottom:0;z-index:30;border-radius:14px;padding:9px 10px 10px;background:linear-gradient(180deg,#241419f7,#120b0ef7);border:1px solid #ffd36b88;box-shadow:0 -10px 34px #000c;animation:twqin .2s ease-out}
@@ -158,7 +161,7 @@ endDuel = function () { if (S && !S.over && twOn() && S.hp[1] > 0 && !S.tw.revs)
 #twq .tw2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 @media (orientation:landscape) and (max-height:500px){#twp .tc{padding:3px 7px 4px}#twp .th{font-size:12.5px}#twp .th svg{width:18px;height:18px}#twp .pp{margin-top:3px}#twp .pp i{height:6px}#twp .rl{font-size:10.5px;margin-top:3px}#twp .ft{display:none}#twq.on{padding:5px 8px 7px}#twq .hd{margin-bottom:3px;min-height:26px}#twq [data-i]{min-height:52px;padding:4px 8px}#twq [data-i] svg{width:30px;height:30px}#twq span b{font-size:15px}#twq small{font-size:11px}}
 @media (orientation:portrait) and (max-height:700px){#twp .tc{padding:4px 7px 5px}#twp .th{font-size:13.5px}#twp .th svg{width:20px;height:20px}#twp .rl{font-size:11px;margin-top:3px}#twp .ft{font-size:11px;margin-top:4px}}
-@media (prefers-reduced-motion:reduce){#twq.on{animation:none}}`;
+@media (prefers-reduced-motion:reduce){#twq.on,#twp svg.sw{animation:none}}`;
   document.head.appendChild(s);
   const d = document.createElement('div'); d.id = 'twp'; $('dock').insertBefore(d, $('dock').firstChild);
   const q = document.createElement('div'); q.id = 'twq'; $('dock').appendChild(q);
@@ -175,10 +178,11 @@ function twRender() {
   el.className = on ? 'on' : ''; document.body.classList.toggle('twd', on);
   if (TWQ.on && (!on || !canAct() || document.querySelector('#qte,#ovf'))) twAskHide();
   if (!on) { el.innerHTML = ''; return; }
-  const c = S.tw, nx = twNext(), ok = canAct(), alone = !(twAlive(0) && twAlive(1));
+  const c = S.tw, nx = twNext(), ok = canAct(), alone = !(twAlive(0) && twAlive(1)), busy = loadShow64 || document.querySelector('#cine.show,#qte'); if (TWSW < 0 && !busy) TWSW = performance.now();
+  const sw = TWSW > 0 ? 900 - Math.round(performance.now() - TWSW) : 0; /* the masks slide across, the hearts stay where they are */
   const card = i => {
     const up = twAlive(i), k = twMask(i), role = !up ? t(c.cd <= 1 ? 'tw_cd1' : 'tw_cd', {n: c.cd}) : k === 'laugh' ? t('tw_r_laugh') : t(alone ? 'tw_r_weep1' : 'tw_r_weep');
-    return `<div class="tc ${k === 'weep' ? 'w' : ''} ${up ? '' : 'dn'} ${i === nx && up ? 'now' : ''}"><div class="th">${TW_SVG[k]}<span>${t('tw_' + k)}</span>${i === nx && up ? `<em>${t(S.turn === 2 ? 'tw_now' : 'tw_next')}</em>` : ''}</div><div class="pp">${Array.from({length: c.max[i]}, (_, n) => `<i class="${n < c.hp[i] ? 'o' : ''}"></i>`).join('')}</div><div class="rl">${role}</div></div>`;
+    return `<div class="tc ${i ? 'w' : ''} ${up ? '' : 'dn'} ${i === nx && up ? 'now' : ''}"><div class="th">${sw > 0 ? TW_SVG[k].replace('<svg ', `<svg class="sw" style="--d:${i ? -1 : 1};animation-delay:-${900 - sw}ms" `) : TW_SVG[k]}<span>${t('tw_' + k)}</span>${i === nx && up ? `<em>${t(S.turn === 2 ? 'tw_now' : 'tw_next')}</em>` : ''}</div><div class="pp">${Array.from({length: c.max[i]}, (_, n) => `<i class="${n < c.hp[i] ? 'o' : ''}"></i>`).join('')}</div><div class="rl">${role}</div></div>`;
   };
   el.innerHTML = `<div class="tw2">${card(0)}${card(1)}</div>`;
   $('hp2n').textContent = `${c.hp[0]}+${c.hp[1]}${S.armor[2] ? ' 🛡' + S.armor[2] : ''}`;
