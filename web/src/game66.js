@@ -112,8 +112,8 @@ async function psAccuse(i) {
   }
   render(); taunt(ok ? 'psok' : 'psno', undefined, true);
   await wait(ok ? 1300 : 1500); if (g0 !== gen || !S || S.over) return;
-  if (S.hp[2] <= 0) { S.dieLine = taunt('die', undefined, true) || bossLine('die'); await bossDeathAnim(); if (g0 !== gen) return; return endDuel(); }
-  if (S.hp[1] <= 0) { S.winLine = taunt('win', undefined, true) || bossLine('win'); await wait(1700); if (g0 !== gen) return; return endDuel(); }
+  if (S.hp[2] <= 0) { S.dieLine = lastWords('die'); await bossDeathAnim(); if (g0 !== gen) return; return endDuel(); }
+  if (S.hp[1] <= 0) { S.winLine = lastWords('win'); await wait(exOK() ? 500 : 1700); if (g0 !== gen) return; return endDuel(); }
   if (!ok) return proceed(2);
   const back = () => { S.busy = false; awaitAction(); };
   if (!S.boss.phase2 && S.hp[2] <= S.maxHp[2] * 0.5) return enrage(() => { taunt('enrage'); back(); });
@@ -269,9 +269,9 @@ addLog = function (k, p) {
   if (k === 'log_mini_win' && p && p.who === '@1' && S && pve() && R('nerve')) { deal(1, 1); heal(1, 1); trig('rel', 'nerve', t('tx_nerve')); }
   return r;
 };
-/* he starts two HP higher than other demons of the same stage (one on Easy): naming the truth takes HP off him without a shot */
+/* he starts one HP higher than other demons of the same stage (two on Normal and Hard before v78): naming the truth takes HP off him without a shot */
 const _bossHp66 = bossHp;
-bossHp = function () { return _bossHp66.apply(this, arguments) + (S.boss && S.boss.id === 'priest' ? (S.diff === 'easy' ? 1 : 2) : 0); };
+bossHp = function () { return _bossHp66.apply(this, arguments) + (S.boss && S.boss.id === 'priest' ? 1 : 0); };
 /* the first campaign after the update is sure to include him (once), so nobody has to wait for the draw */
 const _pickOrder66 = pickOrder;
 pickOrder = function () {

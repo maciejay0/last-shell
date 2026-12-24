@@ -11,7 +11,7 @@
 **▶ Play online:** https://maciejay0.github.io/last-shell/web/
 (Offline: download [`web/index.html`](web/index.html) together with the `vo/` folder next to it and open `index.html` in a browser)
 
-Current version: **v77** · see [CHANGELOG.md](CHANGELOG.md)
+Current version: **v78** · see [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30-second trailer
 
@@ -39,14 +39,14 @@ Whoever drops the other to 0 HP wins. Around that, a run is a roguelite campaign
 ## ✨ Features
 
 ### Twelve demons, twelve ways to play
-Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature mechanic** that changes how you play, its own manga intro, voiced lines and QTE attack.
+Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature mechanic** that changes how you play, its own manga intro and execution page, voiced lines and QTE attack.
 
 | Demon | Signature mechanic |
 | :--- | :--- |
 | 🔪 The Headsman Butcher | Chopping block: the first live shell of every load does +1, whoever it hits |
-| 🎲 The Desperate Gambler | Side bet: bet on the first shell before each load — win items and soul chips, or lose an item |
+| 🎲 The Desperate Gambler | Side bet: bet on the first shell before each load — win items and soul chips, or lose 1 HP and an item |
 | 🩺 The Crow-Faced Doctor | Plague shell: one live shell per load is poisoned; cigarettes or pills cure it |
-| ♟️ The Endgame Tactician | Battle plan: announces the item it will use next turn, and pulls it from its sleeve if needed |
+| ♟️ The Endgame Tactician | Battle plan: announces the item it will use next turn, and on every second load can pull it from its sleeve |
 | ⚰️ The Death-Knell Digger | Grave bell: when the countdown ends, the earth caves in on whoever acts next |
 | 🏺 The Specimen Collector | Display case: hit the curio with a live shell to take it, or it keeps it |
 | ⛪ The Father Confessor | Confession: two statements a load, one true; name it before the booth shuts and he bleeds, name wrong and you do (new in v66) |
@@ -78,7 +78,7 @@ Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature m
 Table events on your turn, demon attacks on theirs: 15 short mini-games, from shell catching and lock picking to knife hopping, shell games, tug of war, card memory and mirror tracking. Before each one you see what perfect, success and fail bring, and you can refuse any of them for a small price — though the Gambler, the Dealer and a few others may raise the stakes instead. A QTE never takes you to 0 HP. You can make them lenient or automatic in Settings, or practise them in Collection → Codex → Mini-games.
 
 ### Presentation and voice
-- Each demon enters with its own Japanese-style manga page; during duels demons gesture, handle items and flinch when hit.
+- Each demon enters, and is executed, on its own Japanese-style manga page (executions new in v78); during duels demons gesture, handle items and flinch when hit.
 - Demon lines are voiced in Chinese, English and Japanese, one voice per demon with its own effects (the Butcher's growl, the Doctor whispering through the mask, the Tactician's machine edge, the Pale Monarch's thin choir…). The voices were generated with Gemini TTS.
 - Each demon's duel has its own score that tightens as things get dangerous; music, effects and voice have separate volume sliders.
 - A door cinematic on victory, short scenes on the route and in the clinic.
@@ -113,7 +113,7 @@ cd web && ./build.sh
 ## 📁 Layout
 | Path | Contents |
 | :--- | :--- |
-| `web/` | **Current web version v77**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
+| `web/` | **Current web version v78**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
 | `archive/godot-prototype/` | Early Godot prototype |
 | `archive/early-web-devlog/` | Early web builds, design notes, assets |
 

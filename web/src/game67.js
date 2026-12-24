@@ -92,7 +92,7 @@ async function crClaw(g0) {
 /* after it hurt you: alive? then your turn */
 async function crSettle(g0) {
   render(); rescue(); adrenCheck();
-  if (S.hp[1] <= 0) { S.busy = true; S.winLine = taunt('win', undefined, true) || bossLine('win'); await wait(1500); if (g0 !== gen || !S) return; return endDuel(); }
+  if (S.hp[1] <= 0) { S.busy = true; S.winLine = lastWords('win'); await wait(exOK() ? 500 : 1500); if (g0 !== gen || !S) return; return endDuel(); }
   if (S.hp[2] <= 0) { S.busy = true; await bossDeathAnim(); if (g0 !== gen) return; return endDuel(); }
   S.busy = false; proceed(1);
 }

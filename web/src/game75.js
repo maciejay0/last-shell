@@ -173,7 +173,7 @@ const _endDuel75 = endDuel;
 endDuel = function () { if (S && !S.over && glOn() && S.hp[1] > 0 && S.gl.made.length >= 4) unlock(49); return _endDuel75.apply(this, arguments); };
 const _bossHp75 = bossHp;
 bossHp = function () { return _bossHp75.apply(this, arguments) + (S.boss && S.boss.id === 'glutton' ? GL_HP[S.diff] || 0 : 0); };
-const GL_HP = {easy: 2, normal: 4, hard: 4};
+const GL_HP = {easy: 2, normal: 5, hard: 5};
 const _pickOrder75 = pickOrder;
 pickOrder = function () {
   const o = _pickOrder75.apply(this, arguments);

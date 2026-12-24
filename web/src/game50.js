@@ -63,10 +63,11 @@ startLoad = function () {
   if (!S || !pve() || S.loadNo === before || !S.mag.length) return r;
   S.penUsed = false;
   let n = 0;
-  if (S.talent === 'demo') n++;
+  const demo = S.talent === 'demo' && oddLoad(); /* v78: loads 1, 3, 5… — every load made it better than any other talent */
+  if (demo) n++;
   if (R('nitro')) n++;
   if (set4('blast')) n++;
-  for (let k = 0; k < n; k++) { const tal = k === 0 && S.talent === 'demo'; if (!plantShell(tal ? '$t_demo' : k === 0 && R('nitro') ? '$rl_nitro' : '$tag_blast', tal ? ['pierce', 'freeze', 'poison'] : null)) break; }
+  for (let k = 0; k < n; k++) { const tal = k === 0 && demo; if (!plantShell(tal ? '$t_demo' : k === 0 && R('nitro') ? '$rl_nitro' : '$tag_blast', tal ? ['pierce', 'freeze', 'poison'] : null)) break; }
   if (R('spotter')) {
     let c = 0; S.mag.forEach((x, j) => { if (x === 1 && S.know[1][j] === 1 && !S.mods[j] && Math.random() < 0.5) { S.mods[j] = pick(BLAST_AMMO); c++; } });
     if (c) addLog('log_spotter', {n: c}, 1);

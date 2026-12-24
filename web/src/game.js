@@ -759,6 +759,7 @@ async function fire(target) {
         if (pid === 1 && pve() && !knewIt) S.blindSelf = (S.blindSelf || 0) + 1;
         if (dealOn) {
           const jp = pid === 1 && pve() && R('jackpot'); deal(pid, jp ? 2 : 1); if (jp) heal(1, 2);
+          if (pid === 1 && pve() && S.fate === 'casino') { deal(1, 1); trig('fate', 'casino', t('tx_plus1')); } /* v78 */
           addLog('log_deal_win'); if (jp) trig('rel', 'jackpot', t('tx_jackpot')); if (human(pid)) unlock(14);
         } else if (S.mini[pid]) {
           S.mini[pid] = false; S.guts[pid] = 0; deal(pid, 1); addLog('log_mini_win', {who: '@' + pid});
@@ -794,8 +795,8 @@ async function fire(target) {
   if (res.misfire) return proceed(pid);
   if (S.hp[1] <= 0 || S.hp[2] <= 0) {
     await wait(250); if (g0 !== gen) return;
-    if (pve() && S.hp[2] <= 0) { S.busy = true; S.dieLine = taunt('die', undefined, true) || bossLine('die'); await bossDeathAnim(); if (g0 !== gen) return; }
-    else if (pve() && S.hp[1] <= 0) { S.busy = true; S.winLine = taunt('win', undefined, true) || bossLine('win'); await wait(1700); if (g0 !== gen) return; }
+    if (pve() && S.hp[2] <= 0) { S.busy = true; S.dieLine = lastWords('die'); await bossDeathAnim(); if (g0 !== gen) return; }
+    else if (pve() && S.hp[1] <= 0) { S.busy = true; S.winLine = lastWords('win'); await wait(exOK() ? 500 : 1700); if (g0 !== gen) return; }
     return endDuel();
   }
   if (!S.boss.phase2 && S.hp[2] <= S.maxHp[2] * (S.boss.id === 'dealer' ? 0.7 : 0.5)) return enrage(() => { taunt('enrage'); proceed(next); });
@@ -829,7 +830,7 @@ function enrage(cb) {
     S.sharedDeal = true; addLog('log_shared_deal');
   }
   if (id === 'doctor') heal(2, 2);
-  if (id === 'digger') { S.armor[2] = Math.min(3, (S.armor[2] || 0) + 2); S.dig = 0; addLog('log_dig'); }
+  if (id === 'digger') { S.armor[2] = Math.min(3, (S.armor[2] || 0) + 1); S.dig = 0; addLog('log_dig'); }
   if (id === 'tactician') { give(2, 'cuffs'); S.jam[1] = 1; }
   if (id === 'dealer') {
     S.doubleEv = true; const pr = pick(EV_COMBOS); S.event = pr[0]; S.event2 = pr[1];
@@ -1061,7 +1062,8 @@ async function aiStep() {
   if (p === 1) target = 'enemy';
   else if (p === 0) target = 'self';
   else {
-    target = p >= P.thr ? 'enemy' : 'self';
+    /* test bot only: a devil's deal doubles a live shell into yourself, so ask for better odds (v78) */
+    target = p >= (BOT && me === 1 && (S.deal || S.sharedDeal) ? Math.min(P.thr, 0.34) : P.thr) ? 'enemy' : 'self';
     if (Math.random() < P.mistake) target = target === 'enemy' ? 'self' : 'enemy';
     if (S.saw === me) target = 'enemy';
   }
