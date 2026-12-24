@@ -9,7 +9,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v76';
+const VERSION = 'v77';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -87,7 +87,7 @@ const FATES = {bloodmoon:'🌕', arsenal:'🗃️', casino:'🌃', blind:'🕶�
 const ENC = {merchant:'🧙', table:'🎡', clinic:'💉', pact:'📜', armory:'🗄️', shrine:'⛩️', smith:'⚒️', seer:'🔮', ghost:'👻', altar:'🕯️'};
 const ENC_CHANCE = 0.65;
 const TALENTS = [{id:'eye',icon:'👁️'},{id:'pack',icon:'🎒'},{id:'luck',icon:'🎲'}];
-const ACH_N = 50;
+const ACH_N = 51;
 /* cosmetics unlocked by achievements */
 const COS = {
   gun: [{id: 'classic'}, {id: 'black', ach: 28}, {id: 'gold', ach: 11}, {id: 'neon', ach: 7}, {id: 'bone', ach: 29}, {id: 'cursed', ach: 37}],

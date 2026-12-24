@@ -469,7 +469,7 @@ function newRun(mode, talent, fate, gunmod) {
   };
   if (mode === 'pve' && (S.diff === 'easy' || !stats.clears)) {
     /* the demons with the most to read wait until stages 3–4 for newcomers */
-    const hardIds = ['tactician', 'priest', 'crawler', 'twins', 'glutton', 'weigher'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
+    const hardIds = ['tactician', 'priest', 'crawler', 'twins', 'glutton', 'weigher', 'writer'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
     while (late.length > 2) { const x = late.pop(), k = pick(BOSS_POOL.filter(b => !hardIds.includes(b) && !S.order.includes(b))); S.order[S.order.indexOf(x)] = k; }
     if (late.length) { const rest = S.order.slice(0, 4).filter(b => !hardIds.includes(b)); S.order = rest.slice(0, 2).concat(shuffle(rest.slice(2).concat(late)), S.order.slice(4)); }
   }
@@ -538,6 +538,7 @@ function startLoad() {
     if (dm('crawler')) pool = pool.filter(e => !CR_NOEV.includes(e[0]));
     if (dm('glutton')) pool = pool.filter(e => !GL_NOEV.includes(e[0]));
     if (dm('weigher')) pool = pool.filter(e => !WG_NOEV.includes(e[0]));
+    if (dm('writer')) pool = pool.filter(e => !WR_NOEV.includes(e[0]));
     S.event = weighted(pool); S.duelEv = S.event;
   }
   eventStart(S.event, m); if (S.event2) eventStart(S.event2, m);
@@ -775,7 +776,7 @@ async function fire(target) {
         else if (dRule('noselfkeep')) addLog('log_rule_noselfkeep');
         else { addLog('log_blank_self', {who: '@' + pid}); next = pid; }
       } else { S.streak[pid] = 0; addLog('log_blank_enemy', {who: '@' + pid}); }
-      if (S.twisted && S.mag.length > 1) { shuffleMag(); addLog('log_twist'); }
+      if (S.twisted && S.mag.length > 1 && !dm('writer')) { shuffleMag(); addLog('log_twist'); }
     }
     if (sawOn) {
       if (!live && pid === 1 && pve() && R('chainsaw')) { S.sawKeep = true; addLog('log_chainsaw'); }
@@ -855,7 +856,7 @@ function useItem(name, pid) {
   if (name === 'cuffs' && (S.cuffed !== 0 || S.cuffLock[pid])) { if (hum) addLog('log_cant_cuff', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'saw' && S.saw === pid) { if (hum) addLog('log_cant_saw', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'saw' && pid === 1 && S.gunmod === 'trigger') { addLog('log_cant_trigger', {}, 1); render(); return {st: 'invalid'}; }
-  if (name === 'mirror' && count(op) === 0 && !(pid === 1 && (dm('crawler') || dm('weigher')))) { if (hum) addLog('log_no_target', {}, pid); render(); return {st: 'invalid'}; }
+  if (name === 'mirror' && count(op) === 0 && !(pid === 1 && (dm('crawler') || dm('weigher') || dm('writer')))) { if (hum) addLog('log_no_target', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'jammer' && S.jam[op]) { if (hum) addLog('log_jam_on', {p: Math.round(S.jam[op] * 100)}, pid); render(); return {st: 'invalid'}; }
   const free = pid === 1 && pve() && set4('ctrl') && Math.random() < 0.25;
   if (!free) inv[name]--; else addLog('log_free', {it: '#' + name});
@@ -878,6 +879,7 @@ function useItem(name, pid) {
     addLog('log_jam_miss', {who: '@' + pid, it: '#' + name, p: Math.round(S.jam[pid] * 100)});
   }
   const i = S.mag.length - 1, cur = S.mag[i], RR = cur ? '$live' : '$blank', who = '@' + pid;
+  if (pid === 1 && dm('writer') && S.sc && wrItem(name)) { render(); return {st: 'used', fx}; }
   switch (name) {
     case 'magnifier':
       S.know[pid][i] = cur ? 1 : 2; S.magUses[pid]++;

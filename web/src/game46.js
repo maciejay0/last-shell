@@ -134,7 +134,7 @@ const _useItem46 = useItem;
 useItem = function (name, pid) {
   const me = pid === 1 && pve(), op = 3 - pid;
   /* funhouse mirror: with nothing to steal it conjures an item instead of failing */
-  if (me && name === 'mirror' && R('funhouse') && !dm('crawler') && !dm('weigher') && count(op) === 0 && S.items[1].mirror > 0) {
+  if (me && name === 'mirror' && R('funhouse') && !dm('crawler') && !dm('weigher') && !dm('writer') && count(op) === 0 && S.items[1].mirror > 0) {
     S.items[1].mirror--; countUse('mirror'); const it = rollItem(1); give(1, it); addLog('log_funhouse', {it: '#' + it}); return {st: 'used', fx: {name, pid}};
   }
   const fullBefore = S.hp[pid] >= S.maxHp[pid], jamBefore = S.jam[2] || 0, i0 = S.mag.length - 1;

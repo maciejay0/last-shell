@@ -11,7 +11,7 @@
 **▶ Play online:** https://maciejay0.github.io/last-shell/web/
 (Offline: download [`web/index.html`](web/index.html) together with the `vo/` folder next to it and open `index.html` in a browser)
 
-Current version: **v76** · see [CHANGELOG.md](CHANGELOG.md)
+Current version: **v77** · see [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30-second trailer
 
@@ -43,20 +43,21 @@ Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature m
 
 | Demon | Signature mechanic |
 | :--- | :--- |
-| 🔪 Butcher | Chopping block: the first live shell of every load does +1, whoever it hits |
-| 🎲 Gambler | Side bet: bet on the first shell before each load — win items and soul chips, or lose an item |
-| 🩺 Doctor | Plague shell: one live shell per load is poisoned; cigarettes or pills cure it |
-| ♟️ Tactician | Battle plan: announces the item it will use next turn, and pulls it from its sleeve if needed |
-| ⚰️ Gravedigger | Grave bell: when the countdown ends, the earth caves in on whoever acts next |
-| 🏺 The Collector | Display case: hit the curio with a live shell to take it, or it keeps it |
-| ⛪ The Confessor | Confession: two statements a load, one true; name it before the booth shuts and he bleeds, name wrong and you do (new in v66) |
-| 🕷️ The Crawler | The corridor: it has no gun and crawls at you along floor or ceiling; live shells where it is, blanks where it isn't (new in v67) |
-| 🎭 The Twins | Double act: two lives taking turns, you pick the target; when one falls the other picks her up again (new in v68) |
-| 🍽️ The Glutton | Cooking: nobody shoots; feed him shells and items until the dish blows up in his belly (new in v75) |
-| ⚖️ The Weigher | The scale: nobody shoots; you each sit on a pan, the heavier side falls, and your items count (new in v76) |
+| 🔪 The Headsman Butcher | Chopping block: the first live shell of every load does +1, whoever it hits |
+| 🎲 The Desperate Gambler | Side bet: bet on the first shell before each load — win items and soul chips, or lose an item |
+| 🩺 The Crow-Faced Doctor | Plague shell: one live shell per load is poisoned; cigarettes or pills cure it |
+| ♟️ The Endgame Tactician | Battle plan: announces the item it will use next turn, and pulls it from its sleeve if needed |
+| ⚰️ The Death-Knell Digger | Grave bell: when the countdown ends, the earth caves in on whoever acts next |
+| 🏺 The Specimen Collector | Display case: hit the curio with a live shell to take it, or it keeps it |
+| ⛪ The Father Confessor | Confession: two statements a load, one true; name it before the booth shuts and he bleeds, name wrong and you do (new in v66) |
+| 🕷️ The Ceiling Crawler | The corridor: it has no gun and crawls at you along floor or ceiling; live shells where it is, blanks where it isn't (new in v67) |
+| 🎭 The Marionette Twins | Double act: two lives taking turns, you pick the target; when one falls the other picks her up again (new in v68) |
+| 🍽️ The Bottomless Glutton | Cooking: nobody shoots; feed him shells and items until the dish blows up in his belly (new in v75) |
+| ⚖️ The Heart Weigher | The scale: nobody shoots; you each sit on a pan, the heavier side falls, and your items count (new in v76) |
+| ✒️ The Last-Page Writer | The script: he writes the next scenes, you edit them, then all of it happens in order (new in v77) |
 | 🃏 Dealer (stage 5) | Copies your relics; in rage it fires two events at once and announces a new rule |
-| 🪞 The Mirror (stage 5, instead of the Dealer) | Copies your relics and gets every item you get |
-| 👁 The Pale One (hidden stage 6) | Every live shell it fires is a random special shell; it never misses |
+| 🪞 The Mirror Double (stage 5, instead of the Dealer) | Copies your relics and gets every item you get |
+| 👁 The Pale Monarch (hidden stage 6) | Every live shell it fires is a random special shell; it never misses |
 
 ### Roguelite building
 - **Talents, fates and gun mods:** pick one of each at the start; every one has a cost.
@@ -74,16 +75,16 @@ Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature m
 - **Table games:** mid-duel, the demon puts the gun down and deals you a game. Each of the twelve has its own (Sic Bo, find the vial, rock-paper-scissors, short straw, high-low, 21 and more) and they also play big-or-small, coin toss and odd-or-even. From stage 3 you can't refuse, and losing costs what that demon cares about — HP, a relic, a curse…
 
 ### QTE mini-games
-Table events on your turn, demon attacks on theirs: 15 short mini-games, from shell catching and lock picking to knife hopping, shell games, tug of war, card memory and mirror tracking. Before each one you see what perfect, success and fail bring, and you can refuse any of them for a small price — though the Gambler, the Dealer and a few others may raise the stakes instead. A QTE never takes you to 0 HP. You can make them lenient or automatic in Settings, or practise them in Collection → Mini-game Arcade.
+Table events on your turn, demon attacks on theirs: 15 short mini-games, from shell catching and lock picking to knife hopping, shell games, tug of war, card memory and mirror tracking. Before each one you see what perfect, success and fail bring, and you can refuse any of them for a small price — though the Gambler, the Dealer and a few others may raise the stakes instead. A QTE never takes you to 0 HP. You can make them lenient or automatic in Settings, or practise them in Collection → Codex → Mini-games.
 
 ### Presentation and voice
 - Each demon enters with its own Japanese-style manga page; during duels demons gesture, handle items and flinch when hit.
-- Demon lines are voiced in Chinese, English and Japanese, one voice per demon with its own effects (the Butcher's growl, the Doctor whispering through the mask, the Tactician's machine edge, the Pale One's thin choir…). The voices were generated with Gemini TTS.
+- Demon lines are voiced in Chinese, English and Japanese, one voice per demon with its own effects (the Butcher's growl, the Doctor whispering through the mask, the Tactician's machine edge, the Pale Monarch's thin choir…). The voices were generated with Gemini TTS.
 - Each demon's duel has its own score that tightens as things get dangerous; music, effects and voice have separate volume sliders.
 - A door cinematic on victory, short scenes on the route and in the clinic.
 
 ### Collection and modes
-- Codex, 50 achievements, gun skins, table cloths, item effects.
+- Codex, 51 achievements, gun skins, table cloths, item effects.
 - Daily run, 6 rule challenges, stats and replays of recent duels.
 - Easy, Normal, Hard and a Twisted mode; new players can switch systems on one by one.
 
@@ -112,7 +113,7 @@ cd web && ./build.sh
 ## 📁 Layout
 | Path | Contents |
 | :--- | :--- |
-| `web/` | **Current web version v76**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
+| `web/` | **Current web version v77**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
 | `archive/godot-prototype/` | Early Godot prototype |
 | `archive/early-web-devlog/` | Early web builds, design notes, assets |
 

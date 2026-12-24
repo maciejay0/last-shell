@@ -37,7 +37,7 @@ const QXR = {
   tangle: {ch: 0.35, p: [['it', 3], ['ch', 2]], g: [['it', 2]], f: [['hl', 2], ['tk', 1]], n: [['tk', 1], ['lc', 1]]}
 };
 const qxRow = (id, k, up) => k === 'n' ? qxRefuse(id, up) : qxReal((up ? QXR : QX)[id][k]);
-const qxRoom = (n, out) => !S.cr && !S.gl && !S.wg && count(2) + n + (out || []).reduce((a, [k, m]) => a + (['di', 'dc', 'tk'].includes(k) ? m : 0), 0) <= capOf(2); /* the Crawler holds no items; a full hand takes none */
+const qxRoom = (n, out) => !S.cr && !S.gl && !S.wg && !S.sc && count(2) + n + (out || []).reduce((a, [k, m]) => a + (['di', 'dc', 'tk'].includes(k) ? m : 0), 0) <= capOf(2); /* the Crawler holds no items; a full hand takes none */
 /* how much a price hurts, only to keep every refusal cheaper than the failure beside it */
 const QXW = {hl: 3, bt: 3, po: 2, cf: 4, fz: 2, li: 1.5, tk: 2, dc: 1, lc: 0.5, di: 1, dr: 1.5, sh: 0.5}, qxCost = L => L.reduce((a, [k, n]) => a + QXW[k] * n, 0);
 function qxRefuse(id, up) {
