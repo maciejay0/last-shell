@@ -1412,7 +1412,7 @@ function peekShow(html) {
   el.innerHTML = html; el.className = 'show';
 }
 function peekHide() { const el = $('peek'); if (el) el.className = ''; }
-const PEEK_SEL = '#b-self,#b-enemy,#b-enemy2,#evt,#fatep,#boss,#hand .it[data-k],#oppitems .oi[data-k]';
+const PEEK_SEL = '#b-self,#b-enemy,#evt,#fatep,#boss,#hand .it[data-k],#oppitems .oi[data-k]';
 $('app').addEventListener('pointerdown', e => {
   const el = e.target.closest(PEEK_SEL); PEEK.fired = false; clearTimeout(PEEK.tm);
   if (!el || e.pointerType === 'mouse') return;
