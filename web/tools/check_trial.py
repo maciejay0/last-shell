@@ -26,7 +26,7 @@ async def main():
             await ev("void exitGame()"); await pg.wait_for_timeout(200); s0=await snap(); ck(f'{lang} {w}: there is a campaign save',json.loads(s0)[0])
             mem0=await js("[stats,seen,ach]")
             await ev("void (tabSel.codex='boss',showCollect(),showCodex())"); await pg.wait_for_timeout(200); await pg.screenshot(path=f'/tmp/t69_{lang}{w}_cx.png')
-            rows=await js("[...document.querySelectorAll('#ov-codex .trplay')].map(x=>x.dataset.b)"); allb=await js("BOSS_IDS"); ck('every demon but the hidden one can be tried',sorted(rows)==sorted(x for x in allb if x!='pale') and set(rows[:5])=={'priest','crawler','twins','glutton','weigher'},rows)
+            rows=await js("[...document.querySelectorAll('#ov-codex .trplay')].map(x=>x.dataset.b)"); allb=await js("BOSS_IDS"); ck('every demon but the hidden one can be tried',sorted(rows)==sorted(x for x in allb if x!='pale') and set(rows[:6])=={'priest','crawler','twins','glutton','weigher','writer'},rows)
             for boss in (['twins','crawler','dealer'] if w==390 else ['priest']):
                 await pg.evaluate("b=>document.querySelector(`.trplay[data-b=\"${b}\"]`).click()",boss); await pg.wait_for_timeout(200)
                 if boss!='dealer': await pg.evaluate("document.querySelector('[data-k=stage][data-v=\"4\"]').click()")

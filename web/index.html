@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v76';
+const VERSION = 'v77';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -1085,7 +1085,7 @@ const FATES = {bloodmoon:'🌕', arsenal:'🗃️', casino:'🌃', blind:'🕶�
 const ENC = {merchant:'🧙', table:'🎡', clinic:'💉', pact:'📜', armory:'🗄️', shrine:'⛩️', smith:'⚒️', seer:'🔮', ghost:'👻', altar:'🕯️'};
 const ENC_CHANCE = 0.65;
 const TALENTS = [{id:'eye',icon:'👁️'},{id:'pack',icon:'🎒'},{id:'luck',icon:'🎲'}];
-const ACH_N = 50;
+const ACH_N = 51;
 /* cosmetics unlocked by achievements */
 const COS = {
   gun: [{id: 'classic'}, {id: 'black', ach: 28}, {id: 'gold', ach: 11}, {id: 'neon', ach: 7}, {id: 'bone', ach: 29}, {id: 'cursed', ach: 37}],
@@ -5012,6 +5012,342 @@ VOICE.weigher = {f: 118, ty: 'square', v: 0.13, jit: 0.05, pitch: 0.6, rate: 0.9
   sw('zh', '双子、饕客中随机抽', '双子、饕客、秤官中随机抽'); sw('en', 'Crawler, Twins and Glutton at random', 'Crawler, Twins, Glutton and Weigher at random'); sw('ja', '双子、大食らいから', '双子、大食らい、秤の役人から');
   sw('zh', '饕客下厨（把子弹和道具喂进他肚子里，凑成菜）', '饕客下厨（把子弹和道具喂进他肚子里，凑成菜）、秤官天平（重的一方掉下去，道具也算重量）');
 })();
+/* ---------- v77 text: the Last-Page Writer, his script, his loot; new names for every demon ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v77',
+  b_writer: '绝笔作家',
+  ep_writer: '替你写好结局的那一位',
+  lore_writer: '他写了一辈子结局，最后把头换成了打字机。每个坐上这张桌子的人，他都替他们写过最后一页。只有一页他一直写不出来——他自己的。',
+  ai_write: '不下场，只写剧本',
+  p_writer: '他写好接下来几幕：谁打谁、谁喝酒、谁拿走道具，每一格配一发子弹。你先改稿再「开演」，照顺序真的演一遍。点 ⇄ 免费交换相邻两格，道具是改稿的笔。总有「伏笔」盖着看不见',
+  mx_writer: '剧本：先改稿，再照着演',
+  en_writer: '暴走：剧本变成 5 格，你第一次改稿后他也改一格',
+  wr_yh: '你打他',
+  wr_hy: '他打你',
+  wr_yy: '你打自己',
+  wr_hh: '他打自己',
+  wr_hd: '他喝酒',
+  wr_yd: '你喝酒',
+  wr_hs: '他拿道具',
+  wr_ys: '你拿道具',
+  wr_q: '伏笔',
+  wr_live: '实',
+  wr_blank: '空',
+  wr_r_cut: '划掉了',
+  wr_r_you: '你 {n}',
+  wr_r_him: '他 {n}',
+  wr_r_if: '实弹 {s}',
+  wr_r_miss: '没打中',
+  wr_r_item: '道具 +{n}',
+  wr_r_lose: '道具 −{n}',
+  wr_r_none: '没用',
+  wr_even: '不输不赢',
+  wr_title: '第 {n} 幕 · 剧本',
+  wr_rage_t: '第 {n} 幕 · 暴走',
+  wr_playing: '第 {n} 幕 · 正在上演',
+  wr_act: '第 {n} 幕',
+  wr_action: '开 演',
+  wr_red: '他改的',
+  wr_swap_a: '交换第 {a} 格和第 {b} 格',
+  wr_ft_new: '点 ⇄ 交换相邻两格。子弹留在原位，只有剧情会动',
+  wr_ft: '⇄ 只动剧情，子弹不动；啤酒让后面的子弹往前补',
+  wr_ft_rage: '你第一次改稿后，他也会改一格',
+  wr_pk_mirror: '点一格：对调主角',
+  wr_pk_cuffs: '点他的一格：划掉',
+  wr_pk_saw: '点一格：效果 ×2',
+  wr_pk_inverter: '点一格：实弹 ↔ 空弹',
+  wr_cancel: '取消',
+  wr_choose: '选一格',
+  wr_nouse: '现在没用',
+  wr_undo: '撤销交换',
+  wr_left: '还能换 {n} 次',
+  wr_go: '开演',
+  wr_go_s: '照顺序演完',
+  wr_going: '演出中',
+  d_wr_magnifier: '掀开「伏笔」，剧情和子弹都看见',
+  d_wr_phone: '看清这一幕所有子弹',
+  d_wr_beer: '抽掉第一格的子弹，后面的往前补',
+  d_wr_mirror: '选一格，对调主角：他打你 → 你打他，他喝酒 → 你喝酒',
+  d_wr_cuffs: '选他的一格，划掉不演',
+  d_wr_saw: '选一格，效果 ×2',
+  d_wr_inverter: '选一格，子弹实 ↔ 空 互换',
+  d_wr_jammer: '他这一幕不能再改，下一幕随手乱写，不针对你',
+  log_wr_new: '✒️ 他写好了 {n} 格新剧本',
+  log_wr_no: '✒️ 这一格不能这样改',
+  log_wr_mirror: '🔮 第 {n} 格改成「{s}」',
+  log_wr_cut: '🔗 第 {n} 格划掉了',
+  log_wr_x2: '🪚 第 {n} 格效果 ×2',
+  log_wr_inv: '🔄 第 {n} 格的子弹翻转了',
+  log_wr_open: '🔍 第 {n} 格的伏笔是「{s}」',
+  log_wr_phone: '📱 这一幕的子弹全看清了',
+  log_wr_jam: '📡 色带卡住了：这一幕他不能改，下一幕乱写',
+  log_wr_re: '✒️ 他把第 {n} 格改成「{s}」',
+  log_wr_pass: '✒️ 他看了看你的改稿，没有动笔',
+  log_wr_rage: '✒️ 剧本变成 5 格，他会跟着你改稿',
+  log_wr_skip: '✂️ 第 {n} 格划掉了，没有演',
+  log_wr_hd: '🍺 他喝酒，回复 {n} HP',
+  log_wr_yd: '🍺 你喝酒，回复 {n} HP',
+  log_wr_hs: '🫳 他拿走了你的{it}',
+  log_wr_hs0: '🫳 他翻了翻你的口袋，什么也没有',
+  log_wr_ys: '🎒 你拿到 {n} 件道具',
+  log_wr_yy: '🎒 空弹打自己，拿到 {n} 件道具',
+  ach_51: '神来之笔',
+  ad_51: '在绝笔作家的一幕里打掉他 3 HP 以上，自己没掉血',
+  qt_plot: '理顺剧情',
+  qd_plot: '四格画的顺序乱了，从第一幕点到最后一幕，共 3 组。一次没点错是完美；点错 3 次失败。',
+  mg_plot: '理顺剧情',
+  qi_plot: '按发生的先后点四格画',
+  qkb_plot: '1–4 选画格',
+  tg_script: '猜剧本',
+  tgd_script: '他藏了 3 样道具，顺序也藏了。每次摆 3 样，他告诉你：● 东西和位置都对，○ 东西对、位置不对。',
+  tg_script_go: '摆出 3 样，还有 {n} 次机会',
+  tg_script_left: '不对。还有 {n} 次机会',
+  tg_script_del: '拿回一样',
+  tg_script_yes: '就是这个剧本',
+  tg_script_no: '答案是 {s}',
+  rl_earshot: '听音辨位',
+  rld_earshot: '弹舱剩 3 发以内时，自动看穿当前这一发（每次装填 1 次）',
+  rl_reveng: '逆向工程',
+  rld_reveng: '用逆转器或干扰器后，看穿随机 1 发未知子弹',
+  rl_sleight: '出老千',
+  rld_sleight: '对自己开出空弹时，恶魔有 2 件以上道具就偷 1 件（每次装填 1 次）',
+  rl_nagant: '俄罗斯左轮',
+  rld_nagant: '对自己开出空弹后，同一回合下一发打恶魔的实弹 +1 伤害',
+  tx_ear: '当前这发是{r}',
+  tx_seen: '第 {n} 发是{r}',
+  tx_got: '拿到 {it}',
+  fx_nagant: '俄罗斯左轮',
+  cx_mg: '小游戏',
+  cx_mg_d: '对局里的 QTE 小游戏都在这里，随便练，没有奖惩，只记最好成绩。'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v77',
+  b_writer: 'The Last-Page Writer',
+  ep_writer: 'He Has Written Your Ending',
+  lore_writer: 'He wrote endings all his life, until his head became the typewriter. Everyone who sat at this table got a last page from him. One page he never finished: his own.',
+  ai_write: 'never on stage, only writes',
+  p_writer: 'He writes the next scenes: who shoots whom, who drinks, who takes an item, each with one shell. Edit the script, then press Play and all of it happens in order. ⇄ swaps two neighbours for free, items are your pens, and something is always covered',
+  mx_writer: 'The script: edit it, then live through it',
+  en_writer: 'Enrage: 5 panels, and he answers your first edit with one of his own',
+  wr_yh: 'You → him',
+  wr_hy: 'He → you',
+  wr_yy: 'You → you',
+  wr_hh: 'He → him',
+  wr_hd: 'He drinks',
+  wr_yd: 'You drink',
+  wr_hs: 'He steals',
+  wr_ys: 'You take',
+  wr_q: 'Hidden',
+  wr_live: 'live',
+  wr_blank: 'blank',
+  wr_r_cut: 'cut',
+  wr_r_you: 'you {n}',
+  wr_r_him: 'him {n}',
+  wr_r_if: 'live: {s}',
+  wr_r_miss: 'misses',
+  wr_r_item: 'item +{n}',
+  wr_r_lose: 'item −{n}',
+  wr_r_none: 'nothing',
+  wr_even: 'no one hurt',
+  wr_title: 'Act {n} · script',
+  wr_rage_t: 'Act {n} · enraged',
+  wr_playing: 'Act {n} · playing',
+  wr_act: 'Act {n}',
+  wr_action: 'ACTION',
+  wr_red: 'his',
+  wr_swap_a: 'Swap panels {a} and {b}',
+  wr_ft_new: 'Tap ⇄ to swap two neighbours. Shells stay in place, only the scenes move',
+  wr_ft: '⇄ moves scenes, not shells; beer moves the shells up',
+  wr_ft_rage: 'After your first edit he makes one too',
+  wr_pk_mirror: 'Tap a panel: swap the roles',
+  wr_pk_cuffs: 'Tap one of his: cut it',
+  wr_pk_saw: 'Tap a panel: ×2',
+  wr_pk_inverter: 'Tap a panel: live ↔ blank',
+  wr_cancel: 'Cancel',
+  wr_choose: 'Pick a panel',
+  wr_nouse: 'No use now',
+  wr_undo: 'Undo swap',
+  wr_left: '{n} swaps left',
+  wr_go: 'Play',
+  wr_go_s: 'runs in order',
+  wr_going: 'on stage',
+  d_wr_magnifier: 'Uncovers the hidden panel, scene and shell',
+  d_wr_phone: 'Shows every shell of this act',
+  d_wr_beer: 'Throws out the first shell; the rest move up',
+  d_wr_mirror: 'Pick a panel and swap the roles: he shoots you → you shoot him, he drinks → you drink',
+  d_wr_cuffs: 'Pick one of his panels and cut it',
+  d_wr_saw: 'Pick a panel: its effect counts ×2',
+  d_wr_inverter: 'Pick a panel: its shell turns live ↔ blank',
+  d_wr_jammer: 'He cannot edit this act, and writes the next one at random',
+  log_wr_new: '✒️ He finished a script of {n} panels',
+  log_wr_no: '✒️ That panel cannot be changed that way',
+  log_wr_mirror: '🔮 Panel {n} is now “{s}”',
+  log_wr_cut: '🔗 Panel {n} is cut',
+  log_wr_x2: '🪚 Panel {n} counts ×2',
+  log_wr_inv: '🔄 The shell of panel {n} is turned',
+  log_wr_open: '🔍 Panel {n} hides “{s}”',
+  log_wr_phone: '📱 Every shell of this act is known',
+  log_wr_jam: '📡 Ribbon jammed: no edits in this act, the next one is random',
+  log_wr_re: '✒️ He changes panel {n} to “{s}”',
+  log_wr_pass: '✒️ He reads your edit and leaves it',
+  log_wr_rage: '✒️ Scripts have 5 panels now, and he edits back',
+  log_wr_skip: '✂️ Panel {n} is cut and not played',
+  log_wr_hd: '🍺 He drinks: +{n} HP',
+  log_wr_yd: '🍺 You drink: +{n} HP',
+  log_wr_hs: '🫳 He takes your {it}',
+  log_wr_hs0: '🫳 He goes through your pockets and finds nothing',
+  log_wr_ys: '🎒 You get {n} item(s)',
+  log_wr_yy: '🎒 A blank into yourself: {n} item(s)',
+  ach_51: 'Stroke of Genius',
+  ad_51: 'In one act of the Last-Page Writer, deal 3 HP or more and lose none',
+  qt_plot: 'Fix the Plot',
+  qd_plot: 'Four pictures are out of order. Tap them from first to last, 3 stories. No wrong tap is perfect; 3 wrong taps fail.',
+  mg_plot: 'Fix the Plot',
+  qi_plot: 'Tap the pictures in the order they happened',
+  qkb_plot: '1–4 pick a picture',
+  tg_script: 'Guess the Script',
+  tgd_script: 'He hid 3 props in an order. Lay out 3 and he answers: ● right prop, right place, ○ right prop, wrong place.',
+  tg_script_go: 'Lay out 3 props, {n} tries',
+  tg_script_left: 'Not it. {n} tries left',
+  tg_script_del: 'Take one back',
+  tg_script_yes: 'That is the script',
+  tg_script_no: 'It was {s}',
+  rl_earshot: 'Keen Ear',
+  rld_earshot: 'With 3 shells or fewer left you see the current one (once per load)',
+  rl_reveng: 'Reverse Engineering',
+  rld_reveng: 'After an inverter or jammer, see 1 random unknown shell',
+  rl_sleight: 'Sleight of Hand',
+  rld_sleight: 'A blank into yourself steals 1 item from a demon holding 2 or more (once per load)',
+  rl_nagant: 'Russian Revolver',
+  rld_nagant: 'After a blank into yourself, your next live hit on the demon this turn does +1',
+  tx_ear: 'the current shell is {r}',
+  tx_seen: 'shell {n} is {r}',
+  tx_got: 'got {it}',
+  fx_nagant: 'Russian Revolver',
+  cx_mg: 'Mini-games',
+  cx_mg_d: 'Every QTE mini-game from the duels, free to practise. No rewards or penalties, only your best result is kept.'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v77',
+  b_writer: '絶筆の作家',
+  ep_writer: 'あなたの結末を書き終えた男',
+  lore_writer: '一生をかけて結末を書き続け、ついに頭がタイプライターになった。この卓に着いた者の最後の一頁は、すべて彼が書いた。ただ一頁、自分の分だけが書けない。',
+  ai_write: '舞台には立たず、書くだけ',
+  p_writer: 'これから起きる場面を彼が書く：誰が誰を撃つか、誰が飲むか、誰が道具を取るか。各コマに弾が1発。台本を直してから「開演」すると順番どおりに起きる。⇄で隣同士を無料で交換、アイテムは直しのペン。どこかに必ず「伏線」が隠れている',
+  mx_writer: '台本：直してから、その通りに演じる',
+  en_writer: '暴走：5コマになり、最初の直しに彼も1コマ直し返す',
+  wr_yh: '相手を撃つ',
+  wr_hy: '撃たれる',
+  wr_yy: '自分を撃つ',
+  wr_hh: '彼が自分を',
+  wr_hd: '彼が飲む',
+  wr_yd: '自分が飲む',
+  wr_hs: '盗られる',
+  wr_ys: '道具を取る',
+  wr_q: '伏線',
+  wr_live: '実',
+  wr_blank: '空',
+  wr_r_cut: 'カット',
+  wr_r_you: '自分{n}',
+  wr_r_him: '相手{n}',
+  wr_r_if: '実：{s}',
+  wr_r_miss: '外れ',
+  wr_r_item: '道具+{n}',
+  wr_r_lose: '道具−{n}',
+  wr_r_none: '効果なし',
+  wr_even: '無傷',
+  wr_title: '第{n}幕 · 台本',
+  wr_rage_t: '第{n}幕 · 暴走',
+  wr_playing: '第{n}幕 · 上演中',
+  wr_act: '第{n}幕',
+  wr_action: '開 演',
+  wr_red: '加筆',
+  wr_swap_a: '{a}コマ目と{b}コマ目を交換',
+  wr_ft_new: '⇄で隣のコマと交換。弾はその場に残り、場面だけが動く',
+  wr_ft: '⇄は場面だけ動かす。ビールは弾を前に詰める',
+  wr_ft_rage: '最初に直すと、彼も1コマ直す',
+  wr_pk_mirror: 'コマを選択：役を入れ替え',
+  wr_pk_cuffs: '彼のコマを選択：カット',
+  wr_pk_saw: 'コマを選択：効果×2',
+  wr_pk_inverter: 'コマを選択：実弾↔空砲',
+  wr_cancel: 'やめる',
+  wr_choose: 'コマを選ぶ',
+  wr_nouse: '今は無意味',
+  wr_undo: '交換を戻す',
+  wr_left: '残り{n}回',
+  wr_go: '開演',
+  wr_go_s: '順番に上演',
+  wr_going: '上演中',
+  d_wr_magnifier: '「伏線」をめくり、場面も弾も見る',
+  d_wr_phone: 'この幕の弾をすべて見る',
+  d_wr_beer: '1コマ目の弾を抜き、後ろの弾を前に詰める',
+  d_wr_mirror: 'コマを選び役を入れ替える：撃たれる→撃つ、彼が飲む→自分が飲む',
+  d_wr_cuffs: '彼のコマを1つカットする',
+  d_wr_saw: 'コマを選び、効果を×2にする',
+  d_wr_inverter: 'コマを選び、弾の実弾↔空砲を入れ替える',
+  d_wr_jammer: 'この幕は直せなくなり、次の幕は適当に書く',
+  log_wr_new: '✒️ {n}コマの新しい台本ができた',
+  log_wr_no: '✒️ そのコマはそう直せない',
+  log_wr_mirror: '🔮 {n}コマ目を「{s}」に変更',
+  log_wr_cut: '🔗 {n}コマ目をカット',
+  log_wr_x2: '🪚 {n}コマ目の効果×2',
+  log_wr_inv: '🔄 {n}コマ目の弾を反転',
+  log_wr_open: '🔍 {n}コマ目の伏線は「{s}」',
+  log_wr_phone: '📱 この幕の弾がすべて見えた',
+  log_wr_jam: '📡 リボンが詰まった：この幕は直せず、次は適当に書く',
+  log_wr_re: '✒️ 彼が{n}コマ目を「{s}」に書き換えた',
+  log_wr_pass: '✒️ 彼は直しを読んだが、手を加えなかった',
+  log_wr_rage: '✒️ 台本は5コマに。彼も直し返す',
+  log_wr_skip: '✂️ {n}コマ目はカットされた',
+  log_wr_hd: '🍺 彼が飲んで HP+{n}',
+  log_wr_yd: '🍺 自分が飲んで HP+{n}',
+  log_wr_hs: '🫳 {it}を盗られた',
+  log_wr_hs0: '🫳 ポケットを探られたが、何もなかった',
+  log_wr_ys: '🎒 アイテムを{n}個入手',
+  log_wr_yy: '🎒 自分に空砲：アイテムを{n}個入手',
+  ach_51: '神来の一筆',
+  ad_51: '絶筆の作家の一幕で、無傷のまま3以上のダメージを与える',
+  qt_plot: '筋を通す',
+  qd_plot: '4枚の絵の順番がばらばら。最初から最後まで順にタップ、全3組。間違いなしでパーフェクト、3回間違えると失敗。',
+  mg_plot: '筋を通す',
+  qi_plot: '起きた順に絵をタップ',
+  qkb_plot: '1〜4で絵を選ぶ',
+  tg_script: '台本当て',
+  tgd_script: '彼は3つの小道具と順番を隠した。3つ並べると答えてくれる：●は物も位置も正解、○は物だけ正解。',
+  tg_script_go: '3つ並べよう。あと{n}回',
+  tg_script_left: '違う。あと{n}回',
+  tg_script_del: '1つ戻す',
+  tg_script_yes: 'その台本だ',
+  tg_script_no: '正解は{s}',
+  rl_earshot: '聞き耳',
+  rld_earshot: '残り3発以下のとき、今の弾が見える（装填ごとに1回）',
+  rl_reveng: '逆解析',
+  rld_reveng: '反転器かジャマーを使うと、不明な弾を1発見抜く',
+  rl_sleight: 'いかさま',
+  rld_sleight: '自分に空砲を撃つと、アイテムを2個以上持つ悪魔から1個盗む（装填ごとに1回）',
+  rl_nagant: 'ロシアン・リボルバー',
+  rld_nagant: '自分に空砲を撃った後、同じターンに悪魔へ当てる次の実弾+1ダメージ',
+  tx_ear: '今の弾は{r}',
+  tx_seen: '{n}発目は{r}',
+  tx_got: '{it}を入手',
+  fx_nagant: 'ロシアン・リボルバー',
+  cx_mg: 'ミニゲーム',
+  cx_mg_d: '対決に出るQTEミニゲームを自由に練習できる。報酬も罰もなく、最高成績だけ記録。'});
+TAUNT.zh.writer = {intro: ['请坐，你的结局我已经写好了。', '别紧张，照着剧本来就好。', '你是主角。主角不一定活到最后。'], hurt: ['这句不是我写的……', '等等，剧情不是这样。', '谁动了我的稿子？'], hit: ['就是这个情绪。', '很好，保留这一条。', '正是我要的转折。'], dodge: ['咳，伏笔而已。', '这里先留白。'], miss: ['台词念错了。', '这一段要删。'], youBlank: ['即兴发挥？', '你在抢戏。'], item: ['那支笔不是你的。', '改稿可以，别改我的风格。'], enrage: ['加场！全部重写！', '观众想看更惨的结局！'], lowYou: ['快到最后一页了。', '高潮之后就是落幕。'], overtime: ['这出戏太长了。', '读者开始翻页了。'], die: ['原来……结局是……这样写的……', '终于……写完了……'], win: ['全剧终。', '下一位主角，请。'], bossItem: ['这里，加一点冲突。', '读者喜欢看你受苦。', '下一幕，会更精彩。'], deal: ['签个约吧，版权归我。', '结局可以商量，代价不行。'], idle: ['灵感来了又走。', '该你念台词了。'], bossLow: ['色带……没墨了……', '不，还没到结尾……'], qpre: ['顺序错了，故事就死了。', '来，给我讲一遍。'], qwin: ['逻辑不通。', '退稿。'], qlose: ['……你读懂了。', '这个版本更好……'], tbl: ['我藏了三样道具，猜猜剧本。', '读者总想猜结局，你也试试。'], tblwin: ['你没读进去。'], tbllose: ['被剧透了……'], tblno: ['不想知道结局？明智。']};
+TAUNT.en.writer = {intro: ['Sit down. Your ending is already written.', 'Relax. Just follow the script.', 'You are the lead. Leads do not always live.'], hurt: ['I did not write that line…', 'Wait, that is not the plot.', 'Who touched my draft?'], hit: ['That is the mood.', 'Good. We keep that take.', 'Exactly the twist I wanted.'], dodge: ['Ahem. Foreshadowing.', 'Leave that part blank.'], miss: ['Wrong line.', 'That bit gets cut.'], youBlank: ['Improvising?', 'You are stealing the scene.'], item: ['That pen is not yours.', 'Edit all you like. Mind my style.'], enrage: ['Extra scenes! Rewrite everything!', 'They want a crueler ending!'], lowYou: ['Nearly the last page.', 'After the climax, the curtain.'], overtime: ['This play runs long.', 'The readers are skipping ahead.'], die: ['So that… is how it ends…', 'Finished… at last…'], win: ['The end.', 'Next lead, please.'], bossItem: ['A little more conflict here.', 'Readers love to see you suffer.', 'The next act is better.'], deal: ['Sign here. I keep the rights.', 'The ending is negotiable. The price is not.'], idle: ['Inspiration comes and goes.', 'Your line.'], bossLow: ['The ribbon… is dry…', 'No, it is not the end yet…'], qpre: ['Out of order, a story dies.', 'Go on. Tell it to me.'], qwin: ['It makes no sense.', 'Rejected.'], qlose: ['…You understood it.', 'This version is better…'], tbl: ['I hid three props. Guess the script.', 'Readers always guess the ending. Try it.'], tblwin: ['You did not read closely.'], tbllose: ['Spoiled…'], tblno: ['You would rather not know? Wise.']};
+TAUNT.ja.writer = {intro: ['お掛けください。結末はもう書いてあります。', '力を抜いて。台本どおりに。', 'あなたが主役です。主役が生き残るとは限りません。'], hurt: ['そんな台詞は書いていない……', '待て、筋が違う。', '原稿に触ったのは誰だ？'], hit: ['その表情です。', '良い。今のを使おう。', 'まさに欲しかった転回だ。'], dodge: ['こほん、伏線です。', 'ここは余白に。'], miss: ['台詞が違う。', 'そこは削ります。'], youBlank: ['アドリブですか？', '見せ場を取らないで。'], item: ['そのペンはあなたのではない。', '直すのは結構。文体は守って。'], enrage: ['場面追加！全部書き直しだ！', '観客はもっと酷い結末を望んでいる！'], lowYou: ['もう最後の頁です。', '山場の次は、幕です。'], overtime: ['長い芝居だ。', '読者が頁を飛ばし始めた。'], die: ['結末は……こう書くのか……', 'ようやく……書き終えた……'], win: ['完。', '次の主役、どうぞ。'], bossItem: ['ここに、もう少し対立を。', '読者はあなたの苦しみが好きだ。', '次の幕はもっと面白い。'], deal: ['契約を。版権は私に。', '結末は相談に乗る。代償は譲らない。'], idle: ['霊感は来ては去る。', 'あなたの台詞です。'], bossLow: ['リボンの……インクが……', 'いや、まだ終わりでは……'], qpre: ['順番を誤れば、物語は死ぬ。', 'さあ、語ってみなさい。'], qwin: ['筋が通らない。', '没。'], qlose: ['……読み解いたか。', 'この版の方が良い……'], tbl: ['小道具を三つ隠した。台本を当てて。', '読者は結末を当てたがる。どうぞ。'], tblwin: ['読み込みが浅い。'], tbllose: ['先を読まれた……'], tblno: ['結末は知りたくない？賢明です。']};
+Object.assign(TEXT.zh, {b_butcher: '断头屠夫', b_gambler: '亡命赌徒', b_doctor: '鸦面医生', b_tactician: '残局棋手', b_digger: '丧钟墓匠', b_collector: '标本藏家', b_dealer: '午夜庄家', b_mimic: '镜中替身', b_pale: '苍白君王', b_priest: '告解神父', b_crawler: '倒悬行者', b_twins: '提线双子', b_glutton: '无底饕客', b_weigher: '秤心判官', b_writer: '绝笔作家'});
+Object.assign(TEXT.en, {b_butcher: 'The Headsman Butcher', b_gambler: 'The Desperate Gambler', b_doctor: 'The Crow-Faced Doctor', b_tactician: 'The Endgame Tactician', b_digger: 'The Death-Knell Digger', b_collector: 'The Specimen Collector', b_dealer: 'The Midnight Dealer', b_mimic: 'The Mirror Double', b_pale: 'The Pale Monarch', b_priest: 'The Father Confessor', b_crawler: 'The Ceiling Crawler', b_twins: 'The Marionette Twins', b_glutton: 'The Bottomless Glutton', b_weigher: 'The Heart Weigher', b_writer: 'The Last-Page Writer'});
+Object.assign(TEXT.ja, {b_butcher: '断頭のブッチャー', b_gambler: '捨て身のギャンブラー', b_doctor: '鴉面のペスト医師', b_tactician: '終局の戦術家', b_digger: '弔鐘の墓掘り', b_collector: '標本の蒐集家', b_dealer: '真夜中のディーラー', b_mimic: '鏡中の身代わり', b_pale: '蒼白の君主', b_priest: '告解神父', b_crawler: '逆さに這う者', b_twins: '糸吊りの双子', b_glutton: '底なしの大食らい', b_weigher: '心を量る判官', b_writer: '絶筆の作家'});
+TEXT.zh.ep_tactician = '从不悔棋的人';
+VOICE.writer = {f: 140, ty: 'square', v: 0.12, jit: 0.1, pitch: 0.95, rate: 1.1};
+(() => {
+  const all = (L, f) => { for (const k of Object.keys(TEXT[L])) { if (/^(b|ep|ach)_|^rld_snare$/.test(k)) continue; const v = TEXT[L][k]; if (typeof v === 'string') TEXT[L][k] = f(v); else if (Array.isArray(v)) TEXT[L][k] = v.map(x => typeof x === 'string' ? f(x) : x); } };
+  const sw = (L, a, b) => all(L, x => x.replace(a, b));
+  sw('zh', '饕客、秤官中随机抽', '饕客、秤官、绝笔作家中随机抽'); sw('en', 'Twins, Glutton and Weigher at random', 'Twins, Glutton, Weigher and Writer at random'); sw('ja', '大食らい、秤の役人から', '大食らい、秤の役人、絶筆の作家から');
+  sw('zh', '秤官天平（重的一方掉下去，道具也算重量）', '秤官天平（重的一方掉下去，道具也算重量）、绝笔作家剧本（先改稿，再照着演）');
+  all('zh', x => x.replace('收藏 → 小游戏练习', '收藏 → 图鉴 → 小游戏')); all('en', x => x.replace(/Collection → Mini-game Arcade/, 'Collection → Codex → Mini-games')); all('ja', x => x.replace(/→ ?ミニゲーム練習/, '→ 図鑑 → ミニゲーム'));
+  /* the old short names inside running text: whole lists get the full names, elsewhere only the names that really changed */
+  const F = {屠夫: '断头屠夫', 赌徒: '亡命赌徒', 双子: '提线双子', 饕客: '无底饕客', 神父: '告解神父', 庄家: '午夜庄家'}, C = {瘟医: '鸦面医生', 战术家: '残局棋手', 掘墓人: '丧钟墓匠', 收藏家: '标本藏家', 镜魔: '镜中替身', 苍白者: '苍白君王', 爬行者: '倒悬行者', 秤官: '秤心判官'};
+  all('zh', x => { if (/屠夫、赌徒、|赌徒、庄家、|神父、爬行者、/.test(x)) x = x.replace(/(告解)?神父|屠夫|赌徒|双子|饕客|庄家(?!三阶段|规则|优势)/g, m => F[m] || m); return x.replace(/瘟医|战术家|掘墓人|收藏家|镜魔|苍白者|爬行者|秤官/g, m => C[m]); });
+  all('en', x => x.replace(/The Pale One/g, 'The Pale Monarch').replace(/the Pale One/g, 'the Pale Monarch').replace(/\b([Tt])he Mirror\b(?= |’|'|,|\.|<)/g, '$1he Mirror Double').replace(/Mirror Double Double/g, 'Mirror Double'));
+  all('ja', x => x.replace(/鏡魔/g, '鏡中の身代わり').replace(/蒼白き者/g, '蒼白の君主').replace(/這い寄る者/g, '逆さに這う者').replace(/秤の役人/g, '心を量る判官'));
+})();
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -6885,7 +7221,7 @@ function newRun(mode, talent, fate, gunmod) {
   };
   if (mode === 'pve' && (S.diff === 'easy' || !stats.clears)) {
     /* the demons with the most to read wait until stages 3–4 for newcomers */
-    const hardIds = ['tactician', 'priest', 'crawler', 'twins', 'glutton', 'weigher'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
+    const hardIds = ['tactician', 'priest', 'crawler', 'twins', 'glutton', 'weigher', 'writer'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
     while (late.length > 2) { const x = late.pop(), k = pick(BOSS_POOL.filter(b => !hardIds.includes(b) && !S.order.includes(b))); S.order[S.order.indexOf(x)] = k; }
     if (late.length) { const rest = S.order.slice(0, 4).filter(b => !hardIds.includes(b)); S.order = rest.slice(0, 2).concat(shuffle(rest.slice(2).concat(late)), S.order.slice(4)); }
   }
@@ -6954,6 +7290,7 @@ function startLoad() {
     if (dm('crawler')) pool = pool.filter(e => !CR_NOEV.includes(e[0]));
     if (dm('glutton')) pool = pool.filter(e => !GL_NOEV.includes(e[0]));
     if (dm('weigher')) pool = pool.filter(e => !WG_NOEV.includes(e[0]));
+    if (dm('writer')) pool = pool.filter(e => !WR_NOEV.includes(e[0]));
     S.event = weighted(pool); S.duelEv = S.event;
   }
   eventStart(S.event, m); if (S.event2) eventStart(S.event2, m);
@@ -7191,7 +7528,7 @@ async function fire(target) {
         else if (dRule('noselfkeep')) addLog('log_rule_noselfkeep');
         else { addLog('log_blank_self', {who: '@' + pid}); next = pid; }
       } else { S.streak[pid] = 0; addLog('log_blank_enemy', {who: '@' + pid}); }
-      if (S.twisted && S.mag.length > 1) { shuffleMag(); addLog('log_twist'); }
+      if (S.twisted && S.mag.length > 1 && !dm('writer')) { shuffleMag(); addLog('log_twist'); }
     }
     if (sawOn) {
       if (!live && pid === 1 && pve() && R('chainsaw')) { S.sawKeep = true; addLog('log_chainsaw'); }
@@ -7271,7 +7608,7 @@ function useItem(name, pid) {
   if (name === 'cuffs' && (S.cuffed !== 0 || S.cuffLock[pid])) { if (hum) addLog('log_cant_cuff', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'saw' && S.saw === pid) { if (hum) addLog('log_cant_saw', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'saw' && pid === 1 && S.gunmod === 'trigger') { addLog('log_cant_trigger', {}, 1); render(); return {st: 'invalid'}; }
-  if (name === 'mirror' && count(op) === 0 && !(pid === 1 && (dm('crawler') || dm('weigher')))) { if (hum) addLog('log_no_target', {}, pid); render(); return {st: 'invalid'}; }
+  if (name === 'mirror' && count(op) === 0 && !(pid === 1 && (dm('crawler') || dm('weigher') || dm('writer')))) { if (hum) addLog('log_no_target', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'jammer' && S.jam[op]) { if (hum) addLog('log_jam_on', {p: Math.round(S.jam[op] * 100)}, pid); render(); return {st: 'invalid'}; }
   const free = pid === 1 && pve() && set4('ctrl') && Math.random() < 0.25;
   if (!free) inv[name]--; else addLog('log_free', {it: '#' + name});
@@ -7294,6 +7631,7 @@ function useItem(name, pid) {
     addLog('log_jam_miss', {who: '@' + pid, it: '#' + name, p: Math.round(S.jam[pid] * 100)});
   }
   const i = S.mag.length - 1, cur = S.mag[i], RR = cur ? '$live' : '$blank', who = '@' + pid;
+  if (pid === 1 && dm('writer') && S.sc && wrItem(name)) { render(); return {st: 'used', fx}; }
   switch (name) {
     case 'magnifier':
       S.know[pid][i] = cur ? 1 : 2; S.magUses[pid]++;
@@ -8211,14 +8549,12 @@ function showCollect() {
       <button id="m-ach"><span>🏆</span><b>${t('m_ach')}</b><small>${ach.length}/${ACH_N}</small></button>
       <button id="m-cos"><span>🎨</span><b>${t('m_cos')}</b><small>${cosN}/${cosM}</small></button>
       <button id="m-stats"><span>📊</span><b>${t('m_stats_t')}</b><small>${t('hub_stats_d', {n: stats.duels || 0})}</small></button>
-      <button id="m-arcade" class="wide"><span>🕹</span><b>${t('mg_arcade')}</b><small>${t('mg_arcade_s', {n: Object.keys(mgBest).length, m: MG_IDS.length})}</small></button>
     </div>
     <button class="mbtn" id="hub-back">${t('back')}</button>`);
   $('m-codex').onclick = () => showCodex();
   $('m-ach').onclick = showAch;
   $('m-cos').onclick = showCos;
   $('m-stats').onclick = () => showStats();
-  $('m-arcade').onclick = () => showArcade();
   $('hub-back').onclick = () => renderMenu();
 }
 /* settings: language, sound, voice, power saving, QTE */
@@ -10005,7 +10341,7 @@ function tacticianPlan() {
 }
 const dm = id => !!(S && pve() && S.boss && S.boss.id === id);
 /* duels in which the other side holds no gun and no items */
-const noDuel = () => dm('crawler') || dm('glutton') || dm('weigher');
+const noDuel = () => dm('crawler') || dm('glutton') || dm('weigher') || dm('writer');
 
 /* startLoad, after both hands are dealt */
 function demonLoad() {
@@ -11239,7 +11575,7 @@ const _useItem46 = useItem;
 useItem = function (name, pid) {
   const me = pid === 1 && pve(), op = 3 - pid;
   /* funhouse mirror: with nothing to steal it conjures an item instead of failing */
-  if (me && name === 'mirror' && R('funhouse') && !dm('crawler') && !dm('weigher') && count(op) === 0 && S.items[1].mirror > 0) {
+  if (me && name === 'mirror' && R('funhouse') && !dm('crawler') && !dm('weigher') && !dm('writer') && count(op) === 0 && S.items[1].mirror > 0) {
     S.items[1].mirror--; countUse('mirror'); const it = rollItem(1); give(1, it); addLog('log_funhouse', {it: '#' + it}); return {st: 'used', fx: {name, pid}};
   }
   const fullBefore = S.hp[pid] >= S.maxHp[pid], jamBefore = S.jam[2] || 0, i0 = S.mag.length - 1;
@@ -15166,7 +15502,7 @@ if (devUnlocked()) devUnlockAll();
    While a trial runs nothing of it is written to the save, the record, the achievements or the codex:
    store.set / del skip the progress keys, unlock() does nothing, and stats / seen are put back afterwards. */
 let TRIAL = null; /* {boss, stage, diff, talent, kit, rel, on, snap} */
-const TR_KEYS = [SAVE_KEY, 'br_hist_v29', 'br_stats_v23', 'br_seen_v23', 'br_ach_v18', 'br_new_priest', 'br_new_crawler', 'br_new_twins', 'br_new_glutton', 'br_new_weigher', 'br_tal'];
+const TR_KEYS = [SAVE_KEY, 'br_hist_v29', 'br_stats_v23', 'br_seen_v23', 'br_ach_v18', 'br_new_priest', 'br_new_crawler', 'br_new_twins', 'br_new_glutton', 'br_new_weigher', 'br_new_writer', 'br_tal'];
 const trialOn = () => !!(TRIAL && TRIAL.on);
 { const st = store.set, dl = store.del;
   store.set = function (k) { if (trialOn() && TR_KEYS.includes(k)) return; return st.apply(store, arguments); };
@@ -15254,7 +15590,7 @@ showCodex = function () {
     const x = document.createElement('button'); x.className = 'chip tgplay trplay'; x.dataset.b = b; x.textContent = '⚔ ' + t('tr_btn'); x.setAttribute('aria-label', t('tr_btn') + ' ' + t('b_' + b)); x.onclick = () => showTrial(b); el.lastElementChild.appendChild(x);
   });
   /* the newest ones first while the campaign has not shown them */
-  if (tabSel.codex === 'boss') for (const b of ['priest', 'crawler', 'twins', 'glutton', 'weigher']) { const x = $('ov-codex').querySelector(`.trplay[data-b="${b}"]`), el = x && x.closest('.row2'); if (el && !seen.boss.includes(b)) { el.classList.add('fresh'); el.parentNode.prepend(el); } }
+  if (tabSel.codex === 'boss') for (const b of ['priest', 'crawler', 'twins', 'glutton', 'weigher', 'writer']) { const x = $('ov-codex').querySelector(`.trplay[data-b="${b}"]`), el = x && x.closest('.row2'); if (el && !seen.boss.includes(b)) { el.classList.add('fresh'); el.parentNode.prepend(el); } }
   bindTabs('ov-codex', 'codex', showCodex); return r;
 };
 { const s = document.createElement('style'); s.textContent = `
@@ -15342,7 +15678,7 @@ const QXR = {
   tangle: {ch: 0.35, p: [['it', 3], ['ch', 2]], g: [['it', 2]], f: [['hl', 2], ['tk', 1]], n: [['tk', 1], ['lc', 1]]}
 };
 const qxRow = (id, k, up) => k === 'n' ? qxRefuse(id, up) : qxReal((up ? QXR : QX)[id][k]);
-const qxRoom = (n, out) => !S.cr && !S.gl && !S.wg && count(2) + n + (out || []).reduce((a, [k, m]) => a + (['di', 'dc', 'tk'].includes(k) ? m : 0), 0) <= capOf(2); /* the Crawler holds no items; a full hand takes none */
+const qxRoom = (n, out) => !S.cr && !S.gl && !S.wg && !S.sc && count(2) + n + (out || []).reduce((a, [k, m]) => a + (['di', 'dc', 'tk'].includes(k) ? m : 0), 0) <= capOf(2); /* the Crawler holds no items; a full hand takes none */
 /* how much a price hurts, only to keep every refusal cheaper than the failure beside it */
 const QXW = {hl: 3, bt: 3, po: 2, cf: 4, fz: 2, li: 1.5, tk: 2, dc: 1, lc: 0.5, di: 1, dr: 1.5, sh: 0.5}, qxCost = L => L.reduce((a, [k, n]) => a + QXW[k] * n, 0);
 function qxRefuse(id, up) {
@@ -16420,6 +16756,525 @@ TGAMES.coins = function (done) {
   tgMsg(t('tg_coins_go', {n: N})); draw();
 };
 if (devUnlocked()) devUnlockAll();
+/* ---------- v77: the Last-Page Writer (绝笔作家) — he writes the next scenes, you edit them, then all of it is played ----------
+   A script is up to 4 panels (5 enraged). Panel j is played with shell j from the front of the gun, so moving a scene gives it another shell.
+   You may swap two neighbours S.sc.sw times for free; items are editing pens: beer throws out the first shell and everything after it moves up, the mirror
+   swaps who does it, cuffs strike out one of his scenes, the saw doubles one, the inverter turns its shell, magnifier and phone uncover, the jammer spoils his next script.
+   One panel is always covered, later on one more shell is. Enraged he answers your first edit with one of his own.
+   Two letters name a scene: who (y you, h him) + what (h/y shoot him/you, d drink, s take an item) ---------- */
+BOSSES.writer = {icon: '✒️', style: 'write'};
+BOSS_IDS.splice(BOSS_IDS.indexOf('dealer'), 0, 'writer'); BOSS_POOL.push('writer');
+const WR_NOEV = ['swap', 'thieves', 'blood', 'payback', 'misfire', 'overheat', 'ammo'];
+const WR_SW = {easy: 3, normal: 2, hard: 2}, WR_HP = {easy: 1, normal: 5, hard: 5};
+const WR_MIR = {yh: 'hy', hy: 'yh', yy: 'hh', hh: 'yy', hd: 'yd', yd: 'hd', hs: 'ys', ys: 'hs'};
+const WR_SHOT = {yh: [1, 'enemy'], hy: [2, 'enemy'], yy: [1, 'self'], hh: [2, 'self']};
+const WR_PICK = ['mirror', 'cuffs', 'saw', 'inverter'];
+const wrOn = () => !!(S && S.sc && dm('writer'));
+const wrNew = () => ({acts: [], sw: 0, un: [], re: 0, ed: 0, jam: 0, no: 0, at: -1, best: 0, res: []});
+const wrCap = () => (S.boss.phase2 ? 5 : 4);
+/* never leave a single shell for the script after this one */
+const wrLen = () => { const n = S.mag.length, c = wrCap(); return n <= c ? n : n - c < 2 ? n - 2 : c; };
+const wrIx = j => S.mag.length - 1 - j, wrKnow = j => S.know[1][wrIx(j)] || 0;
+const wrHis = a => a.k[0] === 'h';
+/* what a scene does if its shell is live: worked out exactly like the real shot */
+const WR_MEMO = {k: '', m: {}};
+function wrDmg(k, x2, j) {
+  const [pid, tg] = WR_SHOT[k], i = wrIx(j), sv = [S.saw, S.turn];
+  S.mag.push(1); S.gold.push((S.gold || [])[i] && wrKnow(j) ? 1 : 0); S.mods.push(0); S.know[1].push(1); S.know[2].push(1); S.saw = x2 ? pid : 0; S.turn = pid;
+  try { return dmgCalc(pid, tg).net; } finally { S.mag.pop(); S.gold.pop(); S.mods.pop(); S.know[1].pop(); S.know[2].pop(); S.saw = sv[0]; S.turn = sv[1]; }
+}
+/* chance that a shell is live, from everything the player can see */
+function wrProb(j) {
+  const k = wrKnow(j); if (k) return k === 1 ? 1 : 0; let l = 0, u = 0;
+  for (let i = 0; i < S.mag.length; i++) if (!S.know[1][i]) { u++; l += S.mag[i] ? 1 : 0; } return u ? l / u : 0;
+}
+/* how good a scene is for the player, p = chance its shell is live */
+function wrVal(k, p, n = 1) {
+  const low = S.hp[1] <= 3 ? 1.5 : 1, end = S.hp[2] <= 2 ? 1.4 : 1;
+  return k === 'yh' ? 1.25 * p * n * end : k === 'hh' ? 1.2 * p * n * end : k === 'hy' ? -1.3 * p * n * low : k === 'yy' ? -1.25 * p * n * low + 0.65 * (1 - p) * n
+    : k === 'hd' ? (S.hp[2] < S.maxHp[2] ? -0.95 * n : 0) : k === 'yd' ? (S.hp[1] < S.maxHp[1] ? 0.95 * n : 0) : k === 'hs' ? (count(1) ? -0.55 * n : 0) : k === 'ys' ? 0.55 * n : 0;
+}
+const wrScore = (A, P) => A.reduce((s, a, j) => s + (a.cut ? 0 : a.m ? 0 : wrVal(a.k, P[j], a.x2 ? 2 : 1)), 0);
+
+/* ---- he writes ---- */
+function wrWrite() {
+  const c = S.sc, n = wrLen(); if (!n) { c.acts = []; return; }
+  const ks = n === 1 ? [Math.random() < 0.5 ? 'yh' : 'hy'] : n > 2 && S.diff !== 'easy' ? ['yh', 'hy', 'hy'] : ['yh', 'hy'], cnt = k => ks.filter(x => x === k).length;
+  while (ks.length < n) { const k = weighted([['hy', cnt('hy') < 2 ? 30 : cnt('hy') < 3 && S.diff !== 'easy' ? 14 : 0], ['yy', cnt('yy') ? 6 : 26], ['hd', cnt('hd') ? 0 : S.hp[2] < S.maxHp[2] ? 24 : 6], ['hs', cnt('hs') ? 0 : count(1) ? 20 : 4], ['yh', cnt('yh') < 2 ? (S.diff === 'easy' ? 20 : 9) : 0]]); ks.push(k); }
+  /* he knows the shells: of a few drafts he keeps the one that is worst for you. A jammed ribbon leaves him with the first draft */
+  const T = Array.from({length: n}, (_, j) => (S.mag[wrIx(j)] ? 1 : 0)), N = c.jam ? 1 : S.diff === 'easy' ? 1 : S.diff === 'hard' ? 24 : 8; let best = null, bs = 1e9;
+  for (let i = 0; i < N; i++) { const d = shuffle(ks), v = d.reduce((a, k, j) => a + wrVal(k, T[j]), 0); if (v < bs) { bs = v; best = d; } }
+  c.acts = best.map(k => ({k})); c.sw = WR_SW[S.diff]; c.un = []; c.re = 0; c.ed = 0; c.at = -1; c.res = []; c.mute = c.jam; c.jam = 0; c.no++;
+  const sole = best.filter(k => k === 'yh').length < 2, can = best.map((_, j) => j).filter(j => !(sole && best[j] === 'yh')), worst = L => L.slice().sort((a, b) => wrVal(best[a], T[a]) - wrVal(best[b], T[b]))[0], hurt_ = {easy: 0, normal: 0.8, hard: 0.8}[S.diff];
+  /* what he hides is rarely good news */
+  const hid = n >= 3 && can.length ? (Math.random() < hurt_ && !c.mute ? worst(can) : pick(can)) : -1;
+  if (hid >= 0) c.acts[hid].m = 1;
+  /* a second one: on Hard in acts of 4 and more, on Normal only when there are 5 */
+  const hid2 = hid >= 0 && n >= {easy: 9, normal: 5, hard: 4}[S.diff] ? pick(can.filter(j => j !== hid)) : -1; if (hid2 >= 0) c.acts[hid2].m = 1;
+  const dark = n >= 3 && S.diff !== 'easy' && (S.boss.phase2 || S.stage >= (S.diff === 'hard' ? 1 : 2)) ? pick(best.map((_, j) => j).filter(j => j !== hid && j !== hid2)) : -1;
+  for (let j = 0; j < n; j++) if (j !== hid && j !== hid2 && j !== dark) S.know[1][wrIx(j)] = S.mag[wrIx(j)] ? 1 : 2;
+  WRP = null; WRPICK = null;
+}
+/* enraged: he answers your first edit by rewriting one panel */
+async function wrReply() {
+  const c = S.sc, g0 = gen; if (!S.boss.phase2 || c.re || c.mute || !c.acts.length) return; c.re = 1; c.un = [];
+  const sole = c.acts.filter(a => a.k === 'yh' && !a.cut).length < 2, L = [];
+  c.acts.forEach((a, j) => { if (a.m || a.cut || (sole && a.k === 'yh')) return; const p = S.mag[wrIx(j)] ? 1 : 0; for (const k of ['hy', 'yy', 'hd', 'hs']) if (k !== a.k) L.push([wrVal(k, p) - wrVal(a.k, p, a.x2 ? 2 : 1), j, k]); });
+  if (!L.length) return; L.sort((a, b) => a[0] - b[0]); const [d, j, k] = S.diff === 'hard' || Math.random() < 0.75 ? L[0] : pick(L); if (d > -0.2) { addLog('log_wr_pass'); return; }
+  S.busy = true; render(); if (!BOT) { bossAct('w_scrawl', true); sfx('w_pen'); await wait(620); if (g0 !== gen || !S || !S.sc) return; }
+  c.acts[j] = {k, red: 1}; addLog('log_wr_re', {n: j + 1, s: '$wr_' + k}); if (!BOT) { sfx('w_stamp'); taunt('bossItem', 0.5); } S.busy = false; render(); if (!BOT) await wait(260);
+}
+const wrEdited = () => { S.sc.ed++; return wrReply(); };
+async function wrSwap(j) {
+  const c = S.sc; if (!canAct() && !BOT) return; if (!(c.sw > 0) || j < 0 || j + 1 >= c.acts.length) return; const A = c.acts;
+  [A[j], A[j + 1]] = [A[j + 1], A[j]]; c.sw--; c.un.push(j); WRPICK = null; sel = null; if (!BOT) { sfx('w_slide'); WRSW = [j, performance.now()]; } render(); await wrEdited(); if (!BOT && S && !S.over && S.phase === 'play' && !S.busy) save();
+}
+function wrUndo() { const c = S.sc; if (!canAct() || !c.un.length) return; const j = c.un.pop(), A = c.acts; [A[j], A[j + 1]] = [A[j + 1], A[j]]; c.sw++; sfx('w_slide'); WRSW = [j, performance.now()]; render(); save(); }
+
+/* ---- items as pens. Called from useItem in place of the usual effect; true = done here ---- */
+let WRPICK = null, WRTG = -1, WRSW = null;
+function wrCan(k, j) {
+  const c = S.sc, a = c.acts[j]; if (!a) return false; if (k === 'inverter') return true; if (a.m || a.cut) return false;
+  return k === 'cuffs' ? wrHis(a) : k === 'saw' ? !a.x2 : k === 'mirror';
+}
+const wrAny = k => (WR_PICK.includes(k) ? S.sc.acts.some((_, j) => wrCan(k, j)) : k === 'magnifier' ? S.sc.acts.some((a, j) => a.m || !wrKnow(j)) : k === 'phone' ? S.sc.acts.some((a, j) => !wrKnow(j)) : k === 'jammer' ? !S.sc.jam : true);
+function wrItem(k) {
+  const c = S.sc, A = c.acts, j = WRTG, i = wrIx(j), see = q => { S.know[1][wrIx(q)] = S.mag[wrIx(q)] ? 1 : 2; };
+  if (k === 'mirror') { A[j] = Object.assign({}, A[j], {k: WR_MIR[A[j].k], red: 0}); addLog('log_wr_mirror', {n: j + 1, s: '$wr_' + A[j].k}); }
+  else if (k === 'cuffs') { A[j].cut = 1; addLog('log_wr_cut', {n: j + 1}); }
+  else if (k === 'saw') { A[j].x2 = 1; addLog('log_wr_x2', {n: j + 1}); }
+  else if (k === 'inverter') { S.mag[i] = S.mag[i] ? 0 : 1; for (const q of [1, 2]) if (S.know[q][i]) S.know[q][i] = 3 - S.know[q][i]; addLog('log_wr_inv', {n: j + 1}); }
+  else if (k === 'magnifier') { let q = A.findIndex(a => a.m); if (q < 0) q = A.findIndex((_, x) => !wrKnow(x)); if (q >= 0) { A[q].m = 0; see(q); addLog('log_wr_open', {n: q + 1, s: '$wr_' + A[q].k}, 1); } if (S.magUses[1]++ >= 2) unlock(5); }
+  else if (k === 'phone') { A.forEach((_, q) => see(q)); addLog('log_wr_phone', {}, 1); }
+  else if (k === 'jammer') { c.jam = 1; c.mute = 1; addLog('log_wr_jam'); }
+  else return false;
+  c.un = []; return true;
+}
+const _useItem77 = useItem;
+useItem = function (k, pid) {
+  if (wrOn() && pid === 1) {
+    const bad = S.items[1][k] > 0 && (WR_PICK.includes(k) ? !wrCan(k, WRTG) : !wrAny(k)); if (bad) { if (!BOT) addLog('log_wr_no', {}, 1); render(); return {st: 'invalid'}; }
+    if (k === 'beer') S.sc.un = [];
+  }
+  return _useItem77.apply(this, arguments);
+};
+const _doItem77 = doItem;
+doItem = async function (k, pid) {
+  const on = wrOn() && pid === 1, r = await _doItem77.apply(this, arguments); WRTG = -1;
+  if (on && r === 'ok' && S && wrOn() && !S.over && S.turn === 1) { const c = S.sc; while (c.acts.length > S.mag.length) c.acts.pop(); if (['beer', ...WR_PICK].includes(k)) await wrEdited(); if (S && !S.over && !S.busy) render(); }
+  return r;
+};
+async function wrUse(k, j) { if (!canAct() || !wrCan(k, j)) return; WRPICK = null; WRTG = j; sel = null; await doItem(k, 1); }
+
+/* ---- the show: every panel in turn, shots are real shots ---- */
+let WRP = null;
+const wrFire = (pid, tg) => new Promise(res => { S.turn = pid; WRP = res; _fire77(tg); });
+const _fire77 = fire;
+fire = function (target) { if (!wrOn() || S.turn !== 1) return _fire77.apply(this, arguments); return target === 'self' ? wrUndo() : wrPlay(); };
+async function wrPlay() {
+  const c = S.sc, g0 = gen, ok = () => g0 === gen && S && !S.over && S.sc === c; if (!c.acts.length || c.at >= 0) return;
+  WRPICK = null; sel = null; forgeSel = []; S.busy = true; c.un = []; c.at = 0; c.len0 = S.mag.length; c.res = []; const h0 = [S.hp[1], S.hp[2]]; S.deal = false; render();
+  await wrOpen(); if (!ok()) return;
+  for (let j = 0; j < c.acts.length && S.mag.length; j++) {
+    const a = c.acts[j]; c.at = j; if (a.m) { a.m = 0; if (!BOT) { sfx('w_flip'); } }
+    /* the first shell of the gun is always this panel's: panels already played are kept in the list, so read the shell from the front */
+    const live = S.mag[S.mag.length - 1]; a.sh = live ? 1 : 2; S.know[1][S.mag.length - 1] = a.sh; render(); if (!BOT) await wait(a.cut ? 260 : 430); if (!ok()) return;
+    if (a.cut || !WR_SHOT[a.k]) {
+      popShell(); S.tray.push(live ? 'L' : 'B'); const n = a.x2 ? 2 : 1; await wrProp(a, n, () => {
+        if (!ok()) return; if (a.cut) addLog('log_wr_skip', {n: j + 1}); else if (a.k === 'hd') { heal(2, n); addLog('log_wr_hd', {n}); } else if (a.k === 'yd') { heal(1, n); addLog('log_wr_yd', {n}); }
+        else if (a.k === 'hs') { let got = []; for (let q = 0; q < n; q++) { const L = ITEMS.filter(k => S.items[1][k] > 0); if (!L.length) break; const k = weighted(L.map(k => [k, S.items[1][k]])); S.items[1][k]--; got.push(k); } if (got.length) got.forEach(k => addLog('log_wr_hs', {it: '#' + k})); else addLog('log_wr_hs0'); }
+        else if (a.k === 'ys') { deal(1, n); addLog('log_wr_ys', {n}); }
+        render();
+      });
+      if (!ok()) return;
+    } else {
+      const [pid, tg] = WR_SHOT[a.k]; if (a.x2) { S.saw = pid; S.sawKeep = false; } await wrFire(pid, tg); if (!ok()) return;
+      if (a.k === 'yy' && !live) { deal(1, a.x2 ? 2 : 1); addLog('log_wr_yy', {n: a.x2 ? 2 : 1}); }
+      S.saw = 0; S.sawKeep = false;
+    }
+    a.done = 1; c.res.push(j); S.turn = 1; S.busy = true; render(); if (S.hp[1] <= 0 || S.hp[2] <= 0) { S.busy = false; return endDuel(); } if (!BOT) await wait(200); if (!ok()) return;
+  }
+  const lost = h0[0] - S.hp[1], dealt = h0[1] - S.hp[2]; if (lost <= 0 && dealt >= 3) unlock(51); wrClose(lost, dealt); c.acts = []; c.at = -1; S.turn = 1; render(); if (!BOT) await wait(350); if (!ok()) return; S.busy = false; proceed(2);
+}
+const _proceed77 = proceed;
+proceed = function (n) { if (WRP && wrOn()) { const r = WRP; WRP = null; if (S.hp[1] <= 0 || S.hp[2] <= 0) return _proceed77.call(this, n); return r(); } return _proceed77.apply(this, arguments); };
+
+/* ---- his turn is writing ---- */
+async function wrTurn() {
+  if (!S || S.over || S.busy || S.turn !== 2) return; const g0 = gen; S.busy = true; render();
+  if (!BOT) { bossAct('w_type', true); sfx('w_type'); if (Math.random() < 0.45) taunt('bossItem'); await wait(1050); } if (g0 !== gen || !S || S.over) return;
+  wrWrite(); addLog('log_wr_new', {n: S.sc.acts.length}); S.busy = false; if (!BOT) sfx('w_ding'); proceed(1);
+}
+const _beginTurn77 = beginTurn;
+beginTurn = function (pid) { if (wrOn() && pid === 1 && S.mag.length && !S.sc.acts.length && !S.over) { wrWrite(); if (!BOT) { sfx('w_ding'); if (SC.boss) bossAct('w_type', true); } } return _beginTurn77.apply(this, arguments); };
+const _aiStep77 = aiStep;
+aiStep = async function () { if (wrOn() && S.turn === 2) return wrTurn(); if (BOT && wrOn() && S.turn === 1 && !S.busy && !S.over && S.mag.length) return wrBot(); return _aiStep77.apply(this, arguments); };
+
+/* the balance bot: tries every pair of swaps, spends an item when it clearly helps. window.__WRB = 'none' only presses play, 'swap' never uses items */
+async function wrBot() {
+  const c = S.sc, mode = window.__WRB, P = c.acts.map((_, j) => wrProb(j)), base = wrScore(c.acts, P), next = () => later(aiStep, 30), sw = (A, j) => { const B = A.slice(); [B[j], B[j + 1]] = [B[j + 1], B[j]]; return B; };
+  if (mode === 'none') return later(() => fire('enemy'), 30);
+  if (S.noItems !== 1 && mode !== 'swap' && S.aiUses < 8) {
+    const inv = S.items[1], has = k => inv[k] > 0, go = async (k, j = -1) => { S.aiUses++; WRTG = j; const r = await doItem(k, 1); return r === 'gone' ? null : next(); };
+    if (has('smoke') && S.hp[1] < S.maxHp[1]) return go('smoke'); if (has('pills') && S.hp[1] <= S.maxHp[1] - 2 && S.hp[1] >= 2) return go('pills');
+    if (has('magnifier') && c.acts.some(a => a.m)) return go('magnifier'); if (has('phone') && c.acts.some((_, j) => !wrKnow(j))) return go('phone'); if (has('jammer') && !c.jam) return go('jammer');
+    if (c.sw < 1 || base >= 0) { let bv = 0.75, bk = null, bj = -1;
+      for (const k of WR_PICK) if (has(k)) c.acts.forEach((a, j) => { if (!wrCan(k, j) || (a.m && k === 'inverter')) return; const n = a.x2 ? 2 : 1, v0 = wrVal(a.k, P[j], n), v = k === 'mirror' ? wrVal(WR_MIR[a.k], P[j], n) : k === 'cuffs' ? 0 : k === 'saw' ? v0 * 2 : wrVal(a.k, 1 - P[j], n); if (v - v0 > bv) { bv = v - v0; bk = k; bj = j; } });
+      if (has('beer') && c.acts.length > 1) { const P2 = P.slice(1).concat(S.mag.length > c.acts.length ? [0.5] : []), v = wrScore(c.acts.slice(0, P2.length), P2) - base; if (v > bv) { bk = 'beer'; bj = -1; } }
+      if (bk) return go(bk, bj); }
+  }
+  if (c.sw > 0) { let bv = base + 0.1, bj = -1; const M = c.acts.length - 1;
+    for (let i = 0; i < M; i++) { const A = sw(c.acts, i), v = wrScore(A, P); if (v > bv) { bv = v; bj = i; } if (c.sw > 1) for (let q = 0; q < M; q++) { const w = wrScore(sw(A, q), P); if (w > bv + 0.01) { bv = w; bj = i; } } }
+    if (bj >= 0) { await wrSwap(bj); return next(); }
+    if (c.sw > 0 && base < 0) { c.sw = 0; return next(); } }
+  return later(() => fire('enemy'), 30);
+}
+
+/* ---- hooks ---- */
+const _give77 = give;
+give = function (pid) { if (pid === 2 && dm('writer')) return false; return _give77.apply(this, arguments); };
+const _startDuel77 = startDuel;
+startDuel = function () {
+  if (S) S.sc = null; WRP = null; WRPICK = null; WRTG = -1; const r = _startDuel77.apply(this, arguments);
+  if (dm('writer')) { S.sc = wrNew(); S.boss.learned = null; if (S.boss.elite && !['armored', 'regen'].includes(S.boss.elite)) { S.boss.elite = pick(['armored', 'regen']); if (S.boss.elite === 'armored') S.armor[2] = Math.max(1, S.armor[2]); } if (!BOT) store.set('br_new_writer', true); }
+  return r;
+};
+const _demonLoad77 = demonLoad;
+demonLoad = function () { _demonLoad77.apply(this, arguments); if (dm('writer')) { if (!S.sc) S.sc = wrNew(); S.sc.acts = []; S.sc.at = -1; } };
+const _bossHp77 = bossHp;
+bossHp = function () { return _bossHp77.apply(this, arguments) + (S.boss && S.boss.id === 'writer' ? WR_HP[S.diff] || 0 : 0); };
+const _enrage77 = enrage;
+enrage = function () { if (SC.boss && wrOn()) SC.boss.act = null; const r = _enrage77.apply(this, arguments); if (wrOn()) addLog('log_wr_rage'); return r; };
+const _pickOrder77 = pickOrder;
+pickOrder = function () {
+  const o = _pickOrder77.apply(this, arguments);
+  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_writer', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('writer')) {
+    const keep = ['priest', 'crawler', 'twins', 'glutton', 'weigher'].filter(x => !store.get('br_new_' + x, false)), i = [2, 1, 3, 0].filter(j => !keep.includes(o[j])); if (i.length) o[i[0]] = 'writer';
+  }
+  return o;
+};
+
+/* ---------- loot ---------- */
+Object.assign(REL, {
+  earshot: {icon: '👂', tag: 'intel', r: 1, loot: 'writer'}, reveng: {icon: '🔧', tag: 'intel', r: 2, loot: 'writer'},
+  sleight: {icon: '🫳', tag: 'ctrl', r: 2, loot: 'writer'}, nagant: {icon: '🎡', tag: 'luck', r: 2, loot: 'writer'}
+});
+/* earshot: with 3 shells or fewer left you hear the current one, once a load · reveng: inverter or jammer shows a random unknown shell
+   sleight: a blank into yourself takes an item from a demon that holds two or more, once a load · nagant: after a blank into yourself the next live shell into a demon this turn does 1 more */
+{ const f = awaitAction; awaitAction = function () { if (S && S.turn === 1 && pve() && !S.over && R('earshot') && S.mag.length && S.mag.length <= 3 && !S.know[1][S.mag.length - 1] && oncePerLoad('earshot')) { const i = S.mag.length - 1; S.know[1][i] = S.mag[i] ? 1 : 2; trig('rel', 'earshot', t('tx_ear', {r: t(S.mag[i] ? 'live' : 'blank')})); } return f.apply(this, arguments); }; }
+{ const f = useItem; useItem = function (k, pid) { const r = f.apply(this, arguments); if (S && pid === 1 && pve() && r && r.st === 'used' && !(r.fx && r.fx.fail) && (k === 'inverter' || k === 'jammer') && R('reveng')) { const L = S.mag.map((_, i) => i).filter(i => !S.know[1][i]); if (L.length) { const i = pick(L); S.know[1][i] = S.mag[i] ? 1 : 2; trig('rel', 'reveng', t('tx_seen', {n: S.mag.length - i, r: t(S.mag[i] ? 'live' : 'blank')})); render(); } } return r; }; }
+{ const f = demonShot; demonShot = function (pid, target, live) { const r = f.apply(this, arguments); if (S && pve() && pid === 1) { if (target === 'self' && !live) { if (R('sleight') && count(2) >= 2 && oncePerLoad('sleight')) { const k = pick(ITEMS.filter(x => S.items[2][x] > 0)); S.items[2][k]--; if (!give(1, k)) { /* no room: it is simply gone */ } trig('rel', 'sleight', t('tx_got', {it: ICON[k]})); } if (R('nagant')) S.nagant = true; } else if (target === 'enemy') S.nagant = false; } return r; }; }
+{ const f = beginTurn; beginTurn = function (pid) { if (S && pid === 2) S.nagant = false; return f.apply(this, arguments); }; }
+{ let on = false; const g = dmgCalc, f = calcDamage; dmgCalc = function (pid, target) { on = !!(S && pve() && pid === 1 && target === 'enemy' && S.nagant && R('nagant')); try { return g.apply(this, arguments); } finally { on = false; } }; calcDamage = function (o) { if (on) o = Object.assign({}, o, {adds: (o.adds || []).concat([['nagant', 1]])}); return f.call(this, o); }; }
+for (const k of ['re', 'rage', 'pass', 'jam', 'hs']) TRIG_LOG['log_wr_' + k] = ['boss', 'writer'];
+
+/* ---- the storyboard ---- */
+const WR_STAR = (x, y, r) => { let p = ''; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, q = i % 2 ? r * 0.5 : r; p += (i ? 'L' : 'M') + (x + Math.cos(a) * q).toFixed(1) + ' ' + (y + Math.sin(a) * q).toFixed(1); } return `<path d="${p}z" fill="#ff6a2a"/><circle cx="${x}" cy="${y}" r="${r * 0.36}" fill="#ffe28a"/>`; };
+const WR_YOU = (x, r = 0) => `<g transform="rotate(${r} ${x} 60) translate(${x},0)"><circle cy="24" r="9" fill="#2d6f8f"/><path d="M-9 24a9 9 0 0 1 18 0l-3 2a6 6 0 0 0-12 0z" fill="#1d4a62"/><path d="M-12 60q0-24 12-24t12 24z" fill="#2d6f8f"/></g>`;
+const WR_HIM = (x, f = 1, r = 0) => `<g transform="rotate(${r} ${x} 60) translate(${x},0) scale(${f},1)"><rect x="-9" y="8" width="16" height="12" fill="#fff" stroke="#5a4a44" stroke-width="1.2"/><rect x="-11" y="17" width="22" height="15" rx="2" fill="#3f5a5e"/><circle cx="-4" cy="23" r="3" fill="#ffd98a"/><circle cx="5" cy="23" r="3" fill="#ffd98a"/><path d="M-8 29h16" stroke="#efe5cd" stroke-width="2" stroke-dasharray="2 1.4"/><path d="M-12 60q0-24 12-24t12 24z" fill="#23222b"/><path d="M-7 38l14 0-2 12h-4z" fill="#b0222e"/></g>`;
+const WR_GUN = (x, y, f, r = 0) => `<g transform="rotate(${r} ${x} ${y}) translate(${x},${y}) scale(${f},1)"><rect x="-2" y="-3" width="25" height="5" rx="1" fill="#2a2220"/><rect x="2" y="2.5" width="12" height="3" fill="#7a4a28"/><path d="M-10 -2h9v7l-9 3z" fill="#7a4a28"/>${WR_STAR(27, 0, 9)}</g>`;
+const WR_CAN = '<g transform="rotate(-24 70 32)"><rect x="63" y="22" width="13" height="22" rx="2" fill="#c9372c"/><rect x="63" y="29" width="13" height="7" fill="#fff"/></g>', WR_BAG = (x, d) => `<path d="M${x - 11} 58q-3-22 11-24q14 2 11 24z" fill="#8a5c34"/><rect x="${x - 6}" y="30" width="12" height="5" rx="2" fill="#5f3d20"/><path d="M${x + d * 4} 24l${d * 12}-8m${-d * 1}-5l${d * 2} 5l${-d * 5} 2" stroke="#d8482e" stroke-width="3" fill="none"/>`;
+const WR_PIC = {
+  yh: WR_YOU(17) + WR_HIM(82, -1, 16) + WR_GUN(31, 43, 1), hy: WR_HIM(83, -1) + WR_YOU(18, -16) + WR_GUN(69, 43, -1), yy: WR_YOU(42, -8) + WR_GUN(76, 36, -1, -24), hh: WR_HIM(42, 1, -8) + WR_GUN(76, 36, -1, -24),
+  hd: WR_HIM(44) + WR_CAN, yd: WR_YOU(44) + WR_CAN, hs: WR_HIM(72, -1) + WR_BAG(30, 1), ys: WR_YOU(28) + WR_BAG(70, -1), q: '<text x="50" y="47" text-anchor="middle" font-size="38" font-weight="800" fill="#f0c9a0">?</text>'
+};
+(() => {
+  const s = document.createElement('style'); s.textContent = `
+#wrp{display:none;border:1px solid #6a4a3a;border-radius:12px;background:linear-gradient(180deg,#2a1c1c,#160f10);padding:8px 9px 9px}#wrp.on{display:block}
+#wrp .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:#e9d6bd;margin-bottom:6px;white-space:nowrap}#wrp .hd b{color:#ffd98a;font-size:14px;overflow:hidden;text-overflow:ellipsis}#wrp .hd span{color:#ff9c8a}#wrp .hd span.g{color:#8fe8a8}#wrp .hd span.e{color:#cbbca6}
+#wrp .fr{display:flex;gap:11px;justify-content:center}
+#wrp .c{flex:1 1 0;max-width:128px;min-width:0;position:relative;text-align:center;background:none;border:0;padding:0;color:inherit;font:inherit;transition:transform .25s,opacity .25s;-webkit-tap-highlight-color:transparent}
+#wrp .sh{height:15px;margin:0 auto 3px;width:30px;border-radius:4px;font:700 10px/15px system-ui,sans-serif;color:#fff;background:#b8382c;box-shadow:inset 0 -4px 0 #d9a441}#wrp .sh.b{background:#2f6fa0}#wrp .sh.u{background:#4a4340;color:#d9ccbe}
+#wrp .pg{background:#efe5cd;border-radius:3px;border:2px solid #171012;position:relative;overflow:hidden;box-shadow:0 2px 5px #0009}#wrp .pg svg{display:block;width:100%}
+#wrp .n{position:absolute;left:3px;top:1px;font:700 10px Oswald,sans-serif;color:#7a5a48}#wrp .m{position:absolute;right:2px;bottom:2px;font:700 12px Oswald,sans-serif;color:#fff;background:#c9372c;border-radius:3px;padding:0 3px}
+#wrp .cp{font-size:11.5px;color:#efe0ca;margin-top:3px;white-space:nowrap;overflow:hidden}#wrp .rs{font-size:11.5px;font-weight:700;white-space:nowrap;color:#a89a88;overflow:hidden}#wrp .rs.bad{color:#ff8a74}#wrp .rs.good{color:#8fe8a8}
+#wrp .hid .pg{background:repeating-linear-gradient(45deg,#5a1822 0 7px,#6c1f2b 7px 14px)}#wrp .hid .n{color:#e8b8a0}
+#wrp .x .pg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top right,#0000 46%,#d02a2a 46% 54%,#0000 54%),linear-gradient(to bottom right,#0000 46%,#d02a2a 46% 54%,#0000 54%)}#wrp .x .cp{text-decoration:line-through;opacity:.6}
+#wrp .now{transform:scale(1.1);z-index:2}#wrp .now .pg{border-color:#fff;box-shadow:0 0 0 2px #fff,0 0 22px #ffe6a0}#wrp .dim{opacity:.4}
+#wrp .red .pg{border-color:#ff3b2f;box-shadow:0 0 0 2px #ff3b2f,0 0 12px #ff3b2f88}#wrp .red>em{position:absolute;left:-5px;top:9px;background:#d02a2a;color:#fff;font:700 10px system-ui,sans-serif;padding:2px 5px;border-radius:4px;transform:rotate(-7deg);z-index:3}
+#wrp .can{cursor:pointer}#wrp .can .pg{border-color:#ffd05a;box-shadow:0 0 0 2px #ffd05a;animation:wrcan .8s infinite alternate}@keyframes wrcan{to{box-shadow:0 0 0 2px #ffd05a,0 0 16px #ffc04a}}#wrp .not{opacity:.35}
+#wrp .ar{position:absolute;right:-19px;top:calc(18px + (100% - 50px) / 2 - 13px);width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe59a,#dba23c);color:#2a1808;font:700 14px/27px system-ui,sans-serif;z-index:4;border:0;padding:0;cursor:pointer;box-shadow:0 2px 5px #000a;-webkit-tap-highlight-color:transparent}
+#wrp .ar::after{content:'';position:absolute;inset:-12px -6px}#wrp .ar:active{transform:scale(.88)}#wrp .ar:focus-visible{outline:2px solid #fff}
+#wrp .five .ar{width:23px;height:23px;line-height:23px;font-size:12px;right:-17px}#wrp .five .cp,#wrp .five .rs{font-size:10.5px;letter-spacing:-.02em}
+#wrp .ft{font-size:11.5px;color:#b3a390;margin-top:6px;line-height:1.4}#wrp .ft.pk{color:#ffd98a;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}#wrp .ft.pk button{background:#4a3430;color:#f4e2cc;border:0;border-radius:8px;padding:5px 12px;font-size:12px}
+body.wrd #shells{display:none!important}body.wrd #b-self:not(:disabled){background:linear-gradient(160deg,#4a5a86,#29345a)!important}
+.wrspot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 36% 62% at 50% 45%,#fff3c81c 0 40%,#000a 100%);z-index:1;transition:opacity .3s}
+@media (orientation:landscape) and (max-height:500px){#wrp{padding:5px 7px 5px}#wrp .hd{margin-bottom:3px;font-size:12px}#wrp .hd b{font-size:12.5px}#wrp .ft:not(.pk){display:none}#wrp .sh{height:13px;line-height:13px;margin-bottom:2px}#wrp .cp{margin-top:1px;font-size:10.5px}#wrp .rs{font-size:10.5px}#wrp .pg svg{height:31px;width:100%}#wrp .ar{top:18px}}
+@media (orientation:portrait) and (max-height:700px){#wrp{padding:5px 7px 6px}#wrp .ft.old{display:none}#wrp .hd{margin-bottom:4px}}`;
+  document.head.appendChild(s); const d = document.createElement('div'); d.id = 'wrp'; $('dock').insertBefore(d, $('dock').firstChild);
+})();
+const wrN = n => (n > 0 ? '+' : '−') + Math.abs(n);
+/* what panel j will do, in a few words: [text, class, your HP, his HP, known?] */
+function wrSay(a, j) {
+  const n = a.x2 ? 2 : 1, kn = a.sh || wrKnow(j); if (a.cut) return [t('wr_r_cut'), 'good', 0, 0, 1]; if (a.m) return ['?', '', 0, 0, 0];
+  if (WR_SHOT[a.k]) {
+    const d = wrDmg(a.k, a.x2, j), me = a.k === 'hy' || a.k === 'yy', txt = t(me ? 'wr_r_you' : 'wr_r_him', {n: '−' + d});
+    if (!kn) return [t('wr_r_if', {s: txt}), '', 0, 0, 0]; if (kn === 1) return [txt, me ? 'bad' : 'good', me ? -d : 0, me ? 0 : -d, 1];
+    return a.k === 'yy' ? [t('wr_r_item', {n}), 'good', 0, 0, 1] : [t('wr_r_miss'), a.k === 'hy' ? 'good' : '', 0, 0, 1];
+  }
+  if (a.k === 'hd') { const h = Math.min(n, S.maxHp[2] - S.hp[2]); return h > 0 || a.done ? [t('wr_r_him', {n: '+' + n}), 'bad', 0, h, 1] : [t('wr_r_none'), '', 0, 0, 1]; }
+  if (a.k === 'yd') { const h = Math.min(n, S.maxHp[1] - S.hp[1]); return h > 0 || a.done ? [t('wr_r_you', {n: '+' + n}), 'good', h, 0, 1] : [t('wr_r_none'), '', 0, 0, 1]; }
+  if (a.k === 'hs') return count(1) || a.done ? [t('wr_r_lose', {n}), 'bad', 0, 0, 1] : [t('wr_r_none'), '', 0, 0, 1];
+  return [t('wr_r_item', {n}), 'good', 0, 0, 1];
+}
+function wrRender() {
+  const el = $('wrp'), c = S && S.sc, on = !!c && dm('writer') && S.phase === 'play' && !S.over && S.loadNo > 0 && !BOT && c.acts.length > 0;
+  document.body.classList.toggle('wrd', !!c && dm('writer') && !BOT); if (!on) { el.className = ''; el.innerHTML = ''; return; }
+  const play = c.at >= 0, my = S.turn === 1 && !S.busy && !play, first = !store.get('br_wrw', false), pk = my && WRPICK && S.items[1][WRPICK] > 0 ? WRPICK : null; if (!pk) WRPICK = null;
+  const off = play ? c.len0 - S.mag.length : 0; let y = 0, h = 0, q = 0;
+  const rows = c.acts.map((a, j) => { const jj = j - off, s = a.say || wrSay(a, Math.max(0, jj)); if (a.sh && !a.say) a.say = s; y += s[2]; h += s[3]; if (!s[4]) q = 1; return s; });
+  const sum = [y ? t('wr_r_you', {n: wrN(y)}) : '', h ? t('wr_r_him', {n: wrN(h)}) : '', q ? '?' : ''].filter(Boolean).join(' · ') || t('wr_even');
+  const html = c.acts.map((a, j) => {
+    const jj = j - off, kn = a.sh || (jj >= 0 && jj < S.mag.length ? wrKnow(jj) : 0), can = pk ? wrCan(pk, j) : false, s = rows[j], nm = a.m ? t('wr_q') : t('wr_' + a.k);
+    const cls = ['c', a.m ? 'hid' : '', a.cut ? 'x' : '', a.red ? 'red' : '', play ? (j === c.at ? 'now' : j < c.at ? 'dim' : '') : '', pk ? (can ? 'can' : 'not') : ''].join(' ');
+    const lab = `${j + 1}. ${kn ? t(kn === 1 ? 'live' : 'blank') : '?'} · ${nm} · ${s[0]}`;
+    return `<div class="${cls}" data-j="${j}" ${can ? 'role="button" tabindex="0"' : ''} aria-label="${esc(lab)}"><div class="sh ${kn === 2 ? 'b' : kn ? '' : 'u'}">${kn ? t(kn === 1 ? 'wr_live' : 'wr_blank') : '?'}</div><div class="pg"><i class="n">${j + 1}</i>${a.x2 && !a.m ? '<i class="m">×2</i>' : ''}<svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet">${WR_PIC[a.m ? 'q' : a.k]}</svg></div><div class="cp">${nm}</div><div class="rs ${s[1]}">${s[0]}</div>${a.red ? `<em>${t('wr_red')}</em>` : ''}${my && !pk && c.sw > 0 && j < c.acts.length - 1 ? `<button class="ar" data-s="${j}" aria-label="${esc(t('wr_swap_a', {a: j + 1, b: j + 2}))}">⇄</button>` : ''}</div>`;
+  }).join('');
+  const foot = pk ? `<div class="ft pk"><span>${ICON[pk]} ${t('wr_pk_' + pk)}</span><button id="wr-x">${t('wr_cancel')}</button></div>` : play ? '' : first ? `<div class="ft">${t('wr_ft_new')}</div>` : `<div class="ft old">${t(S.boss.phase2 && !c.re && !c.mute ? 'wr_ft_rage' : 'wr_ft')}</div>`;
+  el.className = 'on'; el.innerHTML = `<div class="hd"><b>${t(play ? 'wr_playing' : S.boss.phase2 ? 'wr_rage_t' : 'wr_title', {n: c.no})}</b><span class="${q && !y && !h ? 'e' : y < 0 && -y >= -h ? '' : 'g'}">${sum}</span></div><div class="fr ${c.acts.length > 4 ? 'five' : ''}">${html}</div>${foot}`;
+  el.querySelectorAll('.ar').forEach(b => { b.onclick = e => { e.stopPropagation(); wrSwap(+b.dataset.s); }; }); if (pk) { el.querySelectorAll('.can').forEach(b => { b.onclick = () => wrUse(pk, +b.dataset.j); }); $('wr-x').onclick = () => { WRPICK = null; render(); }; }
+  if (WRSW && performance.now() - WRSW[1] < 60) { const [j] = WRSW, C = el.querySelectorAll('.c'); if (C[j] && C[j + 1]) { const w = C[j + 1].offsetLeft - C[j].offsetLeft; for (const [e, d] of [[C[j], w], [C[j + 1], -w]]) for (const k of ['.pg', '.cp']) anim(e.querySelector(k), [{transform: `translateX(${d}px)`}, {transform: 'none'}], 230, {easing: 'ease-out'}); } WRSW = null; }
+  $('t-self').textContent = t('wr_undo'); $('s-self').textContent = t('wr_left', {n: c.sw}); $('t-enemy').textContent = t('wr_go'); $('s-enemy').textContent = t(play ? 'wr_going' : 'wr_go_s'); $('b-self').classList.remove('cursed', 'mini'); if (!c.un.length || pk) $('b-self').disabled = true; if (pk) $('b-enemy').disabled = true;
+  if (c.no > 2 && first) store.set('br_wrw', true);
+}
+const _render77 = render;
+render = function () { const r = _render77.apply(this, arguments); try { wrRender(); } catch (e) { console.warn('wrp', e); } return r; };
+const _renderSheet77 = renderSheet;
+renderSheet = function () {
+  const r = _renderSheet77.apply(this, arguments); if (!wrOn() || BOT || !ICON[sel] || !$('sh-use')) return r; const u = $('sh-use'), k = sel, sp = $('sheet').querySelector('div:nth-child(2)>span:last-child');
+  if (sp && !['smoke', 'pills'].includes(k)) sp.textContent = t('d_wr_' + k); if (!canAct() || S.noItems === 1) return r;
+  if (!wrAny(k)) { u.disabled = true; u.textContent = t('wr_nouse'); return r; }
+  if (WR_PICK.includes(k)) { u.textContent = t('wr_choose'); u.onclick = () => { if (!canAct()) return; WRPICK = k; sel = null; selN = 1; sfx('tick'); render(); }; }
+  return r;
+};
+const _peekHtml77 = peekHtml;
+peekHtml = function (el) { if (el && wrOn() && (el.id === 'b-self' || el.id === 'b-enemy')) return ''; return _peekHtml77.apply(this, arguments); };
+/* keyboard: arrows move over the gaps (or the panels while an item waits for one), Enter does it */
+document.addEventListener('keydown', e => {
+  if (!wrOn() || BOT || sel || !canAct() || document.querySelector('#qte,#ovf')) return; const l = e.code === 'ArrowLeft', r = e.code === 'ArrowRight', go = e.code === 'Enter' || e.code === 'Space', L = [...$('wrp').querySelectorAll(WRPICK ? '.can' : '.ar')]; if (!L.length) return;
+  if (e.code === 'Escape' && WRPICK) { WRPICK = null; render(); e.preventDefault(); e.stopPropagation(); return; }
+  const i = L.indexOf(document.activeElement); if (l || r) { L[i < 0 ? (r ? 0 : L.length - 1) : (i + (r ? 1 : -1) + L.length) % L.length].focus(); e.preventDefault(); e.stopPropagation(); }
+  else if (go && i >= 0) { const s = L[i].dataset.s; L[i].click(); e.preventDefault(); e.stopPropagation(); if (s !== undefined) setTimeout(() => { const b = $('wrp').querySelector(`.ar[data-s="${s}"]`); if (b) b.focus(); }, 30); }
+}, true);
+/* ---------- v77: the Writer's body, his stage, entrance, the show, attack and table game ---------- */
+/* a playwright whose head has become his typewriter: round glasses, keys for teeth, a page that never stops growing out of the top */
+function bWriter() {
+  const blk = [30, 30, 38], red = [176, 34, 46], paper = [238, 228, 204], met = [64, 92, 96], dk = [24, 30, 34], ink = [22, 24, 40], brass = [214, 172, 90];
+  const c = {w: 0.74, coat: blk, sleeve: [40, 40, 52], skin: [206, 190, 170], hand: [214, 198, 178], neck: [30, 30, 38], eye: [255, 214, 120]}, B = bossShell(c), hm = B.head.mesh, bm = B.body.mesh; B.handCol = [214, 198, 178];
+  add(bm, gLathe([[0.37, 0.6], [0.33, 0.8], [0.31, 1.05], [0.31, 1.2], [0.2, 1.34], [0.1, 1.42]], 14), mS(0.95, 1, 0.64), blk);
+  /* turtleneck, and a long scarf thrown over one shoulder */
+  for (let i = 0; i < 3; i++) add(bm, gTorus(0.1 - 0.006 * i, 0.022, 16, 6), mT(0, 1.33 + i * 0.03, 0.01), [44, 44, 54]);
+  add(bm, gTorus(0.15, 0.05, 18, 8), X(mT(0, 1.29, 0.03), mRX(0.18), mS(1.1, 1, 0.9)), red);
+  add(bm, gBox(0.13, 0.56, 0.035), X(mT(0.13, 1.0, 0.24), mRZ(0.08), mRX(-0.1)), red, 0, 0.03); add(bm, gBox(0.12, 0.4, 0.03), X(mT(-0.17, 1.08, 0.235), mRZ(-0.2), mRX(-0.1)), [150, 26, 38], 0, 0.02);
+  for (let i = 0; i < 5; i++) add(bm, gBox(0.012, 0.06, 0.012), mT(0.09 + i * 0.026, 0.7, 0.265), [206, 60, 66], 0, 0.04);
+  for (let i = 0; i < 4; i++) add(bm, gBox(0.134, 0.014, 0.037), X(mT(0.13 + (-0.02 + i * 0.012), 1.18 - i * 0.12, 0.243), mRZ(0.08), mRX(-0.1)), [226, 196, 150], 0, 0.05);
+  /* the machine */
+  add(hm, gBox(0.36, 0.2, 0.25), mT(0, 0.17, -0.02), met); add(hm, gBox(0.31, 0.09, 0.22), mT(0, 0.3, -0.03), met); add(hm, gBox(0.36, 0.09, 0.12), X(mT(0, 0.075, 0.13), mRX(0.45)), dk);
+  for (const s of [-1, 1]) { add(hm, gBox(0.012, 0.19, 0.255), mT(s * 0.176, 0.17, -0.02), brass, 0, 0.01); add(hm, gCyl(0.03, 0.03, 0.014, 14), X(mT(s * 0.185, 0.2, -0.02), mRZ(Math.PI / 2)), dk, 0, 0.02); }
+  add(hm, gBox(0.12, 0.018, 0.006), mT(0, 0.296, 0.082), brass, 0, 0.03);
+  for (const s of [-1, 1]) { add(hm, gDisc(0.058, 0.058, 20, 1), mT(s * 0.078, 0.215, 0.112), [30, 22, 16], 0, 0.03); add(hm, gTorus(0.06, 0.009, 22, 5), X(mT(s * 0.078, 0.215, 0.118), mRX(Math.PI / 2)), brass, 0, 0.05); add(hm, gSphere(0.021, 9, 6), mT(s * 0.074, 0.213, 0.118), B.eye, 1.25, 0.06); }
+  add(hm, gBox(0.03, 0.009, 0.008), mT(0, 0.222, 0.12), brass, 0, 0.05);
+  /* beret */
+  add(hm, gSphere(0.12, 14, 8), X(mT(0.13, 0.43, -0.01), mRZ(-0.34), mS(1.15, 0.4, 1.05)), [120, 24, 36], 0, 0.04); add(hm, gCyl(0.008, 0.01, 0.04, 6), mT(0.15, 0.487, -0.01), [120, 24, 36], 0, 0.05);
+  /* what moves: the carriage with its page, and the keys */
+  const car = O(mesh(), B.head); car.pos = [0, 0.365, -0.05]; const cm = car.mesh;
+  add(cm, gCyl(0.042, 0.042, 0.42, 14), mRZ(Math.PI / 2), [26, 26, 30]); for (const s of [-1, 1]) add(cm, gCyl(0.055, 0.055, 0.035, 14), X(mT(s * 0.225, 0, 0), mRZ(Math.PI / 2)), [206, 164, 84]); add(cm, gCyl(0.007, 0.007, 0.12, 6), X(mT(-0.28, 0.035, 0.05), mRZ(0.9)), [210, 210, 216]);
+  const pg = O(mesh(), car); pg.pos = [-0.02, 0, -0.035]; const pm = pg.mesh; add(pm, gBox(0.25, 0.3, 0.006), X(mT(0, 0.165, 0), mRX(-0.12)), paper, 0, 0.01);
+  for (let i = 0; i < 7; i++) add(pm, gBox([0.18, 0.2, 0.13, 0.19, 0.16, 0.2, 0.09][i], 0.008, 0.004), X(mT([-0.02, 0, -0.045, -0.005, -0.02, 0, -0.06][i], 0.28 - i * 0.034, 0.02 - i * 0.0042), mRX(-0.12)), i === 3 ? red : [70, 66, 70], 0, 0.05);
+  const keys = []; for (let r = 0; r < 2; r++) for (let i = 0; i < 7; i++) { const k = O(mesh(), B.head); k.pos = [-0.135 + i * 0.045 + (r ? 0.012 : 0), 0.092 - r * 0.034, 0.168 + r * 0.03]; k.y0 = k.pos[1]; add(k.mesh, gCyl(0.016, 0.018, 0.02, 9), mRX(0.5), i === 3 && r === 0 ? red : paper, 0, 0.06); keys.push(k); }
+  B.parts.wr = {car, pg, keys, n: 0, page: 1};
+  /* his table: pages, an ink pot with a quill, a clapper board */
+  for (let i = 0; i < 4; i++) add(bm, gBox(0.2, 0.004, 0.27), X(mT(-0.5 + i * 0.02, 0.772 + i * 0.005, 0.5), mRY(0.25 + i * 0.09)), i % 2 ? paper : [224, 212, 186]);
+  for (let i = 0; i < 6; i++) add(bm, gBox(0.13, 0.003, 0.006), X(mT(-0.44 + Math.sin(0.5) * (i * 0.03 - 0.08), 0.792, 0.5 + Math.cos(0.5) * (i * 0.03 - 0.08)), mRY(0.52)), [80, 74, 78], 0, 0.05);
+  add(bm, gCyl(0.035, 0.045, 0.06, 12), mT(-0.26, 0.8, 0.58), ink); add(bm, gCyl(0.022, 0.022, 0.012, 10), mT(-0.26, 0.836, 0.58), brass); add(bm, gCyl(0.003, 0.004, 0.2, 5), X(mT(-0.235, 0.93, 0.57), mRZ(-0.25)), [230, 224, 214]); add(bm, gBox(0.035, 0.12, 0.004), X(mT(-0.215, 0.985, 0.567), mRZ(-0.25)), [206, 60, 66]);
+  const cb = X(mT(0.5, 0.86, 0.48), mRY(-0.35), mRX(-0.3)); add(bm, gBox(0.28, 0.18, 0.015), cb, [32, 32, 36]); add(bm, gBox(0.24, 0.004, 0.018), X(cb, mT(0, 0.03, 0)), paper, 0, 0.03); add(bm, gBox(0.24, 0.004, 0.018), X(cb, mT(0, -0.02, 0)), paper, 0, 0.03);
+  const clp = O(mesh(), B.body); clp.pos = [0.5 - 0.13, 0.86 + 0.088, 0.48 - 0.07]; clp.rot = [-0.3, -0.35, 0.3]; for (let i = 0; i < 7; i++) add(clp.mesh, gBox(0.04, 0.036, 0.02), mT(0.02 + i * 0.04, 0.02, 0), i % 2 ? [32, 32, 36] : paper, 0, 0.03); B.parts.wr.clp = clp;
+  B.pcam = {pos: [0.16, 1.72, -0.5], tgt: [0, 1.66, -1.45], fov: 0.6};
+  dHands(B, [214, 198, 178], {len: 0.09, w: 0.013, nail: 0.01, nailCol: [40, 40, 70], rings: [1], ringCol: brass});
+  return B;
+}
+{ const f = bWriter; BOSS_BUILD.writer = () => { HI_RES = LOWPOWER ? 0 : 1.5; try { return f(); } finally { HI_RES = 0; } }; }
+
+const WM = {type: 0, clap: 0, shift: 0};
+const _bossActs77 = bossActs;
+bossActs = function (B, dt) {
+  const r = _bossActs77.apply(this, arguments), W = B && B.parts && B.parts.wr; if (!W) return r;
+  const t = SC.t || 0, a = B.act && /^w_(type|scrawl)$/.test(B.act.id) ? 1 : 0; WM.type += (a - WM.type) * Math.min(1, dt * 10); W.n += dt * (0.5 + WM.type * 9);
+  const c = (W.n % 7) / 7, back = c > 0.93 ? (1 - c) / 0.07 : c / 0.93; W.car.pos[0] = 0.05 - back * 0.1; W.pg.rot = [0.03 * Math.sin(t * 1.3), 0, 0.02 * Math.sin(t * 0.9)];
+  W.keys.forEach((k, i) => { k.pos[1] = k.y0 - 0.011 * WM.type * Math.max(0, Math.sin(t * 34 + i * 2.7)) - (B.wrGrin ? 0.004 * Math.sin(t * 30 + i) : 0); });
+  WM.clap = Math.max(0, WM.clap - dt * 1.6); W.clp.rot[2] = 0.3 * (1 - Math.min(1, WM.clap * 3)); return r;
+};
+Object.assign(ACTS, {
+  w_type: [1.7, (B, k, s, o) => { o.L = 0.13 * sm(s * 2); o.hx = -0.12 * sm(s * 2); o.hy = 0.05 * Math.sin(k * 20) * s; o.eyeK = 0.3 * s; }],
+  w_scrawl: [1.2, (B, k, s, o) => { o.L = 0.2 * sm(s * 2); o.hx = -0.32 * sm(s * 2); o.hy = -0.3 * sm(s * 2) + 0.05 * Math.sin(k * 40) * s; o.eyeK = 1 * s; }],
+  w_glasses: [1.8, (B, k, s, o) => { o.hx = 0.12 * s; o.hz = 0.1 * s; o.eyeK = 0.9 * bump(k, 0.4, 0.7); }],
+  w_read: [2.4, (B, k, s, o) => { o.hx = -0.26 * sm(s * 2); o.hy = 0.28 * Math.sin(k * Math.PI * 4) * s; }],
+  w_think: [2.2, (B, k, s, o) => { o.hz = 0.26 * sm(s * 1.6); o.hx = 0.16 * s; o.hy = -0.2 * s; }],
+  w_bow: [2.0, (B, k, s, o) => { o.L = 0.42 * sm(s * 1.8); o.hx = -0.25 * s; o.eyeK = -0.3 * s; }],
+  w_direct: [1.5, (B, k, s, o, a) => { const r = seg(k, 0, 0.4), l = bump(k, 0.42, 0.85); o.L = -0.1 * r + 0.26 * l; o.hx = 0.18 * r - 0.2 * l; o.eyeK = 1.1 * r; if (k > 0.46 && !a.fired) { a.fired = true; WM.clap = 1; sfx('w_clap'); } }],
+  w_laugh: [1.7, (B, k, s, o, a) => { o.hx = 0.2 * s; o.hz = 0.1 * Math.sin(k * 30) * s; o.by = 0.014 * Math.sin(k * 30) * s; o.eyeK = 0.8 * s; if (k > 0.1 && !a.fired) { a.fired = true; sfx('w_keys'); } }],
+  w_jam: [2.0, (B, k, s, o) => { o.hz = 0.22 * Math.sin(k * 44) * s * (1 - k); o.hx = 0.24 * s; o.L = -0.18 * s; o.eyeK = 1.2 * Math.abs(Math.sin(k * 26)) * s; }]
+});
+for (const k of ['w_type', 'w_scrawl', 'w_glasses', 'w_read', 'w_think', 'w_bow', 'w_direct', 'w_laugh', 'w_jam']) ACT_DUR[k] = ACTS[k][0];
+Object.assign(GEST, {
+  w_type: both((k, s, sd) => ({t: [sd * 0.17, 1.47 + 0.035 * Math.sin(k * 60 + sd * 1.6), 0.42], w: sm(s * 2), g: 0.3})),
+  w_scrawl: one(-1, (k, s) => ({t: [-0.4 + 0.07 * Math.sin(k * 40), 0.84, 0.58], w: sm(s * 2), g: 0.9})),
+  w_glasses: one(1, (k, s) => ({t: [0.16, 1.62, 0.3], w: sm(s * 1.8), g: 0.6})),
+  w_read: one(-1, (k, s) => ({t: [-0.2, 1.16, 0.5], w: sm(s * 1.7), g: 0.7})),
+  w_think: one(1, (k, s) => ({t: [0.12, 1.44, 0.34], w: sm(s * 1.7), g: 0.8})),
+  w_bow: one(1, (k, s) => ({t: [0.05, 1.1, 0.4], w: sm(s * 1.8), g: 0.2})),
+  w_direct: one(1, (k, s) => ({t: k < 0.42 ? [0.3, 1.78, 0.2] : [0.16, 1.2, 0.72], w: sm(s * 2), g: k < 0.42 ? 0.2 : 0.7})),
+  w_laugh: both((k, s, sd) => ({t: [sd * 0.4, 1.24, 0.4], w: sm(s * 1.7), g: 0})),
+  w_jam: both((k, s, sd) => ({t: [sd * 0.24, 1.6 + 0.03 * Math.sin(k * 40), 0.2], w: sm(s * 2.2), g: 0.5}))
+});
+PERSONA.writer = {idle: [['w_type', 3], ['w_read', 3], ['w_glasses', 2], ['w_think', 3]], gloat: 'w_bow', pre: 'w_direct', fail: 'w_laugh', good: 'stagger', perfect: 'w_jam', ms: 'w_direct'};
+ACT_SIG.writer = 'w_type';
+FOCUS.writer = (B, o, t) => { o.L += 0.12; o.hy += 0.12 * Math.sin(t * 1.8); o.hx -= 0.08; o.eyeK = 0.5 + 0.4 * Math.abs(Math.sin(t * 4)); };
+MANGA.writer = {sfx: ['カタ…', 'カチンッ'], p2: 'w_type', roll: 0.03};
+
+/* ---- the show: lights down, the clapper, one scene after another ---- */
+const wrLight = on => { let e = document.querySelector('.wrspot'); if (on && !e) { e = document.createElement('div'); e.className = 'wrspot'; $('table').appendChild(e); anim(e, [{opacity: 0}, {opacity: 1}], 260, {fill: 'none'}); } else if (!on && e) { anim(e, [{opacity: 1}, {opacity: 0}], 260, {fill: 'forwards'}); setTimeout(() => e.remove(), D(280)); } };
+async function wrOpen() { if (BOT || !SC.boss) return; bossAct('w_direct', true); wrLight(true); atkBanner(`<small>${esc(t('wr_act', {n: S.sc.no}))}</small><b class="h">${esc(t('wr_action'))}</b>`, 'pre', 900); await wait(860); }
+function wrClose(lost, dealt) { if (BOT) return; wrLight(false); sfx(lost > 0 && lost >= dealt ? 'w_boo' : 'w_applause'); if (SC.boss) bossAct(lost > dealt ? 'w_bow' : dealt > 0 ? 'w_jam' : 'w_think', true); }
+/* a scene without a gun: a thing passes between the two of you. The shell pops out unused */
+async function wrProp(a, n, land) {
+  if (BOT || !SC.boss) return land();
+  const sh = glShell(a.sh === 1), p0 = V3.add(CHAMBER(), [0, 0.04, 0]); sh.scl = [1.3, 1.3, 1.3]; sh.pos = p0.slice(); SC.props.push(sh); sfx('cock'); tween(520, q => { sh.pos = V3.add(p0, [0.5 * q, 0.42 * Math.sin(q * Math.PI) - 0.05 * q, 0.35 * q]); sh.rot = [q * 9, q * 5, 0]; }, ease.lin).then(() => killProp(sh));
+  if (a.cut) { const r = land(); sfx('w_strike'); await wait(480); return r; }
+  const him = [0, 1.5, -0.98], me = [0.1, 0.86, 0.9], take = a.k[1] === 's', k = take ? 'pills' : 'beer', o = take ? wrSack() : propMesh(k), to = a.k[0] === 'h' ? him : me, from = take ? (a.k[0] === 'h' ? me : [0.3, 1.0, -0.7]) : V3.add(to, [0.34, -0.5, 0.2]); o.scl = [1.1, 1.1, 1.1]; o.pos = from.slice(); SC.props.push(o);
+  if (a.k[0] === 'h') bossAct(take ? 'w_read' : 'w_glasses', true); sfx(take ? 'u_mirror' : 'm_hover');
+  await tween(480, q => { o.pos = V3.add(V3.lerp(from, to, q), [0, Math.sin(q * Math.PI) * 0.14, 0]); o.rot = [take ? 0 : -1.1 * q, q * 2, 0]; }); const r = land(); if (!take) sfx('gl_gulp'); else sfx('w_flip'); await wait(420); killProp(o); return r;
+}
+function wrSack() { const o = O(mesh()); add(o.mesh, gSphere(0.075, 10, 8), X(mT(0, 0, 0), mS(1.1, 0.95, 0.9)), [138, 92, 52]); add(o.mesh, gCyl(0.024, 0.042, 0.035, 8), mT(0, 0.075, 0), [96, 64, 38]); add(o.mesh, gTorus(0.03, 0.007, 10, 4), mT(0, 0.062, 0), [214, 166, 76]); return o; }
+const _abortCine77 = abortCine;
+abortCine = function () { const e = document.querySelector('.wrspot'); if (e) e.remove(); return _abortCine77.apply(this, arguments); };
+const _resetScene77 = resetScene;
+resetScene = function () { const e = document.querySelector('.wrspot'); if (e) e.remove(); return _resetScene77.apply(this, arguments); };
+
+/* ---- room: an empty theatre, a painted town under a painted moon ---- */
+BG.writer = (w, m, anim) => {
+  bgWall(w, [40, 26, 34], [80, 44, 40]);
+  bgB(m, 0, 1.9, -2.78, 3.0, 2.0, 0.02, [38, 52, 84]); add(m, gDisc(0.2, 0.2, 24, 2), mT(0.85, 2.5, -2.74), [244, 232, 190], 0.6); for (const [x, y] of [[-1.1, 2.6], [-0.5, 2.72], [0.2, 2.55], [0.5, 2.74], [-0.8, 2.45]]) bgS(m, x, y, -2.76, 0.012, [240, 236, 210], 1);
+  for (const [x, h, wd, col] of [[-1.15, 0.95, 0.42, [58, 64, 92]], [-0.7, 1.3, 0.36, [72, 70, 100]], [-0.3, 0.8, 0.4, [54, 60, 88]], [0.35, 1.05, 0.44, [66, 66, 96]], [0.8, 0.75, 0.4, [54, 60, 88]], [1.2, 1.2, 0.36, [72, 70, 100]]]) { bgB(m, x, 0.9 + h / 2, -2.7, wd, h, 0.03, col); add(m, gCyl(0, wd * 0.62, 0.2, 4), X(mT(x, 1.0 + h, -2.7), mS(1, 1, 0.1), mRY(Math.PI / 4)), [90, 44, 56]); for (let r = 0; r < Math.floor(h / 0.28); r++) for (const q of [-1, 1]) if ((r * 3 + q + Math.round(x * 10)) % 3) bgB(m, x + q * wd * 0.22, 1.08 + r * 0.27, -2.675, 0.07, 0.1, 0.01, [255, 208, 110], 1); }
+  for (const s of [-1, 1]) for (let i = 0; i < 9; i++) add(m, gCyl(0.085, 0.1, 2.6, 9), mT(s * (1.32 + i * 0.15), 1.75, -2.45 + (i % 2) * 0.07), i % 2 ? [150, 22, 34] : [112, 14, 26]);
+  for (const s of [-1, 1]) add(m, gTorus(0.13, 0.02, 14, 5), mT(s * 1.42, 1.32, -2.36), [214, 166, 76]);
+  for (let i = 0; i < 21; i++) add(m, gCyl(0.09, 0.07, 0.42 + 0.1 * Math.abs(Math.sin(i * 0.52)), 9), mT(-2.0 + i * 0.2, 2.82 - 0.03 * Math.abs(Math.sin(i * 0.52)), -2.36), i % 2 ? [158, 26, 38] : [122, 16, 28]);
+  bgB(m, 0, 2.6, -2.28, 4.4, 0.03, 0.03, [214, 166, 76]); bgB(m, 0, 0.88, -2.25, 4.4, 0.1, 0.12, [92, 58, 34]);
+  for (let i = 0; i < 9; i++) { const x = -1.6 + i * 0.4; bgS(m, x, 0.98, -2.2, 0.035, [255, 226, 150], 1.2); bgC(m, x, 0.93, -2.2, 0.05, 0.05, 0.05, [90, 66, 40]); }
+  for (const s of [-1, 1]) { const o = O(mesh(), null); o.pos = [s * 0.62, 2.9, -2.4]; o.sway = 0.4 + 0.15 * s; bgC(o.mesh, 0, -0.2, 0, 0.003, 0.003, 0.4, [180, 170, 150]); bgS(o.mesh, 0, -0.44, 0, 0.05, s > 0 ? [230, 224, 200] : [214, 170, 90], 0.3, 1.8, 0.7, 0.3); anim.push(o); }
+};
+
+/* ---- the entrance: three frames of a script ---- */
+Object.assign(MANGA_SHOT, {wrkeys: {pos: [0.12, 1.56, -0.86], tgt: [0, 1.53, -1.45], fov: 0.5, fovH: 1.0}, wrface: {pos: [-0.22, 1.76, -0.5], tgt: [0, 1.7, -1.45], fov: 0.62, fovH: 1.0}, wrfull: {pos: [0.1, 1.24, 0.5], tgt: [0.04, 1.6, -1.45], fov: 0.86, fovH: 1.15}});
+MG2.writer = {acc: [186, 30, 44], tone: 'lines', layout: 'script', bub: 'box', name: 'title', exit: 'fog', paper: 'writer', slow: 1.05,
+  beats: [{shot: 'wrkeys', lines: 'speedH', act: 'w_type', ms: 760, sfx: ['カタカタカタ', 'sx-type', 50, 84, 0.62], snd: 'w_type'},
+    {shot: 'wrface', lines: 'halo', act: 'w_glasses', ms: 820, line: true, sfx: ['チーン', 'sx-type', 74, 84, 0.8], snd: 'w_ding'},
+    {shot: 'wrfull', lines: 'focusHi', act: 'w_direct', sig: 1, sfx: ['カチンッ!', 'sx-type big', 36, 41, 0.72], snd: 'w_clap', fx: 'flash'}]};
+MG_LAYOUT.script = {ph: [LR(5, 3, 66, 21), LR(29, 26, 66, 22), LR(5, 51, 90, 46)], la: [LR(3, 6, 26, 40), LR(21, 52, 26, 42), LR(50, 4, 47, 92)]};
+NAME_HTML.title = (id, ep) => `<div class="ep">— THE END —</div><div class="nm h">${t('b_' + id)}</div><div class="ep">${ep}</div>`;
+(() => { const s = document.createElement('style'); s.textContent = `
+#cine.mgs-writer{background:linear-gradient(90deg,#0000 0 9%,#c4414a66 9% 9.6%,#0000 9.6%),repeating-linear-gradient(0deg,#efe6d0 0 25px,#d9cdb0 25px 26px)}
+#cine.mg2 .sx-type{color:#f6ecd6!important;-webkit-text-stroke:6px #1a1214!important;--sr:0deg;letter-spacing:.06em!important;font-family:"Courier New","Hiragino Mincho ProN","Noto Serif CJK JP",monospace!important;font-weight:900}
+#cine.mg2 .sx-type.big{color:#e23a44!important;font-size:clamp(36px,12vw,84px)}#cine.land .sx-type.big{font-size:calc(clamp(36px,6.4vw,96px) * var(--fs,1))!important}
+#cine.mg2 .nm-title{background:#120c0e;border:2px solid #efe6d0;padding:12px 24px 13px;box-shadow:0 0 0 5px #120c0e;align-items:center!important}
+#cine.mg2 .nm-title .nm{color:#f6ecd6;padding:0!important;font-family:Georgia,"Hiragino Mincho ProN","Noto Serif CJK SC",serif}#cine.mg2 .nm-title .ep{color:#d9695f;letter-spacing:.12em;padding:0!important;font-size:12px!important}
+.tg-sc{display:grid;gap:7px;justify-items:center;width:100%}.tg-sc .h{display:flex;gap:6px;align-items:center;font-size:12px;color:#d8c7a8}.tg-sc .h i{font-style:normal;width:34px;height:34px;border-radius:5px;display:grid;place-items:center;font-size:19px;background:#efe5cd}.tg-sc .h.o i{width:28px;height:28px;font-size:16px}.tg-sc .h i.e{background:#3a2a28;border:1px dashed #8a6a58;color:#a98}.tg-sc .h b{font:700 13px Oswald,system-ui,sans-serif;min-width:54px;text-align:left;color:#ffd98a}
+.tg-sc .p{display:flex;gap:8px}.tg-sc .p button{width:46px;height:46px;border-radius:8px;border:2px solid #171012;background:#efe5cd;font-size:24px;cursor:pointer;padding:0}.tg-sc .p button:disabled{opacity:.28}
+@media (orientation:landscape) and (max-height:500px){.tg-sc{gap:3px}.tg-sc .h i{width:26px;height:26px;font-size:15px}.tg-sc .h.o i{width:21px;height:21px;font-size:12px}.tg-sc .h.o{font-size:10px}.tg-sc .p button{width:36px;height:36px;font-size:19px}}`; document.head.appendChild(s); })();
+
+/* ---- voice, typewriter noises and score ---- */
+VOICE2.writer = {f0: 132, src: 'square', dur: 0.075, fk: 1.05, crush: 0.25, lp: 3200, rev: 0.3, glide: 0, jit: 0.12, vol: 0.46};
+TTS_PREF.writer = ['m', 0.9, 1.1];
+VO_FX.writer = {gain: 1.1, rate: 1.02, hp: 220, lp: 4200, crush: 0.15, rev: 0.35};
+DMP.writer = {gain: 1.35, root: 69.3, sc: [0, 2, 3, 5, 7, 8, 11], bpm: 96, bar: 8, drone: ['triangle', 380, 0.03], tick: 1, bass: [0, 3, 6], lead: ['pluck', 0.42, 1]};
+Object.assign(SFX2, {
+  w_type: t => { for (let i = 0; i < 9; i++) { const q = t + i * 0.085 + Math.random() * 0.03; sN(q, 0.022, 'bandpass', 2600 + Math.random() * 1200, 1400, 0.4, {q: 1.4, rev: 0.12}); sO(q, 'square', 210 + Math.random() * 60, 120, 0.025, 0.1, {}); } },
+  w_keys: t => { for (let i = 0; i < 16; i++) { const q = t + i * 0.055; sN(q, 0.02, 'bandpass', 2200 + (i % 4) * 500, 1500, 0.34, {q: 1.6, rev: 0.15}); } },
+  w_ding: t => { sO(t, 'sine', 2093, 2093, 0.7, 0.2, {rev: 0.5}); sO(t, 'sine', 4186, 4186, 0.35, 0.07, {rev: 0.5}); sN(t + 0.16, 0.16, 'bandpass', 900, 2200, 0.22, {q: 2, rev: 0.15}); },
+  w_pen: t => { for (let i = 0; i < 4; i++) sN(t + i * 0.12, 0.1, 'bandpass', 3200, 4600, 0.24, {q: 2.4, rev: 0.1}); },
+  w_slide: t => { sN(t, 0.13, 'bandpass', 1200, 2600, 0.3, {q: 1.2, rev: 0.12}); sN(t + 0.12, 0.03, 'highpass', 2400, 1600, 0.3, {rev: 0.1}); },
+  w_stamp: t => { sO(t, 'sine', 170, 62, 0.14, 0.6, {rev: 0.2}); sN(t, 0.05, 'lowpass', 1600, 400, 0.6, {rev: 0.2}); },
+  w_strike: t => { sN(t, 0.12, 'bandpass', 2400, 4200, 0.35, {q: 1.6, rev: 0.12}); sN(t + 0.15, 0.12, 'bandpass', 4200, 2400, 0.35, {q: 1.6, rev: 0.12}); },
+  w_flip: t => { sN(t, 0.14, 'highpass', 1500, 4200, 0.3, {rev: 0.15}); },
+  w_clap: t => { sN(t, 0.05, 'bandpass', 1700, 900, 0.9, {q: 0.9, rev: 0.45}); sO(t, 'square', 420, 150, 0.05, 0.3, {rev: 0.3}); },
+  w_applause: t => { for (let i = 0; i < 26; i++) sN(t + Math.random() * 1.1, 0.03, 'bandpass', 1100 + Math.random() * 1500, 900, 0.16, {q: 1, rev: 0.4}); },
+  w_boo: t => { sO(t, 'sawtooth', 150, 96, 0.8, 0.12, {rev: 0.5}); sO(t, 'sawtooth', 157, 101, 0.8, 0.1, {rev: 0.5}); }
+});
+for (const k of ['w_type', 'w_keys', 'w_ding', 'w_pen', 'w_slide', 'w_stamp', 'w_strike', 'w_flip', 'w_clap', 'w_applause', 'w_boo']) SFX_TRIM[k] = SFX_TRIM[k] || 1;
+
+/* ---- his attack: four pictures of one little story in the wrong order. Tap them as they happened; three stories ---- */
+BOSS_QTE.writer = {id: 'plot', icon: '🎞️', kind: 'plot'};
+Object.assign(QX, {plot: {p: [['ra', 1], ['it', 1], ['hp', 1]], g: [['it', 1]], f: [['hl', 1], ['li', 1]]}}); QXN.plot = [['li', 1]];
+MG_IDS.push('plot');
+const PLOT_X = [48, 116, 184, 252];
+const PLOT_ART = {
+  /* s = how far along the story is, 0–1 */
+  candle(c, s) { const h = 46 - 38 * s; c.fillStyle = '#efe2c0'; c.fillRect(-8, 24 - h, 16, h); c.fillStyle = '#8a5a2a'; c.fillRect(-15, 24, 30, 5); if (s < 0.99) { c.fillStyle = '#ff9a2a'; c.beginPath(); c.ellipse(0, 15 - h, 5, 9, 0, 0, 7); c.fill(); c.fillStyle = '#fff0b0'; c.beginPath(); c.ellipse(0, 17 - h, 2.4, 5, 0, 0, 7); c.fill(); } else { c.strokeStyle = '#8a8480'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 14); c.quadraticCurveTo(7, 4, 0, -6); c.quadraticCurveTo(-6, -14, 1, -22); c.stroke(); } },
+  glass(c, s) { c.fillStyle = '#c9862e'; const h = 40 * (1 - s); c.fillRect(-12, 24 - h, 24, h); if (h > 3) { c.fillStyle = '#fff4d8'; c.fillRect(-12, 21 - h, 24, 5); } c.strokeStyle = '#5a4a40'; c.lineWidth = 3; c.beginPath(); c.moveTo(-14, -22); c.lineTo(-12, 25); c.lineTo(12, 25); c.lineTo(14, -22); c.stroke(); },
+  moon(c, s) { c.fillStyle = '#23304f'; c.fillRect(-26, -30, 52, 60); c.fillStyle = '#f2e6b6'; c.beginPath(); c.arc(0, 0, 18, 0, 7); c.fill(); c.fillStyle = '#23304f'; c.beginPath(); c.arc(-2 - 36 * s, 0, 18.6, 0, 7); c.fill(); if (s > 0.98) { c.fillStyle = '#f2e6b6'; c.beginPath(); c.arc(0, 0, 18, 0, 7); c.fill(); } },
+  clock(c, s) { c.fillStyle = '#fffaf0'; c.strokeStyle = '#5a3a26'; c.lineWidth = 4; c.beginPath(); c.arc(0, 0, 23, 0, 7); c.fill(); c.stroke(); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; c.fillStyle = '#5a3a26'; c.fillRect(Math.sin(a) * 18 - 1, -Math.cos(a) * 18 - 1, 2.4, 2.4); } const h = Math.round(1 + s * 9), a = h / 12 * 6.283; c.strokeStyle = '#a8322a'; c.lineCap = 'round'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.sin(a) * 11, -Math.cos(a) * 11); c.stroke(); c.lineWidth = 2.4; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -16); c.stroke(); c.lineCap = 'butt'; },
+  plant(c, s) { c.fillStyle = '#a8603a'; c.beginPath(); c.moveTo(-13, 8); c.lineTo(13, 8); c.lineTo(9, 26); c.lineTo(-9, 26); c.fill(); if (s < 0.05) { c.fillStyle = '#5a3a26'; c.beginPath(); c.ellipse(0, 7, 5, 3, 0, 0, 7); c.fill(); return; } const h = 34 * s; c.strokeStyle = '#4f8a3a'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 8); c.lineTo(0, 8 - h); c.stroke(); c.fillStyle = '#5fa648'; for (const d of [-1, 1]) { c.beginPath(); c.ellipse(d * 8, 8 - h * 0.5, 8 * (0.5 + s * 0.6), 4.5, d * -0.5, 0, 7); c.fill(); } if (s > 0.95) { for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283; c.fillStyle = '#e0486a'; c.beginPath(); c.arc(Math.cos(a) * 8, 6 - h + Math.sin(a) * 8, 5.5, 0, 7); c.fill(); } c.fillStyle = '#ffd35a'; c.beginPath(); c.arc(0, 6 - h, 5, 0, 7); c.fill(); } },
+  door(c, s) { c.fillStyle = '#171012'; c.fillRect(-17, -28, 34, 56); if (s > 0) { c.fillStyle = `rgba(255,214,120,${0.25 + 0.6 * s})`; c.fillRect(-17 + 34 * (1 - s), -28, 34 * s, 56); } c.fillStyle = '#8a4a2a'; const w = 34 * (1 - s * 0.88); c.fillRect(-17, -28, w, 56); c.fillStyle = '#6a3418'; if (w > 14) { c.fillRect(-13, -22, w - 8, 20); c.fillRect(-13, 4, w - 8, 18); } c.fillStyle = '#e2b85a'; c.beginPath(); c.arc(-17 + w - 4, 2, 2.4, 0, 7); c.fill(); c.strokeStyle = '#4a2a18'; c.lineWidth = 3; c.strokeRect(-18, -29, 36, 58); },
+  shell(c, s) { const n = Math.round(1 + s * 3); for (let i = 0; i < 4; i++) { const x = -19.5 + i * 13; c.fillStyle = i < n ? '#c2382c' : '#d8ccb2'; c.fillRect(x - 5, -18, 10, 26); c.fillStyle = i < n ? '#d9a441' : '#c4b698'; c.fillRect(x - 5, 8, 10, 10); } }
+};
+MG.plot = {
+  init(g) { g.T = 17500; g.need = 3; g.n = 0; g.bad = 0; g.kinds = shuffle(Object.keys(PLOT_ART)).slice(0, 3); this.round(g); },
+  round(g) { let o; do o = shuffle([0, 1, 2, 3]); while (o.every((x, i) => x === i)); g.o = o; g.got = []; g.nxt = 0; g.lock = g.e || 0; g.shk = -9; },
+  tap(g, i) {
+    if (g.ended || g.e < g.lock || g.nxt || i < 0 || i > 3 || g.got.includes(i)) return;
+    if (g.o[i] === g.got.length) { g.got.push(i); mgOk(g.n * 2 + g.got.length); if (g.got.length === 4) { g.n++; if (g.n >= g.need) return g.end(g.bad === 0 ? 'perfect' : 'good'); g.nxt = g.e + 480; } }
+    else { g.bad++; g.shk = g.e; g.shi = i; mgBad(); mgPop(g, '✕', PLOT_X[i], 62, '#ff6b5a'); if (g.bad >= 3) g.end('fail'); }
+  },
+  down(g, x, y) { this.tap(g, y < 34 || y > 176 ? -1 : PLOT_X.findIndex(q => Math.abs(q - x) < 33)); },
+  key(g, c, dn) { if (!dn) return; const m = /^(?:Digit|Numpad)([1-4])$/.exec(c); if (m) this.tap(g, +m[1] - 1); },
+  step(g) { if (g.nxt && g.e >= g.nxt) this.round(g); },
+  timeout: g => (g.n >= g.need - 1 ? 'good' : 'fail'),
+  draw(g, c) {
+    mgBg(c, '#3a2228', '#120a0d'); const e = g.ended ? g.endE : g.e; c.fillStyle = '#171012'; c.fillRect(0, 44, 300, 116); c.fillStyle = 'rgba(239,229,205,.75)'; for (let i = 0; i < 16; i++) { mgRR(c, 5 + i * 19, 48, 10, 7, 2); c.fill(); mgRR(c, 5 + i * 19, 149, 10, 7, 2); c.fill(); }
+    PLOT_X.forEach((x, i) => { const at = g.got.indexOf(i), sh = i === g.shi && e - g.shk < 260 ? Math.sin((e - g.shk) / 14) * 4 : 0; c.save(); c.translate(x + sh, 102); c.fillStyle = at >= 0 ? '#d8f0c8' : '#efe5cd'; mgRR(c, -31, -40, 62, 80, 4); c.fill(); c.strokeStyle = at >= 0 ? '#4fae6a' : '#2a1c1c'; c.lineWidth = at >= 0 ? 4 : 2; c.stroke(); PLOT_ART[g.kinds[g.n >= g.need ? g.need - 1 : g.nxt ? g.n - 1 : g.n]](c, g.o[i] / 3); c.restore();
+      if (at >= 0) { c.fillStyle = '#2f8a4c'; c.beginPath(); c.arc(x, 146, 11, 0, 7); c.fill(); mgTx(c, String(at + 1), x, 147, 14, '#fff'); } });
+    mgTx(c, g.n + '/' + g.need, 22, 16, 13, '#ffd36b'); for (let i = 0; i < 3; i++) mgTx(c, '✕', 258 + i * 14, 16, 12, i < g.bad ? '#ff6b5a' : 'rgba(255,255,255,.18)');
+    mgTx(c, '1 → 2 → 3 → 4', 150, 180, 13, 'rgba(239,229,205,.55)');
+  }
+};
+
+/* ---- his table game: three props in an order only he knows. Every guess is answered: right place, or only the right prop ---- */
+TG_SIG.writer = 'script'; TG_ICON.script = '📜'; TG_BOTP.script = 0.66; TG_PEN.writer = 'items';
+TG_ALL.splice(TG_ALL.indexOf(TG_COMMON[0]), 0, 'script');
+TGAMES.script = function (done) {
+  const area = tgEl('area'), lv = tgS(), P = ['🔪', '🌹', '🕯️', '🗝️', '🎩'].slice(0, lv >= 3 ? 5 : 4), sec = shuffle(P).slice(0, 3), out = new Set(), hist = []; let left = lv >= 3 ? 5 : 4, cur = [], end = false; window.__scr = {sec, P, left: () => left};
+  if (tgIntel()) out.add(pick(P.filter(x => !sec.includes(x))));
+  const mark = g => [g.filter((x, i) => x === sec[i]).length, g.filter((x, i) => x !== sec[i] && sec.includes(x)).length];
+  const draw = () => {
+    const cells = g => [0, 1, 2].map(i => `<i class="${g[i] ? '' : 'e'}">${g[i] || ''}</i>`).join('');
+    area.innerHTML = `<div class="tg-sc">${hist.map(g => { const [a, b] = mark(g); return `<div class="h o">${cells(g)}<b>${'●'.repeat(a)}${'○'.repeat(b)}${a + b ? '' : '—'}</b></div>`; }).join('')}${end ? '' : `<div class="h">${cells(cur)}</div><div class="p">${P.map(x => `<button data-x="${x}" ${cur.includes(x) || out.has(x) ? 'disabled' : ''}>${x}</button>`).join('')}</div>`}</div>`;
+    area.querySelectorAll('button[data-x]').forEach(b => b.onclick = () => put(b.dataset.x)); if (!end) tgBtns([[t('tg_script_del'), () => { if (cur.length) { cur.pop(); sfx('tick'); draw(); } }]]);
+  };
+  const put = x => {
+    if (end || cur.length > 2 || cur.includes(x)) return; cur.push(x); sfx('w_slide'); if (cur.length < 3) return draw();
+    const g = cur; cur = []; hist.push(g); left--; const [a] = mark(g); if (a === 3) return over(true); if (!left) return over(false); draw(); tgMsg(t('tg_script_left', {n: left}));
+  };
+  const over = win => { end = true; draw(); sfx(win ? 'coin' : 'empty'); tgMsg(t(win ? 'tg_script_yes' : 'tg_script_no', {s: sec.join('')}), win ? 'good' : 'bad'); tgBtns([[t('tb_next'), () => done(win), 'go']]); };
+  tgMsg(t('tg_script_go', {n: left})); draw();
+};
+if (devUnlocked()) devUnlockAll();
+/* ---------- v77: the mini-game practice moves from the collection page into the codex, next to the table games ---------- */
+const _showCodex77 = showCodex;
+showCodex = function () {
+  const want = tabSel.codex; if (want === 'mg') tabSel.codex = 'items'; _showCodex77(); tabSel.codex = want;
+  const ov = $('ov-codex'), tb = ov.querySelector('.tabs'); if (tb) tb.insertAdjacentHTML('beforeend', `<button data-tab="mg">${t('cx_mg')}</button>`);
+  if (want === 'mg') {
+    tb.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === 'mg'));
+    const card = id => { const s = mgSource(id), b = mgBest[id]; return `<button class="mgc ${s.boss ? 'atk' : ''}" data-mg="${id}"><span>${s.icon}</span><b>${t('mg_' + id)}</b><small>${esc(s.icon === '❔' ? '???' : s.boss ? t('b_' + Object.keys(BOSS_QTE).find(k => BOSS_QTE[k].kind === id || BOSS_QTE[k].id === id)) : s.title)}</small><i>${b ? MG_RANK[b] : ''}</i></button>`; };
+    const st = ov.querySelector('.stats'); if (st) st.textContent = t('mg_arcade_s', {n: Object.keys(mgBest).filter(k => MG_IDS.includes(k)).length, m: MG_IDS.length});
+    const li = ov.querySelector('.list'); if (li) li.innerHTML = `<p class="mgd">${t('cx_mg_d')}</p><div class="msec">${t('qte_ev_lbl')}</div><div class="mgg">${MG_IDS.filter(i => !mgSource(i).boss).map(card).join('')}</div><div class="msec">${t('qte_atk_lbl')}</div><div class="mgg">${MG_IDS.filter(i => mgSource(i).boss).map(card).join('')}</div>`;
+    ov.querySelectorAll('[data-mg]').forEach(b => b.onclick = () => { MGSCR = ov.scrollTop; hide('ov-codex'); playArcade(b.dataset.mg); });
+  }
+  bindTabs('ov-codex', 'codex', showCodex);
+};
+let MGSCR = 0;
+showArcade = function () { showCollect(); tabSel.codex = 'mg'; showCodex(); $('ov-codex').scrollTop = MGSCR; };
+{ const s = document.createElement('style'); s.textContent = '#ov-codex .list .mgd{margin:0 0 4px;font-size:13px;color:var(--dim);line-height:1.5}#ov-codex .list .mgg{width:100%}#ov-codex .tabs{flex-wrap:wrap;justify-content:center}'; document.head.appendChild(s); }
 /* ---------- v29: curses, special ammo, demon memory, dealer phases, route map, daily, challenges, history ---------- */
 let runCfg = {kind: 'camp'};
 const si = () => Math.max(0, Math.min(4, S.stage - 1));

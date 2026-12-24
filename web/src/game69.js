@@ -2,7 +2,7 @@
    While a trial runs nothing of it is written to the save, the record, the achievements or the codex:
    store.set / del skip the progress keys, unlock() does nothing, and stats / seen are put back afterwards. */
 let TRIAL = null; /* {boss, stage, diff, talent, kit, rel, on, snap} */
-const TR_KEYS = [SAVE_KEY, 'br_hist_v29', 'br_stats_v23', 'br_seen_v23', 'br_ach_v18', 'br_new_priest', 'br_new_crawler', 'br_new_twins', 'br_new_glutton', 'br_new_weigher', 'br_tal'];
+const TR_KEYS = [SAVE_KEY, 'br_hist_v29', 'br_stats_v23', 'br_seen_v23', 'br_ach_v18', 'br_new_priest', 'br_new_crawler', 'br_new_twins', 'br_new_glutton', 'br_new_weigher', 'br_new_writer', 'br_tal'];
 const trialOn = () => !!(TRIAL && TRIAL.on);
 { const st = store.set, dl = store.del;
   store.set = function (k) { if (trialOn() && TR_KEYS.includes(k)) return; return st.apply(store, arguments); };
@@ -90,7 +90,7 @@ showCodex = function () {
     const x = document.createElement('button'); x.className = 'chip tgplay trplay'; x.dataset.b = b; x.textContent = '⚔ ' + t('tr_btn'); x.setAttribute('aria-label', t('tr_btn') + ' ' + t('b_' + b)); x.onclick = () => showTrial(b); el.lastElementChild.appendChild(x);
   });
   /* the newest ones first while the campaign has not shown them */
-  if (tabSel.codex === 'boss') for (const b of ['priest', 'crawler', 'twins', 'glutton', 'weigher']) { const x = $('ov-codex').querySelector(`.trplay[data-b="${b}"]`), el = x && x.closest('.row2'); if (el && !seen.boss.includes(b)) { el.classList.add('fresh'); el.parentNode.prepend(el); } }
+  if (tabSel.codex === 'boss') for (const b of ['priest', 'crawler', 'twins', 'glutton', 'weigher', 'writer']) { const x = $('ov-codex').querySelector(`.trplay[data-b="${b}"]`), el = x && x.closest('.row2'); if (el && !seen.boss.includes(b)) { el.classList.add('fresh'); el.parentNode.prepend(el); } }
   bindTabs('ov-codex', 'codex', showCodex); return r;
 };
 { const s = document.createElement('style'); s.textContent = `
