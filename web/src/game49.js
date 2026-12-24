@@ -221,6 +221,7 @@ function gpTick() {
     for (const [i, code] of Object.entries(KEYS)) { if (press(+i)) gpKey(code); if (release(+i)) gpKey(code, true); }
     const stick = dir ? (dir[0] ? (dir[0] > 0 ? 'ArrowRight' : 'ArrowLeft') : (dir[1] > 0 ? 'ArrowDown' : 'ArrowUp')) : null;
     if (stick !== GP.stick) { if (GP.stick) gpKey(GP.stick, true); if (stick) gpKey(stick); GP.stick = stick; }
+    if (press(1)) { gpKey('KeyN'); gpKey('KeyN', true); } /* B turns a QTE down while it waits */
     if (press(0)) gpKey('Space'); if (release(0)) gpKey('Space', true);
   } else {
     if (GP.stick) { gpKey(GP.stick, true); GP.stick = null; }

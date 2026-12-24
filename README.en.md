@@ -11,7 +11,7 @@
 **▶ Play online:** https://maciejay0.github.io/last-shell/web/
 (Offline: download [`web/index.html`](web/index.html) together with the `vo/` folder next to it and open `index.html` in a browser)
 
-Current version: **v71** · see [CHANGELOG.md](CHANGELOG.md)
+Current version: **v72** · see [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30-second trailer
 
@@ -72,7 +72,7 @@ Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature m
 - **Table games:** mid-duel, the demon puts the gun down and deals you a game. Each of the twelve has its own (Sic Bo, find the vial, rock-paper-scissors, short straw, high-low, 21 and more) and they also play big-or-small, coin toss and odd-or-even. From stage 3 you can't refuse, and losing costs what that demon cares about — HP, a relic, a curse…
 
 ### QTE mini-games
-Table events on your turn, demon attacks on theirs: 15 short mini-games, from shell catching and lock picking to knife hopping, shell games, tug of war, card memory and mirror tracking. Failing costs you, but a QTE never takes you to 0 HP. You can make them lenient or automatic in Settings, or practise them in Collection → Mini-game Arcade.
+Table events on your turn, demon attacks on theirs: 15 short mini-games, from shell catching and lock picking to knife hopping, shell games, tug of war, card memory and mirror tracking. Before each one you see what perfect, success and fail bring, and you can turn down table events and the attacks of ordinary demons. A QTE never takes you to 0 HP. You can make them lenient or automatic in Settings, or practise them in Collection → Mini-game Arcade.
 
 ### Presentation and voice
 - Each demon enters with its own Japanese-style manga page; during duels demons gesture, handle items and flinch when hit.
@@ -110,7 +110,7 @@ cd web && ./build.sh
 ## 📁 Layout
 | Path | Contents |
 | :--- | :--- |
-| `web/` | **Current web version v71**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
+| `web/` | **Current web version v72**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
 | `archive/godot-prototype/` | Early Godot prototype |
 | `archive/early-web-devlog/` | Early web builds, design notes, assets |
 

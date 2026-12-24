@@ -240,8 +240,7 @@ const _applyQte66 = applyQte;
 applyQte = function (q, res) {
   let line = _applyQte66.apply(this, arguments);
   if (q.id === 'sermon') {
-    if (res === 'fail') qteHurt(1);
-    if (res === 'perfect') { if (psOn() && S.psm.cut === undefined) { S.psm.cut = pick(S.psm.s.map((_, i) => i).filter(i => i !== S.psm.t)); addLog('log_ps_cut'); } else { deal(1, 1); line = t('qr_sermon_p2'); } }
+    if (res === 'perfect') { if (psOn() && S.psm.cut === undefined) { S.psm.cut = pick(S.psm.s.map((_, i) => i).filter(i => i !== S.psm.t)); addLog('log_ps_cut'); line = t('qr_sermon_p') + ' · ' + line; } }
   }
   if (q.side === 'boss' && res !== 'fail' && S && pve() && R('lamp')) { const n = knowCur(2); if (res === 'perfect' && !S.jam[2]) S.jam[2] = 1; if (n || res === 'perfect') trig('rel', 'lamp', t(!n ? 'tx_lamp0' : res === 'perfect' ? 'tx_lamp2' : 'tx_lamp', {n})); }
   psGuard(); return line;

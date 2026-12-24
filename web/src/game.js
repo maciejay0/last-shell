@@ -1531,6 +1531,7 @@ function render() {
   if (S.dcopy && pve()) st.push(['p', t('st_dcopy', {r: '$rl_' + S.dcopy})]);
   if (S.mcopy && S.mcopy.length && pve() && S.boss && S.boss.id === 'mimic') st.push(['p', t('st_mcopy', {r: S.mcopy.map(r => t('rl_' + r)).join('、')})]);
   if (S.reactive && pve()) st.push(['r', t('st_reactive')]);
+  if (S.qxNext && pve()) st.push(['r', t('st_qx', {n: S.qxNext})]);
   demonStatus(st);
   [1, 2].forEach(pid => { if (S.poison && S.poison[pid]) st.push(['r', t('st_poison', {who: '@' + pid, n: S.poison[pid]})]); });
   if (S.freeze) st.push(['g', t('st_freeze', {who: '@' + S.freeze})]);
