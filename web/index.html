@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v74';
+const VERSION = 'v76';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -1085,7 +1085,7 @@ const FATES = {bloodmoon:'🌕', arsenal:'🗃️', casino:'🌃', blind:'🕶�
 const ENC = {merchant:'🧙', table:'🎡', clinic:'💉', pact:'📜', armory:'🗄️', shrine:'⛩️', smith:'⚒️', seer:'🔮', ghost:'👻', altar:'🕯️'};
 const ENC_CHANCE = 0.65;
 const TALENTS = [{id:'eye',icon:'👁️'},{id:'pack',icon:'🎒'},{id:'luck',icon:'🎲'}];
-const ACH_N = 48;
+const ACH_N = 50;
 /* cosmetics unlocked by achievements */
 const COS = {
   gun: [{id: 'classic'}, {id: 'black', ach: 28}, {id: 'gold', ach: 11}, {id: 'neon', ach: 7}, {id: 'bone', ach: 29}, {id: 'cursed', ach: 37}],
@@ -4419,6 +4419,599 @@ Object.assign(TEXT.ja, {sub: 'LAST SHELL · v73', qx_skip: '拒否', qres_skip: 
 Object.assign(TEXT.zh, {sub: 'LAST SHELL · v74', cr_throw: '砸它', cr_back: '退 {n} 步', cr_back_stop: '退 {n} 步，拦住猛冲', cr_far: '已经最远', cr_reach: '会抓到你 −1 HP', log_cr_throw: '🕷️ 用{it}砸中它，退了 {n} 步，还剩 {d} 步', log_cr_tskin: '🕷️ {it}砸在空皮上，皮碎了，剩下的就是真的', log_cr_claw: '🕷️ 它够得着你了：−{n} HP', cr_ft: '空弹打没有它的一边，实弹打它，道具可以砸它', cr_ft_new: '它在哪一面，就往哪一面打实弹；空弹打另一面最安全。点道具可以「砸它」，越重退得越多。离你 1 步时每回合抓你 −1 HP，到你面前就咬', p_crawler: '它没有枪，从走廊爬过来。只有你能开枪：打地面或打天花板。打中它 −HP 并退 1 步；对着它打空弹，它扑近 2 步；空弹打向没有它的一边最安全。道具可以砸它：轻的退 1 步，重的退 3 步。离你 1 步时每回合抓你 −1 HP，爬到面前就咬', d_cr_mirror: '让它看见自己：退 2 步（不用砸）', p_priest: '每次装填说两句弹舱的话，一真一假。指认真话：对，他 −1 HP、下回合不能用道具；错，你 −1 HP 并交出回合；只有开头几发能指认（面板上写着还剩几发），没指认他回 1 HP。他会照着真话开枪', ps_ft_new: '只有一句是真的。点一下选中，再点一下指认：对，他 −1 HP，下回合不能用道具；错，你 −1 HP 并交出回合。只有开头几发能指认，过了他会回血。数字是装填时的第几发。'});
 Object.assign(TEXT.en, {sub: 'LAST SHELL · v74', cr_throw: 'Throw', cr_back: 'back {n}', cr_back_stop: 'back {n}, stops it', cr_far: 'already far', cr_reach: 'it will reach you, −1 HP', log_cr_throw: '🕷️ {it} hits it: back {n}, now {d} away', log_cr_tskin: '🕷️ {it} tears the empty skin; the other one is real', log_cr_claw: '🕷️ Within reach: −{n} HP', cr_ft: 'Blanks away from it, live shells at it, items can be thrown', cr_ft_new: 'Fire live shells at the side it is on; blanks are safest the other way. Tap an item to throw it: heavier ones push it further. One step away it claws you each turn (−1 HP); at zero it bites', p_crawler: 'It has no gun; it crawls down the corridor. Only you can shoot: floor or ceiling. A hit costs it HP and 1 step; a blank at it brings it 2 closer; a blank the other way is safest. Throw items at it: light ones push it 1 step, heavy ones 3. One step away it claws you for 1 HP a turn; when it arrives it bites', d_cr_mirror: 'Show it its own face: back 2 steps (no need to throw)', p_priest: 'Each load he says two things about the chamber, one true, one false. Name the truth: right, he loses 1 HP and his items for a turn; wrong, you lose 1 HP and your turn. You can only do it in the first few shells (the panel counts them); miss it and he heals 1 HP. He shoots by the truth', ps_ft_new: 'Only one is true. Tap to pick, tap again to name it: right, he loses 1 HP and his items for a turn; wrong, you lose 1 HP and your turn. Only the first few shells allow it; after that he heals. Numbers are the order as loaded.'});
 Object.assign(TEXT.ja, {sub: 'LAST SHELL · v74', cr_throw: '投げる', cr_back: '{n}歩後退', cr_back_stop: '{n}歩後退・突進停止', cr_far: 'もう最遠', cr_reach: '届く：HP−1', log_cr_throw: '🕷️ {it}が命中、{n}歩後退、残り{d}歩', log_cr_tskin: '🕷️ {it}が抜け殻を破った。残ったのが本物', log_cr_claw: '🕷️ 手が届いた：HP−{n}', cr_ft: '空砲はいない側へ、実弾は奴へ。アイテムは投げられる', cr_ft_new: 'いる面に実弾、空砲は反対側が安全。アイテムは「投げる」で押し返せる（重いほど遠くへ）。1歩の距離では毎ターンHP−1、目の前に来ると噛む', p_crawler: '銃を持たず、廊下を這ってくる。撃てるのは君だけ：床か天井。命中でHP減と1歩後退。奴に空砲を撃つと2歩近づく。いない側への空砲が安全。アイテムを投げると、軽い物で1歩、重い物で3歩後退。1歩の距離では毎ターンHP−1、目の前に来ると噛む', d_cr_mirror: '自分の顔を見せる：2歩後退（投げなくてよい）', p_priest: '装填ごとに弾倉について二つ語る。一つは本当、一つは嘘。本当を指名：正解で彼はHP−1、次のターンアイテム不可。外すと自分がHP−1でターン終了。指名できるのは最初の数発だけ（残りは表示される）。しないと彼がHP+1。彼は本当の言葉に従って撃つ', ps_ft_new: '本当は一つだけ。タップで選び、もう一度で指名。正解：彼はHP−1、次のターンアイテム不可。外れ：自分がHP−1でターン終了。指名できるのは最初の数発だけで、過ぎると彼が回復する。数字は装填時の順番。'});
+/* ---------- v75 text: the Glutton, his recipes, his loot ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v75',
+  b_glutton: '饕客',
+  ep_glutton: '永远差一口的人',
+  lore_glutton: '他把整座城的宴席都吃完了，还是饿。肚子上的铜窗是厨师们逼他装的——好看清楚，下一道该上什么。',
+  ai_glut: '不拿枪，只等着吃',
+  p_glutton: '没人开枪，你来喂他。把子弹和道具喂进他的胃，再捶他肚子，里面的东西一起生效，然后轮到他。实弹会炸，凑成菜更强。每回合他有想吃的味道，没喂到就咬你',
+  mx_glutton: '下厨：把子弹和道具喂进他肚子里，凑成菜再捶',
+  en_glutton: '暴走：胃变 4 格，要两种味道，还抢你的道具吃',
+  gl_wants: '他想吃',
+  gl_t_hot: '辣的',
+  gl_t_light: '清淡的',
+  gl_t_bitter: '苦的',
+  gl_t_hard: '硬的',
+  gl_ok: '他吃得开心',
+  gl_else: '没喂到就咬你 −{n}',
+  gl_calm: '他咬不动',
+  gl_else2: '否则 −{n} HP',
+  gl_book: '菜谱',
+  gl_book_d: '辣的 = 实弹，清淡的 = 空弹，苦的 = 香烟、啤酒、过期药，硬的 = 其他道具。一锅里可以同时凑成几道菜。',
+  gl_solo: '单独喂也有用：过期药、放大镜 −1 HP；锯子、香烟没配上实弹时也 −1 HP；啤酒冲掉他 1 层护甲；手机看清接下来 2 发；干扰器让他下回合咬不了你。锯子和干扰器只能喂。',
+  gl_feed: '喂下一发子弹',
+  gl_punch: '捶他肚子',
+  gl_full: '胃满了，该捶了',
+  gl_next: '喂了才知道实空',
+  gl_next_l: '下一发是实弹',
+  gl_next_b: '下一发是空弹',
+  gl_empty: '先喂点什么',
+  gl_ft: '喂满或凑好了就捶。空弹也占格子',
+  gl_plain: '家常菜',
+  gl_served: '上菜！',
+  gl_give: '喂给他',
+  gl_e_hp: '−{n} HP',
+  gl_e_poison: '中毒 {n} 回合',
+  gl_e_armor: '护甲 −1',
+  gl_e_calm: '下回合不咬',
+  gl_e_calm2: '两回合不咬',
+  gl_e_see: '看清 {n} 发',
+  gl_e_back: '吐还 {it}',
+  gl_e_gift: '你 +1 道具',
+  gl_e_none: '没什么效果',
+  gl_i_smoke: '喂：这一锅的实弹 ×2',
+  gl_i_saw: '喂：这一锅的实弹 ×2',
+  gl_i_beer: '喂：配香烟或过期药成菜；单独冲掉 1 层护甲',
+  gl_i_pills: '喂：−1 HP；配啤酒让他中毒',
+  gl_i_magnifier: '喂：玻璃碴，+1 伤害并无视护甲',
+  gl_i_phone: '喂：看清 2 发；配干扰器漏电',
+  gl_i_jammer: '喂：他下回合不咬；配手机漏电',
+  gl_i_cuffs: '喂：噎住，两回合不咬；配锯子成铁钉汤',
+  gl_i_inverter: '喂：这一锅的空弹全当实弹',
+  gl_i_mirror: '喂：其余道具吐还给你',
+  gld_thunder: '闷雷',
+  gldd_thunder: '香烟 + 实弹：伤害 ×2',
+  gld_open: '开膛',
+  gldd_open: '锯子 + 实弹：伤害 ×2',
+  gld_triple: '连环炮',
+  gldd_triple: '3 发实弹：再 +1 伤害',
+  gld_glass: '玻璃碴',
+  gldd_glass: '放大镜 + 实弹：+1 伤害，无视护甲',
+  gld_flame: '火焰酒',
+  gldd_flame: '香烟 + 啤酒：−2 HP，不需要实弹',
+  gld_nails: '铁钉汤',
+  gldd_nails: '锯子 + 手铐：−2 HP，无视护甲',
+  gld_stale: '隔夜酒',
+  gldd_stale: '啤酒 + 过期药：他中毒 2 回合',
+  gld_short: '漏电',
+  gldd_short: '手机 + 干扰器：−1 HP，两回合不咬',
+  gld_choke: '噎住',
+  gldd_choke: '手铐：两回合不咬你',
+  gld_turned: '翻台',
+  gldd_turned: '逆转器 + 空弹：空弹全当实弹',
+  gld_popcorn: '爆米花',
+  gldd_popcorn: '3 发空弹：他打个嗝，你 +1 道具',
+  gld_return: '吐还',
+  gldd_return: '魔镜 + 别的道具：效果照算，道具还给你',
+  log_gl_live: '🍖 他吞下一发实弹',
+  log_gl_blank: '🍖 他吞下一发空弹，你继续',
+  log_gl_item: '🍖 你把{it}喂给了他',
+  log_gl_dish: '🍲 {d}：{r}',
+  log_gl_bite: '🍖 没吃到想吃的，咬了你：−{n} HP',
+  log_gl_happy: '🍖 他吃得开心，放过了你',
+  log_gl_calm: '🍖 他肚子难受，没咬你',
+  log_gl_grab: '🍖 他抢走你的{it}，塞进了嘴里',
+  log_gl_rage: '🍖 他越吃越饿：胃变 4 格，要两种味道',
+  ach_49: '拿手菜',
+  ad_49: '在一场对决里做出 4 种不同的菜，并打败饕客',
+  qt_gulp: '张大嘴',
+  qd_gulp: '他张着嘴晃来晃去。嘴张开时把吃的丢进去，丢进 5 块算成功，一块没丢偏是完美，偏 3 块失败。',
+  mg_toss: '投喂',
+  qi_toss: '点他嘴的位置丢过去；飞过去要一点时间，嘴合上会弹开',
+  qkb_toss: '空格 丢向他的嘴',
+  tg_plates: '最后一盘',
+  tgd_plates: '轮流吃，每次 1–3 盘。最后一盘藏着炸弹，谁吃到谁输。',
+  tg_plates_go: '还剩 {n} 盘。你吃几盘？',
+  tg_plates_tip: '还剩 {n} 盘。让他面对 1、5、9、13 盘就稳了',
+  tg_plates_his: '还剩 {n} 盘，他在挑……',
+  tg_plates_eat: '吃 {n} 盘',
+  tg_plates_yes: '他吃下了最后一盘',
+  tg_plates_no: '最后一盘是你的',
+  rl_alcohol: '消毒酒精',
+  rld_alcohol: '满血时用香烟或啤酒，+1 护甲（每次装填 1 次）',
+  rl_ration: '应急口粮',
+  rld_ration: '每场对决开始时 +1 护甲、+1 道具',
+  rl_spray: '止痛喷雾',
+  rld_spray: '用香烟或过期药后，这次装填里你下一次受伤 −1（每次装填 1 次）',
+  rl_slag: '二手熔渣',
+  rld_slag: '熔炉炼出普通道具时，50% 改成稀有或史诗',
+  tx_armor1: '+1 护甲',
+  tx_spray: '下一次受伤 −1',
+  tx_spray2: '这次受伤 −1',
+  tx_ration: '+1 护甲、+1 道具',
+  tx_slag: '炼出稀有以上',
+  fx_dish: '配菜',
+  fx_gl_smoke: '闷雷',
+  fx_gl_saw: '开膛'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v75',
+  b_glutton: 'The Glutton',
+  ep_glutton: 'Always One Bite Short',
+  lore_glutton: 'He ate every banquet in the city and was still hungry. The cooks made him wear the brass window, so they could see what to serve next.',
+  ai_glut: 'no gun, just an appetite',
+  p_glutton: 'Nobody shoots: you feed him. Put shells and items in his belly, then punch it: everything goes off at once and your turn ends. Live shells explode, dishes do more. Each turn he craves a taste; miss it and he bites',
+  mx_glutton: 'Cooking: feed him shells and items, make a dish, punch',
+  en_glutton: 'Enrage: 4 places, two cravings, and he snatches your items',
+  gl_wants: 'He craves',
+  gl_t_hot: 'hot',
+  gl_t_light: 'light',
+  gl_t_bitter: 'bitter',
+  gl_t_hard: 'crunchy',
+  gl_ok: 'happy',
+  gl_else: 'or he bites −{n}',
+  gl_calm: 'he cannot bite',
+  gl_else2: 'or −{n} HP',
+  gl_book: 'Recipes',
+  gl_book_d: 'Hot = live shell, light = blank, bitter = cigarettes, beer, pills, crunchy = every other item. One belly can hold several dishes at once.',
+  gl_solo: 'Alone they still do something: pills or magnifier −1 HP; saw or cigarettes without a live shell −1 HP; beer washes off 1 armor; phone shows the next 2 shells; jammer stops his next bite. Saw and jammer can only be fed.',
+  gl_feed: 'Feed next shell',
+  gl_punch: 'Punch the belly',
+  gl_full: 'Belly full: punch',
+  gl_next: 'Live or blank? You will see',
+  gl_next_l: 'Next is live',
+  gl_next_b: 'Next is blank',
+  gl_empty: 'Feed him first',
+  gl_ft: 'Punch when it is full or good enough. Blanks take a place too',
+  gl_plain: 'Plain fare',
+  gl_served: 'Order up!',
+  gl_give: 'Feed him',
+  gl_e_hp: '−{n} HP',
+  gl_e_poison: 'poison {n}',
+  gl_e_armor: 'armor −1',
+  gl_e_calm: 'no bite next turn',
+  gl_e_calm2: 'no bite for 2 turns',
+  gl_e_see: 'see {n}',
+  gl_e_back: 'returns {it}',
+  gl_e_gift: 'you +1 item',
+  gl_e_none: 'not much happens',
+  gl_i_smoke: 'Fed: live shells in this dish ×2',
+  gl_i_saw: 'Fed: live shells in this dish ×2',
+  gl_i_beer: 'Fed: a dish with cigarettes or pills; alone washes off 1 armor',
+  gl_i_pills: 'Fed: −1 HP; with beer it poisons him',
+  gl_i_magnifier: 'Fed: broken glass, +1 damage, ignores armor',
+  gl_i_phone: 'Fed: see 2 shells; shorts out with a jammer',
+  gl_i_jammer: 'Fed: no bite next turn; shorts out with a phone',
+  gl_i_cuffs: 'Fed: he chokes, no bite for 2 turns; soup with a saw',
+  gl_i_inverter: 'Fed: blanks in this dish count as live',
+  gl_i_mirror: 'Fed: the other items come back to you',
+  gld_thunder: 'Rolling Thunder',
+  gldd_thunder: 'Cigarettes + live: damage ×2',
+  gld_open: 'Open Wide',
+  gldd_open: 'Saw + live: damage ×2',
+  gld_triple: 'Triple Shot',
+  gldd_triple: '3 live shells: 1 more damage',
+  gld_glass: 'Broken Glass',
+  gldd_glass: 'Magnifier + live: +1 damage, ignores armor',
+  gld_flame: 'Flambé',
+  gldd_flame: 'Cigarettes + beer: −2 HP, no shell needed',
+  gld_nails: 'Nail Soup',
+  gldd_nails: 'Saw + cuffs: −2 HP, ignores armor',
+  gld_stale: 'Stale Beer',
+  gldd_stale: 'Beer + pills: poisoned for 2 turns',
+  gld_short: 'Short Circuit',
+  gldd_short: 'Phone + jammer: −1 HP, no bite for 2 turns',
+  gld_choke: 'Choking',
+  gldd_choke: 'Cuffs: no bite for 2 turns',
+  gld_turned: 'Turned Tables',
+  gldd_turned: 'Inverter + blanks: blanks count as live',
+  gld_popcorn: 'Popcorn',
+  gldd_popcorn: '3 blanks: he burps, you get 1 item',
+  gld_return: 'Send It Back',
+  gldd_return: 'Mirror + other items: they work and come back',
+  log_gl_live: '🍖 He swallows a live shell',
+  log_gl_blank: '🍖 He swallows a blank; you go on',
+  log_gl_item: '🍖 You feed him {it}',
+  log_gl_dish: '🍲 {d}: {r}',
+  log_gl_bite: '🍖 Not what he craved: he bites, −{n} HP',
+  log_gl_happy: '🍖 Well fed, he lets you be',
+  log_gl_calm: '🍖 His stomach hurts: no bite',
+  log_gl_grab: '🍖 He snatches your {it} and eats it',
+  log_gl_rage: '🍖 Hungrier than ever: 4 places, two cravings',
+  ach_49: 'Signature Dish',
+  ad_49: 'Make 4 different dishes in one duel and beat the Glutton',
+  qt_gulp: 'Open Wide',
+  qd_gulp: 'His mouth drifts and snaps. Throw food in while it is open: 5 in is a success, no miss is perfect, 3 misses fail.',
+  mg_toss: 'Feeding',
+  qi_toss: 'Tap where his mouth is; food takes a moment to get there and bounces off when it is shut',
+  qkb_toss: 'Space throws at his mouth',
+  tg_plates: 'The Last Plate',
+  tgd_plates: 'Take turns eating 1 to 3 plates. The last plate hides a bomb: whoever eats it loses.',
+  tg_plates_go: '{n} plates left. How many do you eat?',
+  tg_plates_tip: '{n} left. Leave him with 1, 5, 9 or 13 and you are safe',
+  tg_plates_his: '{n} left. He is choosing…',
+  tg_plates_eat: 'Eat {n}',
+  tg_plates_yes: 'He ate the last plate',
+  tg_plates_no: 'The last plate was yours',
+  rl_alcohol: 'Rubbing Alcohol',
+  rld_alcohol: 'Cigarettes or beer used at full HP give 1 armor (once per load)',
+  rl_ration: 'Emergency Ration',
+  rld_ration: 'Every duel starts with +1 armor and +1 item',
+  rl_spray: 'Pain Spray',
+  rld_spray: 'After cigarettes or pills, your next wound this load is 1 lower (once per load)',
+  rl_slag: 'Second-hand Slag',
+  rld_slag: 'When the forge makes a common item, 50% to make a rare or epic one instead',
+  tx_armor1: '+1 armor',
+  tx_spray: 'next wound −1',
+  tx_spray2: 'this wound −1',
+  tx_ration: '+1 armor, +1 item',
+  tx_slag: 'rare or better',
+  fx_dish: 'side dish',
+  fx_gl_smoke: 'thunder',
+  fx_gl_saw: 'open wide'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v75',
+  b_glutton: '大食らい',
+  ep_glutton: 'いつも一口足りない男',
+  lore_glutton: '街じゅうの宴を食べ尽くしても、まだ空腹だった。腹の真鍮の窓は、次に何を出すか見えるようにと料理人たちが付けさせたもの。',
+  ai_glut: '銃は持たず、食べるだけ',
+  p_glutton: '誰も撃たない。弾とアイテムを食べさせ、腹を殴ると中身が一斉に効いてターン終了。実弾は爆発し、料理になると強い。毎ターン食べたい味があり、出さないと噛む',
+  mx_glutton: '料理：弾とアイテムを食べさせ、組み合わせて殴る',
+  en_glutton: '暴走：胃が4枠、二つの味を要求、アイテムも奪って食べる',
+  gl_wants: '食べたい',
+  gl_t_hot: '辛い物',
+  gl_t_light: '軽い物',
+  gl_t_bitter: '苦い物',
+  gl_t_hard: '硬い物',
+  gl_ok: '満足',
+  gl_else: '出さないと噛む −{n}',
+  gl_calm: '噛めない',
+  gl_else2: '外すとHP−{n}',
+  gl_book: 'レシピ',
+  gl_book_d: '辛い物＝実弾、軽い物＝空砲、苦い物＝タバコ・ビール・期限切れの薬、硬い物＝その他のアイテム。一度に複数の料理が成立する。',
+  gl_solo: '単品でも効く：薬・虫眼鏡はHP−1、実弾なしのノコギリ・タバコもHP−1、ビールはアーマー−1、電話は次の2発が見える、妨害器は次のターン噛まれない。ノコギリと妨害器は食べさせるだけ。',
+  gl_feed: '次の弾を食べさせる',
+  gl_punch: '腹を殴る',
+  gl_full: '満腹：殴ろう',
+  gl_next: '実弾か空砲かは食べてから',
+  gl_next_l: '次は実弾',
+  gl_next_b: '次は空砲',
+  gl_empty: '先に何か食べさせる',
+  gl_ft: '埋まるか揃ったら殴る。空砲も枠を使う',
+  gl_plain: '家庭料理',
+  gl_served: 'お待ちどう！',
+  gl_give: '食べさせる',
+  gl_e_hp: 'HP−{n}',
+  gl_e_poison: '毒{n}ターン',
+  gl_e_armor: 'アーマー−1',
+  gl_e_calm: '次は噛まない',
+  gl_e_calm2: '2ターン噛まない',
+  gl_e_see: '{n}発見える',
+  gl_e_back: '{it}が戻る',
+  gl_e_gift: 'アイテム+1',
+  gl_e_none: 'ほぼ効果なし',
+  gl_i_smoke: '食べさせる：この料理の実弾×2',
+  gl_i_saw: '食べさせる：この料理の実弾×2',
+  gl_i_beer: '食べさせる：タバコや薬と料理に。単品はアーマー−1',
+  gl_i_pills: '食べさせる：HP−1。ビールと合わせて毒',
+  gl_i_magnifier: '食べさせる：ガラス片で+1、アーマー無視',
+  gl_i_phone: '食べさせる：2発見える。妨害器と漏電',
+  gl_i_jammer: '食べさせる：次は噛まない。電話と漏電',
+  gl_i_cuffs: '食べさせる：2ターン噛まない。ノコギリと釘スープ',
+  gl_i_inverter: '食べさせる：この料理の空砲が実弾扱い',
+  gl_i_mirror: '食べさせる：他のアイテムが戻る',
+  gld_thunder: '腹の雷',
+  gldd_thunder: 'タバコ＋実弾：ダメージ×2',
+  gld_open: '開腹',
+  gldd_open: 'ノコギリ＋実弾：ダメージ×2',
+  gld_triple: '三連発',
+  gldd_triple: '実弾3発：さらに+1',
+  gld_glass: 'ガラス片',
+  gldd_glass: '虫眼鏡＋実弾：+1、アーマー無視',
+  gld_flame: 'フランベ',
+  gldd_flame: 'タバコ＋ビール：HP−2、実弾不要',
+  gld_nails: '釘スープ',
+  gldd_nails: 'ノコギリ＋手錠：HP−2、アーマー無視',
+  gld_stale: '古い酒',
+  gldd_stale: 'ビール＋薬：2ターン毒',
+  gld_short: '漏電',
+  gldd_short: '電話＋妨害器：HP−1、2ターン噛まない',
+  gld_choke: '喉詰まり',
+  gldd_choke: '手錠：2ターン噛まない',
+  gld_turned: 'ちゃぶ台返し',
+  gldd_turned: '反転器＋空砲：空砲が実弾扱い',
+  gld_popcorn: 'ポップコーン',
+  gldd_popcorn: '空砲3発：げっぷ、アイテム+1',
+  gld_return: '返品',
+  gldd_return: '魔鏡＋他のアイテム：効果はそのまま戻ってくる',
+  log_gl_live: '🍖 実弾を飲み込んだ',
+  log_gl_blank: '🍖 空砲を飲み込んだ。続けて行動',
+  log_gl_item: '🍖 {it}を食べさせた',
+  log_gl_dish: '🍲 {d}：{r}',
+  log_gl_bite: '🍖 食べたい物が出なかった：噛まれてHP−{n}',
+  log_gl_happy: '🍖 満足して見逃してくれた',
+  log_gl_calm: '🍖 腹が痛くて噛めない',
+  log_gl_grab: '🍖 {it}を奪って食べた',
+  log_gl_rage: '🍖 ますます空腹：4枠、二つの味を要求',
+  ach_49: '得意料理',
+  ad_49: '1回の対決で4種類の料理を作り、大食らいを倒す',
+  qt_gulp: '大口',
+  qd_gulp: '口が左右に動き、開いたり閉じたりする。開いている間に投げ込め。5個で成功、外さなければパーフェクト、3個外すと失敗。',
+  mg_toss: '餌やり',
+  qi_toss: '口の位置をタップして投げる。届くまで少しかかり、閉じていると弾かれる',
+  qkb_toss: 'スペースで口へ投げる',
+  tg_plates: '最後の一皿',
+  tgd_plates: '交互に1〜3皿食べる。最後の皿は爆弾入り、食べた方の負け。',
+  tg_plates_go: '残り{n}皿。何皿食べる？',
+  tg_plates_tip: '残り{n}皿。相手に1・5・9・13皿を渡せば安全',
+  tg_plates_his: '残り{n}皿、選んでいる……',
+  tg_plates_eat: '{n}皿食べる',
+  tg_plates_yes: '最後の一皿は相手が食べた',
+  tg_plates_no: '最後の一皿はあなただった',
+  rl_alcohol: '消毒用アルコール',
+  rld_alcohol: 'HP満タンでタバコかビールを使うとアーマー+1（装填ごとに1回）',
+  rl_ration: '非常食',
+  rld_ration: '対決開始時にアーマー+1、アイテム+1',
+  rl_spray: '鎮痛スプレー',
+  rld_spray: 'タバコか薬を使った後、この装填で次に受けるダメージ−1（装填ごとに1回）',
+  rl_slag: '使い古しの鉱滓',
+  rld_slag: '炉で普通のアイテムができたとき、50%でレア以上に変わる',
+  tx_armor1: 'アーマー+1',
+  tx_spray: '次のダメージ−1',
+  tx_spray2: 'このダメージ−1',
+  tx_ration: 'アーマー+1、アイテム+1',
+  tx_slag: 'レア以上',
+  fx_dish: '付け合わせ',
+  fx_gl_smoke: '腹の雷',
+  fx_gl_saw: '開腹'});
+TAUNT.zh.glutton = {intro: ['坐，坐。别客气，我来吃，你来喂。', '我闻到火药味了……是主菜吗？', '上一桌客人，味道一般。'], hurt: ['咳！这道……有后劲。', '哎哟……再来一份？', '谁放的火药？好吃！'], hit: ['嗯，咸的。', '就一口，别小气。'], dodge: ['饱嗝——', '没味道。'], miss: ['没熟？', '寡淡。'], youBlank: ['空壳？脆的。', '这个不顶饿。'], item: ['那个也能吃吗？', '闻着不错，给我。'], enrage: ['不够！不够！不够！', '把桌子也端上来！'], lowYou: ['你看着……挺嫩的。', '别倒下，肉会老。'], overtime: ['菜怎么还没上齐？', '再拖，我就吃厨子了。'], die: ['饱……饱了……', '最后一口……真香……'], win: ['谢谢款待。', '下一位厨子，请进。'], bossItem: ['我想吃点别的。', '快，下一道！', '肚子又叫了。'], deal: ['油渍也算签名吧？', '菜单拿来我看看。'], idle: ['饿……', '我能先吃桌布吗？'], bossLow: ['有点撑……才怪。', '胃里……在打雷。'], qpre: ['啊——', '张嘴了，快点！'], qwin: ['手指也算！', '太慢了，我自己来。'], qlose: ['唔！唔唔！', '塞……塞不下了……'], tbl: ['比一比谁能吃？最后一盘归你。', '来，吃到底。'], tblwin: ['你吃得太急了。'], tbllose: ['那盘……有点烫。'], tblno: ['节食？可怜。']};
+TAUNT.en.glutton = {intro: ['Sit, sit. I eat, you serve.', 'I smell gunpowder… is that the main course?', 'The last guest was a bit bland.'], hurt: ['Urk! That one… has a kick.', 'Ow… seconds, please?', 'Who put powder in this? Delicious!'], hit: ['Mm. Salty.', 'Just a bite. Don\'t be stingy.'], dodge: ['*burp*', 'No taste at all.'], miss: ['Undercooked?', 'Bland.'], youBlank: ['An empty? Crunchy.', 'That won\'t fill me.'], item: ['Can I eat that too?', 'Smells good. Give it here.'], enrage: ['More! More! MORE!', 'Bring me the table as well!'], lowYou: ['You look… tender.', 'Don\'t faint, it spoils the meat.'], overtime: ['Where is the rest of my order?', 'Any longer and I eat the cook.'], die: ['I\'m… full…', 'That last bite… lovely…'], win: ['My compliments.', 'Next cook, please.'], bossItem: ['Something else now.', 'Quick, the next course!', 'My belly is talking again.'], deal: ['A grease stain counts as a signature, yes?', 'Let me see that menu.'], idle: ['Hungry…', 'May I start with the tablecloth?'], bossLow: ['A little full… I\'m joking.', 'There is thunder… in my stomach.'], qpre: ['Aaah—', 'My mouth is open. Hurry!'], qwin: ['Fingers count too!', 'Too slow. I\'ll help myself.'], qlose: ['Mmph! Mmmph!', 'It won\'t… fit…'], tbl: ['Who can eat more? The last plate is yours.', 'Come, down to the last one.'], tblwin: ['You ate too fast.'], tbllose: ['That plate… was a little hot.'], tblno: ['On a diet? Poor thing.']};
+TAUNT.ja.glutton = {intro: ['まあ座れ。食うのは私、出すのは君だ。', '火薬の匂いがする……メインかな？', '前の客は、味が薄かった。'], hurt: ['ごふっ！これは……後から来る。', 'いてて……おかわりは？', '火薬入りか？うまい！'], hit: ['うむ、塩味。', '一口だけだ、けちるな。'], dodge: ['げふっ', '味がしない。'], miss: ['生焼けか？', '薄いな。'], youBlank: ['空の殻？歯ごたえはある。', '腹の足しにならん。'], item: ['それも食えるのか？', 'いい匂いだ、よこせ。'], enrage: ['足りん！足りん！足りん！', 'テーブルも持ってこい！'], lowYou: ['君は……柔らかそうだ。', '倒れるな、肉が固くなる。'], overtime: ['料理はまだか？', 'これ以上待たせると料理人を食うぞ。'], die: ['腹……いっぱいだ……', '最後の一口……うまかった……'], win: ['ごちそうさま。', '次の料理人、どうぞ。'], bossItem: ['別の物が食べたい。', '早く、次の皿！', 'また腹が鳴った。'], deal: ['油染みも署名になるだろう？', '品書きを見せてくれ。'], idle: ['腹が減った……', '先にテーブルクロスを食べても？'], bossLow: ['少し苦しい……嘘だ。', '腹の中で……雷が鳴ってる。'], qpre: ['あーん——', '口は開けた、急げ！'], qwin: ['指も料理のうち！', '遅い、自分で取る。'], qlose: ['むぐっ！むぐぐ！', 'もう……入らん……'], tbl: ['大食い勝負だ。最後の皿は君に。', 'さあ、最後の一皿まで。'], tblwin: ['急いで食べすぎだ。'], tbllose: ['あの皿……少し熱かった。'], tblno: ['ダイエットか？かわいそうに。']};
+VOICE.glutton = {f: 82, ty: 'sawtooth', v: 0.2, jit: 0.3, pitch: 0.3, rate: 0.85};
+(() => {
+  const sw = (L, a, b) => { for (const k of Object.keys(TEXT[L])) { const v = TEXT[L][k]; if (Array.isArray(v)) TEXT[L][k] = v.map(x => typeof x === 'string' ? x.replace(a, b) : x); } };
+  sw('zh', '爬行者、双子中随机抽', '爬行者、双子、饕客中随机抽'); sw('en', 'Confessor, Crawler and Twins at random', 'Confessor, Crawler, Twins and Glutton at random'); sw('ja', '這い寄る者、双子から', '這い寄る者、双子、大食らいから');
+  sw('zh', '双子双簧（一个倒下，另一个会扶她起来）', '双子双簧（一个倒下，另一个会扶她起来）、饕客下厨（把子弹和道具喂进他肚子里，凑成菜）');
+})();
+/* ---------- v76 text: the Weigher, his scale, his loot ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v76',
+  b_weigher: '秤官',
+  ep_weigher: '不收贿赂的那一位',
+  lore_weigher: '他给每个走进来的人称过重，账都记在墙上的抽屉里。胸口那格是空出来放心的——他自己的那颗，也得上秤。',
+  ai_weigh: '不拿枪，只管称',
+  p_weigher: '没人开枪，你和他各坐一边秤盘。每回合把下一发放到一边：实弹 +3 重，空弹 −1。你手里的道具也压在你这边，可以扔到他那边。相差 8 就掉下去，弹舱打空时重的一方也掉。差得越多摔得越狠',
+  mx_weigher: '天平：重的一方掉下去，你带的道具也算重量',
+  en_weigher: '暴走：把心放上秤盘，重量在 6 和 0 之间跳',
+  wg_you: '你',
+  wg_he: '他',
+  wg_live: '实',
+  wg_blank: '空',
+  wg_even: '刚好平',
+  wg_youdrop: '你更重 · 掉下去 −{n} HP',
+  wg_hedrop: '他更重 · 掉下去 −{n} HP',
+  wg_ft: '相差 {n} 立刻掉；弹舱打空时重的一方掉。重的道具扔给他',
+  wg_ft_new: '🎒 是你手里道具的重量：用掉，或扔给他。相差 {n} 就掉下去；弹舱打空时，重的一方掉',
+  wg_b_me: '放自己这边',
+  wg_b_him: '放他那边',
+  wg_s_me: '空弹 {b} 再行动 · 实弹 {l}',
+  wg_s_me_b: '空弹 {n}，再行动一次',
+  wg_s_me_l: '实弹 {n}，压的是你',
+  wg_s_me_x: '是实弹你就掉下去！',
+  wg_s_him: '实弹 {l} 压他 · 空弹 {b}',
+  wg_s_him_l: '实弹 {n}，压他',
+  wg_s_him_b: '空弹 {n}，他更轻',
+  wg_s_him_w: '是实弹他就掉下去！',
+  wg_s_him_win: '实弹：他掉下去！',
+  wg_throw: '扔给他',
+  wg_throw_d: '他 +{n}，你 −{n}',
+  wg_throw_win: '他会掉下去！',
+  wg_w: '重量 {n}：拿在手里压你，扔过去压他',
+  d_wg_mirror: '两边秤盘上的东西对调（不含你手里的和他的砝码）',
+  d_wg_jammer: '他每次放子弹有 50% 手滑放到另一边；没手滑概率 +10%，直到生效',
+  d_wg_saw: '这回合你放的下一发重量 ×2',
+  log_wg_me: '⚖️ {r}放在你这边：{w}',
+  log_wg_him: '⚖️ {r}放在他那边：{w}',
+  log_wg_hisme: '⚖️ 他把{r}放在你这边：{w}',
+  log_wg_hishim: '⚖️ 他把{r}放在自己那边：{w}',
+  log_wg_go: '⚖️ 空弹放在你这边，你更轻了，继续行动',
+  log_wg_throw: '⚖️ {it}扔到他那边：+{w}',
+  log_wg_dropme: '⚖️ 你重了 {d}，掉了下去：−{n} HP',
+  log_wg_drophim: '⚖️ 他重了 {d}，掉了下去',
+  log_wg_heart: '🫀 他的心现在重 {n}',
+  log_wg_rage: '🫀 他把自己的心放上了秤盘',
+  log_wg_slip: '📡 他手一滑，放错了边',
+  log_wg_swap: '🔮 两边秤盘对调了',
+  ach_50: '轻如鸿毛',
+  ad_50: '击败秤官，一次都没掉下去',
+  qt_level: '配平',
+  qd_level: '点砝码，让左边正好等于右边的数，共 3 轮。没超重又够快是完美；超重 4 次或时间到失败。',
+  mg_level: '配平',
+  qi_level: '选几个砝码，加起来正好等于右边',
+  qkb_level: '1–5 选砝码',
+  tg_coins: '假币',
+  tgd_coins: '几枚金币里有一枚是假的，比真的轻。你可以称两次，然后把它指出来。',
+  tg_coins_go: '{n} 枚里有一枚假的（更轻）。点金币放左边，再点放右边',
+  tg_coins_w: '称一下（还剩 {n} 次）',
+  tg_coins_same: '两边要放一样多',
+  tg_coins_l: '左边翘起来了：假的在左边。',
+  tg_coins_r: '右边翘起来了：假的在右边。',
+  tg_coins_eq: '一样重：假的不在秤上。',
+  tg_coins_again: '再称一次。',
+  tg_coins_name: '点出假的那枚。',
+  tg_coins_yes: '就是这枚',
+  tg_coins_no: '假的是 {n} 号',
+  rl_acid: '酸蚀弹壳',
+  rld_acid: '你打伤恶魔时，多打碎它 1 层护甲',
+  rl_lastbet: '残局搏命',
+  rld_lastbet: '手里不超过 3 件道具时，对自己开出空弹有 50% 多拿 1 件道具',
+  rl_cover: '临时掩体',
+  rld_cover: '每场对决第一次受伤后 +1 护甲',
+  rl_recast: '重铸车间',
+  rld_recast: '每场对决第一次用熔炉，必出锯子或手铐',
+  tx_acid: '多碎 1 层护甲',
+  tx_recast: '必出史诗',
+  fx_fall: '坠落'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v76',
+  b_weigher: 'The Weigher',
+  ep_weigher: 'He Takes No Bribes',
+  lore_weigher: 'He has weighed everyone who ever came in; the accounts are in the drawers. The gap in his chest is where a heart goes. His own has to be weighed as well.',
+  ai_weigh: 'no gun, only a scale',
+  p_weigher: 'Nobody shoots: you each sit on a pan of a scale. Each turn the next shell goes on one side: live +3, blank −1. Items in your hand weigh on your side; throw them onto his. A difference of 8 drops the heavier side at once, and so does an empty gun. The bigger the difference, the harder the fall',
+  mx_weigher: 'The scale: the heavier side falls, and your items count',
+  en_weigher: 'Enrage: puts his heart on the pan; it jumps between 6 and 0',
+  wg_you: 'You',
+  wg_he: 'Him',
+  wg_live: 'live',
+  wg_blank: 'blank',
+  wg_even: 'level',
+  wg_youdrop: 'you fall: −{n} HP',
+  wg_hedrop: 'he falls: −{n} HP',
+  wg_ft: 'A gap of {n} drops the heavier side; so does an empty gun. Throw him the heavy items',
+  wg_ft_new: '🎒 is what your hand weighs: use items or throw them over. A gap of {n} drops the heavier side; so does an empty gun',
+  wg_b_me: 'On my side',
+  wg_b_him: 'On his side',
+  wg_s_me: 'Blank {b}, go on · live {l}',
+  wg_s_me_b: 'Blank {n}, act again',
+  wg_s_me_l: 'Live {n}, on you',
+  wg_s_me_x: 'If live, you fall!',
+  wg_s_him: 'Live {l} on him · blank {b}',
+  wg_s_him_l: 'Live {n}, on him',
+  wg_s_him_b: 'Blank {n}, lifts him',
+  wg_s_him_w: 'If live, he falls!',
+  wg_s_him_win: 'Live: he falls!',
+  wg_throw: 'Throw',
+  wg_throw_d: 'him +{n}, you −{n}',
+  wg_throw_win: 'he falls!',
+  wg_w: 'Weight {n}: on you while held, on him when thrown',
+  d_wg_mirror: 'Swaps what lies on the two pans (not your hand, not his own weight)',
+  d_wg_jammer: 'Each shell he places has a 50% chance to slip onto the other side; +10% after every miss until it works',
+  d_wg_saw: 'The next shell you place this turn weighs double',
+  log_wg_me: '⚖️ {r} on your side: {w}',
+  log_wg_him: '⚖️ {r} on his side: {w}',
+  log_wg_hisme: '⚖️ He puts a {r} on your side: {w}',
+  log_wg_hishim: '⚖️ He puts a {r} on his own side: {w}',
+  log_wg_go: '⚖️ A blank on your side: lighter, and you go on',
+  log_wg_throw: '⚖️ {it} lands on his side: +{w}',
+  log_wg_dropme: '⚖️ {d} too heavy, you fall: −{n} HP',
+  log_wg_drophim: '⚖️ {d} too heavy, he falls',
+  log_wg_heart: '🫀 His heart weighs {n} now',
+  log_wg_rage: '🫀 He puts his own heart on the pan',
+  log_wg_slip: '📡 His hand slips: wrong side',
+  log_wg_swap: '🔮 The two pans change places',
+  ach_50: 'Light as a Feather',
+  ad_50: 'Beat the Weigher without falling once',
+  qt_level: 'Balance the Books',
+  qd_level: 'Pick weights until the left equals the number on the right, 3 rounds. Never over and quick is perfect; 4 times over or out of time fails.',
+  mg_level: 'Balancing',
+  qi_level: 'Choose weights that add up to exactly the right side',
+  qkb_level: '1–5 pick a weight',
+  tg_coins: 'False Coin',
+  tgd_coins: 'One of the coins is false and lighter than the rest. You may weigh twice, then name it.',
+  tg_coins_go: 'One of {n} is false (lighter). Tap a coin for the left pan, again for the right',
+  tg_coins_w: 'Weigh ({n} left)',
+  tg_coins_same: 'Same number on both sides',
+  tg_coins_l: 'The left side rises: it is there.',
+  tg_coins_r: 'The right side rises: it is there.',
+  tg_coins_eq: 'Level: it is not on the scale.',
+  tg_coins_again: 'Weigh once more.',
+  tg_coins_name: 'Now tap the false one.',
+  tg_coins_yes: 'That is the one',
+  tg_coins_no: 'It was number {n}',
+  rl_acid: 'Acid Casings',
+  rld_acid: 'When you wound a demon, one more layer of its armor breaks',
+  rl_lastbet: 'Last Stand Bet',
+  rld_lastbet: 'With 3 items or fewer in hand, a blank into yourself has a 50% chance to give 1 item',
+  rl_cover: 'Makeshift Cover',
+  rld_cover: '+1 armor after your first wound in each duel',
+  rl_recast: 'Recasting Shop',
+  rld_recast: 'Your first forge in each duel always makes a saw or cuffs',
+  tx_acid: '1 more armor broken',
+  tx_recast: 'epic for sure',
+  fx_fall: 'fall'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v76',
+  b_weigher: '秤の役人',
+  ep_weigher: '賄賂を受け取らない男',
+  lore_weigher: '入ってきた者は全員量られ、帳簿は壁の引き出しにある。胸の空洞は心臓を置く場所。彼自身の心臓も、秤に載せねばならない。',
+  ai_weigh: '銃は持たず、量るだけ',
+  p_weigher: '誰も撃たない。二人で天秤の皿に座る。毎ターン次の弾をどちらかに載せる：実弾+3、空砲−1。手持ちのアイテムも自分の重さになり、相手側へ投げられる。差が8になると重い方が落ち、弾が尽きた時も重い方が落ちる。差が大きいほど痛い',
+  mx_weigher: '天秤：重い方が落ちる。手持ちのアイテムも重さになる',
+  en_weigher: '暴走：自分の心臓を皿に載せ、重さが6と0を行き来する',
+  wg_you: '自分',
+  wg_he: '相手',
+  wg_live: '実',
+  wg_blank: '空',
+  wg_even: 'つり合い',
+  wg_youdrop: '自分が落ちる HP−{n}',
+  wg_hedrop: '相手が落ちる HP−{n}',
+  wg_ft: '差が{n}で重い方が落ちる。弾が尽きても落ちる。重い物は相手へ',
+  wg_ft_new: '🎒は手持ちの重さ：使うか、相手へ投げよう。差が{n}で重い方が落ち、弾が尽きても重い方が落ちる',
+  wg_b_me: '自分側に置く',
+  wg_b_him: '相手側に置く',
+  wg_s_me: '空砲{b}で続行 · 実弾{l}',
+  wg_s_me_b: '空砲{n}、続けて行動',
+  wg_s_me_l: '実弾{n}、自分が重くなる',
+  wg_s_me_x: '実弾なら自分が落ちる！',
+  wg_s_him: '実弾{l}で重く · 空砲{b}',
+  wg_s_him_l: '実弾{n}、相手が重くなる',
+  wg_s_him_b: '空砲{n}、相手が軽くなる',
+  wg_s_him_w: '実弾なら相手が落ちる！',
+  wg_s_him_win: '実弾：相手が落ちる！',
+  wg_throw: '投げる',
+  wg_throw_d: '相手+{n}、自分−{n}',
+  wg_throw_win: '相手が落ちる！',
+  wg_w: '重さ{n}：持てば自分、投げれば相手',
+  d_wg_mirror: '両方の皿の中身を入れ替える（手持ちと相手の分銅は除く）',
+  d_wg_jammer: '相手が弾を置くたび50%で手が滑り反対側に置く。外れるごとに+10%、効くまで続く',
+  d_wg_saw: 'このターン次に置く弾の重さ×2',
+  log_wg_me: '⚖️ {r}を自分側へ：{w}',
+  log_wg_him: '⚖️ {r}を相手側へ：{w}',
+  log_wg_hisme: '⚖️ 相手が{r}を自分側へ：{w}',
+  log_wg_hishim: '⚖️ 相手が{r}を相手側へ：{w}',
+  log_wg_go: '⚖️ 空砲で軽くなった。続けて行動',
+  log_wg_throw: '⚖️ {it}を相手側へ：+{w}',
+  log_wg_dropme: '⚖️ {d}重くて落ちた：HP−{n}',
+  log_wg_drophim: '⚖️ 相手が{d}重くて落ちた',
+  log_wg_heart: '🫀 心臓の重さは今{n}',
+  log_wg_rage: '🫀 自分の心臓を皿に載せた',
+  log_wg_slip: '📡 手が滑って反対側に置いた',
+  log_wg_swap: '🔮 両方の皿が入れ替わった',
+  ach_50: '羽のように軽く',
+  ad_50: '一度も落ちずに秤の役人を倒す',
+  qt_level: '帳尻合わせ',
+  qd_level: '分銅を選び、左を右の数とちょうど同じにする。全3回。超えずに素早ければパーフェクト、4回超過か時間切れで失敗。',
+  mg_level: 'つり合わせ',
+  qi_level: '合計がちょうど右側と同じになるように分銅を選ぶ',
+  qkb_level: '1〜5で分銅を選ぶ',
+  tg_coins: '偽の金貨',
+  tgd_coins: '金貨の中に一枚だけ軽い偽物がある。二回量って、偽物を当てよう。',
+  tg_coins_go: '{n}枚のうち一枚が偽物（軽い）。タップで左、もう一度で右の皿へ',
+  tg_coins_w: '量る（残り{n}回）',
+  tg_coins_same: '両側を同じ枚数に',
+  tg_coins_l: '左が上がった：偽物は左。',
+  tg_coins_r: '右が上がった：偽物は右。',
+  tg_coins_eq: 'つり合った：秤の上にはない。',
+  tg_coins_again: 'もう一度量ろう。',
+  tg_coins_name: '偽物をタップ。',
+  tg_coins_yes: 'その一枚だ',
+  tg_coins_no: '偽物は{n}番',
+  rl_acid: '酸の薬莢',
+  rld_acid: '悪魔に傷を負わせると、アーマーをもう1枚壊す',
+  rl_lastbet: '背水の賭け',
+  rld_lastbet: '手持ちが3個以下のとき、自分に空砲を撃つと50%でアイテム+1',
+  rl_cover: '即席の遮蔽',
+  rld_cover: '対決ごとに最初に傷を負った後、アーマー+1',
+  rl_recast: '再鋳工房',
+  rld_recast: '対決ごとに最初の炉は必ずノコギリか手錠になる',
+  tx_acid: 'アーマーをもう1枚破壊',
+  tx_recast: 'エピック確定',
+  fx_fall: '落下'});
+TAUNT.zh.weigher = {intro: ['请坐。左边的盘子是你的。', '先称称你带了什么进来。', '我不评判，秤会。'], hurt: ['……读数有误。', '谁动了我的砝码？', '这一格……要重记。'], hit: ['超重。记下了。', '果然比看上去沉。'], dodge: ['轻了一些。', '嗯，羽毛。'], miss: ['没有分量。', '空话而已。'], youBlank: ['你在减轻罪名？', '聪明，也很轻。'], item: ['包里的也要算。', '舍得放下吗？'], enrage: ['那么，把我的心也称一称。', '公平起见，我也上秤。'], lowYou: ['你的账快结清了。', '再轻一点，就只剩名字了。'], overtime: ['称了这么久，指针都累了。', '这笔账该合上了。'], die: ['原来……我也有重量……', '账……平了。'], win: ['抽屉已经给你留好了。', '下一位，请上秤。'], bossItem: ['这一发，放哪边好呢。', '看指针，别看我。', '一分也不能差。'], deal: ['签在这里，按重量计价。', '条款很轻，后果很重。'], idle: ['指针不等人。', '你越想越重。'], bossLow: ['指针……在晃。', '我怎么会……沉下去。'], qpre: ['请配平。', '一两都不许多。'], qwin: ['超了。', '数字不会替你求情。'], qlose: ['……分毫不差。', '你学过记账？'], tbl: ['这里有一枚假的，找出来。', '称两次，足够了。'], tblwin: ['眼睛会骗人。'], tbllose: ['看得很准。'], tblno: ['不敢称？那也算一种重量。']};
+TAUNT.en.weigher = {intro: ['Please sit. The left pan is yours.', 'First, let us weigh what you carried in.', 'I do not judge. The scale does.'], hurt: ['…A faulty reading.', 'Who touched my weights?', 'That entry… must be redone.'], hit: ['Overweight. Noted.', 'Heavier than you look.'], dodge: ['A little lighter.', 'Mm. A feather.'], miss: ['No substance.', 'Empty words.'], youBlank: ['Lightening your sentence?', 'Clever, and light.'], item: ['What is in the bag counts too.', 'Can you let go of it?'], enrage: ['Then let us weigh my heart as well.', 'In fairness, I step on too.'], lowYou: ['Your account is nearly settled.', 'Any lighter and only a name is left.'], overtime: ['So long on the scale, even the needle is tired.', 'Time to close this account.'], die: ['So… I weigh something too…', 'The books… are balanced.'], win: ['Your drawer is ready.', 'Next, please. On the scale.'], bossItem: ['Now, which side for this one.', 'Watch the needle, not me.', 'Not a grain more.'], deal: ['Sign here. Charged by weight.', 'Light terms, heavy consequences.'], idle: ['The needle waits for no one.', 'Thinking makes you heavier.'], bossLow: ['The needle… is shaking.', 'How can I… be sinking.'], qpre: ['Balance it, please.', 'Not an ounce over.'], qwin: ['Over.', 'Numbers will not plead for you.'], qlose: ['…Exact to the grain.', 'Have you kept books?'], tbl: ['One of these is false. Find it.', 'Two weighings. That is plenty.'], tblwin: ['Eyes deceive.'], tbllose: ['Well judged.'], tblno: ['Afraid of the scale? That weighs something as well.']};
+TAUNT.ja.weigher = {intro: ['お掛けください。左の皿があなたです。', 'まず、持ち込んだ物を量りましょう。', '裁くのは私ではない。秤です。'], hurt: ['……読み違いだ。', '私の分銅に触れたのは誰だ？', 'この欄は……書き直しだ。'], hit: ['重量超過。記録しました。', '見た目より重いですね。'], dodge: ['少し軽くなった。', 'ふむ、羽ですか。'], miss: ['中身がない。', '空言ですね。'], youBlank: ['罪を軽くするおつもりで？', '賢く、そして軽い。'], item: ['鞄の中身も数えます。', '手放せますか？'], enrage: ['では、私の心臓も量りましょう。', '公平に、私も載ります。'], lowYou: ['あなたの勘定はもうすぐ終わる。', 'これ以上軽くなれば、残るのは名前だけ。'], overtime: ['長く量りすぎて、針も疲れている。', 'そろそろ帳簿を閉じましょう。'], die: ['私にも……重さが……', '帳尻が……合った。'], win: ['引き出しはご用意済みです。', '次の方、秤へどうぞ。'], bossItem: ['さて、どちらに置こうか。', '私ではなく針を見なさい。', '一粒の差も許しません。'], deal: ['こちらに署名を。目方で頂きます。', '条件は軽く、結果は重い。'], idle: ['針は待ちません。', '考えるほど重くなりますよ。'], bossLow: ['針が……揺れている。', 'なぜ私が……沈む。'], qpre: ['つり合わせなさい。', '一匁の超過も許さない。'], qwin: ['超過です。', '数字は庇ってくれません。'], qlose: ['……寸分違わず。', '帳簿をつけたことが？'], tbl: ['一枚は偽物。見つけなさい。', '二回量れば十分です。'], tblwin: ['目は欺くものです。'], tbllose: ['お見事な目利き。'], tblno: ['量られるのが怖い？それも重さのうちです。']};
+VOICE.weigher = {f: 118, ty: 'square', v: 0.13, jit: 0.05, pitch: 0.6, rate: 0.9};
+(() => {
+  const sw = (L, a, b) => { for (const k of Object.keys(TEXT[L])) { const v = TEXT[L][k]; if (Array.isArray(v)) TEXT[L][k] = v.map(x => typeof x === 'string' ? x.replace(a, b) : x); } };
+  sw('zh', '双子、饕客中随机抽', '双子、饕客、秤官中随机抽'); sw('en', 'Crawler, Twins and Glutton at random', 'Crawler, Twins, Glutton and Weigher at random'); sw('ja', '双子、大食らいから', '双子、大食らい、秤の役人から');
+  sw('zh', '饕客下厨（把子弹和道具喂进他肚子里，凑成菜）', '饕客下厨（把子弹和道具喂进他肚子里，凑成菜）、秤官天平（重的一方掉下去，道具也算重量）');
+})();
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -6292,7 +6885,7 @@ function newRun(mode, talent, fate, gunmod) {
   };
   if (mode === 'pve' && (S.diff === 'easy' || !stats.clears)) {
     /* the demons with the most to read wait until stages 3–4 for newcomers */
-    const hardIds = ['tactician', 'priest', 'crawler', 'twins'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
+    const hardIds = ['tactician', 'priest', 'crawler', 'twins', 'glutton', 'weigher'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
     while (late.length > 2) { const x = late.pop(), k = pick(BOSS_POOL.filter(b => !hardIds.includes(b) && !S.order.includes(b))); S.order[S.order.indexOf(x)] = k; }
     if (late.length) { const rest = S.order.slice(0, 4).filter(b => !hardIds.includes(b)); S.order = rest.slice(0, 2).concat(shuffle(rest.slice(2).concat(late)), S.order.slice(4)); }
   }
@@ -6359,6 +6952,8 @@ function startLoad() {
     if (chaos) pool = pool.filter(e => e[0] !== 'normal');
     if (pve() && R('gunsmith')) pool = pool.map(e => e[0] === 'misfire' ? [e[0], e[1] * 2] : e);
     if (dm('crawler')) pool = pool.filter(e => !CR_NOEV.includes(e[0]));
+    if (dm('glutton')) pool = pool.filter(e => !GL_NOEV.includes(e[0]));
+    if (dm('weigher')) pool = pool.filter(e => !WG_NOEV.includes(e[0]));
     S.event = weighted(pool); S.duelEv = S.event;
   }
   eventStart(S.event, m); if (S.event2) eventStart(S.event2, m);
@@ -6437,7 +7032,7 @@ function beginTurn(pid) {
   S.turn = pid; S.cuffLock[op] = false; S.aiUses = 0; S.dShield = false; S.deal = false; S.resume = 0; S.noItems = (blockItems || frozen) ? pid : 0;
   if (!S.sawKeep) S.saw = 0;
   if (isAI(pid) && S.boss.id === 'doctor' && S.hp[2] < S.maxHp[2] && Math.random() < 0.2) { heal(2, 1); addLog('log_doctor'); }
-  if (human(pid) && !dm('crawler')) {
+  if (human(pid) && !noDuel()) {
     let ch = DEAL_BASE;
     if (pve()) { if (S.talent === 'luck') ch *= 2; if (R('dice')) ch *= 2; if (S.fate === 'casino') ch *= 2; if (set2('luck')) ch *= 1.5; if (R('horn')) ch = 1; }
     S.deal = Math.random() < Math.min(1, ch);
@@ -6582,7 +7177,7 @@ async function fire(target) {
           addLog('log_deal_win'); if (jp) trig('rel', 'jackpot', t('tx_jackpot')); if (human(pid)) unlock(14);
         } else if (S.mini[pid]) {
           S.mini[pid] = false; S.guts[pid] = 0; deal(pid, 1); addLog('log_mini_win', {who: '@' + pid});
-        } else if (human(pid) && !dm('crawler')) {
+        } else if (human(pid) && !noDuel()) {
           S.guts[pid] = Math.min(3, S.guts[pid] + 1);
           if (S.guts[pid] >= 3) { S.mini[pid] = true; addLog('log_guts_full', {who: '@' + pid}); unlock(19); }
         }
@@ -6676,7 +7271,7 @@ function useItem(name, pid) {
   if (name === 'cuffs' && (S.cuffed !== 0 || S.cuffLock[pid])) { if (hum) addLog('log_cant_cuff', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'saw' && S.saw === pid) { if (hum) addLog('log_cant_saw', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'saw' && pid === 1 && S.gunmod === 'trigger') { addLog('log_cant_trigger', {}, 1); render(); return {st: 'invalid'}; }
-  if (name === 'mirror' && count(op) === 0 && !(pid === 1 && dm('crawler'))) { if (hum) addLog('log_no_target', {}, pid); render(); return {st: 'invalid'}; }
+  if (name === 'mirror' && count(op) === 0 && !(pid === 1 && (dm('crawler') || dm('weigher')))) { if (hum) addLog('log_no_target', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'jammer' && S.jam[op]) { if (hum) addLog('log_jam_on', {p: Math.round(S.jam[op] * 100)}, pid); render(); return {st: 'invalid'}; }
   const free = pid === 1 && pve() && set4('ctrl') && Math.random() < 0.25;
   if (!free) inv[name]--; else addLog('log_free', {it: '#' + name});
@@ -6756,6 +7351,7 @@ function useItem(name, pid) {
     case 'jammer': { const j0 = pid === 1 && pve() && R('jamsteal') ? 0.7 : 0.5; S.jam[op] = j0; addLog('log_jammer', {who, tg: '@' + op, p: Math.round(j0 * 100)}); break; }
     case 'mirror': {
       if (pid === 1 && dm('crawler')) { crBack(2); addLog('log_cr_mirror'); break; }
+      if (pid === 1 && dm('weigher')) { wgSwap(); break; }
       const own = ITEMS.filter(k => S.items[op][k] > 0), k = pick(own);
       S.items[op][k]--; S.items[pid][k]++; fx.stolen = k; addLog('log_mirror', {who, tg: '@' + op, it: '#' + k}); break;
     }
@@ -6794,7 +7390,9 @@ async function doForge() {
   inv[a]--; inv[b]--; S.forgeUsed[pid] = (S.forgeUsed[pid] || 0) + 1; forgeSel = []; sel = null; S.busy = true; render();
   await forgeFx(a, b);
   if (g0 !== gen || !S) return;
-  const it = rollItem(pid); S.items[pid][it]++; if (human(pid)) see('items', it);
+  let it = rollItem(pid); if (pid === 1 && pve() && R('slag') && ITEM_TIER[it] < 2 && Math.random() < 0.5) { it = weighted(ITEMS.filter(k => ITEM_TIER[k] >= 2).map(k => [k, ITEM_W[k]])); trig('rel', 'slag', t('tx_slag')); }
+  if (pid === 1 && pve() && R('recast') && !S.recastUsed) { S.recastUsed = true; it = pick(['saw', 'cuffs']); trig('rel', 'recast', t('tx_recast')); }
+  S.items[pid][it]++; if (human(pid)) see('items', it);
   addLog('log_forge', {a: '#' + a, b: '#' + b, c: '#' + it});
   if (pid === 1 && S.forgeUsed[1] === 2 && set2('ctrl')) trig('set', 'ctrl:2', t('tx_forge2'));
   if (pid === 1 && pve() && R('recycler')) { heal(1, 1); addLog('log_recycler'); }
@@ -9406,6 +10004,8 @@ function tacticianPlan() {
   return 'magnifier';                                                        /* a coin flip: read it */
 }
 const dm = id => !!(S && pve() && S.boss && S.boss.id === id);
+/* duels in which the other side holds no gun and no items */
+const noDuel = () => dm('crawler') || dm('glutton') || dm('weigher');
 
 /* startLoad, after both hands are dealt */
 function demonLoad() {
@@ -10639,7 +11239,7 @@ const _useItem46 = useItem;
 useItem = function (name, pid) {
   const me = pid === 1 && pve(), op = 3 - pid;
   /* funhouse mirror: with nothing to steal it conjures an item instead of failing */
-  if (me && name === 'mirror' && R('funhouse') && !dm('crawler') && count(op) === 0 && S.items[1].mirror > 0) {
+  if (me && name === 'mirror' && R('funhouse') && !dm('crawler') && !dm('weigher') && count(op) === 0 && S.items[1].mirror > 0) {
     S.items[1].mirror--; countUse('mirror'); const it = rollItem(1); give(1, it); addLog('log_funhouse', {it: '#' + it}); return {st: 'used', fx: {name, pid}};
   }
   const fullBefore = S.hp[pid] >= S.maxHp[pid], jamBefore = S.jam[2] || 0, i0 = S.mag.length - 1;
@@ -14116,7 +14716,7 @@ fire = function (target) {
   twAskHide();
   if (twOn() && S.turn === 1) { if (BOT) S.tw.aim = twBotAim(); if (!twAlive(S.tw.aim)) S.tw.aim = twOther(S.tw.aim); }
   /* nine lives: once a duel, a shell that would kill you by your own hand turns out blank */
-  if (S && pve() && S.turn === 1 && target === 'self' && R('cat9') && !S.cat9 && !dm('crawler') && S.mag[S.mag.length - 1] === 1 && !(ev('misfire') && S.jamFirst) && dmgCalc(1, 'self').net >= S.hp[1]) {
+  if (S && pve() && S.turn === 1 && target === 'self' && R('cat9') && !S.cat9 && !noDuel() && S.mag[S.mag.length - 1] === 1 && !(ev('misfire') && S.jamFirst) && dmgCalc(1, 'self').net >= S.hp[1]) {
     S.cat9 = true; const i = S.mag.length - 1; S.mag[i] = 0; if (S.know[1][i]) S.know[1][i] = 2; if (S.know[2] && S.know[2][i]) S.know[2][i] = 2; if (S.mods) S.mods[i] = 0; trig('rel', 'cat9', t('tx_cat9'));
   }
   return _fire68.apply(this, arguments);
@@ -14566,7 +15166,7 @@ if (devUnlocked()) devUnlockAll();
    While a trial runs nothing of it is written to the save, the record, the achievements or the codex:
    store.set / del skip the progress keys, unlock() does nothing, and stats / seen are put back afterwards. */
 let TRIAL = null; /* {boss, stage, diff, talent, kit, rel, on, snap} */
-const TR_KEYS = [SAVE_KEY, 'br_hist_v29', 'br_stats_v23', 'br_seen_v23', 'br_ach_v18', 'br_new_priest', 'br_new_crawler', 'br_new_twins', 'br_tal'];
+const TR_KEYS = [SAVE_KEY, 'br_hist_v29', 'br_stats_v23', 'br_seen_v23', 'br_ach_v18', 'br_new_priest', 'br_new_crawler', 'br_new_twins', 'br_new_glutton', 'br_new_weigher', 'br_tal'];
 const trialOn = () => !!(TRIAL && TRIAL.on);
 { const st = store.set, dl = store.del;
   store.set = function (k) { if (trialOn() && TR_KEYS.includes(k)) return; return st.apply(store, arguments); };
@@ -14654,7 +15254,7 @@ showCodex = function () {
     const x = document.createElement('button'); x.className = 'chip tgplay trplay'; x.dataset.b = b; x.textContent = '⚔ ' + t('tr_btn'); x.setAttribute('aria-label', t('tr_btn') + ' ' + t('b_' + b)); x.onclick = () => showTrial(b); el.lastElementChild.appendChild(x);
   });
   /* the newest ones first while the campaign has not shown them */
-  if (tabSel.codex === 'boss') for (const b of ['priest', 'crawler', 'twins']) { const x = $('ov-codex').querySelector(`.trplay[data-b="${b}"]`), el = x && x.closest('.row2'); if (el && !seen.boss.includes(b)) { el.classList.add('fresh'); el.parentNode.prepend(el); } }
+  if (tabSel.codex === 'boss') for (const b of ['priest', 'crawler', 'twins', 'glutton', 'weigher']) { const x = $('ov-codex').querySelector(`.trplay[data-b="${b}"]`), el = x && x.closest('.row2'); if (el && !seen.boss.includes(b)) { el.classList.add('fresh'); el.parentNode.prepend(el); } }
   bindTabs('ov-codex', 'codex', showCodex); return r;
 };
 { const s = document.createElement('style'); s.textContent = `
@@ -14742,7 +15342,7 @@ const QXR = {
   tangle: {ch: 0.35, p: [['it', 3], ['ch', 2]], g: [['it', 2]], f: [['hl', 2], ['tk', 1]], n: [['tk', 1], ['lc', 1]]}
 };
 const qxRow = (id, k, up) => k === 'n' ? qxRefuse(id, up) : qxReal((up ? QXR : QX)[id][k]);
-const qxRoom = (n, out) => !S.cr && count(2) + n + (out || []).reduce((a, [k, m]) => a + (['di', 'dc', 'tk'].includes(k) ? m : 0), 0) <= capOf(2); /* the Crawler holds no items; a full hand takes none */
+const qxRoom = (n, out) => !S.cr && !S.gl && !S.wg && count(2) + n + (out || []).reduce((a, [k, m]) => a + (['di', 'dc', 'tk'].includes(k) ? m : 0), 0) <= capOf(2); /* the Crawler holds no items; a full hand takes none */
 /* how much a price hurts, only to keep every refusal cheaper than the failure beside it */
 const QXW = {hl: 3, bt: 3, po: 2, cf: 4, fz: 2, li: 1.5, tk: 2, dc: 1, lc: 0.5, di: 1, dr: 1.5, sh: 0.5}, qxCost = L => L.reduce((a, [k, n]) => a + QXW[k] * n, 0);
 function qxRefuse(id, up) {
@@ -14851,6 +15451,975 @@ demonShot = function (pid, target, live) { if (pid === 1 && target === 'enemy' &
 .qno:active{transform:scale(.98)}.qgo .qno,.qte.done .qno{visibility:hidden}
 @media (orientation:portrait) and (max-height:700px){.qst{font-size:11.5px;padding:4px 8px}.qno{min-height:38px}.qte .qbox{gap:7px;padding:10px}}
 @media (orientation:landscape) and (max-height:520px){.qte .qbox:has(.qst){grid-template-areas:"hd w" "ins w" "kb w" "st w" "no w" "tm tm";grid-template-rows:auto auto auto auto 1fr auto}.qst{grid-area:st;font-size:11.5px;padding:4px 8px}.qno{grid-area:no;min-height:36px;align-self:end;font-size:13px}}`; document.head.appendChild(s); }
+/* ---------- v75: the Glutton (饕客) — nobody shoots; you cook for him until he bursts ----------
+   His belly has three places. On your turn you fill them: the next shell from the gun, or any item in your hand. Then you punch the belly:
+   everything inside goes off together, and that ends your turn. A dish is what the three things make of each other (glDish).
+   Before each turn he says what he craves (two things in the late stages). Punch without having fed him that, and he bites for 2.
+   Enraged: four places, two cravings at once, and he snatches one of your items straight into the next dish. ---------- */
+BOSSES.glutton = {icon: '🍖', style: 'glut'};
+BOSS_IDS.splice(BOSS_IDS.indexOf('dealer'), 0, 'glutton'); BOSS_POOL.push('glutton');
+const GL_NOEV = ['swap', 'thieves', 'blood', 'payback', 'misfire', 'overheat']; /* events about a second pair of hands or about shooting */
+const glNew = () => ({sto: [], want: ['hot'], happy: false, calm: 0, made: [], bites: 0, dishes: 0});
+const glOn = () => !!(S && S.gl && dm('glutton'));
+const glCap = () => (S.boss.phase2 ? 4 : 3);
+/* four tastes: live shells are hot, blanks are light, what you drink or swallow is bitter, everything else is hard */
+const GL_TASTE = {live: 'hot', blank: 'light', smoke: 'bitter', beer: 'bitter', pills: 'bitter', saw: 'hard', cuffs: 'hard', magnifier: 'hard', phone: 'hard', jammer: 'hard', inverter: 'hard', mirror: 'hard'};
+const GL_ICON = {hot: '🌶️', light: '🫧', bitter: '🥃', hard: '🔩'};
+/* fed only: used the normal way these two would do nothing here */
+const GL_FEEDONLY = ['saw', 'jammer'];
+function glWant() {
+  const c = S.gl, own = k => ITEMS.some(i => S.items[1][i] > 0 && GL_TASTE[i] === k), w = [['hot', 34], ['light', 24]];
+  if (own('bitter')) w.push(['bitter', 24]); if (own('hard')) w.push(['hard', 24]);
+  const last = c.want[0], a = weighted(w.map(x => [x[0], x[0] === last ? x[1] * 0.45 : x[1]])); c.want = [a];
+  if (glTwo()) c.want.push(weighted(w.filter(x => x[0] !== a)));
+}
+/* two cravings once he is enraged, and from stage 4 on (3 on Hard) from the start */
+const glTwo = () => S.boss.phase2 || (S.diff !== 'easy' && S.stage >= (S.diff === 'hard' ? 3 : 4));
+const glBite = () => (S.diff === 'easy' ? 1 : 2) + (S.boss.phase2 ? 1 : 0) + (overtime() > 1 ? 1 : 0);
+const glFed = (sto, w) => sto.some(x => GL_TASTE[x.k] === w);
+/* ---- what a belly full of things does when it is punched ----
+   n live shells count as one shot with n − 1 more damage, so relics, overtime and the one-shot guard work as they always do */
+const GL_BOOK = ['thunder', 'open', 'triple', 'glass', 'flame', 'nails', 'stale', 'short', 'choke', 'turned', 'popcorn', 'return'];
+function glDish(sto) {
+  const n = k => sto.filter(x => x.k === k).length, D = {live: n('live'), adds: 0, mults: [], pierce: false, poison: 0, calm: 0, armor: 0, see: 0, back: [], gift: 0, names: []};
+  let blank = n('blank'), flat = 0;
+  if (n('inverter') && blank) { D.live += blank; blank = 0; D.names.push('turned'); }
+  const L = D.live;
+  if (n('smoke')) { if (n('beer')) { flat += 2; D.names.push('flame'); } if (L) { D.mults.push('smoke'); D.names.push('thunder'); } else if (!n('beer')) flat += 1; }
+  if (n('saw')) { if (n('cuffs')) { flat += 2; D.pierce = true; D.names.push('nails'); } if (L) { D.mults.push('saw'); D.names.push('open'); } else if (!n('cuffs')) flat += 1; }
+  if (L >= 3) { flat += 1; D.names.push('triple'); }
+  if (n('magnifier')) { flat += n('magnifier'); D.pierce = true; if (L) D.names.push('glass'); }
+  if (n('pills')) { if (n('beer')) { D.poison = 2; D.names.push('stale'); } else flat += n('pills'); }
+  if (n('phone') + n('jammer') >= 2) { flat += 1; D.calm = 2; D.names.push('short'); }
+  else { if (n('phone')) D.see = 2; if (n('jammer')) D.calm = 1; }
+  if (n('cuffs') && !n('saw')) { D.calm = Math.max(D.calm, 2); D.names.push('choke'); }
+  if (n('beer') && !n('smoke') && !n('pills')) D.armor = 1;
+  if (blank >= 3) { D.gift = 1; D.names.push('popcorn'); }
+  if (n('mirror')) { D.back = sto.filter(x => ICON[x.k] && x.k !== 'mirror').map(x => x.k); if (D.back.length) D.names.push('return'); }
+  D.adds = Math.max(0, L - 1) + (L ? flat : Math.max(0, flat - 1)); D.hit = L > 0 || flat > 0;
+  D.gold = sto.some(x => x.k === 'live' && x.g) ? 1 : 0; D.mod = (sto.find(x => x.k === 'live' && x.m) || {}).m || 0; if (D.pierce && !D.mod) D.mod = 'pierce';
+  return D;
+}
+/* the punch is worked out as one live shot: a stand-in shell is laid on top of the load and taken off again */
+let GLD = null;
+const glPush = D => { S.mag.push(1); S.gold.push(D.gold); (S.mods || (S.mods = [])).push(D.mod); while (S.mods.length < S.mag.length) S.mods.unshift(0); S.know[1].push(0); S.know[2].push(0); };
+const glPop = () => { S.mag.pop(); S.gold.pop(); S.mods.pop(); S.know[1].pop(); S.know[2].pop(); };
+function glCalc(D) { if (!D.hit) return null; glPush(D); GLD = D; try { return dmgCalc(1, 'enemy'); } finally { GLD = null; glPop(); } }
+const _calcDamage75 = calcDamage;
+calcDamage = function (o) {
+  if (GLD) o = Object.assign({}, o, {adds: (o.adds || []).concat(GLD.adds ? [['dish', GLD.adds]] : []), mults: (o.mults || []).concat(GLD.mults.map(k => ['gl_' + k, 2]))});
+  return _calcDamage75(o);
+};
+function glSay(D) {
+  const c = glCalc(D), o = []; if (c) o.push(t('gl_e_hp', {n: c.net}));
+  if (D.poison) o.push(t('gl_e_poison', {n: D.poison})); if (D.armor && S.armor[2] > 0) o.push(t('gl_e_armor')); if (D.calm) o.push(t(D.calm > 1 ? 'gl_e_calm2' : 'gl_e_calm')); if (D.see && S.mag.length) o.push(t('gl_e_see', {n: Math.min(D.see, S.mag.length)}));
+  if (D.back.length) o.push(t('gl_e_back', {it: D.back.map(k => ICON[k]).join('')})); if (D.gift) o.push(t('gl_e_gift'));
+  return o.length ? o.join(' · ') : t('gl_e_none');
+}
+
+/* ---- feeding ---- */
+const _fire75 = fire;
+fire = function (target) { if (!glOn() || S.turn !== 1) return _fire75.apply(this, arguments); return target === 'self' ? glFeedShell() : glPunch(); };
+async function glFeedShell() {
+  if (S.gl.sto.length >= glCap() || !S.mag.length) return;
+  const g0 = gen, i = S.mag.length - 1; S.deal = false;
+  if (!S.mag[i]) { GLA = 'blank'; try { return await _fire75('self'); } finally { GLA = null; } } /* a blank keeps everything a blank into yourself gives, and you go on */
+  S.busy = true; sel = null; forgeSel = []; render();
+  const x = {k: 'live', g: S.gold[i] || 0, m: (S.mods || [])[i] || 0};
+  await glFly('live', () => { if (g0 !== gen || !S) return; popShell(); S.tray.push('L'); S.stats.shots++; if (!BOT) { stats.shots++; saveStats(); } S.streak[1] = 0; S.gl.sto.push(x); addLog('log_gl_live'); render(); });
+  if (g0 !== gen || !S || S.over) return;
+  if (!S.mag.length) return proceed(1);
+  S.busy = false; render(); if (BOT) later(aiStep, 30); else save();
+}
+const glCanFeed = k => !!(glOn() && S.items[1][k] > 0 && S.noItems !== 1 && S.gl.sto.length < glCap());
+async function glFeedItem(k) {
+  if (!glCanFeed(k) || S.turn !== 1 || S.busy || S.over) return;
+  const g0 = gen; S.busy = true; sel = null; selN = 1; S.items[1][k]--; render();
+  await glFly(k, () => { if (g0 !== gen || !S) return; S.gl.sto.push({k}); addLog('log_gl_item', {it: '#' + k}); render(); });
+  if (g0 !== gen || !S || S.over) return;
+  S.busy = false; render(); if (S.phase === 'play' && !S.over) save();
+}
+/* ---- the punch ---- */
+async function glPunch() {
+  const c = S.gl; if (!c.sto.length) return;
+  const g0 = gen, D = glDish(c.sto), sto = c.sto.slice(); c.happy = c.want.every(w => glFed(sto, w)); c.dishes++;
+  for (const k of D.names) if (!c.made.includes(k)) c.made.push(k);
+  if (!BOT && D.names.length) { const b = store.get('br_gl_book', []), a = D.names.filter(k => !b.includes(k)); if (a.length) store.set('br_gl_book', b.concat(a)); }
+  const rest = () => { /* everything a dish does besides damage */
+    c.sto = []; if (D.poison) S.poison[2] = Math.max(S.poison[2] || 0, D.poison); if (D.armor && S.armor[2] > 0) S.armor[2]--; if (D.calm) c.calm = Math.max(c.calm, D.calm);
+    if (D.see) { let n = 0; for (let j = S.mag.length - 1; j >= 0 && n < D.see; j--, n++) S.know[1][j] = S.mag[j] ? 1 : 2; }
+    D.back.forEach(k => give(1, k)); if (D.gift) deal(1, 1);
+    addLog('log_gl_dish', {d: D.names.length ? D.names.map(k => t('gld_' + k)).join(' + ') : t('gl_plain'), r: GLR || ''});
+  };
+  GLR = glSay(D);
+  if (D.hit) { GLA = D; try { D.rest = rest; await _fire75('enemy'); } finally { GLA = null; } return; }
+  S.busy = true; sel = null; forgeSel = []; render();
+  await glBoom(D, () => { if (g0 !== gen || !S) return null; rest(); S.resume = 2; render(); return {live: false, dmg: 0}; });
+  if (g0 !== gen || !S || S.over) return;
+  proceed(2);
+}
+let GLA = null, GLR = '';
+/* fire() still does the work; only what you see of it is different */
+const _shotAnim75 = shotAnim;
+shotAnim = async function (pid, target, onBang) {
+  if (!glOn() || !GLA) return _shotAnim75.apply(this, arguments);
+  if (GLA === 'blank') return glFly('blank', () => { const r = onBang(); if (r && S) { S.gl.sto.push({k: 'blank'}); render(); } return r; });
+  const D = GLA;
+  return glBoom(D, () => { glPush(D); GLD = D; let r; try { r = onBang(); } finally { GLD = null; } if (r && S) { S.tray.pop(); D.rest(); render(); } return r; });
+};
+const _addLog75 = addLog;
+addLog = function (k) { if (glOn() && GLA) { if (k === 'log_blank_self') arguments[0] = 'log_gl_blank'; else if (k === 'log_live_enemy') return; } return _addLog75.apply(this, arguments); };
+
+/* ---- his turn: content, or he bites; then the next craving ---- */
+async function glTurn() {
+  if (!S || S.over || S.busy || S.turn !== 2) return;
+  const g0 = gen, c = S.gl; S.busy = true; render(); await wait(450); if (g0 !== gen || !S || S.over) return;
+  if (c.calm > 0) { c.calm--; addLog('log_gl_calm'); if (!BOT) { sfx('gl_groan'); bossAct('gl_sick', true); } }
+  else if (c.happy) { addLog('log_gl_happy'); if (!BOT) { sfx('gl_chew'); bossAct('gl_lick', true); } }
+  else {
+    const d = hurt(1, glBite()); c.bites++;
+    if (d) { S.tookDmg = true; if (R('reactive')) { if (!S.reactive) trig('rel', 'reactive', t('tx_next1')); S.reactive = true; } if (R('thorns')) { hurt(2, 1); addLog('log_thorns', {who: '@2'}); } }
+    addLog('log_gl_bite', {n: d}); if (!BOT) { sfx('gl_bite'); setTimeout(() => { sfx(d ? 'hurt' : 'clink'); SC.shake = 0.12; buzz([60, 30, 120]); if (d) { blackout(600); retrigger($('merow'), 'hitshake'); } }, D(420)); bossAct('gl_bite', true); }
+  }
+  render(); await wait(1000); if (g0 !== gen || !S || S.over) return;
+  c.happy = false;
+  if (S.boss.phase2 && S.hp[2] > 0 && S.hp[1] > 0) {
+    const own = ITEMS.filter(k => S.items[1][k] > 0);
+    if (own.length && c.sto.length < glCap() - 1) { const k = pick(own); S.items[1][k]--; render(); await glFly(k, () => { if (g0 !== gen || !S) return; c.sto.push({k}); addLog('log_gl_grab', {it: '#' + k}); render(); }); if (g0 !== gen || !S || S.over) return; }
+  }
+  glWant(); if (Math.random() < 0.35) taunt('bossItem', undefined);
+  crSettle(g0);
+}
+/* the balance bot cooks like a careful beginner: heals, looks, then puts in what he craves and the best thing it has */
+async function glBot() {
+  const c = S.gl, inv = S.items[1], has = k => inv[k] > 0 && S.noItems !== 1, room = glCap() - c.sto.length, L = c.sto.filter(x => x.k === 'live').length, p = liveProb(1), next = () => later(aiStep, 30);
+  const use = async k => { S.aiUses++; const r = await doItem(k, 1); return r === 'gone' ? null : next(); };
+  if (S.aiUses < 6 && S.noItems !== 1) {
+    if (has('smoke') && S.hp[1] <= S.maxHp[1] - 2 && !L) return use('smoke'); if (has('pills') && S.hp[1] <= S.maxHp[1] - 3 && S.hp[1] >= 3) return use('pills');
+    if (p > 0 && p < 1 && room && has('magnifier') && !L) return use('magnifier'); if (p > 0 && p < 1 && S.mag.length > 3 && has('phone')) return use('phone');
+  }
+  const need = c.want.filter(w => !glFed(c.sto, w)), feed = async k => { await glFeedItem(k); return next(); };
+  for (const w of need) if (w === 'bitter' || w === 'hard') { const k = ['cuffs', 'jammer', 'phone', 'inverter', 'magnifier', 'saw', 'mirror', 'beer', 'pills', 'smoke'].find(x => GL_TASTE[x] === w && has(x)); if (k && room) return feed(k); }
+  const wantsHot = need.includes('hot'), wantsLight = need.includes('light');
+  if (room && L) { const k = ['saw', 'smoke'].find(x => has(x) && !c.sto.some(y => y.k === x)); if (k && (room === 1 || L >= 2)) return feed(k); }
+  if (room > 0 && (p >= 0.34 || !c.sto.length || (wantsLight && p < 1)) && !(room === 1 && L && !wantsHot && !wantsLight && p < 0.45)) return _fireBot('self');
+  return _fireBot('enemy');
+}
+const _fireBot = x => later(() => fire(x), 30);
+const _aiStep75 = aiStep;
+aiStep = async function () { if (glOn() && S.turn === 2) return glTurn(); if (BOT && glOn() && S.turn === 1 && !S.busy && !S.over) return S.mag.length ? glBot() : undefined; return _aiStep75.apply(this, arguments); };
+
+/* ---- hooks ---- */
+const _give75 = give;
+give = function (pid) { if (pid === 2 && dm('glutton')) return false; return _give75.apply(this, arguments); };
+const _startDuel75 = startDuel;
+startDuel = function () {
+  if (S) S.gl = null; const r = _startDuel75.apply(this, arguments);
+  if (dm('glutton')) { S.gl = glNew(); S.boss.learned = null; if (S.boss.elite && !['armored', 'regen'].includes(S.boss.elite)) { S.boss.elite = pick(['armored', 'regen']); if (S.boss.elite === 'armored') S.armor[2] = Math.max(1, S.armor[2]); } if (!BOT) store.set('br_new_glutton', true); }
+  return r;
+};
+const _demonLoad75 = demonLoad;
+demonLoad = function () { _demonLoad75.apply(this, arguments); if (dm('glutton')) { if (!S.gl) S.gl = glNew(); if (S.loadNo === 1) glWant(); } };
+const _enrage75 = enrage;
+enrage = function (cb) { const r = _enrage75.apply(this, arguments); if (glOn()) { glWant(); addLog('log_gl_rage'); } return r; };
+const _endDuel75 = endDuel;
+endDuel = function () { if (S && !S.over && glOn() && S.hp[1] > 0 && S.gl.made.length >= 4) unlock(49); return _endDuel75.apply(this, arguments); };
+const _bossHp75 = bossHp;
+bossHp = function () { return _bossHp75.apply(this, arguments) + (S.boss && S.boss.id === 'glutton' ? GL_HP[S.diff] || 0 : 0); };
+const GL_HP = {easy: 2, normal: 4, hard: 4};
+const _pickOrder75 = pickOrder;
+pickOrder = function () {
+  const o = _pickOrder75.apply(this, arguments);
+  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_glutton', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('glutton')) {
+    const keep = [['priest', 'br_new_priest'], ['crawler', 'br_new_crawler'], ['twins', 'br_new_twins']].filter(x => !store.get(x[1], false)).map(x => x[0]), i = [1, 2, 0, 3].filter(j => !keep.includes(o[j])); if (i.length) o[i[0]] = 'glutton';
+  }
+  return o;
+};
+/* the item rules that make no sense without a second pair of hands */
+const _useItem75 = useItem;
+useItem = function (name, pid) { if (pid === 1 && glOn() && GL_FEEDONLY.includes(name)) return {st: 'invalid'}; return _useItem75.apply(this, arguments); };
+
+/* ---- the panel: craving, the three places in his belly, what a punch would do ---- */
+(() => {
+  const s = document.createElement('style');
+  s.textContent = `#glp{display:none;border:1px solid #6b4a2c;border-radius:12px;background:linear-gradient(180deg,#2a1b14,#17100c);padding:7px 9px 8px}
+#glp.on{display:block}
+#glp .ph{display:flex;align-items:center;gap:7px;font-size:13px;color:#d9bfa0;min-height:24px}
+#glp .ph u{text-decoration:none;white-space:nowrap;flex:none}#glp .ph b{font-size:15px;color:#ffd36b;white-space:nowrap}#glp .ph b.ok{color:#7fe0a0}#glp .ph span{color:#ff9f86;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#glp .ph span.ok{color:#7fe0a0}
+#glp .q{flex:none;margin-left:auto;height:24px;padding:0 10px;border-radius:12px;background:#4a3322;color:#ffe2b0;font-size:12px;font-weight:700;position:relative}#glp .q::after{content:'';position:absolute;inset:-9px -6px}
+#glp .bl{display:flex;align-items:center;gap:8px;margin-top:5px}
+#glp .sl{display:flex;gap:6px;flex:none}
+#glp .sl i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:23px;background:radial-gradient(circle at 50% 35%,#4a2018,#200c0a);border:2px solid #7a3a2c;position:relative}
+#glp .sl i img{width:34px;height:34px;object-fit:contain}
+#glp .sl i.f{border-color:#e9a25a;box-shadow:0 0 10px #e9703a55 inset}#glp .sl i.e{color:#8a5a48;font:700 15px/1 Oswald,sans-serif}
+#glp .sl.n4 i{width:40px;height:40px}#glp .sl.n4 i img{width:30px;height:30px}
+#glp .sh{width:15px;height:30px;border-radius:3px 3px 2px 2px;background:linear-gradient(180deg,#d63a30 0 72%,#d9b25a 72%)}#glp .sh.b{background:linear-gradient(180deg,#4a90c4 0 72%,#d9b25a 72%)}#glp .sh.g{box-shadow:0 0 8px #ffd36b}
+#glp .ef{min-width:0;font-size:12.5px;line-height:1.35;color:#f0dcc0}#glp .ef b{display:block;color:#ffb35a;font-size:13.5px}
+#glp.in .sl i:last-child{animation:none}
+#sheet .use.fd{background:linear-gradient(160deg,#f0a050,#b8602a)}
+.glb{display:grid;gap:7px;width:min(100%,460px);text-align:left}.glb div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;align-items:center;padding:8px 11px;border-radius:10px;background:#1c1512;border:1px solid #4a3626}.glb div.ok{border-color:#c98a3c}
+.glb .c{grid-row:1/3;font-size:20px;white-space:nowrap;min-width:84px}.glb b{color:#ffd39a;font-size:15px}.glb span{font-size:12.5px;color:#cdbba6;line-height:1.35}
+body.gld #b-self:not(:disabled){background:linear-gradient(160deg,#6a5430,#3c2e1a)!important}body.gld #b-self:disabled{background:#1d1a17!important}
+@media (orientation:landscape) and (max-height:500px){#glp{padding:4px 7px 5px}#glp .ph{min-height:20px;font-size:12px}#glp .ph b{font-size:13px}#glp .sl i{width:34px;height:34px;font-size:17px}#glp .sl i img{width:26px;height:26px}#glp .sh{height:23px;width:12px}#glp .bl{margin-top:3px}#glp .ef{font-size:11.5px}#glp .ef b{font-size:12px}}
+@media (orientation:portrait) and (max-height:700px){#glp{padding:5px 8px 6px}#glp .sl i{width:40px;height:40px;font-size:20px}#glp .sl i img{width:30px;height:30px}#glp .bl{margin-top:3px}#glp .ef{font-size:11.5px}}`;
+  document.head.appendChild(s);
+  const d = document.createElement('div'); d.id = 'glp'; $('dock').insertBefore(d, $('dock').firstChild);
+})();
+const glPic = x => x.k === 'live' || x.k === 'blank' ? `<span class="sh ${x.k === 'blank' ? 'b' : ''} ${x.g ? 'g' : ''}"></span>` : (() => { const u = itemIconURL(x.k); return u ? `<img src="${u}" alt="">` : ICON[x.k]; })();
+function glRender() {
+  const el = $('glp'), c = S && S.gl, on = !!c && dm('glutton') && S.phase === 'play' && !S.over && S.loadNo > 0 && !BOT;
+  el.className = on ? 'on' : ''; document.body.classList.toggle('gld', on); if (!on) { el.innerHTML = ''; return; }
+  const cap = glCap(), full = c.sto.length >= cap, D = c.sto.length ? glDish(c.sto) : null, all = c.want.every(w => glFed(c.sto, w)), bite = glBite();
+  const say = D ? glSay(D) : '';
+  el.innerHTML = `<div class="ph"><u>${t('gl_wants')}</u>${c.want.map(w => `<b class="${glFed(c.sto, w) ? 'ok' : ''}">${GL_ICON[w]} ${t('gl_t_' + w)}</b>`).join('')}<span class="${all || c.calm ? 'ok' : ''}">${c.calm ? t('gl_calm') : all ? t('gl_ok') : t(c.want.length > 1 ? 'gl_else2' : 'gl_else', {n: bite})}</span><button class="q" id="gl-q">${t('gl_book')}</button></div>
+    <div class="bl"><div class="sl ${cap > 3 ? 'n4' : ''}">${Array.from({length: cap}, (_, i) => c.sto[i] ? `<i class="f">${glPic(c.sto[i])}</i>` : `<i class="e">${i + 1}</i>`).join('')}</div>
+    <div class="ef">${D ? `<b>${D.names.length ? D.names.map(k => t('gld_' + k)).join(' + ') : t('gl_plain')}</b>${say}` : t('gl_ft')}</div></div>`;
+  $('gl-q').onclick = () => glBook();
+  $('t-self').textContent = t('gl_feed'); $('t-enemy').textContent = t('gl_punch');
+  const i = S.mag.length - 1, k = i >= 0 ? S.know[1][i] : 0;
+  $('s-self').textContent = full ? t('gl_full') : k ? t(k === 1 ? 'gl_next_l' : 'gl_next_b') : t('gl_next');
+  $('s-enemy').textContent = D ? say : t('gl_empty');
+  if (canAct()) { $('b-self').disabled = full; $('b-enemy').disabled = !D; }
+  $('b-self').classList.remove('cursed', 'mini');
+}
+/* the recipe book: every dish, the ones you have already served are marked */
+function glBook() {
+  const got = store.get('br_gl_book', []);
+  show('ov-hub', `<h2 class="h" style="color:var(--gold)">🍲 ${t('gl_book')} ${got.length}/${GL_BOOK.length}</h2><p>${t('gl_book_d')}</p><div class="glb">${GL_BOOK.map(k => `<div class="${got.includes(k) ? 'ok' : ''}"><span class="c">${GL_PIC[k]}</span><b>${got.includes(k) ? '✓ ' : ''}${t('gld_' + k)}</b><span>${t('gldd_' + k)}</span></div>`).join('')}</div><p class="stats" style="text-align:left">${t('gl_solo')}</p><button class="mbtn" id="hub-back">${t('back')}</button>`);
+  $('ov-hub').querySelectorAll('.uback,#hub-back').forEach(b => b.onclick = () => { hide('ov-hub'); render(); });
+}
+const GL_PIC = {thunder: '🚬 + 🔴', open: '🪚 + 🔴', triple: '🔴🔴🔴', glass: '🔍 + 🔴', flame: '🚬 + 🍺', nails: '🪚 + 🔗', stale: '🍺 + 💊', short: '📱 + 🚫', choke: '🔗', turned: '🔄 + 🔵', popcorn: '🔵🔵🔵', return: '🔮 + …'};
+const _render75 = render;
+render = function () { $('b-self').disabled = $('b-enemy').disabled = false; const r = _render75.apply(this, arguments); try { glRender(); } catch (e) { console.warn('glp', e); } return r; };
+/* a second button on every item: feed it to him */
+const _renderSheet75 = renderSheet;
+renderSheet = function () {
+  const r = _renderSheet75.apply(this, arguments); if (!glOn() || BOT || !GL_TASTE[sel] || !$('sh-use')) return r;
+  const u = $('sh-use'), k = sel, ok = canAct() && glCanFeed(k), box = document.createElement('div'), only = GL_FEEDONLY.includes(k); box.className = 'crtb';
+  u.before(box); if (only) u.remove(); else box.appendChild(u); const b = document.createElement('button'); b.className = 'use thr fd'; b.id = 'sh-throw'; b.disabled = !ok;
+  b.innerHTML = `${t('gl_give')}<small>${GL_ICON[GL_TASTE[k]]} ${t('gl_t_' + GL_TASTE[k])}</small>`; b.onclick = () => { if (canAct()) glFeedItem(k); }; box.appendChild(b);
+  const sp = $('sheet').querySelector('div:nth-child(2)>span:last-child'); if (sp) sp.innerHTML = `${only ? '' : esc(sp.textContent) + '<br>'}<span style="color:#ffc48a">${esc(t('gl_i_' + k))}</span>`;
+  return r;
+};
+const _peekHtml75 = peekHtml;
+peekHtml = function (el) {
+  if (el && glOn() && (el.id === 'b-self' || el.id === 'b-enemy')) { if (el.id === 'b-self' || !S.gl.sto.length) return ''; const D = glDish(S.gl.sto), c = glCalc(D); return c ? `<b>${t('gl_punch')}</b><br>${esc(dmgFormula(c))}` : ''; }
+  return _peekHtml75.apply(this, arguments);
+};
+for (const k of ['bite', 'happy', 'calm', 'grab', 'rage', 'dish']) TRIG_LOG['log_gl_' + k] = ['boss', 'glutton'];
+
+/* ---------- loot ---------- */
+Object.assign(REL, {
+  alcohol: {icon: '🧴', tag: 'tank', r: 2, loot: 'glutton'}, ration: {icon: '🍱', tag: 'tank', r: 1, loot: 'glutton'},
+  spray: {icon: '💨', tag: 'tank', r: 1, loot: 'glutton'}, slag: {icon: '🧱', tag: 'ctrl', r: 1, loot: 'glutton'}
+});
+/* alcohol: a cigarette or beer used at full HP gives 1 armor · spray: after a cigarette or pills the next damage you take this load is 1 lower (each once per load) */
+{ const f = useItem; useItem = function (name, pid) {
+  const full = S && pid === 1 && pve() && S.hp[1] >= S.maxHp[1], r = f.apply(this, arguments);
+  if (S && pid === 1 && pve() && r && (r.st === 'used' || r.st === 'reload')) {
+    if (R('alcohol') && full && (name === 'smoke' || name === 'beer') && S.armor[1] < 3 && oncePerLoad('alcohol')) { S.armor[1]++; trig('rel', 'alcohol', t('tx_armor1')); }
+    if (R('spray') && (name === 'smoke' || name === 'pills') && !S.sprayOn && oncePerLoad('spray')) { S.sprayOn = true; trig('rel', 'spray', t('tx_spray')); }
+  }
+  return r; }; }
+{ const f = hurt; hurt = function (pid, dmg, pierce) { if (S && pid === 1 && dmg > 0 && S.sprayOn && pve()) { S.sprayOn = false; dmg--; trig('rel', 'spray', t('tx_spray2')); if (dmg <= 0) return 0; } return f.call(this, pid, dmg, pierce); }; }
+/* ration: each duel starts with 1 armor and 1 more item · slag: half of the time the forge turns a common result into a rare one (game.js) */
+{ const f = demonLoad; demonLoad = function () { const r = f.apply(this, arguments); if (S && pve()) { S.sprayOn = false; if (R('ration') && S.loadNo === 1) { S.armor[1] = Math.min(3, S.armor[1] + 1); deal(1, 1); trig('rel', 'ration', t('tx_ration')); } } return r; }; }
+/* ---------- v75: the Glutton's body, appetite, kitchen, entrance, attack and table game ---------- */
+/* a mountain of a man under a dish cover, a bib, a jaw that comes off its hinges, and a brass porthole where his stomach is */
+function bGlutton() {
+  const skin = [206, 158, 138], pink = [188, 128, 116], cloth = [96, 40, 38], brass = [212, 164, 74], steel = [186, 192, 200];
+  const c = {w: 1.5, coat: cloth, sleeve: [226, 214, 196], skin, hand: skin, eye: [255, 214, 90]}, B = bossShell(c), hm = B.head.mesh, bm = B.body.mesh;
+  B.handCol = skin;
+  /* the belly: a barrel that pushes the waistcoat open */
+  add(bm, gLathe([[0.16, 0.6], [0.42, 0.68], [0.55, 0.86], [0.57, 1.02], [0.5, 1.2], [0.36, 1.34], [0.14, 1.42]], 18), mS(1.06, 1, 0.74), [226, 212, 192]);
+  add(bm, gLathe([[0.43, 0.7], [0.565, 0.86], [0.585, 1.02], [0.515, 1.2], [0.38, 1.34]], 18), mS(1.06, 1, 0.74), cloth, 0, -0.03);
+  /* shirt front in the open waistcoat, buttons under strain */
+  add(bm, gSphere(0.33, 16, 10), X(mT(0, 1.0, 0.235), mS(1.08, 1.0, 0.62)), [232, 220, 202], 0, 0.02);
+  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) dot(bm, s * (0.29 + 0.015 * i), 1.22 - i * 0.16, 0.35 - Math.abs(i - 1) * 0.02, 0.014, brass, 0, 0.06);
+  /* the porthole: glass over a red glow, a riveted brass ring */
+  add(bm, gDisc(0.185, 0.185, 22, 2), mT(0, 1.0, 0.44), [96, 22, 14], 0.7, 0.05);
+  add(bm, gDisc(0.15, 0.06, 16, 1), mT(0, 0.9, 0.442), [190, 78, 30], 0.75, 0.055);
+  add(bm, gTorus(0.195, 0.024, 26, 7), X(mT(0, 1.0, 0.452), mRX(Math.PI / 2)), brass, 0, 0.09);
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; dot(bm, Math.cos(a) * 0.195, 1.0 + Math.sin(a) * 0.195, 0.482, 0.0095, [250, 214, 130], 0, 0.12); }
+  add(bm, gBox(0.05, 0.075, 0.03), mT(0.232, 1.0, 0.445), brass, 0, 0.08); add(bm, gBox(0.045, 0.02, 0.05), mT(-0.23, 1.0, 0.45), brass, 0, 0.08);
+  /* the bib, tied under three chins and thoroughly used */
+  add(bm, gLathe([[0.2, 1.3], [0.27, 1.27], [0.3, 1.2]], 16), mS(1.1, 1, 0.94), [240, 234, 222], 0, 0.02);
+  for (let i = 0; i < 5; i++) { const x = (i - 2) * 0.09; add(bm, gCyl(0, 0.05, 0.075, 4), X(mT(x, 1.215 - (2 - Math.abs(i - 2)) * 0.012, 0.31 - Math.abs(x) * 0.22), mRX(Math.PI - 0.25)), [240, 234, 222], 0, 0.04); }
+  if (typeof splat === 'function') { splat(bm, -0.1, 1.255, 0.292, 0.026, [168, 48, 26], 3, 0); splat(bm, 0.12, 1.235, 0.29, 0.02, [126, 74, 24], 7, 0); }
+  /* head: more jowl than skull, eyes like raisins, a nose for it */
+  add(hm, gSphere(0.17, 14, 10), X(mT(0, 0.02, 0.02), mS(1.5, 0.56, 1.12)), pink);
+  add(hm, gSphere(0.2, 16, 11), X(mT(0, 0.24, 0), mS(1.06, 0.92, 0.95)), skin);
+  for (const s of [-1, 1]) { add(hm, gSphere(0.105, 11, 8), X(mT(s * 0.145, 0.15, 0.075), mS(1, 0.98, 0.9)), pink); add(hm, gSphere(0.036, 7, 5), mT(s * 0.215, 0.25, -0.01), pink); add(hm, gBox(0.085, 0.02, 0.03), X(mT(s * 0.08, 0.318, 0.168), mRZ(-s * 0.32)), [96, 60, 48], 0, 0.03); }
+  add(hm, gSphere(0.043, 9, 6), X(mT(0, 0.228, 0.203), mS(1.15, 0.86, 1)), [196, 112, 100], 0, 0.02);
+  for (const s of [-1, 1]) add(hm, gDisc(0.036, 0.024, 9, 1), mT(s * 0.083, 0.277, 0.183), [92, 52, 48], 0, 0.02);
+  eyes(hm, B.eye, 0.083, 0.277, 0.187, 0.0165);
+  /* the mouth: upper lip and teeth stay on the head, the jaw is a part of its own */
+  add(hm, gDisc(0.135, 0.085, 18, 1), X(mT(0, 0.13, 0.178), mRX(-0.02)), [44, 8, 10], 0, 0.03);
+  const up = [[-0.1, 0.03], [-0.07, 0.036], [-0.04, 0.03], [-0.012, 0.038], [0.02, 0.031], [0.05, 0.037], [0.08, 0.03], [0.105, 0.026]];
+  for (const [x, h] of up) add(hm, gBox(0.025, h, 0.014), mT(x, 0.185 - h / 2 - Math.abs(x) * 0.22, 0.196), [238, 224, 178], 0, 0.05);
+  const J = O(mesh(), B.head); J.pos = [0, 0.12, 0.05]; B.parts.jaw = J; const jm = J.mesh;
+  add(jm, gSphere(0.142, 14, 9), X(mT(0, -0.045, 0.062), mS(1.08, 0.5, 0.86)), skin, 0, 0.01); add(jm, gSphere(0.1, 12, 7), X(mT(0, -0.085, 0.075), mS(1.35, 0.42, 0.9)), pink);
+  add(jm, gDisc(0.118, 0.075, 16, 1), X(mT(0, -0.006, 0.082), mRX(-Math.PI / 2 + 0.12)), [62, 12, 12], 0, 0.02); add(jm, gSphere(0.055, 9, 5), X(mT(0, -0.002, 0.085), mS(1, 0.34, 1.25)), [196, 74, 70], 0, 0.03);
+  for (let i = 0; i < 7; i++) { const x = (i - 3) * 0.032, h = 0.024 + (i * 3 % 4) * 0.004; if (i === 4) { add(jm, gBox(0.025, 0.03, 0.013), mT(x, 0.012, 0.166 - Math.abs(x) * 0.2), brass, 0, 0.05); continue; } add(jm, gBox(0.024, h, 0.013), mT(x, 0.008, 0.166 - Math.abs(x) * 0.2), [232, 216, 168], 0, 0.05); }
+  add(jm, gSphere(0.012, 6, 4), X(mT(0.1, -0.05, 0.14), mS(0.7, 2.2, 0.7)), [210, 226, 220], 0, 0.04);
+  /* a silver dish cover worn as a hat */
+  add(hm, gCyl(0.235, 0.24, 0.016, 22), X(mT(0, 0.385, -0.01), mRZ(0.08)), steel, 0);
+  add(hm, gLathe([[0.21, 0], [0.205, 0.07], [0.16, 0.135], [0.08, 0.17], [0, 0.178]], 20), X(mT(0, 0.392, -0.01), mRZ(0.08)), [206, 212, 220]);
+  add(hm, gSphere(0.026, 8, 6), X(mT(-0.018, 0.588, -0.01)), brass, 0); for (const s of [-1, 1]) add(hm, gBox(0.012, 0.1, 0.004), X(mT(s * 0.085 - 0.01, 0.47, 0.172), mRZ(-s * 0.35 + 0.08), mRX(-0.5)), [250, 252, 255], 0.9, 0.03);
+  /* what stands on his side of the table */
+  for (let i = 0; i < 6; i++) add(bm, gCyl(0.115 - (i % 2) * 0.006, 0.1, 0.014, 16), mT(0.62 + (i % 3) * 0.004, 0.775 + i * 0.018, 0.5), i % 2 ? [226, 222, 212] : [200, 196, 188]);
+  add(bm, gLathe([[0.03, 0], [0.012, 0.02], [0.012, 0.09], [0.05, 0.12], [0.056, 0.19], [0.05, 0.2]], 12), mT(-0.6, 0.765, 0.5), [150, 40, 46]);
+  add(bm, gBox(0.012, 0.004, 0.17), mT(0.44, 0.772, 0.6), steel, 0, 0.02); add(bm, gBox(0.03, 0.004, 0.1), mT(0.44, 0.772, 0.47), steel, 0, 0.02);
+  /* the things floating behind the glass */
+  B.pcam = {pos: [0.2, 1.7, -0.3], tgt: [0, 1.62, -1.45], fov: 0.56};
+  B.parts.sto = O(null, B.body); B.parts.sto.pos = [0, 1.0, 0.47]; B.parts.stoKey = '';
+  dHands(B, skin, {len: 0.05, w: 0.028, spread: 1.2, knuckle: [220, 170, 150], rings: [2, -3], ringCol: brass});
+  return B;
+}
+{ const f = bGlutton; BOSS_BUILD.glutton = () => { HI_RES = LOWPOWER ? 0 : 1.5; try { return f(); } finally { HI_RES = 0; } }; }
+
+/* ---- what he has eaten turns slowly in the porthole; the jaw follows appetite, chewing and speech ---- */
+function glShell(live) { const m = mesh(); add(m, gCyl(0.022, 0.022, 0.07, 10), mT(0, 0.012, 0), live ? [230, 52, 40] : [84, 160, 220], 0.85); add(m, gCyl(0.0235, 0.0235, 0.022, 10), mT(0, -0.032, 0), [232, 188, 96], 0.8); return O(m); }
+const GL_SPOT = {1: [[0, 0]], 2: [[-0.07, 0.01], [0.07, -0.01]], 3: [[-0.085, 0.045], [0.085, 0.035], [0, -0.075]], 4: [[-0.08, 0.06], [0.08, 0.055], [-0.07, -0.07], [0.08, -0.065]]};
+const _bossActs75 = bossActs;
+bossActs = function (B, dt, frac, noSched) {
+  _bossActs75.apply(this, arguments);
+  const J = B && B.parts && B.parts.jaw; if (!J) return;
+  const t = SC.t || 0, G = B.glm || (B.glm = {open: 0, want: 0, chew: 0, bump: 0}), a = B.act, k = a ? Math.max(0, Math.min(1, (t - a.t0) / a.d)) : 0, own = a && GL_JAW[a.id] ? GL_JAW[a.id](k) : 0;
+  G.chew = Math.max(0, G.chew - dt); G.bump = Math.max(0, G.bump - dt * 2.6);
+  const w = Math.max(G.want, own, G.chew > 0 ? 0.16 + 0.16 * Math.sin(t * 17) : 0.05 + 0.04 * Math.sin(t * 1.9)); G.open += (w - G.open) * (1 - Math.exp(-dt * (w > G.open ? 15 : 11)));
+  J.rot = [0.95 * G.open, G.chew > 0 ? 0.08 * Math.sin(t * 8.5) : 0, 0]; J.pos = [0, 0.12 - 0.075 * G.open, 0.05 + 0.01 * G.open];
+  const b = Math.sin(G.bump * 14) * G.bump, br = 1 + 0.014 * Math.sin(t * 1.7); B.body.scl = [B.body.scl[0] * (1 + 0.07 * b), B.body.scl[1], (B.body.scl[2] || 1) * br * (1 + 0.1 * b)];
+  /* contents */
+  const sto = !noSched && B === SC.boss && S && S.gl && dm('glutton') ? S.gl.sto : [], key = sto.map(x => x.k).join(), P = B.parts.sto;
+  if (B.parts.stoKey !== key) { B.parts.stoKey = key; P.kids = sto.map(x => { const o = x.k === 'live' || x.k === 'blank' ? glShell(x.k === 'live') : propMesh(x.k); o.gs = x.k === 'live' || x.k === 'blank' ? 1.25 : 0.62; setLayer(o, 0.7); for (const q of (o.mesh ? o.mesh.t : [])) { q[6] = (q[6] || 0) + 0.16; q[4] = Math.max(q[4] || 0, 0.8); } return o; }); }
+  const sp = GL_SPOT[Math.max(1, Math.min(4, P.kids.length))] || []; P.kids.forEach((o, i) => { const q = sp[i] || [0, 0]; o.pos = [q[0] + 0.006 * Math.sin(t * 1.3 + i * 2), q[1] + 0.01 * Math.sin(t * 1.8 + i * 1.7), 0.012]; o.rot = [0.35 * Math.sin(t * 0.9 + i), 0.5 * Math.sin(t * 0.7 + i * 2), (i - 1) * 0.5 + 0.25 * Math.sin(t * 0.8 + i)]; o.scl = [o.gs, o.gs, o.gs]; });
+};
+const GL_JAW = {gl_bite: k => (k < 0.42 ? k / 0.42 : k < 0.52 ? 1 - (k - 0.42) * 10 : 0), gl_lick: k => 0.35 * Math.sin(k * Math.PI), gl_sick: k => 0.3 + 0.25 * Math.abs(Math.sin(k * 16)), gl_burp: k => (k > 0.25 && k < 0.75 ? 0.95 : 0), gl_roar: k => 0.9 * Math.sin(Math.min(1, k * 1.6) * Math.PI / 2) * (k < 0.85 ? 1 : 0), gl_beg: k => 0.55 * Math.abs(Math.sin(k * 9)), gl_wipe: () => 0};
+Object.assign(ACTS, {
+  gl_beg: [1.9, (B, k, s, o) => { o.L = 0.2 * sm(s * 1.8); o.hx = -0.1 * s; o.hz = 0.1 * Math.sin(k * 14) * s; o.eyeK = 0.5 * s; }],
+  gl_wipe: [2.0, (B, k, s, o) => { o.hz = -0.16 * sm(s * 2); o.hy = 0.2 * Math.sin(k * 12) * s; o.L = -0.04 * s; }],
+  gl_pat: [1.8, (B, k, s, o) => { o.L = -0.12 * sm(s * 2); o.hx = 0.14 * s; o.sx = 1 + 0.02 * Math.sin(k * 40) * s; }],
+  gl_sniff: [2.0, (B, k, s, o) => { o.L = 0.22 * sm(s * 2); o.hx = 0.16 * s + 0.04 * Math.sin(k * 46) * s; o.hy = 0.35 * Math.sin(k * 6) * s; o.eyeK = 0.4 * s; }],
+  gl_lick: [1.5, (B, k, s, o) => { o.L = -0.08 * s; o.hx = 0.12 * s; o.hz = 0.14 * Math.sin(k * 10) * s; o.eyeK = 0.7 * s; }],
+  gl_bite: [1.15, (B, k, s, o, a) => { const r = seg(k, 0, 0.36), l = bump(k, 0.34, 0.8); o.L = -0.2 * r * (1 - l) + 0.62 * l; o.hx = 0.32 * r - 0.42 * l; o.by = 0.05 * l; o.eyeK = 1.3 * r; if (k > 0.44 && !a.fired) { a.fired = true; mgTone(70, 0.25, 'square', 0.2); mgTone(1200, 0.05, 'square', 0.1); } }],
+  gl_sick: [1.6, (B, k, s, o) => { o.L = 0.12 * s + 0.03 * Math.sin(k * 40) * s; o.hx = -0.2 * s; o.hz = 0.16 * Math.sin(k * 22) * s; o.eyeK = -0.6 * s; if (Math.floor(k * 14) % 4 === 1) o.tint = [70, 130, 40, 0.3 * s]; }],
+  gl_burp: [1.4, (B, k, s, o) => { o.L = -0.1 * seg(k, 0, 0.25) + 0.22 * bump(k, 0.25, 0.8); o.hx = 0.2 * bump(k, 0.2, 0.8); o.sx = 1 + 0.05 * bump(k, 0.1, 0.4); }],
+  gl_roar: [1.5, (B, k, s, o, a) => { o.L = 0.16 * sm(s * 1.8); o.hx = 0.22 * sm(s * 2); o.hz = 0.04 * Math.sin(k * 70) * s; o.eyeK = 1.4 * s; if (k > 0.2 && !a.fired) { a.fired = true; mgTone(110, 0.8, 'sawtooth', 0.16); mgTone(82, 0.8, 'sawtooth', 0.16); } }]
+});
+for (const k of ['gl_beg', 'gl_wipe', 'gl_pat', 'gl_sniff', 'gl_lick', 'gl_bite', 'gl_sick', 'gl_burp', 'gl_roar']) ACT_DUR[k] = ACTS[k][0];
+Object.assign(GEST, {
+  gl_beg: both((k, s, sd) => ({t: [sd * 0.34, 0.8 + 0.1 * Math.abs(Math.sin(k * 14 + (sd > 0 ? 1.6 : 0))), 0.66], w: sm(s * 1.8), g: 0.9})),
+  gl_wipe: one(1, (k, s) => ({t: [0.05 + 0.07 * Math.sin(k * 14), 1.52, 0.38], w: sm(s * 1.7), g: 0.5})),
+  gl_pat: both((k, s, sd) => ({t: [sd * 0.3, 1.02 + 0.07 * Math.sin(k * 30 + sd), 0.56], w: sm(s * 1.8), g: 0.1})),
+  gl_sniff: both((k, s, sd) => ({t: [sd * 0.3, 0.8, 0.74], w: sm(s * 1.5), g: 0.2})),
+  gl_lick: both((k, s, sd) => ({t: [sd * 0.13, 1.2, 0.56], w: sm(s * 1.6), g: 0.4})),
+  gl_bite: both((k, s, sd) => ({t: k < 0.4 ? [sd * 0.62, 1.3, 0.3] : [sd * 0.4, 0.82, 0.9], w: sm(s * 2), g: k < 0.4 ? 0.1 : 0.8})),
+  gl_sick: both((k, s, sd) => ({t: [sd * 0.24, 0.98, 0.56], w: sm(s * 1.8), g: 0.6})),
+  gl_burp: one(-1, (k, s) => ({t: [-0.12, 1.36, 0.46], w: sm(s * 1.8), g: 0.6})),
+  gl_roar: both((k, s, sd) => ({t: [sd * 0.42, k < 0.5 ? 1.2 : 0.82, 0.66], w: sm(s * 2), g: 1}))
+});
+PERSONA.glutton = {idle: [['gl_beg', 3], ['gl_sniff', 3], ['gl_wipe', 2], ['gl_pat', 2], ['gl_lick', 1]], gloat: 'gl_lick', pre: 'gl_roar', fail: 'gl_bite', good: 'gl_burp', perfect: 'gl_sick', ms: 'gl_roar'};
+ACT_SIG.glutton = 'gl_beg';
+FOCUS.glutton = (B, o, t) => { o.L += 0.2; o.hz += 0.06 * Math.sin(t * 5); o.eyeK = 0.7 + 0.4 * Math.abs(Math.sin(t * 5)); if (B.glm) B.glm.want = 0.45 + 0.3 * Math.sin(t * 6); };
+
+/* ---- down the hatch: the thing flies into the open mouth, he chews, the belly takes it ---- */
+const GL_MOUTH = () => { const B = SC.boss; return B ? V3.add([0, 1.53, -1.2], [0, 0, 0.18 * (B.act ? 0 : 1)]) : [0, 1.53, -1.2]; };
+async function glFly(k, land) {
+  const B = SC.boss, G = B && B.glm; if (BOT || !B) { land(); return; }
+  const sh = k === 'live' || k === 'blank', o = sh ? glShell(k === 'live') : propMesh(k), s0 = sh ? 1.5 : 1.25; if (G) G.want = 1; B.act = null;
+  o.scl = [s0, s0, s0]; o.pos = sh ? V3.add(CHAMBER(), [0, 0.04, 0]) : [0.1, 0.86, 0.9]; SC.props.push(o); sfx(sh ? 'cock' : 'm_hover');
+  /* an unknown shell shows what it is only when it is already on its way */
+  const from = o.pos.slice(), to = GL_MOUTH(), up = V3.add(from, [0, 0.3, 0.08]);
+  if (sh) await tween(260, q => { o.pos = V3.lerp(from, up, q); o.rot = [0, 0, q * 1.2]; }, ease.out);
+  const st = o.pos.slice();
+  await tween(sh ? 340 : 430, q => { o.pos = V3.add(V3.lerp(st, to, q), [0, Math.sin(q * Math.PI) * 0.26, 0]); o.rot = [q * 7, q * 3, q * 5]; const z = s0 * (1 - 0.35 * q); o.scl = [z, z, z]; }, ease.lin);
+  killProp(o); const r = land(); if (G) { G.want = 0; G.open = 0; G.chew = 0.62; }
+  sfx(k === 'live' ? 'gl_gulp2' : 'gl_gulp'); if (k === 'live') SC.shake = 0.03; if (sh) bigWord75(k === 'live');
+  await wait(430); if (G) G.bump = 0.7; sfx('gl_drop'); await wait(160);
+  return r;
+}
+function bigWord75(live) { const s = toApp([0, 1.62, -1.1]); if (s) pf({type: 'glyph', ch: live ? '🔴' : '🔵', x: s.x + 46, y: s.y - 10, size: 26, life: 0.9, vy: -40, drag: 1.4}); }
+/* ---- the punch: your fist, then the belly answers ---- */
+async function glBoom(D, land) {
+  const B = SC.boss, G = B && B.glm; if (BOT || !B) return land();
+  SC.gunBusy = true; B.act = null; const P = [0, 1.02, -0.95], s = toApp(P), app = $('app');
+  /* the fist: drawn, not modelled — it is on screen for a third of a second */
+  const e = document.createElement('div'); e.style.cssText = `position:absolute;left:${s ? s.x : 180}px;top:${s ? s.y : 260}px;width:110px;height:110px;margin:-55px;z-index:30;pointer-events:none`;
+  e.innerHTML = `<svg viewBox="0 0 110 110" width="110" height="110"><g stroke="#2a1510" stroke-width="3.4" stroke-linejoin="round"><path d="M34 62 L30 110 H82 L78 62Z" fill="#3b4048"/><rect x="24" y="24" width="62" height="46" rx="15" fill="#d9a184"/><path d="M39 25 V46 M54 24 V46 M69 25 V46" fill="none" stroke-width="3"/><path d="M27 47 Q50 56 74 47 Q80 55 72 62 Q48 70 30 60Z" fill="#c98a6d"/></g></svg>`; app.appendChild(e);
+  const kf = [{transform: 'translate(0,190px) scale(1.5)', opacity: 1}, {transform: 'translate(0,215px) scale(1.6)', opacity: 1, offset: 0.45}, {transform: 'translate(0,0) scale(.86)', opacity: 1, offset: 0.62}, {transform: 'translate(0,6px) scale(.86)', opacity: 1, offset: 0.78}, {transform: 'translate(0,170px) scale(1.4)', opacity: 0}];
+  anim(e, kf, 760, {fill: 'forwards'}); setTimeout(() => e.remove(), D_(800)); sfx('m_hover'); await wait(470);
+  sfx('impact'); SC.shake = 0.06; if (G) G.bump = 1; await wait(D.hit ? 330 : 240);
+  if (D.names.length) atkBanner(`<small>${esc(t('gl_served'))}</small><b class="h">${esc(D.names.map(k => t('gld_' + k)).join(' + '))}</b>`, 'post r-perfect', 1350);
+  const r = land(); if (!r) { SC.gunBusy = false; return r; }
+  if (r.live) {
+    const n = Math.min(4, r.dmg || 1); SC.flash = 1; SC.flashPos = [0, 1.02, -0.9]; sfx('gl_boom'); if (n > 2) sfx('bang'); SC.shake = 0.06 + 0.03 * n; SC.kick = 0.3 + 0.12 * n; SC.stopUntil = performance.now() + D_(60 + 15 * n); SC.hit = 1; buzz([50, 30, 60 + 30 * n]);
+    anim($('wf'), [{opacity: 0.55}, {opacity: 0}], 170, {fill: 'none', easing: 'ease-out'}); if (s) impactAt(s.x, s.y, n); if (G) { G.want = 1; G.bump = 1; }
+    retrigger($('boss'), 'hitshake'); retrigger($('boss'), 'hitred'); retrigger(app, 'shake' + (n >= 3 ? 3 : n >= 2 ? 2 : 1));
+    const hot = D.mults.includes('smoke') || D.names.includes('flame'); for (let i = 0; i < 3; i++) setTimeout(() => { smokeAt([0, 1.56, -1.15], 7, hot ? '90,70,60' : '70,66,62'); if (hot) sparkAt([0, 1.54, -1.12], 16, 25); }, D_(i * 140));
+    if (D.poison) smokeAt([0, 1.5, -1.1], 12, '110,170,60'); bossAct(r.dmg > 2 ? 'gl_sick' : 'hurt', true); await wait(880);
+  } else { sfx('gl_burp'); if (G) G.want = 1; smokeAt([0, 1.55, -1.1], 9, D.poison ? '110,170,60' : '150,140,120'); bossAct('gl_burp', true); await wait(760); }
+  if (G) G.want = 0; SC.gunBusy = false; await wait(200); return r;
+}
+const D_ = x => D(x);
+
+/* ---- room: a kitchen that never closes ---- */
+BG.glutton = (w, m, anim) => {
+  bgWall(w, [92, 58, 40], [58, 34, 24]);
+  /* tiled range hood, copper pans, a fire under a cauldron */
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 9; x++) add(m, gQuad(0.29, 0.2), mT(-1.24 + x * 0.31, 1.06 + y * 0.22, WALL_Z + 0.05), (x + y) % 2 ? [196, 178, 148] : [176, 150, 116]);
+  bgB(m, 0, 2.18, -2.72, 1.9, 0.1, 0.5, [70, 46, 34]); for (let i = 0; i < 3; i++) bgB(m, 0, 2.32 + i * 0.2, -2.78, 1.7 - i * 0.34, 0.22, 0.4 - i * 0.06, [104 - i * 8, 66 - i * 5, 48]);
+  for (let i = 0; i < 6; i++) { const x = -0.8 + i * 0.32, r = 0.1 - (i % 3) * 0.014; bgC(m, x, 2.03, -2.5, 0.004, 0.004, 0.16, [40, 34, 30]); add(m, gCyl(r, r * 0.9, 0.05, 14), X(mT(x, 1.88 - r, -2.5), mRX(Math.PI / 2)), i % 2 ? [198, 110, 56] : [176, 92, 48]); }
+  bgB(m, 0, 0.86, -2.7, 2.3, 0.1, 0.5, [54, 48, 46]);
+  for (const x of [-0.72, 0.72]) { bgS(m, x, 1.0, -2.6, 0.2, [52, 50, 54], 0, 1, 0.8, 1); add(m, gTorus(0.19, 0.018, 18, 5), mT(x, 1.12, -2.6), [80, 78, 84]); add(m, gDisc(0.17, 0.17, 16, 1), X(mT(x, 1.122, -2.6), mRX(-Math.PI / 2)), x < 0 ? [150, 60, 30] : [110, 130, 40], 0.7); }
+  for (let i = 0; i < 7; i++) bgS(m, -0.95 + i * 0.075, 0.93, -2.42, 0.03, [255, 140 + i * 8, 40], 1.4, 0.8, 1.7, 0.8);
+  /* hams, sausages and geese on hooks to either side */
+  for (const s of [-1, 1]) {
+    bgB(m, s * 1.95, 2.5, -2.6, 1.3, 0.05, 0.05, [44, 36, 32]);
+    for (let i = 0; i < 3; i++) { const x = s * (1.5 + i * 0.42), h = 2.0 - (i % 2) * 0.12; bgC(m, x, 2.38, -2.6, 0.006, 0.006, 0.24, [150, 150, 156]); if (i === 1) { for (let j = 0; j < 5; j++) bgS(m, x + Math.sin(j) * 0.03, 2.24 - j * 0.14, -2.6, 0.055, [170, 70, 56], 0, 0.9, 1.4, 0.9); } else { bgS(m, x, h, -2.6, 0.15, [176, 92, 76], 0, 0.95, 1.35, 0.8); bgS(m, x, h - 0.1, -2.5, 0.09, [226, 190, 160], 0, 1, 1, 0.6); bgC(m, x, h + 0.26, -2.6, 0.022, 0.03, 0.12, [232, 222, 200]); } }
+    /* shelves of jars */
+    for (let r = 0; r < 2; r++) { bgB(m, s * 2.05, 1.05 + r * 0.42, -2.78, 1.1, 0.04, 0.2, [84, 54, 36]); for (let i = 0; i < 5; i++) { const x = s * (1.62 + i * 0.21); bgC(m, x, 1.16 + r * 0.42, -2.76, 0.065, 0.065, 0.17, [[140, 60, 40], [90, 110, 50], [170, 130, 60], [110, 50, 70], [70, 90, 100]][(i + r * 2) % 5], 0, 9); bgC(m, x, 1.255 + r * 0.42, -2.76, 0.068, 0.068, 0.02, [190, 170, 120], 0, 9); } }
+  }
+  const steam = O(mesh(), null); steam.pos = [-0.72, 1.3, -2.55]; steam.sway = 0.5; bgS(steam.mesh, 0, 0, 0, 0.07, [150, 140, 128], 0.6, 1, 1.5, 0.6); bgS(steam.mesh, 0.05, 0.16, 0, 0.05, [140, 130, 118], 0.6, 1, 1.4, 0.6); anim.push(steam);
+  const pan = O(mesh(), null); pan.pos = [1.1, 2.48, -2.5]; pan.sway = 0.9; bgC(pan.mesh, 0, -0.14, 0, 0.005, 0.005, 0.28, [60, 50, 44]); add(pan.mesh, gCyl(0.13, 0.12, 0.05, 14), X(mT(0, -0.4, 0), mRX(Math.PI / 2)), [206, 118, 60]); anim.push(pan);
+};
+
+/* ---- the entrance: a menu card, then a mouth, then the bill ---- */
+Object.assign(MANGA_SHOT, {glbelly: {pos: [0.12, 1.16, -0.18], tgt: [0, 1.0, -1.2], fov: 0.6, fovH: 1.0}, glmouth: {pos: [0.1, 1.66, -0.62], tgt: [0, 1.6, -1.42], fov: 0.62, fovH: 1.0}, glfull: {pos: [-0.1, 1.2, 0.32], tgt: [0, 1.3, -1.45], fov: 0.86, fovH: 1.15}});
+MANGA.glutton = {sfx: ['グゥゥ…', 'バクッ'], p2: 'gl_lick', roll: -0.05};
+MG2.glutton = {acc: [214, 84, 30], tone: 'dotsBig', layout: 'plates', bub: 'round', name: 'menu', exit: 'fog', paper: 'glutton', slow: 1.05,
+  beats: [{shot: 'glbelly', lines: 'burst', act: 'gl_pat', ms: 760, sfx: ['グゥゥ…', 'sx-fat', 60, 78, 0.8], snd: 'gl_groan'},
+    {shot: 'glmouth', lines: 'burst', act: 'gl_lick', ms: 820, line: true, sfx: ['ジュルッ', 'sx-fat', 70, 82, 0.75], snd: 'gl_chew'},
+    {shot: 'glfull', lines: 'focusHi', act: 'gl_roar', sig: 1, sfx: ['バクゥッ!!', 'sx-fat big', 28, 46, 1.15], snd: 'gl_bite', fx: 'splat'}]};
+MG_LAYOUT.plates = {ph: [LR(4, 2, 44, 25, {round: 1}), LR(47, 17, 49, 28, {round: 1}), LR(0, 48, 100, 52)], la: [LR(2, 4, 22, 46, {round: 1}), LR(18, 48, 26, 48, {round: 1}), LR(48, 0, 52, 100)]};
+NAME_HTML.menu = (id, ep) => `<div class="ep">～ MENU ～</div><div class="nm h">${t('b_' + id)}</div><div class="ep">${ep}</div>`;
+(() => { const s = document.createElement('style'); s.textContent = `
+#cine.mgs-glutton{background:repeating-conic-gradient(#a8322a 0 25%,#efe4d0 0 50%) 0 0/44px 44px}
+#cine.mg2 .sx-fat{color:#f7a83c!important;-webkit-text-stroke:7px #2a0e08!important;--sr:-6deg;letter-spacing:-.03em!important;font-weight:900}
+#cine.mg2 .sx-fat.big{font-size:clamp(38px,12.5vw,88px)}#cine.land .sx-fat.big{font-size:calc(clamp(38px,6.6vw,98px) * var(--fs,1))!important}
+#cine.mg2 .nm-menu{background:#f5ecd6;border:2px solid #6a2018;outline:1px solid #6a2018;outline-offset:-7px;padding:12px 24px 13px;box-shadow:4px 6px 0 #0007;transform:rotate(-2.5deg);align-items:center!important}
+#cine.mg2 .nm-menu .nm{color:#6a1a12;padding:0!important;font-family:Georgia,"Hiragino Mincho ProN","Noto Serif CJK SC",serif}#cine.mg2 .nm-menu .ep{color:#8a5a3a;letter-spacing:.14em;padding:0!important;font-size:12px!important}
+.tg-pl{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 7px;max-width:330px;margin:0 auto}
+.tg-pl i{width:40px;height:30px;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#fffaf0 0 38%,#d8ccb6 40% 62%,#b9aa90 64%);box-shadow:0 3px 0 #6b5a44;font-style:normal;display:grid;place-items:center;font-size:17px;transition:opacity .25s,transform .25s}
+.tg-pl i.x{opacity:.16;transform:scale(.8)}.tg-pl i.me{outline:2px solid #7fd89a}.tg-pl i.him{outline:2px solid #ff8a6a}.tg-pl i.bad{background:radial-gradient(ellipse at 50% 38%,#ffb09a 0 38%,#a83a28 40%)}
+@media (orientation:landscape) and (max-height:500px){.tg-pl{gap:3px 5px;max-width:420px}.tg-pl i{width:34px;height:23px;font-size:13px}}`; document.head.appendChild(s); })();
+
+/* ---- voice, table noises and score ---- */
+VOICE2.glutton = {f0: 74, src: 'saw', dur: 0.14, fk: 0.8, breath: 0.6, rasp: 0.5, sub: 0.5, lp: 2200, rev: 0.25, glide: -0.12, jit: 0.25, vol: 0.62};
+TTS_PREF.glutton = ['m', 0.3, 0.85];
+VO_FX.glutton = {gain: 1.1, rate: 0.9, low: 6, drive: 0.15, lp: 4600, rev: 0.25};
+DMP.glutton = {gain: 1.35, root: 58.3, sc: [0, 2, 3, 5, 6, 7, 10], bpm: 84, bar: 6, drone: ['triangle', 300, 0.04], thump: [0, 3], bass: [0, 2, 4], tick: 1, lead: ['pluck', 0.4, 1]};
+Object.assign(SFX2, {
+  gl_gulp: t => { sO(t, 'sine', 320, 120, 0.12, 0.4, {rev: 0.2}); sN(t, 0.05, 'bandpass', 900, 500, 0.35, {q: 2, rev: 0.2}); sO(t + 0.12, 'sine', 170, 80, 0.14, 0.4, {rev: 0.2}); },
+  gl_gulp2: t => { sO(t, 'sine', 300, 100, 0.13, 0.45, {rev: 0.2}); sO(t + 0.02, 'triangle', 1500, 700, 0.09, 0.18, {rev: 0.4}); sO(t + 0.13, 'sine', 150, 60, 0.18, 0.5, {rev: 0.3}); },
+  gl_drop: t => { sO(t, 'sine', 130, 55, 0.16, 0.45, {rev: 0.25}); sN(t + 0.03, 0.12, 'lowpass', 500, 160, 0.25, {rev: 0.3}); },
+  gl_chew: t => { for (let i = 0; i < 4; i++) { sN(t + i * 0.13, 0.07, 'bandpass', 1300 + Math.random() * 700, 500, 0.36, {q: 1.6, rev: 0.12}); sO(t + i * 0.13, 'sine', 120, 70, 0.08, 0.2, {}); } },
+  gl_bite: t => { sO(t, 'sawtooth', 70, 150, 0.35, 0.28, {rev: 0.3}); sN(t + 0.36, 0.05, 'highpass', 2600, 1200, 0.7, {rev: 0.25}); sO(t + 0.36, 'square', 160, 50, 0.16, 0.4, {rev: 0.3}); },
+  gl_burp: t => { sO(t, 'sawtooth', 120, 62, 0.55, 0.32, {rev: 0.35}); sN(t, 0.5, 'bandpass', 420, 220, 0.3, {q: 3, rev: 0.3}); },
+  gl_groan: t => { sO(t, 'triangle', 90, 130, 0.45, 0.3, {rev: 0.4}); sO(t + 0.4, 'triangle', 130, 58, 0.5, 0.3, {rev: 0.4}); },
+  gl_boom: t => { sO(t, 'sine', 150, 28, 0.6, 0.9, {rev: 0.4}); sN(t, 0.45, 'lowpass', 900, 90, 0.9, {rev: 0.35}); sO(t + 0.05, 'square', 80, 36, 0.25, 0.25, {rev: 0.3}); }
+});
+for (const k of ['gl_gulp', 'gl_gulp2', 'gl_drop', 'gl_chew', 'gl_bite', 'gl_burp', 'gl_groan', 'gl_boom']) SFX_TRIM[k] = SFX_TRIM[k] || 1;
+
+/* ---- his attack: he opens wide and you throw. The mouth drifts and snaps shut; food takes a moment to get there ---- */
+BOSS_QTE.glutton = {id: 'gulp', icon: '🍗', kind: 'toss'};
+Object.assign(QX, {gulp: {p: [['it', 2], ['hp', 1]], g: [['it', 1]], f: [['hl', 1], ['li', 1]]}}); QXN.gulp = [['li', 1]];
+MG_IDS.push('toss');
+const TS_FL = 320;
+MG.toss = {
+  init(g) { g.T = 12500; g.need = 5; g.ok = 0; g.miss = 0; g.fly = []; g.per = 3900 * Math.sqrt(g.k); g.cyc = 1500 * Math.sqrt(g.k); g.op = 0.6; g.tol = clampN(32 * g.k, 25, 40); g.bite = 0; g.next = 0; g.F = ['🍗', '🍖', '🥩', '🌭', '🥔']; g.ph = R01() * 6; },
+  mx(g, e) { return 150 + 78 * Math.sin(e / g.per * Math.PI * 2 + g.ph) + 14 * Math.sin(e / g.per * 9 + g.ph); },
+  open(g, e) { const q = ((e % g.cyc) + g.cyc) % g.cyc / g.cyc; return q < g.op ? Math.min(1, Math.min(q, g.op - q) * 11) : 0; },
+  toss(g, x) { if (g.ended || g.e < g.next || g.e < 0) return; g.next = g.e + 420; g.fly.push({t: g.e, x: clampN(x, 40, 260), f: g.F[rnd(g.F.length)]}); mgTone(500, 0.05, 'triangle', 0.12); },
+  down(g, x) { this.toss(g, x); },
+  key(g, c, dn) { if (dn && (c === 'Space' || c === 'ArrowUp' || c === 'Enter')) this.toss(g, this.mx(g, g.e + TS_FL * 0.8)); },
+  step(g, dt) {
+    g.bite = Math.max(0, g.bite - dt / 260);
+    for (const f of g.fly) if (!f.done && g.e - f.t >= TS_FL) {
+      f.done = 1; const x = this.mx(g, g.e), in_ = Math.abs(f.x - x) < g.tol && this.open(g, g.e) > 0.35;
+      if (in_) { g.ok++; f.eat = 1; g.bite = 1; mgOk(g.ok); mgPop(g, '+1', x, 64); if (g.ok >= g.need) return g.end(g.miss === 0 ? 'perfect' : 'good'); }
+      else { g.miss++; mgBad(); f.off = f.x < x ? -1 : 1; mgPop(g, '✕', f.x, 74, '#ff6b5a'); if (g.miss >= 3) return g.end('fail'); }
+    }
+    g.fly = g.fly.filter(f => !f.eat && g.e - f.t < 1100);
+  },
+  timeout: () => 'fail',
+  draw(g, c) {
+    mgBg(c, '#3a1e14', '#140a07'); const e = g.ended ? g.endE : g.e, x = this.mx(g, Math.max(0, e)), o = Math.max(this.open(g, Math.max(0, e)), 0) * (1 - 0.7 * g.bite);
+    c.fillStyle = 'rgba(255,190,110,.06)'; for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(x, 78); c.lineTo(i * 40 - 10, 200); c.lineTo(i * 40 + 10, 200); c.fill(); }
+    /* face */
+    c.fillStyle = '#ce9e8a'; c.beginPath(); c.ellipse(x, 66, 62, 52, 0, 0, 7); c.fill(); c.fillStyle = '#bc8074'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(x + s * 44, 84, 26, 24, 0, 0, 7); c.fill(); }
+    c.fillStyle = '#c6ccd4'; c.beginPath(); c.ellipse(x, 22, 46, 24, 0, Math.PI, 0); c.fill(); c.fillRect(x - 54, 20, 108, 6); c.fillStyle = '#d4a44a'; c.beginPath(); c.arc(x, -2, 6, 0, 7); c.fill();
+    for (const s of [-1, 1]) { c.fillStyle = '#ffd65a'; c.beginPath(); c.arc(x + s * 21, 47, 4.6, 0, 7); c.fill(); c.fillStyle = '#2a1008'; c.beginPath(); c.arc(x + s * 21, 48, 2, 0, 7); c.fill(); c.strokeStyle = '#603c30'; c.lineWidth = 4; c.beginPath(); c.moveTo(x + s * 11, 40); c.lineTo(x + s * 31, 34); c.stroke(); }
+    c.fillStyle = '#c47064'; c.beginPath(); c.ellipse(x, 58, 10, 8, 0, 0, 7); c.fill();
+    /* mouth */
+    const h = 4 + 24 * o; c.fillStyle = '#2c0608'; c.beginPath(); c.ellipse(x, 84, 32, h, 0, 0, 7); c.fill(); if (o > 0.2) { c.fillStyle = '#c44a46'; c.beginPath(); c.ellipse(x, 84 + h * 0.5, 17, h * 0.4, 0, 0, 7); c.fill(); }
+    c.fillStyle = '#eee0b2'; for (let i = -3; i <= 3; i++) { const w = Math.sqrt(1 - (i / 3.8) ** 2) * h; c.fillRect(x + i * 8.4 - 3.6, 84 - w, 7.2, 8); c.fillRect(x + i * 8.4 - 3.6, 84 + w - 7, 7.2, 7); }
+    if (o > 0.35) { c.strokeStyle = `rgba(127,216,154,${0.35 + 0.35 * o})`; c.lineWidth = 2; c.setLineDash([5, 4]); c.beginPath(); c.ellipse(x, 84, g.tol + 8, h + 8, 0, 0, 7); c.stroke(); c.setLineDash([]); }
+    for (const f of g.fly) { const q = Math.min(1, (e - f.t) / TS_FL), z = (e - f.t - TS_FL) / 700; c.font = `${f.done ? 20 : 30 - 10 * q}px system-ui`; c.textAlign = 'center'; c.globalAlpha = f.done ? Math.max(0, 1 - z) : 1; c.fillText(f.f, f.done ? f.x + f.off * z * 60 : 150 + (f.x - 150) * q, f.done ? 92 + z * z * 110 - z * 30 : 186 - 100 * q - Math.sin(q * Math.PI) * 14); c.globalAlpha = 1; }
+    c.fillStyle = '#5a3a26'; c.beginPath(); c.ellipse(150, 197, 40, 11, 0, 0, 7); c.fill(); if (e >= g.next) { c.font = '24px system-ui'; c.textAlign = 'center'; c.fillText(g.F[g.ok % 5], 150, 192); }
+    for (let i = 0; i < 3; i++) mgTx(c, '✕', 262 + i * 13, 14, 12, i < g.miss ? '#ff6b5a' : 'rgba(255,255,255,.18)');
+    mgTx(c, g.ok + '/' + g.need, 22, 14, 13, '#ffd36b');
+  }
+};
+
+/* ---- his table game: whoever eats the last plate bursts. One, two or three plates a turn ---- */
+TG_SIG.glutton = 'plates'; TG_ICON.plates = '🍽️'; TG_BOTP.plates = 0.62; TG_PEN.glutton = 'items';
+TG_ALL.splice(TG_ALL.indexOf(TG_COMMON[0]), 0, 'plates');
+TGAMES.plates = function (done) {
+  const area = tgEl('area'), lv = tgS(), N = pick(lv >= 3 ? [14, 15, 16] : [10, 11, 12]), eat = Array(N).fill(0), wise = Math.min(0.9, 0.35 + 0.12 * lv + tgEdge()); let left = N, end = false;
+  const food = ['🍗', '🍖', '🥩', '🍤', '🥟', '🍰'], tip = tgIntel(); window.__pl = {left: () => left};
+  const draw = () => { area.innerHTML = `<div class="tg-pl">${eat.map((w, i) => `<i class="${w ? 'x ' + (w === 1 ? 'me' : 'him') : i === N - 1 ? 'bad' : ''}">${w ? '' : i === N - 1 ? '💣' : food[i % 6]}</i>`).join('')}</div>`; };
+  const take = (who, k) => { for (let i = 0; i < k; i++) eat[N - left + i] = who; left -= k; };
+  const over = lost => { end = true; draw(); sfx(lost ? 'gl_boom' : 'gl_burp'); tgMsg(t(lost ? 'tg_plates_no' : 'tg_plates_yes'), lost ? 'bad' : 'good'); tgBtns([[t('tb_next'), () => done(!lost), 'go']]); };
+  const mine = () => { draw(); tgMsg(t(tip ? 'tg_plates_tip' : 'tg_plates_go', {n: left})); tgBtns([1, 2, 3].filter(k => k <= left).map(k => [t('tg_plates_eat', {n: k}), () => { if (end) return; take(1, k); sfx('gl_chew'); draw(); if (left <= 0) return over(true); his(); }])); };
+  const his = () => {
+    tgMsg(t('tg_plates_his', {n: left})); tgBtns([]);
+    later(() => { const r = (left - 1) % 4, k = Math.min(left, left > 1 && r > 0 && Math.random() < wise ? r : left === 1 ? 1 : 1 + rnd(Math.min(3, left - 1 || 1))); take(2, k); sfx('gl_chew'); draw(); if (left <= 0) return over(false); mine(); }, 850);
+  };
+  mine();
+};
+if (devUnlocked()) devUnlockAll();
+/* ---------- v76: the Weigher (秤官) — nobody shoots; the two of you sit on the pans of a scale over a pit ----------
+   Every turn the next shell goes onto one of the pans: a live shell weighs 3, a blank floats (−1). A blank on your own pan lets you go on.
+   What you carry weighs you down: every item in your hand counts on your side, light 1, medium 2, heavy 3. Items work as always, or you throw one onto his pan.
+   When the difference reaches WG_LIM the heavier side drops at once; when the load runs out whoever is heavier drops. The bigger the difference, the harder the fall (1, and 1 more per 4).
+   Enraged he puts his heart on the pan: it swings between 6 and 0 every turn of his, and you can see what comes next. ---------- */
+BOSSES.weigher = {icon: '⚖️', style: 'weigh'};
+BOSS_IDS.splice(BOSS_IDS.indexOf('dealer'), 0, 'weigher'); BOSS_POOL.push('weigher');
+const WG_NOEV = ['swap', 'thieves', 'blood', 'payback', 'misfire', 'overheat', 'golden', 'ammo'];
+const WG_LIM = 8, WG_LIVE = 3, WG_BLANK = -1;
+const WG_W = {smoke: 1, pills: 1, magnifier: 1, phone: 1, beer: 2, inverter: 2, jammer: 2, mirror: 2, saw: 3, cuffs: 3};
+const WG_BASE = {easy: 4, normal: 3, hard: 2}, WG_HP = {easy: 0, normal: 3, hard: 4};
+const wgOn = () => !!(S && S.wg && dm('weigher'));
+const wgNew = () => ({me: [], him: [], heart: 0, falls: 0, his: 0});
+const wgSum = L => L.reduce((a, x) => a + x.w, 0);
+const wgHand = () => ITEMS.reduce((a, k) => a + S.items[1][k] * WG_W[k], 0);
+const wgOwn = () => (S.boss.phase2 ? S.wg.heart : WG_BASE[S.diff]);
+const wgMe = () => wgHand() + wgSum(S.wg.me), wgHim = () => wgOwn() + wgSum(S.wg.him);
+const wgDiff = () => wgMe() - wgHim();
+const wgHurt = d => Math.min(4, 1 + Math.floor(Math.abs(d) / 4) + (d > 0 && S.diff === 'hard' ? 1 : 0)); /* d > 0: you are the one who drops */
+
+/* ---- a shell onto a pan ---- */
+const _fire76 = fire;
+fire = function (target) { if (!wgOn() || S.turn !== 1) return _fire76.apply(this, arguments); return wgPut(target === 'self' ? 'me' : 'him', 1); };
+let WGA = null, WGSKIP = false, WGN = 0, WGD = 0;
+const wgShell = (v, md, dbl) => ({k: v ? 'live' : 'blank', w: (v ? WG_LIVE + (md ? 1 : 0) : WG_BLANK) * (dbl ? 2 : 1), m: md || 0});
+async function wgPut(side, pid) {
+  if (!S.mag.length) return; const g0 = gen, i = S.mag.length - 1, v = S.mag[i], x = wgShell(v, (S.mods || [])[i], S.saw === pid); S.deal = false;
+  if (pid === 1 && side === 'me' && !v) { WGA = x; try { return await _fire76('self'); } finally { WGA = null; } } /* a blank for yourself keeps everything it usually gives */
+  S.busy = true; sel = null; forgeSel = []; render();
+  await wgFly(x.k, side, pid, () => {
+    if (g0 !== gen || !S) return; popShell(); S.tray.push(v ? 'L' : 'B'); S.wg[side].push(x); if (S.saw === pid) { S.saw = 0; S.sawKeep = false; }
+    if (pid === 1) { S.stats.shots++; if (!BOT) { stats.shots++; saveStats(); } S.streak[1] = 0; }
+    addLog(pid === 1 ? (side === 'me' ? 'log_wg_me' : 'log_wg_him') : (side === 'me' ? 'log_wg_hisme' : 'log_wg_hishim'), {r: v ? '$live' : '$blank', w: (x.w > 0 ? '+' : '−') + Math.abs(x.w)}); render();
+  });
+  if (g0 !== gen || !S || S.over) return;
+  /* a blank on his own pan lets him go on, just as yours does */
+  proceed(pid === 2 && side === 'him' && !v ? 2 : 3 - pid);
+}
+const _shotAnim76 = shotAnim;
+shotAnim = async function (pid, target, onBang) {
+  if (!wgOn() || !(WGA || WGD)) return _shotAnim76.apply(this, arguments);
+  if (WGA) { const x = WGA; return wgFly('blank', 'me', 1, () => { const r = onBang(); if (r && S) { S.wg.me.push(x); render(); } return r; }); }
+  const d = WGD;
+  return wgDrop(2, d, () => { glPush({gold: 0, mod: 0}); let r; try { r = onBang(); } finally { WGD = 0; } if (r && S) { S.tray.pop(); wgClear(); render(); } return r; });
+};
+const _calcDamage76 = calcDamage;
+calcDamage = function (o) { if (WGD > 1) o = Object.assign({}, o, {adds: (o.adds || []).concat([['fall', WGD - 1]])}); return _calcDamage76(o); };
+const _addLog76 = addLog;
+addLog = function (k) {
+  if (wgOn() && WGA && k === 'log_blank_self') return _addLog76.call(this, 'log_wg_go');
+  if (wgOn() && WGD && k === 'log_live_enemy') return; return _addLog76.apply(this, arguments);
+};
+/* ---- the scale speaks after every shell: far enough apart, or nothing left in the gun ---- */
+const wgClear = () => { S.wg.me = []; S.wg.him = []; };
+const _proceed76 = proceed;
+proceed = function (n) {
+  if (WGN) { n = WGN; WGN = 0; }
+  if (wgOn() && !S.over && !WGSKIP && S.hp[1] > 0 && S.hp[2] > 0) { const d = wgDiff(); if (Math.abs(d) >= WG_LIM || (!S.mag.length && d)) return void wgFall(d, n); if (!S.mag.length) wgClear(); }
+  WGSKIP = false; return _proceed76.call(this, n);
+};
+async function wgFall(d, n) {
+  const g0 = gen, k = wgHurt(d); S.busy = true; render();
+  if (d < 0) { /* he drops: worked out as one live shot of yours, so relics and the one-shot guard count */
+    S.wg.his++; addLog('log_wg_drophim', {d: -d}); const tn = S.turn; S.turn = 1; WGD = k; WGSKIP = true; WGN = n; try { await _fire76('enemy'); } finally { WGD = 0; } if (g0 === gen && S && S.over) S.turn = tn; return;
+  }
+  S.wg.falls++;
+  await wgDrop(1, k, () => {
+    if (g0 !== gen || !S) return null; const h = hurt(1, k); wgClear(); addLog('log_wg_dropme', {d, n: h});
+    if (h) { S.tookDmg = true; if (R('reactive')) { if (!S.reactive) trig('rel', 'reactive', t('tx_next1')); S.reactive = true; } if (R('thorns')) { hurt(2, 1); addLog('log_thorns', {who: '@2'}); } }
+    rescue(); adrenCheck(); render(); return {dmg: h};
+  });
+  if (g0 !== gen || !S || S.over) return;
+  if (S.hp[1] <= 0) { S.busy = true; S.winLine = taunt('win', undefined, true) || bossLine('win'); await wait(1500); if (g0 !== gen || !S) return; return endDuel(); }
+  if (S.hp[2] <= 0) { S.busy = true; await bossDeathAnim(); if (g0 !== gen) return; return endDuel(); }
+  taunt('hit', 0.7); WGSKIP = true; proceed(n);
+}
+/* ---- throwing an item over to his side ---- */
+const wgCanThrow = k => !!(wgOn() && S.items[1][k] > 0 && S.noItems !== 1);
+async function wgThrow(k) {
+  if (!wgCanThrow(k) || S.turn !== 1 || S.busy || S.over) return;
+  const g0 = gen; S.busy = true; sel = null; selN = 1; S.items[1][k]--; render();
+  await wgFly(k, 'him', 1, () => { if (g0 !== gen || !S) return; S.wg.him.push({k, w: WG_W[k]}); addLog('log_wg_throw', {it: '#' + k, w: WG_W[k]}); render(); });
+  if (g0 !== gen || !S || S.over) return;
+  if (Math.abs(wgDiff()) >= WG_LIM) return proceed(2);
+  S.busy = false; render(); if (BOT) later(aiStep, 30); else if (S.phase === 'play') save();
+}
+
+/* ---- his turn ---- */
+async function wgTurn() {
+  if (!S || S.over || S.busy || S.turn !== 2 || !S.mag.length) return;
+  const g0 = gen, c = S.wg, P = aiParams(2), p = liveProb(2); S.busy = true; render();
+  if (S.boss.phase2 && !c.beat) { c.heart = c.heart ? 0 : 6; c.beat = true; addLog('log_wg_heart', {n: c.heart}); if (!BOT) { sfx('wg_heart'); render(); } }
+  await wait(620); if (g0 !== gen || !S || S.over) return;
+  let side = p >= (P.thr || 0.5) ? 'me' : 'him'; if (p > 0 && p < 1 && Math.random() < P.mistake) side = side === 'me' ? 'him' : 'me';
+  if (S.jam[2]) { if (Math.random() < S.jam[2]) { S.jam[2] = 0; side = side === 'me' ? 'him' : 'me'; addLog('log_wg_slip'); unlock(9); if (!BOT) sfx('zap'); } else S.jam[2] = Math.min(1, Math.round((S.jam[2] + 0.1) * 10) / 10); }
+  S.busy = false; if (Math.random() < 0.3) taunt('bossItem', undefined);
+  return wgPut(side, 2);
+}
+/* the balance bot: looks when it can, keeps its hand light, throws when that tips him over */
+async function wgBot() {
+  const inv = S.items[1], has = k => inv[k] > 0 && S.noItems !== 1, p = liveProb(1), d = wgDiff(), next = () => later(aiStep, 30), use = async k => { S.aiUses++; const r = await doItem(k, 1); return r === 'gone' ? null : next(); };
+  if (S.noItems !== 1) {
+    const own = ['pills', 'smoke', 'phone', 'jammer', 'beer', 'mirror', 'inverter', 'magnifier', 'cuffs', 'saw'].filter(has), tip = own.filter(k => d - 2 * WG_W[k] <= -WG_LIM).sort((a, b) => WG_W[a] - WG_W[b])[0];
+    if (tip) return wgThrow(tip);
+    if (S.aiUses < 7) {
+      if (has('smoke') && S.hp[1] < S.maxHp[1]) return use('smoke'); if (has('pills') && S.hp[1] <= S.maxHp[1] - 2 && S.hp[1] >= 2) return use('pills');
+      if (p > 0 && p < 1 && has('magnifier')) return use('magnifier'); if (p > 0 && p < 1 && S.mag.length > 2 && has('phone')) return use('phone');
+      if (p === 1 && has('saw') && S.saw !== 1) return use('saw'); if (p === 0 && d > 3 && has('inverter')) return use('inverter'); if (has('cuffs') && S.cuffed === 0 && !S.cuffLock[1] && !S.alert) return use('cuffs');
+      if (has('mirror') && wgSum(S.wg.me) - wgSum(S.wg.him) >= 3) return use('mirror');
+    }
+    if (d >= 4 && own.length) { const k = own.filter(k => WG_W[k] >= 2)[0] || own[0]; return wgThrow(k); }
+  }
+  return later(() => fire(p >= 0.5 ? 'enemy' : 'self'), 30);
+}
+const _aiStep76 = aiStep;
+aiStep = async function () { if (wgOn() && S.turn === 2) return wgTurn(); if (BOT && wgOn() && S.turn === 1 && !S.busy && !S.over && S.mag.length) return wgBot(); return _aiStep76.apply(this, arguments); };
+
+/* ---- hooks ---- */
+const _beginTurn76 = beginTurn;
+beginTurn = function (pid) { if (wgOn() && pid === 1) S.wg.beat = false; return _beginTurn76.apply(this, arguments); };
+const _give76 = give;
+give = function (pid) { if (pid === 2 && dm('weigher')) return false; return _give76.apply(this, arguments); };
+const _startDuel76 = startDuel;
+startDuel = function () {
+  if (S) S.wg = null; const r = _startDuel76.apply(this, arguments); WGSKIP = false; WGN = 0;
+  if (dm('weigher')) { S.wg = wgNew(); S.boss.learned = null; if (S.boss.elite && !['armored', 'regen'].includes(S.boss.elite)) { S.boss.elite = pick(['armored', 'regen']); if (S.boss.elite === 'armored') S.armor[2] = Math.max(1, S.armor[2]); } if (!BOT) store.set('br_new_weigher', true); }
+  return r;
+};
+const _demonLoad76 = demonLoad;
+demonLoad = function () { _demonLoad76.apply(this, arguments); if (dm('weigher') && !S.wg) S.wg = wgNew(); };
+const _enrage76 = enrage;
+enrage = function (cb) { if (SC.boss && (wgOn() || glOn())) SC.boss.act = null; const r = _enrage76.apply(this, arguments); if (wgOn()) { S.wg.heart = 6; S.wg.beat = true; addLog('log_wg_rage'); } return r; };
+const _endDuel76 = endDuel;
+endDuel = function () { if (S && !S.over && wgOn() && S.hp[1] > 0 && !S.wg.falls) unlock(50); return _endDuel76.apply(this, arguments); };
+const _bossHp76 = bossHp;
+bossHp = function () { return _bossHp76.apply(this, arguments) + (S.boss && S.boss.id === 'weigher' ? WG_HP[S.diff] || 0 : 0); };
+const _pickOrder76 = pickOrder;
+pickOrder = function () {
+  const o = _pickOrder76.apply(this, arguments);
+  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_weigher', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('weigher')) {
+    const keep = [['priest', 'br_new_priest'], ['crawler', 'br_new_crawler'], ['twins', 'br_new_twins'], ['glutton', 'br_new_glutton']].filter(x => !store.get(x[1], false)).map(x => x[0]), i = [2, 1, 3, 0].filter(j => !keep.includes(o[j])); if (i.length) o[i[0]] = 'weigher';
+  }
+  return o;
+};
+/* the mirror swaps what lies on the two pans */
+function wgSwap() { const c = S.wg, a = c.me; c.me = c.him; c.him = a; addLog('log_wg_swap'); }
+
+/* ---- the panel: a gauge from "you drop" to "he drops", and what makes up each side ---- */
+(() => {
+  const s = document.createElement('style');
+  s.textContent = `#wgp{display:none;border:1px solid #5a5436;border-radius:12px;background:linear-gradient(180deg,#22211a,#131310);padding:7px 10px 8px}
+#wgp.on{display:block}
+#wgp .r{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;color:#cfc6a4;white-space:nowrap}
+#wgp .r b{font:700 22px/1 Oswald,sans-serif;color:#f4e7b0;margin:0 3px}#wgp .r .me b{color:#9fe0b0}#wgp .r .hi b{color:#ff9f8a}
+#wgp .r em{font-style:normal;font-size:12px;color:#e8c96a;overflow:hidden;text-overflow:ellipsis;min-width:0}#wgp.hot .r em{color:#ff8a6a}#wgp.win .r em{color:#8fe8a8}
+#wgp .g{position:relative;height:16px;margin:6px 0 5px;border-radius:8px;background:linear-gradient(90deg,#8e2a20 0 6%,#3a2420 6% 30%,#24241c 30% 70%,#1f3324 70% 94%,#2f8a4c 94%);border:1px solid #4a452e}
+#wgp .g::before{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#d8c88a88}
+#wgp .g i{position:absolute;top:-4px;width:12px;height:22px;margin-left:-6px;border-radius:4px;background:linear-gradient(180deg,#ffe7a0,#c89a3c);box-shadow:0 0 8px #ffd36b66;transition:left .45s cubic-bezier(.3,1.5,.5,1)}
+#wgp .p{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:#a9a284;line-height:1.3;min-height:16px}
+#wgp .p span{min-width:0;display:flex;align-items:center;gap:4px;flex-wrap:wrap}#wgp .p span:last-child{justify-content:flex-end}
+#wgp .p i{font-style:normal;background:#2c2a20;border-radius:5px;padding:1px 5px;color:#e4dab4;white-space:nowrap}#wgp .p i.l{background:#5a2420;color:#ffcfc6}#wgp .p i.b{background:#1f3f56;color:#cfe9fb}#wgp .p i.h{background:#5b1c2c;color:#ffc4cf}
+#wgp .ft{font-size:11.5px;color:#a9a284;margin-top:5px;line-height:1.4}
+#sheet .use.wt{background:linear-gradient(160deg,#dfc56a,#94742a)}
+body.wgd #b-self:not(:disabled){background:linear-gradient(160deg,#3c6a54,#22402f)!important}
+@media (orientation:landscape) and (max-height:500px){#wgp{padding:4px 8px 5px}#wgp .r b{font-size:18px}#wgp .g{height:12px;margin:4px 0}#wgp .g i{height:18px}#wgp .ft{display:none}#wgp .r{font-size:12px}}
+@media (orientation:portrait) and (max-height:700px){#wgp{padding:5px 8px 6px}#wgp .ft.old{display:none}#wgp .g{margin:5px 0 4px}}`;
+  document.head.appendChild(s);
+  const d = document.createElement('div'); d.id = 'wgp'; $('dock').insertBefore(d, $('dock').firstChild);
+})();
+const wgNum = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+function wgRender() {
+  const el = $('wgp'), c = S && S.wg, on = !!c && dm('weigher') && S.phase === 'play' && !S.over && S.loadNo > 0 && !BOT;
+  document.body.classList.toggle('wgd', on); if (!on) { el.className = ''; el.innerHTML = ''; return; }
+  const m = wgMe(), h = wgHim(), d = m - h, pos = Math.max(2, Math.min(98, 50 - d / WG_LIM * 44)), first = !store.get('br_wgw', false), dead = Math.abs(d) >= WG_LIM;
+  el.className = 'on' + (d > 0 && (d >= 5 || S.mag.length < 2) ? ' hot' : d < 0 ? ' win' : '');
+  const parts = L => L.map(x => `<i class="${x.k === 'live' ? 'l' : x.k === 'blank' ? 'b' : ''}">${ICON[x.k] || t('wg_' + x.k)} ${wgNum(x.w)}</i>`).join('');
+  const say = !d ? t('wg_even') : t(d > 0 ? 'wg_youdrop' : 'wg_hedrop', {n: wgHurt(d)});
+  el.innerHTML = `<div class="r"><span class="me">${t('wg_you')}<b>${m}</b></span><em>${say}</em><span class="hi"><b>${h}</b>${t('wg_he')}</span></div><div class="g"><i style="left:${pos}%"></i></div>
+    <div class="p"><span><i>🎒 ${wgHand()}</i>${parts(c.me)}</span><span>${parts(c.him)}${S.boss.phase2 ? `<i class="h">🫀 ${c.heart} → ${c.heart ? 0 : 6}</i>` : `<i>⚖️ ${wgOwn()}</i>`}</span></div><div class="ft ${first ? '' : 'old'}">${t(first ? 'wg_ft_new' : 'wg_ft', {n: WG_LIM})}</div>`;
+  $('t-self').textContent = t('wg_b_me'); $('t-enemy').textContent = t('wg_b_him');
+  const i = S.mag.length - 1, k = i >= 0 ? S.know[1][i] : 0, q = S.saw === 1 ? 2 : 1, L = WG_LIVE * q, B = WG_BLANK * q;
+  const mine = k === 2 ? t('wg_s_me_b', {n: wgNum(B)}) : k === 1 && d + L < WG_LIM ? t('wg_s_me_l', {n: wgNum(L)}) : d + L >= WG_LIM ? t('wg_s_me_x') : t('wg_s_me', {b: wgNum(B), l: wgNum(L)});
+  const his = k === 1 ? (d - L <= -WG_LIM ? t('wg_s_him_win') : t('wg_s_him_l', {n: wgNum(L)})) : k === 2 ? t('wg_s_him_b', {n: wgNum(B)}) : d - L <= -WG_LIM ? t('wg_s_him_w') : t('wg_s_him', {b: wgNum(B), l: wgNum(L)});
+  $('s-self').textContent = mine; $('s-enemy').textContent = his; $('b-self').classList.remove('cursed', 'mini');
+  if (S.loadNo > 1 && first) store.set('br_wgw', true);
+}
+const _render76 = render;
+render = function () { const r = _render76.apply(this, arguments); try { wgRender(); } catch (e) { console.warn('wgp', e); } return r; };
+const _renderSheet76 = renderSheet;
+renderSheet = function () {
+  const r = _renderSheet76.apply(this, arguments); if (!wgOn() || BOT || !WG_W[sel] || !$('sh-use')) return r;
+  const u = $('sh-use'), k = sel, d = wgDiff() - 2 * WG_W[k], box = document.createElement('div'); box.className = 'crtb';
+  u.before(box); box.appendChild(u); const b = document.createElement('button'); b.className = 'use thr wt'; b.id = 'sh-throw'; b.disabled = !(canAct() && wgCanThrow(k));
+  b.innerHTML = `${t('wg_throw')}<small>${d <= -WG_LIM ? t('wg_throw_win') : t('wg_throw_d', {n: WG_W[k]})}</small>`; b.onclick = () => { if (canAct()) wgThrow(k); }; box.appendChild(b);
+  const sp = $('sheet').querySelector('div:nth-child(2)>span:last-child'); if (sp) { if (['mirror', 'jammer', 'saw'].includes(k)) sp.textContent = t('d_wg_' + k); sp.innerHTML = esc(sp.textContent) + `<br><span style="color:#e8c96a">${esc(t('wg_w', {n: WG_W[k]}))}</span>`; }
+  return r;
+};
+const _peekHtml76 = peekHtml;
+peekHtml = function (el) { if (el && wgOn() && (el.id === 'b-self' || el.id === 'b-enemy')) return ''; return _peekHtml76.apply(this, arguments); };
+for (const k of ['dropme', 'drophim', 'heart', 'rage', 'slip', 'swap']) TRIG_LOG['log_wg_' + k] = ['boss', 'weigher'];
+
+/* ---------- loot ---------- */
+Object.assign(REL, {
+  acid: {icon: '🫗', tag: 'fire', r: 1, loot: 'weigher'}, lastbet: {icon: '🎫', tag: 'luck', r: 1, loot: 'weigher'},
+  cover: {icon: '🪖', tag: 'tank', r: 1, loot: 'weigher'}, recast: {icon: '🏭', tag: 'ctrl', r: 2, loot: 'weigher'}
+});
+/* acid: your live hits take one more layer of armor · cover: 1 armor after the first wound of a duel · lastbet: a blank into yourself with 3 items or fewer in hand gives an item half of the time */
+{ const f = hurt; hurt = function (pid, dmg, pierce) {
+  if (S && pid === 2 && dmg > 0 && S.turn === 1 && pve() && R('acid') && (S.armor[2] || 0) > 0) { const r = f.apply(this, arguments); if (S.armor[2] > 0) { S.armor[2]--; trig('rel', 'acid', t('tx_acid')); } return r; }
+  const r = f.apply(this, arguments); if (S && pid === 1 && r > 0 && pve() && R('cover') && !S.coverUsed && S.hp[1] > 0) { S.coverUsed = true; if (S.armor[1] < 3) { S.armor[1]++; trig('rel', 'cover', t('tx_armor1')); } } return r; }; }
+{ const f = demonShot; demonShot = function (pid, target, live) { const r = f.apply(this, arguments); if (S && pve() && pid === 1 && target === 'self' && !live && R('lastbet') && count(1) <= 3 && Math.random() < 0.5) { deal(1, 1); trig('rel', 'lastbet', t('tx_plus1')); } return r; }; }
+{ const f = startDuel; startDuel = function () { if (S) { S.coverUsed = false; S.recastUsed = false; } return f.apply(this, arguments); }; }
+/* ---------- v76: the Weigher's body, the great scale, the hall, entrance, attack and table game ---------- */
+/* a judge whose head is a brass weight: a knob, a coin slot for a mouth, two unequal coins for eyes, and nothing behind his ribs but a shelf for a heart */
+function bWeigher() {
+  const brass = [206, 158, 70], dark = [120, 86, 36], robe = [26, 40, 38], trim = [150, 32, 40], wig = [226, 222, 208];
+  const c = {w: 0.86, coat: robe, sleeve: [34, 54, 50], skin: [196, 184, 160], hand: [214, 204, 182], neck: dark, eye: [255, 226, 130]}, B = bossShell(c), hm = B.head.mesh, bm = B.body.mesh;
+  B.handCol = [214, 204, 182];
+  /* the robe: straight, heavy, scarlet facings, a chain of office */
+  add(bm, gLathe([[0.42, 0.6], [0.38, 0.8], [0.34, 1.05], [0.34, 1.22], [0.24, 1.35], [0.1, 1.4]], 14), mS(0.98, 1, 0.66), robe);
+  for (const s of [-1, 1]) { add(bm, gBox(0.085, 0.66, 0.022), X(mT(s * 0.155, 1.0, 0.225), mRZ(s * 0.05), mRX(-0.12)), trim, 0, 0.02); add(bm, gBox(0.008, 0.66, 0.024), X(mT(s * 0.113, 1.0, 0.227), mRZ(s * 0.05), mRX(-0.12)), brass, 0, 0.03); }
+  for (let i = 0; i < 11; i++) { const a = -1.25 + i * 0.25; add(bm, gTorus(0.02, 0.006, 8, 4), X(mT(Math.sin(a) * 0.24, 1.33 - Math.cos(a) * 0.15, 0.24 + Math.cos(a) * 0.02), mRX(Math.PI / 2 - 0.2), mRY(i % 2 ? 0.8 : 0)), brass, 0, 0.05); }
+  /* the open chest: ribs of brass, a red shelf, room for one thing */
+  add(bm, gDisc(0.075, 0.095, 16, 1), mT(0, 1.0, 0.245), [40, 8, 12], 0, 0.04); add(bm, gTorus(0.082, 0.012, 20, 5), X(mT(0, 1.0, 0.25), mRX(Math.PI / 2), mS(1, 1, 1.24)), brass, 0, 0.06);
+  for (let i = 0; i < 3; i++) add(bm, gBox(0.14, 0.008, 0.008), mT(0, 1.05 - i * 0.042, 0.262), dark, 0, 0.09);
+  /* bands at the throat */
+  for (const s of [-1, 1]) add(bm, gBox(0.045, 0.14, 0.012), X(mT(s * 0.028, 1.29, 0.2), mRZ(s * 0.12), mRX(-0.2)), [244, 240, 230], 0, 0.05);
+  /* the head: a five-pound weight */
+  add(hm, gLathe([[0.07, 0], [0.165, 0.03], [0.185, 0.07], [0.185, 0.27], [0.165, 0.315], [0.09, 0.335], [0.05, 0.36], [0.05, 0.385], [0.085, 0.41], [0.095, 0.445], [0.07, 0.48], [0, 0.49]], 20), IDM, brass);
+  for (const y of [0.075, 0.268]) add(hm, gTorus(0.186, 0.006, 24, 4), mT(0, y, 0), dark, 0, 0.02);
+  add(hm, gDisc(0.052, 0.052, 16, 1), X(mT(-0.066, 0.205, 0.176), mRY(-0.25)), [90, 62, 24], 0, 0.03); add(hm, gDisc(0.036, 0.036, 14, 1), X(mT(0.07, 0.212, 0.174), mRY(0.28)), [90, 62, 24], 0, 0.03);
+  add(hm, gTorus(0.052, 0.007, 18, 4), X(mT(-0.066, 0.205, 0.18), mRY(-0.25), mRX(Math.PI / 2)), [246, 208, 120], 0, 0.05); add(hm, gTorus(0.036, 0.006, 16, 4), X(mT(0.07, 0.212, 0.178), mRY(0.28), mRX(Math.PI / 2)), [214, 218, 224], 0, 0.05);
+  add(hm, gSphere(0.021, 9, 6), mT(-0.066, 0.205, 0.184), B.eye, 1.25, 0.06); add(hm, gSphere(0.013, 8, 5), mT(0.07, 0.212, 0.182), B.eye, 1.25, 0.06);
+  add(hm, gBox(0.115, 0.015, 0.014), mT(0, 0.118, 0.181), [20, 12, 8], 0, 0.04); add(hm, gBox(0.135, 0.034, 0.008), mT(0, 0.118, 0.178), dark, 0, 0.02);
+  /* a judge's wig in tight rolls */
+  for (const s of [-1, 1]) for (let r = 0; r < 5; r++) { const y = 0.3 - r * 0.075; add(hm, gCyl(0.036, 0.036, 0.085, 9), X(mT(s * (0.185 + (r > 2 ? 0.012 : 0)), y, 0.045 - r * 0.004), mRX(Math.PI / 2)), wig); add(hm, gCyl(0.034, 0.034, 0.08, 9), X(mT(s * 0.2, y - 0.01, -0.05), mRX(Math.PI / 2)), [206, 202, 188]); }
+  for (let i = 0; i < 7; i++) { const a = -1.2 + i * 0.4; add(hm, gCyl(0.035, 0.035, 0.12, 8), X(mT(Math.sin(a) * 0.165, 0.315 + Math.cos(a) * 0.045, 0.02), mRZ(-a), mRX(Math.PI / 2)), i % 2 ? wig : [212, 208, 194]); }
+  add(hm, gSphere(0.17, 12, 8), X(mT(0, 0.2, -0.08), mS(1.1, 1, 0.8)), [206, 202, 188]);
+  /* a row of weights and a ledger on his side */
+  for (let i = 0; i < 4; i++) { const k = 1 - i * 0.2; add(bm, gLathe([[0.045 * k, 0], [0.045 * k, 0.07 * k], [0.02 * k, 0.082 * k], [0.026 * k, 0.1 * k], [0, 0.11 * k]], 10), mT(0.42 + i * 0.09, 0.768, 0.52 + (i % 2) * 0.03), i % 2 ? [190, 196, 204] : brass); }
+  add(bm, gBox(0.24, 0.03, 0.17), X(mT(-0.5, 0.782, 0.5), mRY(0.3)), trim); add(bm, gBox(0.225, 0.022, 0.155), X(mT(-0.5, 0.803, 0.5), mRY(0.3)), [232, 222, 198]);
+  B.pcam = {pos: [0.16, 1.7, -0.6], tgt: [0, 1.61, -1.45], fov: 0.56};
+  { const h = O(mesh(), B.body); h.pos = [0, 1.0, 0.27]; wgHeartMesh(h.mesh, 0.9); B.parts.heart = h; }
+  dHands(B, [214, 204, 182], {len: 0.075, w: 0.016, nail: 0.012, nailCol: [120, 96, 50], rings: [2], ringCol: brass});
+  return B;
+}
+function wgHeartMesh(m, k) { for (const s of [-1, 1]) add(m, gSphere(0.036 * k, 9, 7), X(mT(s * 0.021 * k, 0.014 * k, 0), mS(0.95, 1.05, 0.8)), [206, 34, 52], 0.75, 0.12); add(m, gCyl(0, 0.05 * k, 0.07 * k, 9), X(mT(0, -0.025 * k, 0), mRX(Math.PI), mS(1, 1, 0.7)), [186, 26, 44], 0.7, 0.12); add(m, gCyl(0.009 * k, 0.011 * k, 0.04 * k, 6), X(mT(0.012 * k, 0.055 * k, 0), mRZ(-0.3)), [232, 96, 110], 0.8, 0.12); }
+{ const f = bWeigher; BOSS_BUILD.weigher = () => { HI_RES = LOWPOWER ? 0 : 1.5; try { return f(); } finally { HI_RES = 0; } }; }
+
+/* ---- the great scale: it stands on the table between you; your pan is on the left, his on the right ---- */
+const WS = {o: null, tilt: 0, v: 0, drop: [0, 0], key: ''};
+const WS_Y = 1.33, WS_Z = -0.86, WS_R = 0.6, WS_L = 0.44;
+function wgScale() {
+  if (WS.o) return WS.o;
+  const brass = [214, 166, 76], dk = [142, 102, 44], st = O(mesh(), null), beam = O(mesh(), null), pans = [];
+  add(st.mesh, gCyl(0.1, 0.13, 0.025, 14), mT(0, 0.765, 0), dk); add(st.mesh, gCyl(0.035, 0.06, 0.05, 12), mT(0, 0.8, 0), brass); add(st.mesh, gCyl(0.012, 0.016, WS_Y - 0.82, 8), mT(0, (WS_Y + 0.82) / 2, 0), brass);
+  add(st.mesh, gSphere(0.03, 9, 7), mT(0, WS_Y + 0.02, 0.01), brass, 0, 0.03);
+  for (const s of [-1, 1]) { add(beam.mesh, gCyl(0.011, 0.017, WS_R, 8), X(mT(s * WS_R / 2, 0, 0), mRZ(s * -Math.PI / 2)), brass); add(beam.mesh, gSphere(0.02, 8, 6), mT(s * WS_R, 0, 0), dk); add(beam.mesh, gTorus(0.05, 0.007, 14, 4), X(mT(s * 0.13, 0.02, 0), mRX(Math.PI / 2)), dk); }
+  add(beam.mesh, gCyl(0, 0.009, 0.12, 6), mT(0, 0.075, 0), [230, 60, 50], 0.8);
+  for (const s of [-1, 1]) {
+    const p = O(mesh(), null); for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + 0.5, q = [Math.sin(a) * 0.15, -WS_L, Math.cos(a) * 0.1]; add(p.mesh, gCyl(0.0035, 0.0035, V3.len(q), 4), mLimb([0, 0, 0], q), [196, 176, 130]); }
+    add(p.mesh, gLathe([[0, -0.028], [0.1, -0.022], [0.155, 0.004], [0.168, 0.02]], 18), X(mT(0, -WS_L - 0.005, 0), mS(1, 1, 0.7)), brass); add(p.mesh, gLathe([[0.168, 0.02], [0.15, 0.008], [0.09, -0.012], [0, -0.016]], 18), X(mT(0, -WS_L - 0.004, 0), mS(1, 1, 0.7)), [112, 80, 36], 0, 0.01);
+    p.load = O(null, p); pans.push(p);
+  }
+  WS.o = {st, beam, pans}; for (const x of [st, beam, ...pans]) setLayer(x, 0.9); return WS.o;
+}
+const WG_AT = i => { const r = i < 3 ? 0.055 : 0.1, a = i * 2.4 + 0.4; return [Math.cos(a) * r, -WS_L + 0.035 + Math.floor(i / 5) * 0.04, Math.sin(a) * r * 0.6]; };
+function wgLoads(P, c) {
+  const mk = (L, extra) => { const out = L.map(x => { const sh = x.k === 'live' || x.k === 'blank', o = sh ? glShell(x.k === 'live') : propMesh(x.k); o.gs = sh ? (Math.abs(x.w) > 3 ? 1.5 : 1.15) : 0.62; o.fl = x.w < 0; return o; }); return extra.concat(out); };
+  const wt = k => { const o = O(mesh()); add(o.mesh, gLathe([[0.045 * k, 0], [0.045 * k, 0.06 * k], [0.02 * k, 0.072 * k], [0.026 * k, 0.09 * k], [0, 0.1 * k]], 12), IDM, [190, 196, 204]); o.gs = 1; o.wt = 1; return o; };
+  /* your bag: one bundle that grows with what you carry */
+  const bag = n => { const o = O(mesh()), k = 0.5 + Math.min(1, n / 10) * 0.75; add(o.mesh, gSphere(0.06 * k, 10, 8), X(mT(0, 0.045 * k, 0), mS(1.1, 0.95, 0.9)), [122, 86, 52]); add(o.mesh, gCyl(0.02 * k, 0.034 * k, 0.03 * k, 8), mT(0, 0.106 * k, 0), [96, 64, 38]); add(o.mesh, gTorus(0.024 * k, 0.006, 10, 4), mT(0, 0.096 * k, 0), [214, 166, 76]); o.gs = 1; o.wt = 1; return o; };
+  const hrt = () => { const o = O(mesh()); wgHeartMesh(o.mesh, 1.5); o.gs = 1; o.ht = 1; return o; };
+  const n = wgHand(); P[0].load.kids = mk(c.me, n ? [bag(n)] : []); P[1].load.kids = mk(c.him, [S.boss.phase2 ? hrt() : wt(1.15)]);
+  for (const p of P) { p.load.kids.forEach((o, i) => { o.pos = WG_AT(i); if (o.wt) o.pos[1] -= 0.035; o.y0 = o.pos[1]; o.rot = [0, i * 1.3, o.wt || o.ht ? 0 : 1.25 + i * 0.3]; if (o.fl) o.rot = [0.3, i, 0.2]; o.scl = [o.gs, o.gs, o.gs]; }); setLayer(p.load, 0.92); }
+}
+const _bossActs76 = bossActs;
+bossActs = function (B, dt, frac, noSched) {
+  _bossActs76.apply(this, arguments);
+  if (!B || !B.parts || !B.parts.heart || SC.bossId !== 'weigher') { return; }
+  const t = SC.t || 0, on = !noSched && B === SC.boss && wgOn() && S.loadNo > 0 && !$('cine').classList.contains('show'), bt = 1 + 0.12 * Math.pow(Math.max(0, Math.sin(t * 5.2)), 6);
+  B.parts.heart.scl = [bt, bt, bt]; B.parts.heart.vis = !(on && S.boss.phase2);
+  if (!on || SC.dying) { SC.over = null; return; }
+  const W = wgScale(), c = S.wg, d = Math.max(-11, Math.min(11, wgDiff())), want = WS.hold !== undefined && WS.hold !== null ? WS.hold : d / WG_LIM * 0.36;
+  WS.v += ((want - WS.tilt) * 46 - WS.v * 5.2) * Math.min(0.04, dt); WS.tilt += WS.v * Math.min(0.04, dt);
+  const key = JSON.stringify([c.me, c.him, wgHand(), S.boss.phase2]); if (WS.key !== key) { WS.key = key; wgLoads(W.pans, c); }
+  /* tilt > 0: your (left) side goes down */
+  W.st.pos = [0, 0, WS_Z]; W.beam.pos = [0, WS_Y + 0.02, WS_Z]; W.beam.rot = [0, 0, WS.tilt];
+  [-1, 1].forEach((s, i) => {
+    const p = W.pans[i], x = s * WS_R * Math.cos(WS.tilt), y = WS_Y + 0.02 + s * WS_R * Math.sin(WS.tilt); p.pos = [x, y - (WS.drop[i] || 0), WS_Z]; p.rot = [0.02 * Math.sin(t * 1.4 + i), 0, Math.max(-0.3, Math.min(0.3, -WS.v * 0.05)) + 0.015 * Math.sin(t * 1.1 + i * 2)];
+    for (const o of p.load.kids) { if (o.fl) o.pos[1] = o.y0 + 0.05 + 0.014 * Math.sin(t * 2.2 + o.pos[0] * 30); if (o.ht) { const q = (S.wg.heart ? 1.15 : 0.62) * (1 + 0.14 * Math.pow(Math.max(0, Math.sin(t * 5.2)), 6)); o.scl = [q, q, q]; } }
+  });
+  SC.over = [W.st, W.beam, ...W.pans];
+};
+const wgPanAt = side => { const W = wgScale(), p = W.pans[side === 'me' ? 0 : 1].pos; return [p[0], p[1] - WS_L + 0.08, p[2] + 0.02]; };
+
+Object.assign(ACTS, {
+  wg_tap: [1.7, (B, k, s, o) => { o.L = 0.1 * s; o.hy = 0.25 * sm(s * 2); o.eyeK = 0.4 * s; }],
+  wg_note: [2.2, (B, k, s, o) => { o.L = 0.14 * sm(s * 2); o.hx = -0.28 * sm(s * 2); o.hy = -0.35 * sm(s * 2) + 0.05 * Math.sin(k * 30) * s; }],
+  wg_tilt: [2.0, (B, k, s, o) => { o.hz = 0.4 * Math.sin(k * Math.PI * 2) * s; o.eyeK = 0.3 * s; }],
+  wg_chime: [1.5, (B, k, s, o, a) => { o.hx = 0.1 * s; o.hz = 0.06 * Math.sin(k * 60) * s * (1 - k); if (k > 0.15 && !a.fired) { a.fired = true; mgTone(880, 0.6, 'sine', 0.1); mgTone(1320, 0.5, 'sine', 0.05); } }],
+  wg_judge: [1.6, (B, k, s, o, a) => { const r = seg(k, 0, 0.5), l = bump(k, 0.52, 0.9); o.L = -0.12 * r + 0.32 * l; o.hx = 0.2 * r - 0.3 * l; o.eyeK = 1.2 * r; if (k > 0.56 && !a.fired) { a.fired = true; mgTone(120, 0.3, 'square', 0.22); mgTone(60, 0.4, 'sine', 0.3); } }],
+  wg_laugh: [1.7, (B, k, s, o) => { o.hx = 0.18 * s; o.hz = 0.08 * Math.sin(k * 34) * s; o.by = 0.012 * Math.sin(k * 34) * s; o.eyeK = 0.8 * s; }],
+  wg_fall: [2.0, (B, k, s, o) => { const d = k < 0.22 ? (k / 0.22) ** 2 : k < 0.6 ? 1 : 1 - sm((k - 0.6) / 0.4); o.by = -0.62 * d; o.L = 0.12 * d; o.hz = 0.3 * Math.sin(k * 26) * s; o.eyeK = -0.6 * d; }]
+});
+for (const k of ['wg_tap', 'wg_note', 'wg_tilt', 'wg_chime', 'wg_judge', 'wg_laugh', 'wg_fall']) ACT_DUR[k] = ACTS[k][0];
+Object.assign(GEST, {
+  wg_tap: one(1, (k, s) => ({t: [0.4, 0.98 + 0.03 * Math.sin(k * 40), 0.52], w: sm(s * 1.7), g: 0.5})),
+  wg_note: one(-1, (k, s) => ({t: [-0.46 + 0.05 * Math.sin(k * 40), 0.84, 0.56], w: sm(s * 1.7), g: 0.8})),
+  wg_tilt: both((k, s, sd) => ({t: [sd * 0.42, 1.1 + sd * 0.14 * Math.sin(k * Math.PI * 2), 0.42], w: sm(s * 1.7), g: 0})),
+  wg_judge: one(1, (k, s) => ({t: k < 0.52 ? [0.34, 1.66, 0.24] : [0.3, 0.82, 0.62], w: sm(s * 2), g: 0.9})),
+  wg_laugh: one(-1, (k, s) => ({t: [-0.05, 1.5, 0.3], w: sm(s * 1.7), g: 0.4})),
+  wg_fall: both((k, s, sd) => ({t: [sd * 0.6, 1.62, 0.2], w: sm(s * 2.2), g: 0}))
+});
+PERSONA.weigher = {idle: [['wg_tilt', 3], ['wg_note', 3], ['wg_tap', 2], ['wg_chime', 2]], gloat: 'wg_laugh', pre: 'wg_judge', fail: 'wg_laugh', good: 'stagger', perfect: 'wg_fall', ms: 'wg_judge'};
+ACT_SIG.weigher = 'wg_tilt';
+FOCUS.weigher = (B, o, t) => { o.L += 0.12; o.hz += 0.14 * Math.sin(t * 2.2); o.eyeK = 0.5 + 0.4 * Math.abs(Math.sin(t * 4)); };
+MANGA.weigher = {sfx: ['カチ…', 'ゴトン'], p2: 'wg_tilt', roll: 0.05};
+
+/* ---- things travel to a pan; a dropped side goes through the floor ---- */
+async function wgFly(k, side, pid, land) {
+  if (BOT || !SC.boss) return land();
+  const sh = k === 'live' || k === 'blank', o = sh ? glShell(k === 'live') : propMesh(k), s0 = sh ? 1.6 : 1.15, from = sh ? V3.add(CHAMBER(), [0, 0.04, 0]) : [0.1, 0.86, 0.9]; o.scl = [s0, s0, s0]; o.pos = from.slice(); SC.props.push(o); sfx(sh ? 'cock' : 'm_hover');
+  if (pid === 2 && !SC.atk) bossAct('wg_tap', true);
+  const up = V3.add(from, [0, sh ? 0.36 : 0.2, 0.05]); await tween(sh ? 300 : 180, q => { o.pos = V3.lerp(from, up, q); o.rot = [0, 0, q * 1.2]; }, ease.out); if (sh) { const s = toApp(up); if (s) pf({type: 'glyph', ch: k === 'live' ? '🔴' : '🔵', x: s.x + 34, y: s.y - 14, size: 22, life: 0.9, vy: -30, drag: 1.4}); await wait(180); }
+  const to = V3.add(wgPanAt(side), [0, 0.1, 0]), st = o.pos.slice(); await tween(340, q => { o.pos = V3.add(V3.lerp(st, to, q), [0, Math.sin(q * Math.PI) * 0.12, 0]); o.rot = [q * 4, q * 2, 1.2 + q * 3]; const z = s0 * (1 - 0.25 * q); o.scl = [z, z, z]; });
+  killProp(o); const r = land(); sfx(k === 'blank' ? 'wg_float' : 'wg_clank'); WS.v += (side === 'me' ? 1 : -1) * (k === 'blank' ? -0.8 : 1.6); if (k !== 'blank') SC.shake = 0.025; await wait(560); return r;
+}
+async function wgDrop(who, n, land) {
+  const B = SC.boss; if (BOT || !B) return land();
+  SC.gunBusy = true; WS.hold = who === 1 ? 0.5 : -0.5; sfx('wg_creak'); $('app').classList.add('tense'); buzz([20, 40, 20, 40]); await wait(720); $('app').classList.remove('tense');
+  const i = who - 1; tween(420, q => { WS.drop[i] = 1.1 * q * q; }, ease.lin); sfx('wg_drop'); let r;
+  if (who === 2) {
+    bossAct('wg_fall', true); await wait(300); r = land(); const s = toApp([0.5, 0.86, WS_Z]);
+    if (r) { SC.hit = 1; SC.shake = 0.06 + 0.03 * n; SC.kick = 0.2 + 0.1 * n; if (s) impactAt(s.x, s.y, n); smokeAt([0.5, 0.82, WS_Z], 10, '150,130,90'); retrigger($('boss'), 'hitshake'); retrigger($('boss'), 'hitred'); retrigger($('app'), 'shake' + Math.min(3, n)); } await wait(1050);
+  } else {
+    const p0 = SC.base.pos.slice(); tween(330, q => { SC.base.pos = [p0[0], p0[1] - 0.5 * q * q, p0[2]]; }, ease.lin); await wait(330); r = land();
+    SC.shake = 0.1 + 0.03 * n; if (r && r.dmg) { blackout(1000); sfx('hurt'); retrigger($('merow'), 'hitshake'); } else sfx('clink'); buzz([80, 40, 160]); setTimeout(() => bossReact('gloat'), 500); await wait(420); await tween(620, q => { SC.base.pos = [p0[0], p0[1] - 0.5 * (1 - q), p0[2]]; }, ease.out); SC.base.pos = p0; await wait(200);
+  }
+  WS.hold = null; WS.tilt = 0; WS.v = 0; await tween(320, q => { WS.drop[i] = 1.1 * (1 - q); }, ease.out); WS.drop[i] = 0; SC.gunBusy = false; return r;
+}
+const _abortCine76 = abortCine;
+abortCine = function () { WS.hold = null; WS.drop = [0, 0]; return _abortCine76.apply(this, arguments); };
+
+/* ---- room: a hall of drawers, each one somebody's account ---- */
+BG.weigher = (w, m, anim) => {
+  bgWall(w, [44, 58, 52], [96, 74, 40]);
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 9; x++) { const X0 = -2.0 + x * 0.5, Y0 = 1.02 + y * 0.32, open = (x * 7 + y * 5) % 11 === 0; bgB(m, X0, Y0, -2.8 + (open ? 0.09 : 0), 0.46, 0.28, open ? 0.3 : 0.12, (x + y) % 2 ? [86, 62, 38] : [98, 70, 42]); bgB(m, X0, Y0 + 0.06, -2.73 + (open ? 0.18 : 0), 0.16, 0.07, 0.01, [216, 206, 176]); bgS(m, X0, Y0 - 0.06, -2.72 + (open ? 0.18 : 0), 0.018, [214, 166, 76]); }
+  for (const s of [-1, 1]) { bgC(m, s * 2.45, 1.7, -2.6, 0.13, 0.15, 2.2, [150, 146, 132], 0, 12); bgB(m, s * 2.45, 2.85, -2.6, 0.42, 0.12, 0.36, [166, 160, 144]); bgB(m, s * 2.45, 0.86, -2.6, 0.42, 0.14, 0.36, [140, 134, 120]); }
+  bgB(m, 0, 2.86, -2.76, 4.6, 0.1, 0.2, [120, 92, 48]); add(m, gDisc(0.24, 0.24, 24, 2), mT(0, 2.5, -2.64), [232, 222, 196]); add(m, gTorus(0.25, 0.022, 24, 5), X(mT(0, 2.5, -2.63), mRX(Math.PI / 2)), [214, 166, 76]);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; bgB(m, Math.sin(a) * 0.2, 2.5 + Math.cos(a) * 0.2, -2.625, 0.012, 0.034, 0.004, [40, 32, 26], 0, -a); }
+  const hand = O(mesh(), null); hand.pos = [0, 2.5, -2.61]; hand.sway = 0.6; bgB(hand.mesh, 0, 0.07, 0, 0.012, 0.16, 0.004, [150, 32, 40]); anim.push(hand);
+  for (const s of [-1, 1]) { const sc = O(mesh(), null); sc.pos = [s * 1.5, 2.86, -2.45]; sc.sway = 0.45 + 0.2 * s; bgC(sc.mesh, 0, -0.2, 0, 0.004, 0.004, 0.4, [196, 176, 130]); bgB(sc.mesh, 0, -0.4, 0, 0.44, 0.012, 0.012, [214, 166, 76]); for (const q of [-1, 1]) { bgC(sc.mesh, q * 0.21, -0.5, 0, 0.003, 0.003, 0.2, [196, 176, 130]); bgC(sc.mesh, q * 0.21, -0.605, 0, 0.07, 0.04, 0.02, [214, 166, 76]); } anim.push(sc); }
+};
+
+/* ---- the entrance: two halves of a page in balance, and the verdict under them ---- */
+Object.assign(MANGA_SHOT, {wgface: {pos: [-0.3, 1.74, -0.6], tgt: [0, 1.61, -1.45], fov: 0.52, fovH: 1.0}, wgchest: {pos: [0.16, 1.12, -0.52], tgt: [0, 1.02, -1.3], fov: 0.5, fovH: 1.0}, wgfull: {pos: [0.1, 1.2, 0.3], tgt: [0, 1.4, -1.45], fov: 0.84, fovH: 1.15}});
+MG2.weigher = {acc: [188, 146, 40], tone: 'linesV', layout: 'balance', bub: 'gothic', name: 'verdict', exit: 'fog', paper: 'weigher', slow: 1.05,
+  beats: [{shot: 'wgchest', lines: 'halo', act: 'wg_chime', ms: 740, sfx: ['ドクン…', 'sx-brass', 50, 80, 0.8], snd: 'wg_heart'},
+    {shot: 'wgface', lines: 'halo', act: 'wg_tilt', ms: 820, line: true, sfx: ['カチリ', 'sx-brass', 60, 84, 0.75], snd: 'wg_clank'},
+    {shot: 'wgfull', lines: 'focusHi', act: 'wg_judge', sig: 1, sfx: ['ゴトンッ!!', 'sx-brass big', 28, 48, 1.1], snd: 'wg_drop', fx: 'sparkle'}]};
+MG_LAYOUT.balance = {ph: [LP([0, 3], [47, 7], [47, 45], [0, 41]), LP([53, 9], [100, 13], [100, 51], [53, 47]), LP([0, 45], [100, 55], [100, 100], [0, 100])], la: [LP([0, 0], [24, 3], [24, 60], [0, 57]), LP([26, 40], [49, 43], [49, 100], [26, 97]), LR(51, 0, 49, 100)]};
+NAME_HTML.verdict = (id, ep) => `<div class="ep">⚖ ${ep}</div><div class="nm h">${t('b_' + id)}</div>`;
+(() => { const s = document.createElement('style'); s.textContent = `
+#cine.mgs-weigher{background:linear-gradient(#0000 0 49.6%,#b8902f 49.6% 50.4%,#0000 50.4%),repeating-linear-gradient(0deg,#e3dcc4 0 26px,#d6cdb0 26px 27px)}
+#cine.mg2 .sx-brass{color:#f2cf6a!important;-webkit-text-stroke:6px #1c1a10!important;--sr:0deg;letter-spacing:.04em!important;font-family:"Hiragino Mincho ProN","Noto Serif CJK JP",serif!important}
+#cine.mg2 .sx-brass.big{font-size:clamp(34px,11vw,78px)}#cine.land .sx-brass.big{font-size:calc(clamp(36px,6vw,92px) * var(--fs,1))!important}
+#cine.mg2 .nm-verdict{background:linear-gradient(180deg,#20382f,#101e19);border:2px solid #c9a24a;box-shadow:0 0 0 4px #101e19,0 0 0 5px #c9a24a;padding:9px 22px 12px;align-items:center!important}
+#cine.mg2 .nm-verdict .nm{color:#f7e2a0;padding:0!important;font-family:Georgia,"Hiragino Mincho ProN","Noto Serif CJK SC",serif}#cine.mg2 .nm-verdict .ep{color:#d2b468;letter-spacing:.16em;padding:0 0 2px!important;font-size:12px!important}
+.tg-cn{display:grid;gap:9px;justify-items:center;width:100%}.tg-cn .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:48px;align-items:center}
+.tg-cn button{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffe9a8,#c89a3c 60%,#8a6420);border:2px solid #6a4a16;color:#3a2608;font:700 17px/1 Oswald,sans-serif;cursor:pointer}
+.tg-cn button.l{box-shadow:0 0 0 3px #7fd89a}.tg-cn button.r{box-shadow:0 0 0 3px #ff9a86}.tg-cn button.no{opacity:.32}.tg-cn button.hit{box-shadow:0 0 16px #fff2a8,0 0 0 3px #fff}
+.tg-cn .pn{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;width:min(100%,320px)}.tg-cn .pn div{min-height:34px;border-bottom:4px solid #c9a24a;border-radius:0 0 40px 40px;display:flex;gap:4px;justify-content:center;align-items:flex-end;padding-bottom:3px;font:700 15px Oswald,sans-serif;color:#f4e2b0;transition:transform .4s}.tg-cn .pn.L div:first-child,.tg-cn .pn.R div:last-child{transform:translateY(9px)}.tg-cn .pn.L div:last-child,.tg-cn .pn.R div:first-child{transform:translateY(-7px)}
+@media (orientation:landscape) and (max-height:500px){.tg-cn{gap:4px}.tg-cn button{width:36px;height:36px;font-size:14px}.tg-cn .row{min-height:38px;gap:6px}.tg-cn .pn div{min-height:24px}}`; document.head.appendChild(s); })();
+
+/* ---- voice, brass noises and score ---- */
+VOICE2.weigher = {f0: 112, src: 'square', dur: 0.11, fk: 0.95, ring: 0.35, lp: 2800, rev: 0.45, glide: 0, jit: 0.05, vol: 0.5};
+TTS_PREF.weigher = ['m', 0.6, 0.9];
+VO_FX.weigher = {gain: 1.1, rate: 0.96, ring: 0.18, hp: 140, lp: 4400, rev: 0.45};
+DMP.weigher = {gain: 1.35, root: 61.7, sc: [0, 2, 3, 5, 7, 8, 11], bpm: 72, bar: 4, drone: ['triangle', 420, 0.035], tick: 1, toll: 1, bass: [0, 2], lead: ['bell', 0.32, 1]};
+Object.assign(SFX2, {
+  wg_clank: t => { sO(t, 'triangle', 1700, 1500, 0.4, 0.26, {rev: 0.45}); sO(t, 'sine', 2660, 2500, 0.3, 0.12, {rev: 0.5}); sN(t, 0.04, 'bandpass', 3000, 1500, 0.3, {q: 1.5, rev: 0.3}); },
+  wg_float: t => { sO(t, 'sine', 700, 1250, 0.4, 0.14, {rev: 0.6}); sN(t, 0.3, 'highpass', 4200, 6500, 0.08, {rev: 0.5}); },
+  wg_creak: t => { for (let i = 0; i < 7; i++) sO(t + i * 0.095 + Math.random() * 0.02, 'sawtooth', 190 + i * 22, 150 + i * 20, 0.075, 0.12, {rev: 0.3}); },
+  wg_drop: t => { sN(t, 0.4, 'bandpass', 700, 200, 0.35, {q: 1, rev: 0.3}); sO(t, 'sine', 420, 60, 0.4, 0.3, {rev: 0.3}); sO(t + 0.36, 'sine', 90, 34, 0.5, 0.9, {rev: 0.4}); sN(t + 0.36, 0.25, 'lowpass', 1100, 200, 0.7, {rev: 0.4}); for (let i = 0; i < 4; i++) sO(t + 0.42 + i * 0.07, 'triangle', 1300 + i * 170, 1100, 0.2, 0.1, {rev: 0.5}); },
+  wg_heart: t => { sO(t, 'sine', 74, 42, 0.16, 0.7, {rev: 0.25}); sO(t + 0.2, 'sine', 62, 38, 0.18, 0.5, {rev: 0.25}); }
+});
+for (const k of ['wg_clank', 'wg_float', 'wg_creak', 'wg_drop', 'wg_heart']) SFX_TRIM[k] = SFX_TRIM[k] || 1;
+
+/* ---- his attack: level the scale. Pick weights until they add up to exactly what lies on the other pan; three rounds ---- */
+BOSS_QTE.weigher = {id: 'level', icon: '⚖️', kind: 'level'};
+Object.assign(QX, {level: {p: [['it', 2], ['ar', 1]], g: [['it', 1]], f: [['hl', 1], ['lc', 2]]}}); QXN.level = [['lc', 1]];
+MG_IDS.push('level');
+MG.level = {
+  init(g) { g.T = 17000; g.need = 3; g.n = 0; g.over = 0; g.til = 0; this.round(g); },
+  round(g) { const pool = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]), W = pool.slice(0, 5).sort((a, b) => a - b), c = shuffle([0, 1, 2, 3, 4]).slice(0, g.n < 1 ? 2 : 3); g.W = W; g.goal = c.reduce((a, i) => a + W[i], 0); g.on = [0, 0, 0, 0, 0]; g.lock = 0; },
+  sum: g => g.W.reduce((a, w, i) => a + (g.on[i] ? w : 0), 0),
+  tap(g, i) {
+    if (g.ended || g.e < g.lock || i < 0 || i > 4) return; g.on[i] = g.on[i] ? 0 : 1; mgTone(g.on[i] ? 520 + g.W[i] * 30 : 300, 0.07, 'triangle', 0.16); const s = this.sum(g);
+    if (s === g.goal) { g.n++; mgOk(g.n * 2); mgPop(g, '=', 150, 60, '#8fe8a8'); if (g.n >= g.need) return g.end(g.over === 0 && g.e < g.T * 0.8 ? 'perfect' : 'good'); g.lock = g.e + 420; g.nxt = g.e + 420; }
+    else if (s > g.goal && g.on[i]) { g.over++; mgBad(); mgPop(g, '✕', 90, 86, '#ff6b5a'); if (g.over >= 4) g.end('fail'); }
+  },
+  at(g, x, y) { if (y < 130) return -1; for (let i = 0; i < 5; i++) if (Math.abs(x - (38 + i * 56)) < 27) return i; return -1; },
+  down(g, x, y) { this.tap(g, this.at(g, x, y)); },
+  key(g, c, dn) { if (!dn) return; const m = /^(?:Digit|Numpad)([1-5])$/.exec(c); if (m) this.tap(g, +m[1] - 1); },
+  step(g, dt) { if (g.nxt && g.e >= g.nxt) { g.nxt = 0; this.round(g); } const s = this.sum(g), w = Math.max(-1, Math.min(1, (s - g.goal) / 8)); g.til += (w - g.til) * (1 - Math.exp(-dt / 110)); },
+  timeout: g => (g.n >= g.need - 1 ? 'good' : 'fail'),
+  draw(g, c) {
+    mgBg(c, '#1f2a24', '#0b100d'); const a = g.til * 0.2, L = [150 - 92 * Math.cos(a), 34 + 92 * Math.sin(a)], R = [150 + 92 * Math.cos(a), 34 - 92 * Math.sin(a)], s = this.sum(g);
+    c.strokeStyle = '#c9a24a'; c.lineCap = 'round'; c.lineWidth = 6; c.beginPath(); c.moveTo(150, 34); c.lineTo(150, 118); c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(...L); c.lineTo(...R); c.stroke(); c.fillStyle = '#ffe7a0'; c.beginPath(); c.arc(150, 34, 7, 0, 7); c.fill();
+    const pan = (P, txt, col) => { c.strokeStyle = 'rgba(214,196,150,.7)'; c.lineWidth = 1.3; for (const q of [-34, 34]) { c.beginPath(); c.moveTo(P[0], P[1]); c.lineTo(P[0] + q, P[1] + 52); c.stroke(); } c.fillStyle = '#b8902f'; c.beginPath(); c.ellipse(P[0], P[1] + 53, 38, 9, 0, 0, Math.PI); c.fill(); c.fillStyle = '#7a5a20'; c.beginPath(); c.ellipse(P[0], P[1] + 53, 38, 5, 0, 0, 7); c.fill(); mgTx(c, txt, P[0], P[1] + 38, 25, col); };
+    pan(L, String(s), s > g.goal ? '#ff8a72' : s === g.goal ? '#8fe8a8' : '#fff1c4'); pan(R, String(g.goal), '#ffd36b');
+    g.W.forEach((w, i) => { const x = 38 + i * 56, k = 0.72 + w * 0.045, y = 176, on = g.on[i]; c.globalAlpha = on ? 1 : 0.92; c.fillStyle = on ? '#ffe08a' : '#a9aeb6'; c.strokeStyle = on ? '#fff6cf' : '#5c626b'; c.lineWidth = 2; mgRR(c, x - 21 * k, y - 26 * k, 42 * k, 38 * k, 6); c.fill(); c.stroke(); c.beginPath(); c.arc(x, y - 33 * k, 8 * k, 0, 7); c.fill(); c.stroke(); mgTx(c, String(w), x, y - 7 * k, 20 * k + 3, '#1c1710'); c.globalAlpha = 1; if (typeof html_fine === 'function' && html_fine()) mgTx(c, String(i + 1), x + 20, y + 14, 8, 'rgba(255,255,255,.4)'); });
+    mgTx(c, g.n + '/' + g.need, 22, 14, 13, '#ffd36b'); for (let i = 0; i < 4; i++) mgTx(c, '✕', 250 + i * 13, 14, 12, i < g.over ? '#ff6b5a' : 'rgba(255,255,255,.18)');
+  }
+};
+
+/* ---- his table game: one coin is false and weighs less. Two weighings, then you name it ---- */
+TG_SIG.weigher = 'coins'; TG_ICON.coins = '🪙'; TG_BOTP.coins = 0.7; TG_PEN.weigher = 'chips';
+TG_ALL.splice(TG_ALL.indexOf(TG_COMMON[0]), 0, 'coins');
+TGAMES.coins = function (done) {
+  const area = tgEl('area'), lv = tgS(), N = lv >= 3 ? 8 : 6, bad = rnd(N), at = Array(N).fill(0), out = new Set(), hist = []; let left = 2, end = false, res = ''; window.__cn = {bad, at};
+  if (tgIntel()) out.add(pick(at.map((_, i) => i).filter(i => i !== bad)));
+  const side = v => at.map((x, i) => x === v ? i + 1 : 0).filter(Boolean);
+  const draw = () => {
+    area.innerHTML = `<div class="tg-cn"><div class="pn ${res}"><div>${side(1).join(' ')}</div><span>⚖️</span><div>${side(2).join(' ')}</div></div><div class="row">${at.map((v, i) => `<button data-i="${i}" class="${v === 1 ? 'l' : v === 2 ? 'r' : ''} ${out.has(i) ? 'no' : ''} ${end && i === bad ? 'hit' : ''}" ${end ? 'disabled' : ''}>${i + 1}</button>`).join('')}</div></div>`;
+    area.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => tap(+b.dataset.i));
+    if (end) return; if (!left) return tgBtns([]);
+    const a = side(1).length, b = side(2).length; tgBtns([[t('tg_coins_w', {n: left}), () => { if (a && a === b) weigh(); else tgMsg(t('tg_coins_same'), 'bad'); }, a && a === b ? 'go' : '']]);
+  };
+  const tap = i => { if (end) return; if (!left) return name(i); at[i] = (at[i] + 1) % 3; res = ''; sfx('tick'); draw(); };
+  const weigh = () => {
+    left--; const L = at[bad] === 1, Rr = at[bad] === 2; res = L ? 'R' : Rr ? 'L' : ''; sfx('wg_clank'); hist.push(1);
+    at.forEach((v, i) => { if (L ? v !== 1 : Rr ? v !== 2 : v !== 0) out.add(i); });
+    const keep = res; draw(); tgMsg(t(L ? 'tg_coins_l' : Rr ? 'tg_coins_r' : 'tg_coins_eq') + ' ' + t(left ? 'tg_coins_again' : 'tg_coins_name')); tgBtns([]);
+    later(() => { if (end) return; at.fill(0); res = ''; draw(); }, keep ? 1500 : 1200);
+  };
+  const name = i => { end = true; const win = i === bad; draw(); sfx(win ? 'coin' : 'empty'); tgMsg(t(win ? 'tg_coins_yes' : 'tg_coins_no', {n: bad + 1}), win ? 'good' : 'bad'); tgBtns([[t('tb_next'), () => done(win), 'go']]); };
+  tgMsg(t('tg_coins_go', {n: N})); draw();
+};
+if (devUnlocked()) devUnlockAll();
 /* ---------- v29: curses, special ammo, demon memory, dealer phases, route map, daily, challenges, history ---------- */
 let runCfg = {kind: 'camp'};
 const si = () => Math.max(0, Math.min(4, S.stage - 1));

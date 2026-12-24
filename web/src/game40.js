@@ -19,6 +19,8 @@ function tacticianPlan() {
   return 'magnifier';                                                        /* a coin flip: read it */
 }
 const dm = id => !!(S && pve() && S.boss && S.boss.id === id);
+/* duels in which the other side holds no gun and no items */
+const noDuel = () => dm('crawler') || dm('glutton') || dm('weigher');
 
 /* startLoad, after both hands are dealt */
 function demonLoad() {
