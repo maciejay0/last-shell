@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v73';
+const VERSION = 'v74';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -4415,6 +4415,10 @@ Object.assign(TEXT.ja, {sub: 'LAST SHELL · v72', qx_perfect: '完璧', qx_good:
 Object.assign(TEXT.zh, {sub: 'LAST SHELL · v73', qx_skip: '拒绝', qres_skip: '拒绝了', qx_free: '没有代价', qx_may: '它可能加注', qx_raise: '加注后（第一次拒绝时约 {p}% 出现）', log_qte_raise: '🔥 {t}：你拒绝，对方加了注', qr_up_dice: '「怕了？那我加注，好东西都押上。」', qr_up_cards: '「客人别走。这一局，赔率翻倍。」', qr_up_bet: '「嫌少？那就再加一摞。」', qr_up_snatch: '「那我再添一件藏品，如何？」', qr_up_tangle: '「别走嘛！多加一根线，糖也加倍！」', qte_lead: '你的回合偶尔会遇到桌边事件，恶魔的回合偶尔会对你出招，每一种都是一个小游戏。开始前会列出完美、成功、失败各有什么结果。每一种都可以拒绝，拒绝要付一点代价，写在按钮上，总比失败轻。赌徒、庄家、收藏家、双子和「恶魔的赌约」在你第一次拒绝时可能加注：奖励更高，输得更多，再拒绝也更贵。每次装填最多各一次，第一局第一次装填不会出现。伤害先打护甲，不会把你打到 0 HP（爬行者的咬除外）。设置里可调成「宽松」或「自动」（一律按「成功」结算）。收藏 → 小游戏练习 可以随时练。'});
 Object.assign(TEXT.en, {sub: 'LAST SHELL · v73', qx_skip: 'Refuse', qres_skip: 'Refused', qx_free: 'no cost', qx_may: 'it may raise', qx_raise: 'After a raise (about {p}% on the first refusal)', log_qte_raise: '🔥 {t}: you refused, the stakes went up', qr_up_dice: '"Scared? Then I raise. The good stuff too."', qr_up_cards: '"Don\'t leave, guest. This hand pays double."', qr_up_bet: '"Not enough? Here, another stack."', qr_up_snatch: '"What if I add a piece of my collection?"', qr_up_tangle: '"Don\'t go! One more string, double candy!"', qte_lead: 'Now and then a table event pops up on your turn, and demons attack you on theirs; each is a mini-game. Before it starts you see what perfect, success and fail bring. You can refuse any of them for a small price, shown on the button and always lighter than failing. The Gambler, the Dealer, the Collector, the Twins and the "Devil\'s wager" may answer your first refusal with a raise: more to win, more to lose, and a dearer second refusal. At most one of each per load, never on the very first load of a run. Damage hits armor first and never takes you to 0 HP (the Crawler\'s bite can). Settings: "relaxed" or "auto" (always Success). Practise any time under Collection → Mini-games.'});
 Object.assign(TEXT.ja, {sub: 'LAST SHELL · v73', qx_skip: '拒否', qres_skip: '断った', qx_free: '代償なし', qx_may: '上乗せされるかも', qx_raise: '上乗せ後（最初の拒否で約{p}%）', log_qte_raise: '🔥 {t}：断ったら賭けが上がった', qr_up_dice: '「怖いか？なら上乗せだ。いい物も賭ける。」', qr_up_cards: '「お客様、お待ちを。この勝負は倍払いで。」', qr_up_bet: '「足りない？ならもう一山だ。」', qr_up_snatch: '「では、収集品をもう一つ足そう。」', qr_up_tangle: '「行かないで！糸を一本足すよ、飴も倍！」', qte_lead: '自分のターンにはときどき卓のイベント、悪魔のターンには悪魔の技が来る。どれもミニゲームで、始める前に完璧・成功・失敗の結果が表示される。どれも断れるが、少し代償がある（ボタンに表示、失敗より必ず軽い）。ギャンブラー・ディーラー・蒐集家・双子・「悪魔の賭け」は最初に断ったとき上乗せしてくることがある：報酬も損も増え、もう一度断る代償も上がる。装填ごとに最大1回ずつ、ランの最初の装填では起きない。ダメージはアーマーから減り、HP が0になることはない（這い寄る者の噛みつきは例外）。設定で「ゆるめ」「自動」（常に「成功」）にできる。コレクション → ミニゲーム練習 でいつでも練習できる。'});
+/* ---------- v74 text: throwing items at the Crawler, its reach, the booth shuts earlier ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v74', cr_throw: '砸它', cr_back: '退 {n} 步', cr_back_stop: '退 {n} 步，拦住猛冲', cr_far: '已经最远', cr_reach: '会抓到你 −1 HP', log_cr_throw: '🕷️ 用{it}砸中它，退了 {n} 步，还剩 {d} 步', log_cr_tskin: '🕷️ {it}砸在空皮上，皮碎了，剩下的就是真的', log_cr_claw: '🕷️ 它够得着你了：−{n} HP', cr_ft: '空弹打没有它的一边，实弹打它，道具可以砸它', cr_ft_new: '它在哪一面，就往哪一面打实弹；空弹打另一面最安全。点道具可以「砸它」，越重退得越多。离你 1 步时每回合抓你 −1 HP，到你面前就咬', p_crawler: '它没有枪，从走廊爬过来。只有你能开枪：打地面或打天花板。打中它 −HP 并退 1 步；对着它打空弹，它扑近 2 步；空弹打向没有它的一边最安全。道具可以砸它：轻的退 1 步，重的退 3 步。离你 1 步时每回合抓你 −1 HP，爬到面前就咬', d_cr_mirror: '让它看见自己：退 2 步（不用砸）', p_priest: '每次装填说两句弹舱的话，一真一假。指认真话：对，他 −1 HP、下回合不能用道具；错，你 −1 HP 并交出回合；只有开头几发能指认（面板上写着还剩几发），没指认他回 1 HP。他会照着真话开枪', ps_ft_new: '只有一句是真的。点一下选中，再点一下指认：对，他 −1 HP，下回合不能用道具；错，你 −1 HP 并交出回合。只有开头几发能指认，过了他会回血。数字是装填时的第几发。'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v74', cr_throw: 'Throw', cr_back: 'back {n}', cr_back_stop: 'back {n}, stops it', cr_far: 'already far', cr_reach: 'it will reach you, −1 HP', log_cr_throw: '🕷️ {it} hits it: back {n}, now {d} away', log_cr_tskin: '🕷️ {it} tears the empty skin; the other one is real', log_cr_claw: '🕷️ Within reach: −{n} HP', cr_ft: 'Blanks away from it, live shells at it, items can be thrown', cr_ft_new: 'Fire live shells at the side it is on; blanks are safest the other way. Tap an item to throw it: heavier ones push it further. One step away it claws you each turn (−1 HP); at zero it bites', p_crawler: 'It has no gun; it crawls down the corridor. Only you can shoot: floor or ceiling. A hit costs it HP and 1 step; a blank at it brings it 2 closer; a blank the other way is safest. Throw items at it: light ones push it 1 step, heavy ones 3. One step away it claws you for 1 HP a turn; when it arrives it bites', d_cr_mirror: 'Show it its own face: back 2 steps (no need to throw)', p_priest: 'Each load he says two things about the chamber, one true, one false. Name the truth: right, he loses 1 HP and his items for a turn; wrong, you lose 1 HP and your turn. You can only do it in the first few shells (the panel counts them); miss it and he heals 1 HP. He shoots by the truth', ps_ft_new: 'Only one is true. Tap to pick, tap again to name it: right, he loses 1 HP and his items for a turn; wrong, you lose 1 HP and your turn. Only the first few shells allow it; after that he heals. Numbers are the order as loaded.'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v74', cr_throw: '投げる', cr_back: '{n}歩後退', cr_back_stop: '{n}歩後退・突進停止', cr_far: 'もう最遠', cr_reach: '届く：HP−1', log_cr_throw: '🕷️ {it}が命中、{n}歩後退、残り{d}歩', log_cr_tskin: '🕷️ {it}が抜け殻を破った。残ったのが本物', log_cr_claw: '🕷️ 手が届いた：HP−{n}', cr_ft: '空砲はいない側へ、実弾は奴へ。アイテムは投げられる', cr_ft_new: 'いる面に実弾、空砲は反対側が安全。アイテムは「投げる」で押し返せる（重いほど遠くへ）。1歩の距離では毎ターンHP−1、目の前に来ると噛む', p_crawler: '銃を持たず、廊下を這ってくる。撃てるのは君だけ：床か天井。命中でHP減と1歩後退。奴に空砲を撃つと2歩近づく。いない側への空砲が安全。アイテムを投げると、軽い物で1歩、重い物で3歩後退。1歩の距離では毎ターンHP−1、目の前に来ると噛む', d_cr_mirror: '自分の顔を見せる：2歩後退（投げなくてよい）', p_priest: '装填ごとに弾倉について二つ語る。一つは本当、一つは嘘。本当を指名：正解で彼はHP−1、次のターンアイテム不可。外すと自分がHP−1でターン終了。指名できるのは最初の数発だけ（残りは表示される）。しないと彼がHP+1。彼は本当の言葉に従って撃つ', ps_ft_new: '本当は一つだけ。タップで選び、もう一度で指名。正解：彼はHP−1、次のターンアイテム不可。外れ：自分がHP−1でターン終了。指名できるのは最初の数発だけで、過ぎると彼が回復する。数字は装填時の順番。'});
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -12972,9 +12976,9 @@ function psMake(o, n) {
   return {s: ord.map(i => best[i]), t: ord.indexOf(0)};
 }
 const psLive = () => dm('priest') && S.psm && !S.psm.ans && !S.psm.shut;
-/* the booth shuts when this many shells of the load are gone (v71: one earlier than before). If he fired so many before your first turn of the load,
+/* the booth shuts when this many shells of the load are gone (v71 one earlier, v74 one earlier again: at most 1 to 3 shells into the load). If he fired so many before your first turn of the load,
    it stays open for one more shell: you always get one chance to name the truth */
-const psDoor = q => Math.max(Math.floor(q.o.length / 2), 1, q.ext || 0);
+const psDoor = q => Math.max(Math.floor(q.o.length / 2) - 1, 1, q.ext || 0);
 const psOn = () => psLive() && S.psm.o.length - S.mag.length < psDoor(S.psm);
 /* called whenever a turn starts or you may act: too late to name anything? */
 function psShut(end) {
@@ -13403,27 +13407,28 @@ MG.stitch = {
 };
 
 /* ---- his table game: boxes that lie. Exactly one sentence is true, and only one box can hold the coin ---- */
-TG_SIG.priest = 'boxes'; TG_ICON.boxes = '⚱️'; TG_BOTP.boxes = 0.7; TG_PEN.priest = 'sin';
+TG_SIG.priest = 'boxes'; TG_ICON.boxes = '⚱️'; TG_BOTP.boxes = 0.8; TG_PEN.priest = 'sin';
 TG_ALL.splice(TG_ALL.indexOf(TG_COMMON[0]), 0, 'boxes');
 const TB_NAMES = {zh: ['甲', '乙', '丙', '丁'], en: ['A', 'B', 'C', 'D'], ja: ['甲', '乙', '丙', '丁']};
 const tbName = i => (TB_NAMES[lang] || TB_NAMES.en)[i];
 function tbTruth(s, i, coin, T) { switch (s.k) { case 'here': return coin === i; case 'not': return coin !== i; case 'at': return coin === s.a; case 'nat': return coin !== s.a; case 'or': return coin === s.a || coin === s.b; case 'true': return T[s.a]; case 'lie': return !T[s.a]; } }
 /* every (coin, which one is true) that is consistent */
 function tbWorlds(st) { const n = st.length, W = []; for (let c = 0; c < n; c++) for (let j = 0; j < n; j++) { const T = st.map((_, i) => i === j); if (st.every((s, i) => tbTruth(s, i, c, T) === T[i])) W.push([c, j]); } return W; }
-function tbMake(n, deep) {
+/* v74: easier — three boxes that speak only about the coin; no "that one lies" any more. Four boxes only at stage 5 and later */
+function tbMake(n, or) {
   for (let q = 0; q < 4000; q++) {
     const st = Array.from({length: n}, (_, i) => {
-      const o = shuffle(Array.from({length: n}, (_, j) => j).filter(j => j !== i)), k = pick(deep ? ['here', 'not', 'at', 'nat', 'or', 'true', 'lie', 'lie'] : ['here', 'not', 'at', 'nat']);
+      const o = shuffle(Array.from({length: n}, (_, j) => j).filter(j => j !== i)), k = pick(or ? ['here', 'not', 'at', 'nat', 'or'] : ['here', 'not', 'at', 'nat']);
       return {k, a: o[0], b: o[1]};
     });
-    if (new Set(st.map(s => s.k)).size < Math.min(3, n) || (deep && st.filter(s => s.k === 'true' || s.k === 'lie').length > 2)) continue;
+    if (new Set(st.map(s => s.k)).size < Math.min(3, n)) continue;
     const W = tbWorlds(st); if (W.length === 1) return {st, coin: W[0][0], t: W[0][1]};
   }
   return {st: [{k: 'here'}, {k: 'not'}, {k: 'nat', a: 0}], coin: 1, t: 2};
 }
 const tbText = s => t('tb_' + s.k, {x: s.a === undefined ? '' : tbName(s.a), y: s.b === undefined ? '' : tbName(s.b)});
 TGAMES.boxes = function (done) {
-  const area = tgEl('area'), lv = tgS(), G = tbMake(lv >= 3 ? 4 : 3, lv >= 3), n = G.st.length; window.__tb = G;
+  const area = tgEl('area'), lv = tgS(), G = tbMake(lv >= 5 ? 4 : 3, lv >= 4), n = G.st.length; window.__tb = G;
   const gone = tgIntel() ? pick(G.st.map((_, i) => i).filter(i => i !== G.coin)) : -1;
   area.innerHTML = `<div class="tg-bx">${G.st.map((s, i) => `<button class="tg-box ${i === gone ? 'no' : ''}" data-b="${i}"><b>${tbName(i)}</b><span>「${esc(tbText(s))}」</span><i class="r"></i></button>`).join('')}</div>`;
   tgMsg(gone >= 0 ? t('tg_boxes_tip', {x: tbName(gone)}) : t('tg_boxes_go')); tgBtns([]);
@@ -13444,6 +13449,8 @@ if (devUnlocked()) devUnlockAll();
      at it:   live → damage, one step back, and it drops off the ceiling; blank → it hears the click and springs two steps closer
      away:    blank → nothing happens and you act again (a safe place for blanks); live → wasted
    After every turn of yours it does what it announced: crawl 1 · lunge 3 (a hit stops it) · change surface and crawl 1 · listen (crawl 1, plus 1 per item you used).
+   One step away it can already reach you: ending its turn there costs 1 HP (v74).
+   Your items work as always, or you throw one at it: the heavier, the further back it goes (v74).
    At zero steps it bites — a struggle mini-game decides how much it costs — and you kick it back two to four steps.
    Enraged it sheds its skin: a decoy on the other surface. Only the real one moves. ---------- */
 BOSSES.crawler = {icon: '🕷️', style: 'crawl'};
@@ -13515,19 +13522,55 @@ async function crawlTurn() {
   if (!BOT) { sfx(n >= 3 ? 'cr_rush' : n ? 'cr_step' : 'cr_hiss'); if (n >= 3) { SC.shake = 0.05; buzz([30, 20, 30]); } }
   render(); await wait(n ? 950 : 600); if (g0 !== gen || !S || S.over) return;
   if (c.d <= 0) return crBite(g0);
+  if (c.d === 1 && plan !== 'jam') return crClaw(g0);
   crPlan(); S.busy = false;
   if (Math.random() < 0.3) taunt(c.d <= 2 ? 'near' : 'bossItem', undefined);
   proceed(1);
+}
+/* one step away: a borrowed arm reaches you */
+async function crClaw(g0) {
+  const d = hurt(1, 1); if (d) { S.tookDmg = true; if (R('reactive')) { if (!S.reactive) trig('rel', 'reactive', t('tx_next1')); S.reactive = true; } }
+  addLog('log_cr_claw', {n: d}); if (!BOT) { sfx(d ? 'hurt' : 'clink'); SC.shake = 0.08; buzz([40, 20, 40]); bossAct('cr_rear', true); } render();
+  await wait(800); if (g0 !== gen || !S || S.over) return;
+  crPlan(); crSettle(g0);
+}
+/* after it hurt you: alive? then your turn */
+async function crSettle(g0) {
+  render(); rescue(); adrenCheck();
+  if (S.hp[1] <= 0) { S.busy = true; S.winLine = taunt('win', undefined, true) || bossLine('win'); await wait(1500); if (g0 !== gen || !S) return; return endDuel(); }
+  if (S.hp[2] <= 0) { S.busy = true; await bossDeathAnim(); if (g0 !== gen) return; return endDuel(); }
+  S.busy = false; proceed(1);
+}
+/* ---- throwing: how far back each item knocks it; the heavy ones also stop a lunge ---- */
+const CR_W = {smoke: 1, pills: 1, magnifier: 1, phone: 1, beer: 2, inverter: 2, jammer: 2, saw: 3, cuffs: 3}; /* the mirror drives it back by being used */
+const crCanThrow = k => !!(dm('crawler') && S.cr && CR_W[k] && S.items[1][k] > 0 && S.noItems !== 1);
+async function crThrow(k) {
+  if (!crCanThrow(k) || S.turn !== 1 || S.busy || S.over) return;
+  const g0 = gen, c = S.cr, w = CR_W[k]; S.busy = true; sel = null; selN = 1; S.items[1][k]--; render();
+  if (!BOT) { await crFly(k, w); if (g0 !== gen || !S || S.over) return; }
+  if (c.skin && Math.random() < 0.5) { c.skin = null; addLog('log_cr_tskin', {it: '#' + k}); }
+  else {
+    const d0 = c.d; crBack(w); addLog('log_cr_throw', {it: '#' + k, n: c.d - d0, d: c.d});
+    if (w >= 3 && c.plan === 'dash' && !c.hit) { c.hit = true; addLog('log_cr_stop'); }
+  }
+  S.busy = false; render(); if (S.phase === 'play' && !S.over) save();
+}
+/* the item tumbles down the corridor and hits it */
+async function crFly(k, w) {
+  const r = $('scene').getBoundingClientRect(), h = toApp(HEAD()), app = $('app').getBoundingClientRect(), x0 = r.left + r.width / 2 - app.left, y0 = r.bottom - app.top - 10;
+  const e = document.createElement('div'); e.style.cssText = `position:absolute;left:${x0}px;top:${y0}px;width:56px;height:56px;margin:-28px;z-index:30;pointer-events:none;font-size:44px;line-height:56px;text-align:center`;
+  const u = itemIconURL(k); e.innerHTML = u ? `<img src="${u}" style="width:100%;height:100%;object-fit:contain">` : ICON[k]; $('app').appendChild(e);
+  sfx('m_hover'); const dx = h[0] - x0, dy = h[1] - y0, ms = D(300 + w * 40);
+  anim(e, [{transform: 'none'}, {transform: `translate(${dx * 0.55}px,${dy * 0.55 - 70}px) rotate(400deg) scale(.8)`, offset: 0.55}, {transform: `translate(${dx}px,${dy}px) rotate(760deg) scale(.45)`}], ms, {fill: 'forwards'});
+  await new Promise(q => setTimeout(q, ms)); e.remove(); if (!S) return;
+  sfx(w >= 3 ? 'clank' : 'thud'); SC.shake = 0.03 + w * 0.025; SC.hit = 0.35 + w * 0.12; buzz(20 * w); bossAct('stagger', true); await wait(260);
 }
 /* it has arrived */
 function crBite(g0) {
   const c = S.cr; c.bites++; c.lane = 'floor'; c.rear = true; if (c.skin) { c.skin.lane = 'ceil'; } render();
   const after = async () => {
     if (g0 !== gen || !S || S.over) return;
-    c.rear = false; c.d = {perfect: 4, good: 3, fail: 2}[c.res] || 3; crPlan(); render(); rescue(); adrenCheck();
-    if (S.hp[1] <= 0) { S.busy = true; S.winLine = taunt('win', undefined, true) || bossLine('win'); await wait(1500); if (g0 !== gen || !S) return; return endDuel(); }
-    if (S.hp[2] <= 0) { S.busy = true; await bossDeathAnim(); if (g0 !== gen) return; return endDuel(); }
-    S.busy = false; proceed(1);
+    c.rear = false; c.d = {perfect: 4, good: 3, fail: 2}[c.res] || 3; crPlan(); return crSettle(g0);
   };
   if (sysOn('qte')) return runQte({side: 'boss', id: 'grab', boss: 'crawler'}, after);
   c.res = 'good'; crHurt(2); if (!BOT) { sfx('hurt'); SC.shake = 0.12; } render(); return wait(700).then(after);
@@ -13550,7 +13593,15 @@ qteRoll = function (pid) { return pid === 2 && dm('crawler') ? null : _qteRoll67
 
 /* ---- hooks ---- */
 const _aiStep67 = aiStep;
-aiStep = async function () { if (S && S.turn === 2 && dm('crawler')) return crawlTurn(); return _aiStep67.apply(this, arguments); };
+aiStep = async function () {
+  if (S && S.turn === 2 && dm('crawler')) return crawlTurn();
+  /* the balance bot throws the lightest thing that keeps it out of reach */
+  if (BOT && S && S.turn === 1 && dm('crawler') && S.cr && !S.busy && !S.over && !window.__NOTHROW && S.cr.d - crSteps() <= 1 && S.cr.d < CR_MAX) {
+    const need = 2 + crSteps() - S.cr.d, own = ['pills', 'smoke', 'phone', 'magnifier', 'beer', 'jammer', 'inverter', 'cuffs', 'saw'].filter(crCanThrow), k = own.find(x => CR_W[x] >= need) || own.find(x => CR_W[x] >= 2);
+    if (k) { await crThrow(k); return later(aiStep, 30); }
+  }
+ return _aiStep67.apply(this, arguments);
+};
 const _give67 = give;
 give = function (pid) { if (pid === 2 && dm('crawler')) return false; return _give67.apply(this, arguments); };
 const _demonLoad67 = demonLoad;
@@ -13592,6 +13643,8 @@ pickOrder = function () {
 #crp .ce{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 #crp .ce i{height:26px;border-radius:6px;background:#23281d;border:1px solid #363f2b;font:700 11px/24px Oswald,sans-serif;color:#66704f;text-align:center;position:relative}
 #crp .ce i.go{background:#3d3a1a;border-color:#8a8232;color:#e6dc7a}
+#crp .ce i.rch{color:#d88a6e;border-color:#6b3a2c}#crp .ph em{font-style:normal;color:#ff9a80}
+#sheet .crtb{display:grid;gap:6px}#sheet .use.thr{background:linear-gradient(160deg,#b9cf52,#7b8d2c);line-height:1.15;padding:4px 8px}#sheet .use.thr small{display:block;font-size:11px;font-weight:600}#sheet .use.thr:disabled{background:#2b2724}
 #crp .ce i.me{background:#4a1c18;border-color:#8f342c;color:#ffb8a8}
 #crp .ce i.at{background:#c9dc46;border-color:#f4ffb0;color:#10140a;font-size:16px;box-shadow:0 0 12px #c8dc4077}
 #crp .ce i.at::after{content:attr(data-d);position:absolute;right:2px;bottom:-1px;font:700 9px/10px Oswald,sans-serif;color:#2c3308}
@@ -13609,9 +13662,9 @@ function crRender() {
   const n = crSteps(), two = !!c.skin, has = l => c.lane === l || (two && c.skin.lane === l), at = l => (c.lane === l ? c.d : two && c.skin.lane === l ? c.skin.d : -1);
   const to = l => (c.plan === 'climb' ? crOther(l) : l), ends = {floor: [], ceil: []}; for (const l of ['floor', 'ceil']) if (has(l)) ends[to(l)].push(Math.max(0, at(l) - n));
   if (Math.min(...['floor', 'ceil'].filter(has).map(l => at(l) - n)) <= 0) el.classList.add('hot');
-  const row = l => `<div class="ln"><span>${crName(l)}</span><div class="ce">${[6, 5, 4, 3, 2, 1, 0].map(k => { const a = at(l) === k, g = !a && ends[l].includes(k); return `<i class="${a ? 'at' : g ? 'go' : k === 0 ? 'me' : ''}" data-d="${k}">${a ? '🕷️' : k === 0 ? t('cr_you') : k}</i>`; }).join('')}</div></div>`;
+  const row = l => `<div class="ln"><span>${crName(l)}</span><div class="ce">${[6, 5, 4, 3, 2, 1, 0].map(k => { const a = at(l) === k, g = !a && ends[l].includes(k); return `<i class="${k === 1 ? 'rch ' : ''}${a ? 'at' : g ? 'go' : k === 0 ? 'me' : ''}" data-d="${k}">${a ? '🕷️' : k === 0 ? t('cr_you') : k === 1 ? '✋' : k}</i>`; }).join('')}</div></div>`;
   const first = !store.get('br_crw', false);
-  el.innerHTML = `<div class="ph">${t('cr_next')} <b>${t('cr_p_' + c.plan)}</b><span>${t('cr_pd_' + c.plan + (c.plan === 'dash' && c.hit ? '0' : ''), {n, to: crName(to(c.lane))})}</span></div>${row('ceil')}${row('floor')}<div class="ft ${first || two ? '' : 'old'}">${t(two ? 'cr_ft2' : first ? 'cr_ft_new' : 'cr_ft')}</div>`;
+  el.innerHTML = `<div class="ph">${t('cr_next')} <b>${t('cr_p_' + c.plan)}</b><span>${t('cr_pd_' + c.plan + (c.plan === 'dash' && c.hit ? '0' : ''), {n, to: crName(to(c.lane))})}${!two && c.d - n === 1 ? ` · <em>${t('cr_reach')}</em>` : ''}</span></div>${row('ceil')}${row('floor')}<div class="ft ${first || two ? '' : 'old'}">${t(two ? 'cr_ft2' : first ? 'cr_ft_new' : 'cr_ft')}</div>`;
   $('t-self').textContent = t('cr_shoot_ceil'); $('t-enemy').textContent = t('cr_shoot_floor');
   if (canAct()) {
     const e = dmgCalc(1, 'enemy'), txt = l => (has(l) ? t(two ? 'cr_sub_maybe' : 'cr_sub_hit', {d: e.net}) : t('cr_sub_empty'));
@@ -13623,10 +13676,17 @@ function crRender() {
 }
 const _render67 = render;
 render = function () { const w0 = $('b-self').querySelector('.ragew'); if (w0) w0.remove(); const r = _render67.apply(this, arguments); try { crRender(); } catch (e) { console.warn('crp', e); } return r; };
+/* a second button on the item: throw it */
+function crThrowBtn() {
+  const u = $('sh-use'), k = sel, ok = canAct() && crCanThrow(k), far = S.cr.d >= CR_MAX, n = Math.min(CR_W[k], CR_MAX - S.cr.d), box = document.createElement('div'); box.className = 'crtb';
+  u.before(box); box.appendChild(u); const b = document.createElement('button'); b.className = 'use thr'; b.id = 'sh-throw'; b.disabled = !ok || far;
+  b.innerHTML = `${t('cr_throw')}<small>${far ? t('cr_far') : t(CR_W[k] >= 3 && S.cr.plan === 'dash' && !S.cr.hit ? 'cr_back_stop' : 'cr_back', {n})}</small>`; b.onclick = () => { if (canAct()) crThrow(k); }; box.appendChild(b);
+}
+document.addEventListener('keydown', e => { if (e.code === 'KeyT' && !e.repeat && S && sel && !topOverlay() && !$('qte')) { const b = $('sh-throw'); if (b && !b.disabled) { b.click(); e.preventDefault(); } } });
 /* two items do something else against it */
 const _renderSheet67 = renderSheet;
-renderSheet = function () { const r = _renderSheet67.apply(this, arguments); if (dm('crawler') && ['jammer', 'mirror', 'cuffs'].includes(sel)) { const sp = $('sheet').querySelector('div:nth-child(2)>span:last-child'); if (sp) sp.textContent = t('d_cr_' + sel); } return r; };
-for (const k of ['fall', 'stop', 'click', 'scare', 'skin', 'jam', 'cold', 'bite', 'reload', 'molt', 'mirror', 'hear']) TRIG_LOG['log_cr_' + k] = ['boss', 'crawler'];
+renderSheet = function () { const r = _renderSheet67.apply(this, arguments); if (dm('crawler') && S.cr && !BOT && CR_W[sel] && $('sh-use')) crThrowBtn(); if (dm('crawler') && ['jammer', 'mirror', 'cuffs'].includes(sel)) { const sp = $('sheet').querySelector('div:nth-child(2)>span:last-child'); if (sp) sp.textContent = t('d_cr_' + sel); } return r; };
+for (const k of ['claw', 'throw', 'tskin', 'fall', 'stop', 'click', 'scare', 'skin', 'jam', 'cold', 'bite', 'reload', 'molt', 'mirror', 'hear']) TRIG_LOG['log_cr_' + k] = ['boss', 'crawler'];
 
 /* ---------- loot ---------- */
 Object.assign(REL, {

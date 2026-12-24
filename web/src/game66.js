@@ -48,9 +48,9 @@ function psMake(o, n) {
   return {s: ord.map(i => best[i]), t: ord.indexOf(0)};
 }
 const psLive = () => dm('priest') && S.psm && !S.psm.ans && !S.psm.shut;
-/* the booth shuts when this many shells of the load are gone (v71: one earlier than before). If he fired so many before your first turn of the load,
+/* the booth shuts when this many shells of the load are gone (v71 one earlier, v74 one earlier again: at most 1 to 3 shells into the load). If he fired so many before your first turn of the load,
    it stays open for one more shell: you always get one chance to name the truth */
-const psDoor = q => Math.max(Math.floor(q.o.length / 2), 1, q.ext || 0);
+const psDoor = q => Math.max(Math.floor(q.o.length / 2) - 1, 1, q.ext || 0);
 const psOn = () => psLive() && S.psm.o.length - S.mag.length < psDoor(S.psm);
 /* called whenever a turn starts or you may act: too late to name anything? */
 function psShut(end) {
