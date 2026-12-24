@@ -59,6 +59,7 @@ function migrate(s) {
   if (s.mode !== 'pve') s.mode = 'pve';
   return s;
 }
+const runExtras = () => [(S.gunmod && S.gunmod !== 'none') ? GUN_MODS[S.gunmod] + ' ' + t('gm_' + S.gunmod) : '', (S.curses || []).map(c => CURSES[c]).join(' ')].filter(Boolean).join(' ');
 function extraRunLines() {
   if (!S) return [];
   const out = [];
@@ -110,7 +111,7 @@ function showRoute() {
   const track = S.path.map(n => `<i>${ROUTE_NODES[n]}</i>`).join('<b>›</b>');
   show('ov-route', `<div class="ver h" style="--i:${i++}">${t('route_kick')} · ${stageLabel()}</div>
     <h2 class="h" style="color:var(--gold);--i:${i++}">${t('route_title')}</h2>
-    <p class="stats" style="--i:${i++}">HP ${S.hp[1]}/${S.maxHp[1]} · ${t('chips_total', {n: S.chips})}${S.stage === 5 ? ' · ' + BOSSES[nextId].icon + ' ' + t('route_final') : ''}</p>
+    <p class="stats" style="--i:${i++}">HP ${S.hp[1]}/${S.maxHp[1]} · ${t('chips_total', {n: S.chips})}${S.stage === 5 ? ' · ' + BOSSES[nextId].icon + ' ' + t('route_final', {b: t('b_' + nextId)}) : ''}</p>
     ${track ? `<div class="track" style="--i:${i++}">${track}<b>›</b><i class="q">?</i></div>` : ''}
     ${S.routeOpts.map(n => `<button class="card node n-${n}" style="--i:${i++}" data-n="${n}"><span class="ci">${ROUTE_NODES[n]}</span><span><b>${t('rn_' + n)}</b><span>${t('rnd_' + n, {h: healTxt})}</span></span></button>`).join('')}
     <div class="row" style="--i:${i++}"><button class="chip" id="rt-build">🧬 ${t('build')}</button></div>`);

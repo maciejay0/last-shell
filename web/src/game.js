@@ -17,7 +17,7 @@ function saveStats() { if (!BOT) store.set('br_stats_v23', stats); }
 function see(kind, id) {
   if (BOT || !id || seen[kind].includes(id)) return;
   seen[kind].push(id); store.set('br_seen_v23', seen);
-  if (ITEMS.every(k => seen.items.includes(k)) && BOSS_POOL.concat('dealer').every(b => seen.boss.includes(b))) unlock(30);
+  if (ITEMS.every(k => seen.items.includes(k)) && BOSS_POOL.every(b => b === 'mimic' || seen.boss.includes(b))) unlock(30);
 }
 function toast(msg) {
   const el = $('toast'); el.textContent = msg; el.style.display = 'none'; void el.offsetWidth; el.style.display = 'block';
@@ -99,7 +99,7 @@ function revealRandom(pid, k) {
 function bossHp() {
   let h = DIFF[S.diff].boss[si()];
   if (S.twisted) h += 2; if (S.fate === 'greedy') h += 1;
-  if (S.boss.elite) h += 2; if (curse('csoul')) h += 3; if (S.boss.id === 'pale') h += 6;
+  if (S.boss.elite) h += 2; if (curse('csoul')) h += 3; if (S.boss.id === 'pale') h += 4; /* v79: 6 → 4, because stage 5 went up by 2 */
   return h + (S.pact || 0);
 }
 const stageHeal = () => DIFF[S.diff].heal;
@@ -199,7 +199,7 @@ function showRules() {
       </tbody></table></div>`;
   }
   if (tab === 'items') body = `<p class="stats">${t('rb_items_lead')} ${t('weight_note')}</p><div class="list">${ITEMS.slice().sort((a, b) => ITEM_TIER[b] - ITEM_TIER[a]).map(k => `<div class="row2 tierbg" style="--tc:${tierCol(ITEM_TIER[k])}"><span class="ri">${ICON[k]}</span><div><b>${t('i_' + k)}</b> ${tierBadge(ITEM_TIER[k])} <span class="pc">${pct1(ITEM_CHANCE[k])} · ${t('weight_n', {n: ITEM_W[k]})}</span><span class="d">${t('d_' + k)}</span></div></div>`).join('')}</div>`;
-  if (tab === 'boss') body = `<div class="list">${BOSS_IDS.map((b, i) => b === 'pale' && !seen.boss.includes('pale') ? `<div class="row2 unk"><span class="ri">❔</span><div><b>${t('cx_unknown')}</b><span class="d">${t('pale_hint')}</span></div></div>` : `<div class="row2"><span class="ri">${BOSSES[b].icon}</span><div><b>${t('b_' + b)}</b> <span class="pc">${b === 'dealer' ? t('lb_final') : b === 'pale' ? t('lb_hidden') : t('lb_stage14')}</span><span class="d">${t('lb_passive')}：${t('p_' + b)}</span><span class="d">${t('en_' + b)}</span><span class="d">${t('lb_style')}：${t('ai_' + BOSSES[b].style)}</span></div></div>`).join('')}</div>`;
+  if (tab === 'boss') body = `<div class="list">${BOSS_IDS.map((b, i) => b === 'pale' && !seen.boss.includes('pale') ? `<div class="row2 unk"><span class="ri">❔</span><div><b>${t('cx_unknown')}</b><span class="d">${t('pale_hint')}</span></div></div>` : `<div class="row2"><span class="ri">${BOSSES[b].icon}</span><div><b>${t('b_' + b)}</b> <span class="pc">${b === 'pale' ? t('lb_hidden') : t('lb_stage14')}</span><span class="d">${t('lb_passive')}：${t('p_' + b)}</span><span class="d">${t('en_' + b)}</span><span class="d">${t('lb_style')}：${t('ai_' + BOSSES[b].style)}</span></div></div>`).join('')}</div>`;
   if (tab === 'ev') { const tot = EVENTS.reduce((s, e) => s + e[1], 0); body = `<div class="list">${EVENTS.map(([id, w]) => `<div class="row2"><span class="ri">${EV_ICON[id]}</span><div><b>${t('ev_' + id)}</b> <span class="pc">${pct1(w / tot)} · ${t('weight_n', {n: w})}</span><span class="d">${t('evd_' + id)}</span></div></div>`).join('')}</div><p class="stats">${t('weight_note')} ${t('rb_ev_note')}</p>`; }
   if (tab === 'build') body = `<p class="stats">${t('rb_build_lead')}</p>
     <h3>${t('talent_lbl')}</h3><div class="list">${TALENTS.map(x => `<div class="row2"><span class="ri">${x.icon}</span><div><b>${t('t_' + x.id)}</b> ${tagChip(TALENT_TAG[x.id], ' +1')}<span class="d">${t('td_' + x.id)}</span></div></div>`).join('')}</div>
@@ -457,7 +457,7 @@ function newRun(mode, talent, fate, gunmod) {
     kind: cfg.kind || 'camp', rules: JSON.parse(JSON.stringify(cfg.rules || {})), daily: cfg.date || null, chal: cfg.chal || null, gunmod: gunmod || 'none',
     curses: [], learned: null, mem: null, path: [], elite: null, battleBonus: false, legendNext: false, paleNext: false, routeOpts: null,
     mods: [], poison: {1: 0, 2: 0}, freeze: 0, hexNext: false, hexOn: false, hl: [], maxHit: 0, totLoads: 0, prevBoss: null,
-    stage: 1, order: pickOrder(fate).concat(Math.random() < 0.5 ? 'mimic' : 'dealer'),
+    stage: 1, order: pickOrder(fate),
     boss: null, hp: {1: 0, 2: 0}, maxHp: {1: 0, 2: 0}, armor: {1: 0, 2: 0}, items: {1: emptyInv(), 2: emptyInv()},
     mag: [], gold: [], know: {1: [], 2: []}, tray: [], loadNo: 0, event: 'normal', event2: null, doubleEv: false, turn: 1,
     saw: 0, sawKeep: false, cuffed: 0, cuffLock: {1: false, 2: false}, jam: {1: 0, 2: 0}, trap: false, deal: false, sharedDeal: false, heat: 0,
@@ -467,12 +467,6 @@ function newRun(mode, talent, fate, gunmod) {
     alert: 0, noItems: 0, hint: null, dcopy: null, tookDmg: false,
     stats: {dmg: 0, shots: 0}, log: [], phase: 'play', busy: false, viewer: 1, aiUses: 0, rewards: null, picks: 0, after: 'stage', enc: null, over: false, resume: 0
   };
-  if (mode === 'pve' && (S.diff === 'easy' || !stats.clears)) {
-    /* the demons with the most to read wait until stages 3–4 for newcomers */
-    const hardIds = ['tactician', 'priest', 'crawler', 'twins', 'glutton', 'weigher', 'writer'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
-    while (late.length > 2) { const x = late.pop(), k = pick(BOSS_POOL.filter(b => !hardIds.includes(b) && !S.order.includes(b))); S.order[S.order.indexOf(x)] = k; }
-    if (late.length) { const rest = S.order.slice(0, 4).filter(b => !hardIds.includes(b)); S.order = rest.slice(0, 2).concat(shuffle(rest.slice(2).concat(late)), S.order.slice(4)); }
-  }
   let mh = Math.max(4, DIFF[S.diff].php + fateHp(fate) + (cfg.hpd || 0));
   if (S.rules.maxHp) mh = S.rules.maxHp;
   S.maxHp[1] = mh; S.hp[1] = mh;
@@ -554,6 +548,7 @@ function startLoad() {
     if (R('prophet')) { S.know[1][0] = m[0] ? 1 : 2; addLog('log_prophet', {r: m[0] ? '$live' : '$blank'}, 1); }
     let extra = 0;
     const see1 = (kind, id, n) => { extra += n; trig(kind, id, t('tx_see', {n: n >= total ? total : n})); };
+    if (S.fate === 'russian') see1('fate', 'russian', 1); /* v81: the one live shell hurts both the same, so you get a look */
     if (R('thirdeye')) see1('rel', 'thirdeye', 1);
     if (S.soul && S.soul.insight) see1('soul', 'insight', 1);
     if (set4('intel')) see1('set', 'intel:4', 2);
@@ -1407,6 +1402,7 @@ function peekHtml(el) {
     return card('🧮', t(tg === 'self' ? 'fx_title_self' : 'fx_title_enemy'), `<span class="pk-f">${esc(dmgFormula(c))}</span>${line(t('fx_note'))}`);
   }
   if (el.id === 'evt') { const evs = [S.event, S.event2].filter(Boolean); return card(evs.map(e => EV_ICON[e]).join(''), evs.map(e => t('ev_' + e)).join(' + '), evs.map(e => line(t('evd_' + e))).join('')); }
+  if (el.id === 'fatep' && !S.fate) return runExtras() ? card('🎒', t('run_lbl'), extraRunLines().map(line).join('')) : '';
   if (el.id === 'fatep') return S.fate ? card(FATES[S.fate], t('fate_lbl') + ' · ' + t('f_' + S.fate), line(t('fd_' + S.fate)) + extraRunLines().map(line).join('')) : '';
   if (el.id === 'boss') {
     if (S.mode === 'pvp') return '';
@@ -1443,6 +1439,7 @@ function renderSheet(v) {
   if (!sel || !S || $('table').classList.contains('cine')) { sh.className = ''; sh.innerHTML = ''; return; }
   let icon, title, desc, useBtn = '', tc = '';
   if (sel === 'event') { icon = [S.event, S.event2].filter(Boolean).map(e => EV_ICON[e]).join(''); const evs = [S.event, S.event2].filter(Boolean); title = evs.map(e => t('ev_' + e)).join(' + '); desc = evs.map(e => t('evd_' + e)).join(' / '); }
+  else if (sel === 'fate' && !S.fate && runExtras()) { icon = '🎒'; title = t('run_lbl'); desc = extraRunLines().join(' / '); }
   else if (sel === 'fate') { if (!S.fate) { sel = null; sh.className = ''; return; } icon = FATES[S.fate]; title = t('fate_lbl') + ' · ' + t('f_' + S.fate); desc = [t('fd_' + S.fate)].concat(extraRunLines()).join(' / '); }
   else if (sel === 'boss') {
     const b = S.boss.id; icon = BOSSES[b].icon; title = S.mode === 'pvp' ? t('p' + (3 - v)) : t('b_' + b);
@@ -1485,8 +1482,9 @@ function render() {
   $('evt').textContent = evs.map(e => EV_ICON[e] + ' ' + t('ev_' + e)).join(' + ');
   $('evt').style.visibility = S.loadNo ? 'visible' : 'hidden';
   $('fatep').textContent = S.fate ? FATES[S.fate] + ' ' + t('f_' + S.fate) + (S.curses || []).map(c => ' ' + CURSES[c]).join('') + (S.gunmod && S.gunmod !== 'none' ? ' ' + GUN_MODS[S.gunmod] : '') : '';
-  if (!S.fate && S.sys) $('fatep').textContent = t('sys_tag');
-  $('fatep').style.display = S.fate || S.sys ? '' : 'none';
+  /* v80: a run without a fate used to say "custom systems" here all the time; now the chip names the gun mod and curses, or is gone */
+  const bare = !S.fate && runExtras(); if (bare) $('fatep').textContent = bare;
+  $('fatep').style.display = S.fate || bare ? '' : 'none';
   const seatPip = {[topId]: ['hp2', 'e'], [botId]: ['hp1', 'p']};
   for (const pid of [1, 2]) {
     const [el, c] = seatPip[pid], old = prevHp ? prevHp[pid] : S.hp[pid], cur = S.hp[pid];

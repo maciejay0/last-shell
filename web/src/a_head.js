@@ -9,7 +9,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v78';
+const VERSION = 'v81';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -25,8 +25,8 @@ const ITEM_CHANCE = (() => { const tot = ITEMS.reduce((s, k) => s + ITEM_W[k], 0
 /* ---------- difficulty table (also printed in the rules) ---------- */
 const DIFF = {
   easy:   {php: 11, boss: [3, 4, 5, 6, 7],  heal: 99, pItems: '2', bItems: [1, 1, 1, 1, 1], mist: [0.34, 0.28, 0.24, 0.2, 0.17], smartFrom: 3},
-  normal: {php: 10, boss: [4, 5, 6, 7, 10],  heal: 4,  pItems: '2·1', bItems: [1, 1, 1, 1, 1], mist: [0.22, 0.16, 0.12, 0.08, 0.05], smartFrom: 2},
-  hard:   {php: 8,  boss: [4, 6, 7, 7, 11], heal: 3,  pItems: '2·1', bItems: [1, 1, 1, '2·1', '2·1'], mist: [0.16, 0.12, 0.08, 0.06, 0.04], smartFrom: 1}
+  normal: {php: 10, boss: [4, 5, 6, 7, 12],  heal: 4,  pItems: '2·1', bItems: [1, 1, 1, 1, 1], mist: [0.22, 0.16, 0.12, 0.08, 0.05], smartFrom: 2},
+  hard:   {php: 8,  boss: [4, 6, 7, 7, 12], heal: 3,  pItems: '2·1', bItems: [1, 1, 1, '2·1', '2·1'], mist: [0.16, 0.12, 0.08, 0.06, 0.04], smartFrom: 1}
 };
 const DEAL_BASE = 0.18;
 
@@ -36,7 +36,7 @@ const BOSSES = {
   dealer:{icon:'🃏',style:'card'}, digger:{icon:'⚰️',style:'digger'}, collector:{icon:'🏺',style:'hoard'}, pale:{icon:'👁',style:'card'}, mimic:{icon:'🪞',style:'card'}, p2:{icon:'👤',style:'standard'}
 };
 const BOSS_IDS = ['butcher','gambler','doctor','tactician','digger','collector','dealer','mimic','pale'];
-const BOSS_POOL = ['butcher','gambler','doctor','tactician','digger','collector'];
+const BOSS_POOL = ['butcher','gambler','doctor','tactician','digger','collector','dealer','mimic']; /* v79: every stage from 1 to 5 draws from this pool; the later files add their demons */
 /* v47: fog retired (it only hid a number); bomb, thieves and payback added */
 const EVENTS = [['normal',24],['overheat',8],['blood',6],['supply',8],['vision',8],['golden',9],['swap',6],['stakes',5],['misfire',7],['echo',8],['ammo',7],['bomb',8],['thieves',8],['payback',8]];
 const EV_ICON = {bomb:'💣',thieves:'🦝',payback:'🩹',ammo:'💥',normal:'🌙',overheat:'🔥',blood:'🩸',supply:'📦',vision:'👁️',fog:'🌫️',golden:'⭐',swap:'🎁',stakes:'💰',misfire:'⚙️',echo:'🔔'};

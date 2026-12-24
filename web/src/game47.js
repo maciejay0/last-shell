@@ -1,11 +1,11 @@
 /* ---------- v47: fate × demon combos, one event per duel and three new events, a calmer duel screen, route animations ---------- */
 
 /* some fates make one demon far harder (russian roulette = one live shell and many blanks, which the digger turns into armor);
-   such pairs are drawn less often. Weights multiply the demon's chance of being picked for stages 1–4 */
+   such pairs are drawn less often. Weights multiply the demon's chance of being picked for the run */
 const FATE_BOSS_W = {russian: {digger: 0.15, butcher: 0.6}, blind: {gambler: 0.6}, glass: {butcher: 0.6}};
 function pickOrder(fate) {
   const w = FATE_BOSS_W[fate] || {}, pool = BOSS_POOL.slice(), out = [];
-  while (out.length < 4 && pool.length) { const k = weighted(pool.map(id => [id, w[id] === undefined ? 1 : w[id]])); out.push(k); pool.splice(pool.indexOf(k), 1); }
+  while (out.length < 5 && pool.length) { const k = weighted(pool.map(id => [id, w[id] === undefined ? 1 : w[id]])); out.push(k); pool.splice(pool.indexOf(k), 1); }
   return out;
 }
 

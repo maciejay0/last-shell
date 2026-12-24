@@ -164,7 +164,7 @@ NAME_HTML.verdict = (id, ep) => `<div class="ep">⚖ ${ep}</div><div class="nm h
 /* ---- voice, brass noises and score ---- */
 VOICE2.weigher = {f0: 112, src: 'square', dur: 0.11, fk: 0.95, ring: 0.35, lp: 2800, rev: 0.45, glide: 0, jit: 0.05, vol: 0.5};
 TTS_PREF.weigher = ['m', 0.6, 0.9];
-VO_FX.weigher = {gain: 1.1, rate: 0.96, ring: 0.18, hp: 140, lp: 4400, rev: 0.45};
+VO_FX.weigher = {gain: 1.1, rate: 0.96, ring: 30, ringMix: 0.18, hp: 140, lp: 4400, rev: 0.45};
 DMP.weigher = {gain: 1.35, root: 61.7, sc: [0, 2, 3, 5, 7, 8, 11], bpm: 72, bar: 4, drone: ['triangle', 420, 0.035], tick: 1, toll: 1, bass: [0, 2], lead: ['bell', 0.32, 1]};
 Object.assign(SFX2, {
   wg_clank: t => { sO(t, 'triangle', 1700, 1500, 0.4, 0.26, {rev: 0.45}); sO(t, 'sine', 2660, 2500, 0.3, 0.12, {rev: 0.5}); sN(t, 0.04, 'bandpass', 3000, 1500, 0.3, {q: 1.5, rev: 0.3}); },

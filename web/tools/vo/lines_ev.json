@@ -164,6 +164,26 @@
    [
     "下一把会更快。",
     "qlose"
+   ],
+   [
+    "把枪放下。掷骰子，赢了算你的，输了……我切一块。",
+    "tbl"
+   ],
+   [
+    "来，比比谁的骰子大。",
+    "tbl"
+   ],
+   [
+    "哈！肉归我了。",
+    "tblwin"
+   ],
+   [
+    "……再来一把！",
+    "tbllose"
+   ],
+   [
+    "胆小的肉。",
+    "tblno"
    ]
   ],
   "gambler": [
@@ -326,6 +346,26 @@
    [
     "啧，手气不错嘛。",
     "qlose"
+   ],
+   [
+    "光开枪多没意思，来押一把骰宝？",
+    "tbl"
+   ],
+   [
+    "大还是小？人生就是这么简单。",
+    "tbl"
+   ],
+   [
+    "筹码我收下了，谢谢惠顾。",
+    "tblwin"
+   ],
+   [
+    "好手气！要不要再加点？",
+    "tbllose"
+   ],
+   [
+    "不赌？那你来这儿干嘛。",
+    "tblno"
    ]
   ],
   "doctor": [
@@ -492,6 +532,26 @@
    [
     "咳……咳咳。",
     "qlose"
+   ],
+   [
+    "小小的视力检查。跟住那个药瓶。",
+    "tbl"
+   ],
+   [
+    "诊断前先做个测验。",
+    "tbl"
+   ],
+   [
+    "视力不佳。开药。",
+    "tblwin"
+   ],
+   [
+    "……反应正常。",
+    "tbllose"
+   ],
+   [
+    "拒绝检查是不明智的。",
+    "tblno"
    ]
   ],
   "tactician": [
@@ -654,6 +714,26 @@
    [
     "有意思的一步。",
     "qlose"
+   ],
+   [
+    "石头剪刀布。我已经知道你会出什么了。",
+    "tbl"
+   ],
+   [
+    "一个简单的博弈论练习。",
+    "tbl"
+   ],
+   [
+    "如我所料。",
+    "tblwin"
+   ],
+   [
+    "……噪声。纯粹的噪声。",
+    "tbllose"
+   ],
+   [
+    "放弃也是一种选择。",
+    "tblno"
    ]
   ],
   "digger": [
@@ -820,6 +900,26 @@
    [
     "铲子打滑了。",
     "qlose"
+   ],
+   [
+    "抽根签吧。短的那根……就是你的。",
+    "tbl"
+   ],
+   [
+    "土会决定谁先下去。",
+    "tbl"
+   ],
+   [
+    "你那根比较短。",
+    "tblwin"
+   ],
+   [
+    "……这根是我的。",
+    "tbllose"
+   ],
+   [
+    "迟早要抽的。",
+    "tblno"
    ]
   ],
   "collector": [
@@ -986,6 +1086,1214 @@
    [
     "我还会来拿的。",
     "qlose"
+   ],
+   [
+    "来玩高低牌。输了的话……你那件东西我很中意。",
+    "tbl"
+   ],
+   [
+    "赌一件藏品如何？",
+    "tbl"
+   ],
+   [
+    "入藏。",
+    "tblwin"
+   ],
+   [
+    "……可惜了。",
+    "tbllose"
+   ],
+   [
+    "真遗憾，它本可以是我的。",
+    "tblno"
+   ]
+  ],
+  "priest": [
+   [
+    "坐下吧，孩子。我只说一句谎。",
+    "intro"
+   ],
+   [
+    "说说你的罪。作为交换，我告诉你子弹在哪儿。",
+    "intro"
+   ],
+   [
+    "嘴缝上了，可我胸口这张还能说话。",
+    "intro"
+   ],
+   [
+    "听好，一句是真的。",
+    "preach"
+   ],
+   [
+    "我以此枪起誓……",
+    "preach"
+   ],
+   [
+    "两句话，一颗良心。",
+    "preach"
+   ],
+   [
+    "信我，或者信另一句。",
+    "preach"
+   ],
+   [
+    "……你怎么会知道。",
+    "psok"
+   ],
+   [
+    "住口！那是告解的秘密！",
+    "psok"
+   ],
+   [
+    "谎言……被听见了。",
+    "psok"
+   ],
+   [
+    "跪下，孩子。",
+    "psno"
+   ],
+   [
+    "信错了人，也是罪。",
+    "psno"
+   ],
+   [
+    "谢谢你的信任。",
+    "psno"
+   ],
+   [
+    "疼痛也是一种祷告。",
+    "hurt"
+   ],
+   [
+    "我替你记下这一枪。",
+    "hurt"
+   ],
+   [
+    "这不算赎罪。",
+    "hurt"
+   ],
+   [
+    "这是给你的补赎。",
+    "hit"
+   ],
+   [
+    "再念十遍经文。",
+    "hit"
+   ],
+   [
+    "罪的工价，收到了。",
+    "hit"
+   ],
+   [
+    "神还没叫我。",
+    "dodge"
+   ],
+   [
+    "空的。正如我所说……或者没说过。",
+    "dodge"
+   ],
+   [
+    "你瞄准的是谎话。",
+    "miss"
+   ],
+   [
+    "空的。你该听懂我的意思。",
+    "miss"
+   ],
+   [
+    "你信了哪一句？",
+    "youBlank"
+   ],
+   [
+    "运气不是信仰。",
+    "youBlank"
+   ],
+   [
+    "施舍？我也收。",
+    "item"
+   ],
+   [
+    "你手里的东西，救不了你。",
+    "item"
+   ],
+   [
+    "够了！三句，只有一句是真的！",
+    "enrage"
+   ],
+   [
+    "我收回刚才的话——全部！",
+    "enrage"
+   ],
+   [
+    "临终告解，现在开始。",
+    "lowYou"
+   ],
+   [
+    "还有什么要说的吗，孩子？",
+    "lowYou"
+   ],
+   [
+    "弥撒拖得太久了。",
+    "overtime"
+   ],
+   [
+    "蜡烛快烧完了。",
+    "overtime"
+   ],
+   [
+    "我……说了实话……",
+    "die"
+   ],
+   [
+    "宽恕我……我一直在说谎……",
+    "die"
+   ],
+   [
+    "愿你安息。这句是真的。",
+    "win"
+   ],
+   [
+    "你的秘密，我会讲给下一位听。",
+    "win"
+   ],
+   [
+    "这是奉献箱里的。",
+    "bossItem"
+   ],
+   [
+    "借用一下圣物。",
+    "bossItem"
+   ],
+   [
+    "和它签？那也得向我忏悔。",
+    "deal"
+   ],
+   [
+    "契约。最古老的谎话。",
+    "deal"
+   ],
+   [
+    "沉默也是一种回答。",
+    "idle"
+   ],
+   [
+    "慢慢想。谎话不会跑。",
+    "idle"
+   ],
+   [
+    "蜡烛……灭了几根……",
+    "bossLow"
+   ],
+   [
+    "听我说……最后一句……",
+    "bossLow"
+   ],
+   [
+    "请起立，听道。",
+    "qpre"
+   ],
+   [
+    "让我说完——",
+    "qpre"
+   ],
+   [
+    "阿门。",
+    "qwin"
+   ],
+   [
+    "你听进去了。",
+    "qwin"
+   ],
+   [
+    "唔——！",
+    "qlose"
+   ],
+   [
+    "线……又断了……",
+    "qlose"
+   ],
+   [
+    "这么多盒子，只有一句真话。",
+    "tbl"
+   ],
+   [
+    "来，听听它们的告解。",
+    "tbl"
+   ],
+   [
+    "你信错了盒子。",
+    "tblwin"
+   ],
+   [
+    "……你听得太仔细了。",
+    "tbllose"
+   ],
+   [
+    "不敢听真话的人，我见多了。",
+    "tblno"
+   ]
+  ],
+  "crawler": [
+   [
+    "有人吗……开开门……",
+    "intro"
+   ],
+   [
+    "别怕，是我。 别怕，是我。",
+    "intro"
+   ],
+   [
+    "出口在这边，跟我来。",
+    "intro"
+   ],
+   [
+    "我看见你了。",
+    "near"
+   ],
+   [
+    "就差一点点了。",
+    "near"
+   ],
+   [
+    "手给我。",
+    "near"
+   ],
+   [
+    "别开枪！是我！",
+    "hurt"
+   ],
+   [
+    "好疼……好疼……",
+    "hurt"
+   ],
+   [
+    "你打错人了！",
+    "hurt"
+   ],
+   [
+    "不疼的。",
+    "hit"
+   ],
+   [
+    "安静，安静。",
+    "hit"
+   ],
+   [
+    "很快就好。",
+    "hit"
+   ],
+   [
+    "哈……哈哈……",
+    "dodge"
+   ],
+   [
+    "听见了吗？",
+    "dodge"
+   ],
+   [
+    "在这儿呢。",
+    "miss"
+   ],
+   [
+    "谢谢你告诉我你在哪。",
+    "miss"
+   ],
+   [
+    "……谁？",
+    "youBlank"
+   ],
+   [
+    "那边有声音？",
+    "youBlank"
+   ],
+   [
+    "你在翻什么？",
+    "item"
+   ],
+   [
+    "给我也看看。",
+    "item"
+   ],
+   [
+    "我在这儿。 我在这儿。",
+    "enrage"
+   ],
+   [
+    "你认得出哪个是我吗？",
+    "enrage"
+   ],
+   [
+    "闭上眼睛就好了。",
+    "lowYou"
+   ],
+   [
+    "我们有六个，你是第七个。",
+    "lowYou"
+   ],
+   [
+    "天怎么还不亮……",
+    "overtime"
+   ],
+   [
+    "灯，别关灯……",
+    "overtime"
+   ],
+   [
+    "妈……我到家了……",
+    "die"
+   ],
+   [
+    "门……开了……",
+    "die"
+   ],
+   [
+    "别怕，是我。",
+    "win"
+   ],
+   [
+    "你在哪儿？",
+    "bossItem"
+   ],
+   [
+    "出来呀。",
+    "bossItem"
+   ],
+   [
+    "我听见你的呼吸了。",
+    "bossItem"
+   ],
+   [
+    "我签！我什么都签！",
+    "deal"
+   ],
+   [
+    "让我出去就行。",
+    "deal"
+   ],
+   [
+    "……还在吗？",
+    "idle"
+   ],
+   [
+    "别出声，它来了。",
+    "idle"
+   ],
+   [
+    "我不想待在这儿……",
+    "bossLow"
+   ],
+   [
+    "帮帮我……",
+    "bossLow"
+   ],
+   [
+    "抓住你了。",
+    "qpre"
+   ],
+   [
+    "别动——",
+    "qpre"
+   ],
+   [
+    "你的脸，真好看。",
+    "qwin"
+   ],
+   [
+    "分我一点。",
+    "qwin"
+   ],
+   [
+    "呀——！",
+    "qlose"
+   ],
+   [
+    "为什么踢我……",
+    "qlose"
+   ],
+   [
+    "灯坏了，你走前面。",
+    "tbl"
+   ],
+   [
+    "门就在那头，真的。",
+    "tbl"
+   ],
+   [
+    "踩到我的手了。",
+    "tblwin"
+   ],
+   [
+    "等等我……等等我……",
+    "tbllose"
+   ],
+   [
+    "没关系，我过去找你。",
+    "tblno"
+   ]
+  ],
+  "twins": [
+   [
+    "笑：客人！终于来客人了！哭：……别走好吗。",
+    "intro"
+   ],
+   [
+    "笑：猜猜谁先倒？哭：不管谁倒，都会起来的。",
+    "intro"
+   ],
+   [
+    "哭：对不起。笑：她还没动手就先道歉！",
+    "intro"
+   ],
+   [
+    "活着的那个：起来，戏还没完。",
+    "sib"
+   ],
+   [
+    "活着的那个：快起来，该你说词了。",
+    "sib"
+   ],
+   [
+    "笑：看，她又站起来啦！哭：……好累。",
+    "up"
+   ],
+   [
+    "哭：我以为这次可以休息了。",
+    "up"
+   ],
+   [
+    "笑：掌声！",
+    "up"
+   ],
+   [
+    "笑：哈哈，打中啦！哭：好疼……",
+    "hurt"
+   ],
+   [
+    "哭：为什么是我……",
+    "hurt"
+   ],
+   [
+    "笑：再来，再来！",
+    "hurt"
+   ],
+   [
+    "笑：正中！哭：……你流血了。",
+    "hit"
+   ],
+   [
+    "哭：对不起，对不起。笑：不用道歉！",
+    "hit"
+   ],
+   [
+    "笑：没响！哭：吓死我了。",
+    "dodge"
+   ],
+   [
+    "哭：我还以为要结束了。",
+    "dodge"
+   ],
+   [
+    "笑：没打着！哭：……谢谢你。",
+    "miss"
+   ],
+   [
+    "笑：你瞄的是她还是我？",
+    "miss"
+   ],
+   [
+    "笑：好胆量！",
+    "youBlank"
+   ],
+   [
+    "哭：别对自己这样……",
+    "youBlank"
+   ],
+   [
+    "笑：礼物？给我的？哭：不是给你的。",
+    "item"
+   ],
+   [
+    "哭：他又在翻东西了。",
+    "item"
+   ],
+   [
+    "笑：换我哭了！哭：换我笑了！",
+    "enrage"
+   ],
+   [
+    "哭：把你的脸给我。笑：给你！",
+    "enrage"
+   ],
+   [
+    "哭：他快不行了。笑：那就快一点！",
+    "lowYou"
+   ],
+   [
+    "笑：最后一幕啦！",
+    "lowYou"
+   ],
+   [
+    "笑：加演！哭：又要加演……",
+    "overtime"
+   ],
+   [
+    "哭：灯都快灭了。",
+    "overtime"
+   ],
+   [
+    "笑：谢……幕。哭：终于可以……不演了。",
+    "die"
+   ],
+   [
+    "哭：线……断了。笑：真好。",
+    "die"
+   ],
+   [
+    "笑：鞠躬！哭：……下一位。",
+    "win"
+   ],
+   [
+    "哭：你也留下来，陪我们演吧。",
+    "win"
+   ],
+   [
+    "笑：你递给我！哭：给。",
+    "bossItem"
+   ],
+   [
+    "哭：我们只有一只手能拿……",
+    "bossItem"
+   ],
+   [
+    "笑：签签签！哭：别签……",
+    "deal"
+   ],
+   [
+    "哭：我们当年也签过。",
+    "deal"
+   ],
+   [
+    "笑：他睡着了？哭：小声点。",
+    "idle"
+   ],
+   [
+    "哭：可以就这样坐着，不打吗。",
+    "idle"
+   ],
+   [
+    "哭：我站不住了。笑：靠着我。",
+    "bossLow"
+   ],
+   [
+    "笑：别哭，别哭。",
+    "bossLow"
+   ],
+   [
+    "笑：抓住他的手！哭：……抓住了。",
+    "qpre"
+   ],
+   [
+    "哭：别动，会更疼。",
+    "qpre"
+   ],
+   [
+    "笑：缠好啦！哭：对不起……",
+    "qwin"
+   ],
+   [
+    "笑：你也是木偶啦！",
+    "qwin"
+   ],
+   [
+    "笑：我的线！哭：他剪断了……",
+    "qlose"
+   ],
+   [
+    "哭：……你好快。",
+    "qlose"
+   ],
+   [
+    "笑：吃糖！哭：最后一颗要留给我。",
+    "tbl"
+   ],
+   [
+    "哭：一人一罐，说好的。",
+    "tbl"
+   ],
+   [
+    "笑：最后一颗！哭：……其实我不爱吃糖。",
+    "tblwin"
+   ],
+   [
+    "笑：他作弊！哭：他只是会算。",
+    "tbllose"
+   ],
+   [
+    "哭：他不想跟我们玩。",
+    "tblno"
+   ]
+  ],
+  "glutton": [
+   [
+    "坐，坐。别客气，我来吃，你来喂。",
+    "intro"
+   ],
+   [
+    "我闻到火药味了……是主菜吗？",
+    "intro"
+   ],
+   [
+    "上一桌客人，味道一般。",
+    "intro"
+   ],
+   [
+    "咳！这道……有后劲。",
+    "hurt"
+   ],
+   [
+    "哎哟……再来一份？",
+    "hurt"
+   ],
+   [
+    "谁放的火药？好吃！",
+    "hurt"
+   ],
+   [
+    "嗯，咸的。",
+    "hit"
+   ],
+   [
+    "就一口，别小气。",
+    "hit"
+   ],
+   [
+    "饱嗝——",
+    "dodge"
+   ],
+   [
+    "没味道。",
+    "dodge"
+   ],
+   [
+    "没熟？",
+    "miss"
+   ],
+   [
+    "寡淡。",
+    "miss"
+   ],
+   [
+    "空壳？脆的。",
+    "youBlank"
+   ],
+   [
+    "这个不顶饿。",
+    "youBlank"
+   ],
+   [
+    "那个也能吃吗？",
+    "item"
+   ],
+   [
+    "闻着不错，给我。",
+    "item"
+   ],
+   [
+    "不够！不够！不够！",
+    "enrage"
+   ],
+   [
+    "把桌子也端上来！",
+    "enrage"
+   ],
+   [
+    "你看着……挺嫩的。",
+    "lowYou"
+   ],
+   [
+    "别倒下，肉会老。",
+    "lowYou"
+   ],
+   [
+    "菜怎么还没上齐？",
+    "overtime"
+   ],
+   [
+    "再拖，我就吃厨子了。",
+    "overtime"
+   ],
+   [
+    "饱……饱了……",
+    "die"
+   ],
+   [
+    "最后一口……真香……",
+    "die"
+   ],
+   [
+    "谢谢款待。",
+    "win"
+   ],
+   [
+    "下一位厨子，请进。",
+    "win"
+   ],
+   [
+    "我想吃点别的。",
+    "bossItem"
+   ],
+   [
+    "快，下一道！",
+    "bossItem"
+   ],
+   [
+    "肚子又叫了。",
+    "bossItem"
+   ],
+   [
+    "油渍也算签名吧？",
+    "deal"
+   ],
+   [
+    "菜单拿来我看看。",
+    "deal"
+   ],
+   [
+    "饿……",
+    "idle"
+   ],
+   [
+    "我能先吃桌布吗？",
+    "idle"
+   ],
+   [
+    "有点撑……才怪。",
+    "bossLow"
+   ],
+   [
+    "胃里……在打雷。",
+    "bossLow"
+   ],
+   [
+    "啊——",
+    "qpre"
+   ],
+   [
+    "张嘴了，快点！",
+    "qpre"
+   ],
+   [
+    "手指也算！",
+    "qwin"
+   ],
+   [
+    "太慢了，我自己来。",
+    "qwin"
+   ],
+   [
+    "唔！唔唔！",
+    "qlose"
+   ],
+   [
+    "塞……塞不下了……",
+    "qlose"
+   ],
+   [
+    "比一比谁能吃？最后一盘归你。",
+    "tbl"
+   ],
+   [
+    "来，吃到底。",
+    "tbl"
+   ],
+   [
+    "你吃得太急了。",
+    "tblwin"
+   ],
+   [
+    "那盘……有点烫。",
+    "tbllose"
+   ],
+   [
+    "节食？可怜。",
+    "tblno"
+   ]
+  ],
+  "weigher": [
+   [
+    "请坐。左边的盘子是你的。",
+    "intro"
+   ],
+   [
+    "先称称你带了什么进来。",
+    "intro"
+   ],
+   [
+    "我不评判，秤会。",
+    "intro"
+   ],
+   [
+    "……读数有误。",
+    "hurt"
+   ],
+   [
+    "谁动了我的砝码？",
+    "hurt"
+   ],
+   [
+    "这一格……要重记。",
+    "hurt"
+   ],
+   [
+    "超重。记下了。",
+    "hit"
+   ],
+   [
+    "果然比看上去沉。",
+    "hit"
+   ],
+   [
+    "轻了一些。",
+    "dodge"
+   ],
+   [
+    "嗯，羽毛。",
+    "dodge"
+   ],
+   [
+    "没有分量。",
+    "miss"
+   ],
+   [
+    "空话而已。",
+    "miss"
+   ],
+   [
+    "你在减轻罪名？",
+    "youBlank"
+   ],
+   [
+    "聪明，也很轻。",
+    "youBlank"
+   ],
+   [
+    "包里的也要算。",
+    "item"
+   ],
+   [
+    "舍得放下吗？",
+    "item"
+   ],
+   [
+    "那么，把我的心也称一称。",
+    "enrage"
+   ],
+   [
+    "公平起见，我也上秤。",
+    "enrage"
+   ],
+   [
+    "你的账快结清了。",
+    "lowYou"
+   ],
+   [
+    "再轻一点，就只剩名字了。",
+    "lowYou"
+   ],
+   [
+    "称了这么久，指针都累了。",
+    "overtime"
+   ],
+   [
+    "这笔账该合上了。",
+    "overtime"
+   ],
+   [
+    "原来……我也有重量……",
+    "die"
+   ],
+   [
+    "账……平了。",
+    "die"
+   ],
+   [
+    "抽屉已经给你留好了。",
+    "win"
+   ],
+   [
+    "下一位，请上秤。",
+    "win"
+   ],
+   [
+    "这一发，放哪边好呢。",
+    "bossItem"
+   ],
+   [
+    "看指针，别看我。",
+    "bossItem"
+   ],
+   [
+    "一分也不能差。",
+    "bossItem"
+   ],
+   [
+    "签在这里，按重量计价。",
+    "deal"
+   ],
+   [
+    "条款很轻，后果很重。",
+    "deal"
+   ],
+   [
+    "指针不等人。",
+    "idle"
+   ],
+   [
+    "你越想越重。",
+    "idle"
+   ],
+   [
+    "指针……在晃。",
+    "bossLow"
+   ],
+   [
+    "我怎么会……沉下去。",
+    "bossLow"
+   ],
+   [
+    "请配平。",
+    "qpre"
+   ],
+   [
+    "一两都不许多。",
+    "qpre"
+   ],
+   [
+    "超了。",
+    "qwin"
+   ],
+   [
+    "数字不会替你求情。",
+    "qwin"
+   ],
+   [
+    "……分毫不差。",
+    "qlose"
+   ],
+   [
+    "你学过记账？",
+    "qlose"
+   ],
+   [
+    "这里有一枚假的，找出来。",
+    "tbl"
+   ],
+   [
+    "称两次，足够了。",
+    "tbl"
+   ],
+   [
+    "眼睛会骗人。",
+    "tblwin"
+   ],
+   [
+    "看得很准。",
+    "tbllose"
+   ],
+   [
+    "不敢称？那也算一种重量。",
+    "tblno"
+   ]
+  ],
+  "writer": [
+   [
+    "请坐，你的结局我已经写好了。",
+    "intro"
+   ],
+   [
+    "别紧张，照着剧本来就好。",
+    "intro"
+   ],
+   [
+    "你是主角。主角不一定活到最后。",
+    "intro"
+   ],
+   [
+    "这句不是我写的……",
+    "hurt"
+   ],
+   [
+    "等等，剧情不是这样。",
+    "hurt"
+   ],
+   [
+    "谁动了我的稿子？",
+    "hurt"
+   ],
+   [
+    "就是这个情绪。",
+    "hit"
+   ],
+   [
+    "很好，保留这一条。",
+    "hit"
+   ],
+   [
+    "正是我要的转折。",
+    "hit"
+   ],
+   [
+    "咳，伏笔而已。",
+    "dodge"
+   ],
+   [
+    "这里先留白。",
+    "dodge"
+   ],
+   [
+    "台词念错了。",
+    "miss"
+   ],
+   [
+    "这一段要删。",
+    "miss"
+   ],
+   [
+    "即兴发挥？",
+    "youBlank"
+   ],
+   [
+    "你在抢戏。",
+    "youBlank"
+   ],
+   [
+    "那支笔不是你的。",
+    "item"
+   ],
+   [
+    "改稿可以，别改我的风格。",
+    "item"
+   ],
+   [
+    "加场！全部重写！",
+    "enrage"
+   ],
+   [
+    "观众想看更惨的结局！",
+    "enrage"
+   ],
+   [
+    "快到最后一页了。",
+    "lowYou"
+   ],
+   [
+    "高潮之后就是落幕。",
+    "lowYou"
+   ],
+   [
+    "这出戏太长了。",
+    "overtime"
+   ],
+   [
+    "读者开始翻页了。",
+    "overtime"
+   ],
+   [
+    "原来……结局是……这样写的……",
+    "die"
+   ],
+   [
+    "终于……写完了……",
+    "die"
+   ],
+   [
+    "全剧终。",
+    "win"
+   ],
+   [
+    "下一位主角，请。",
+    "win"
+   ],
+   [
+    "这里，加一点冲突。",
+    "bossItem"
+   ],
+   [
+    "读者喜欢看你受苦。",
+    "bossItem"
+   ],
+   [
+    "下一幕，会更精彩。",
+    "bossItem"
+   ],
+   [
+    "签个约吧，版权归我。",
+    "deal"
+   ],
+   [
+    "结局可以商量，代价不行。",
+    "deal"
+   ],
+   [
+    "灵感来了又走。",
+    "idle"
+   ],
+   [
+    "该你念台词了。",
+    "idle"
+   ],
+   [
+    "色带……没墨了……",
+    "bossLow"
+   ],
+   [
+    "不，还没到结尾……",
+    "bossLow"
+   ],
+   [
+    "顺序错了，故事就死了。",
+    "qpre"
+   ],
+   [
+    "来，给我讲一遍。",
+    "qpre"
+   ],
+   [
+    "逻辑不通。",
+    "qwin"
+   ],
+   [
+    "退稿。",
+    "qwin"
+   ],
+   [
+    "……你读懂了。",
+    "qlose"
+   ],
+   [
+    "这个版本更好……",
+    "qlose"
+   ],
+   [
+    "我藏了三样道具，猜猜剧本。",
+    "tbl"
+   ],
+   [
+    "读者总想猜结局，你也试试。",
+    "tbl"
+   ],
+   [
+    "你没读进去。",
+    "tblwin"
+   ],
+   [
+    "被剧透了……",
+    "tbllose"
+   ],
+   [
+    "不想知道结局？明智。",
+    "tblno"
    ]
   ],
   "dealer": [
@@ -1152,6 +2460,22 @@
    [
     "洗牌，再来。",
     "qlose"
+   ],
+   [
+    "庄家开一桌 21 点。",
+    "tbl"
+   ],
+   [
+    "牌已经洗好了，请坐。",
+    "tbl"
+   ],
+   [
+    "庄家认输……这次。",
+    "tbllose"
+   ],
+   [
+    "不跟？明智，也可能不是。",
+    "tblno"
    ]
   ],
   "mimic": [
@@ -1318,6 +2642,26 @@
    [
     "这次让你照回来了。",
     "qlose"
+   ],
+   [
+    "猜猜硬币在哪只手？你上次选的是……",
+    "tbl"
+   ],
+   [
+    "照着你来。",
+    "tbl"
+   ],
+   [
+    "你的倒影赢了。",
+    "tblwin"
+   ],
+   [
+    "……你变了。",
+    "tbllose"
+   ],
+   [
+    "你在逃避自己。",
+    "tblno"
    ]
   ],
   "pale": [
@@ -1456,6 +2800,26 @@
    [
     "你躲不了多久。",
     "qlose"
+   ],
+   [
+    "抽一张。小的那张……会留下来陪我。",
+    "tbl"
+   ],
+   [
+    "最后的游戏。",
+    "tbl"
+   ],
+   [
+    "留下来吧。",
+    "tblwin"
+   ],
+   [
+    "……还不是时候。",
+    "tbllose"
+   ],
+   [
+    "你没有选择。",
+    "tblno"
    ]
   ]
  },
@@ -1624,6 +2988,26 @@
    [
     "The next one's faster.",
     "qlose"
+   ],
+   [
+    "Put the gun down. Roll — you win, it's yours; you lose… I take a slice.",
+    "tbl"
+   ],
+   [
+    "Come on, whose dice are bigger?",
+    "tbl"
+   ],
+   [
+    "Ha! The meat is mine.",
+    "tblwin"
+   ],
+   [
+    "…Again!",
+    "tbllose"
+   ],
+   [
+    "Chicken meat.",
+    "tblno"
    ]
   ],
   "gambler": [
@@ -1790,6 +3174,26 @@
    [
     "Fine, that one's yours.",
     "qlose"
+   ],
+   [
+    "Just shooting is boring. A round of Sic Bo?",
+    "tbl"
+   ],
+   [
+    "Big or small? Life's that simple.",
+    "tbl"
+   ],
+   [
+    "Thanks for the chips.",
+    "tblwin"
+   ],
+   [
+    "Hot hand! Raise it?",
+    "tbllose"
+   ],
+   [
+    "No bet? Then why are you here?",
+    "tblno"
    ]
   ],
   "doctor": [
@@ -1956,6 +3360,26 @@
    [
     "*cough* *cough*",
     "qlose"
+   ],
+   [
+    "A little eye exam. Follow the vial.",
+    "tbl"
+   ],
+   [
+    "A test before the diagnosis.",
+    "tbl"
+   ],
+   [
+    "Poor eyesight. Prescription follows.",
+    "tblwin"
+   ],
+   [
+    "…Reflexes normal.",
+    "tbllose"
+   ],
+   [
+    "Refusing an exam is unwise.",
+    "tblno"
    ]
   ],
   "tactician": [
@@ -2118,6 +3542,22 @@
    [
     "An interesting move.",
     "qlose"
+   ],
+   [
+    "Rock, paper, scissors. I already know your throw.",
+    "tbl"
+   ],
+   [
+    "A simple exercise in game theory.",
+    "tbl"
+   ],
+   [
+    "…Noise. Pure noise.",
+    "tbllose"
+   ],
+   [
+    "Resigning is also a move.",
+    "tblno"
    ]
   ],
   "digger": [
@@ -2284,6 +3724,26 @@
    [
     "The shovel slipped.",
     "qlose"
+   ],
+   [
+    "Draw a straw. The short one… is yours.",
+    "tbl"
+   ],
+   [
+    "The dirt decides who goes down first.",
+    "tbl"
+   ],
+   [
+    "Yours is shorter.",
+    "tblwin"
+   ],
+   [
+    "…That one's mine.",
+    "tbllose"
+   ],
+   [
+    "You'll draw one sooner or later.",
+    "tblno"
    ]
   ],
   "collector": [
@@ -2450,6 +3910,1214 @@
    [
     "I'll come back for it.",
     "qlose"
+   ],
+   [
+    "High-low. If you lose… I rather like one of your pieces.",
+    "tbl"
+   ],
+   [
+    "Shall we wager a piece of the collection?",
+    "tbl"
+   ],
+   [
+    "…A pity.",
+    "tbllose"
+   ],
+   [
+    "Shame. It could have been mine.",
+    "tblno"
+   ]
+  ],
+  "priest": [
+   [
+    "Sit, child. I will tell only one lie.",
+    "intro"
+   ],
+   [
+    "Tell me your sins. In return, I tell you where the shells are.",
+    "intro"
+   ],
+   [
+    "My lips are sewn, but the mouth in my chest still speaks.",
+    "intro"
+   ],
+   [
+    "Listen. One of these is true.",
+    "preach"
+   ],
+   [
+    "I swear upon this gun…",
+    "preach"
+   ],
+   [
+    "Two statements, one conscience.",
+    "preach"
+   ],
+   [
+    "Believe me. Or believe the other one.",
+    "preach"
+   ],
+   [
+    "…How could you know.",
+    "psok"
+   ],
+   [
+    "Silence! That was said in confession!",
+    "psok"
+   ],
+   [
+    "The lie… was heard.",
+    "psok"
+   ],
+   [
+    "Kneel, child.",
+    "psno"
+   ],
+   [
+    "Misplaced faith is a sin too.",
+    "psno"
+   ],
+   [
+    "Thank you for your trust.",
+    "psno"
+   ],
+   [
+    "Pain is a kind of prayer.",
+    "hurt"
+   ],
+   [
+    "I shall note that one down.",
+    "hurt"
+   ],
+   [
+    "That is not penance.",
+    "hurt"
+   ],
+   [
+    "Your penance.",
+    "hit"
+   ],
+   [
+    "Ten more verses.",
+    "hit"
+   ],
+   [
+    "The wages of sin, collected.",
+    "hit"
+   ],
+   [
+    "I am not called yet.",
+    "dodge"
+   ],
+   [
+    "Empty. As I said… or did not say.",
+    "dodge"
+   ],
+   [
+    "You aimed at the lie.",
+    "miss"
+   ],
+   [
+    "Empty. You should have listened.",
+    "miss"
+   ],
+   [
+    "Which one did you believe?",
+    "youBlank"
+   ],
+   [
+    "Luck is not faith.",
+    "youBlank"
+   ],
+   [
+    "Alms? I take those too.",
+    "item"
+   ],
+   [
+    "Nothing in your hands will save you.",
+    "item"
+   ],
+   [
+    "Enough! Three statements, one truth!",
+    "enrage"
+   ],
+   [
+    "I take it back — all of it!",
+    "enrage"
+   ],
+   [
+    "Last rites, then.",
+    "lowYou"
+   ],
+   [
+    "Anything left to say, child?",
+    "lowYou"
+   ],
+   [
+    "This mass has run long.",
+    "overtime"
+   ],
+   [
+    "The candles are almost out.",
+    "overtime"
+   ],
+   [
+    "I… told the truth…",
+    "die"
+   ],
+   [
+    "Forgive me… I was lying all along…",
+    "die"
+   ],
+   [
+    "Rest in peace. That one is true.",
+    "win"
+   ],
+   [
+    "I will tell your secrets to the next one.",
+    "win"
+   ],
+   [
+    "From the collection box.",
+    "bossItem"
+   ],
+   [
+    "Borrowing a relic.",
+    "bossItem"
+   ],
+   [
+    "Sign with it? Confess to me first.",
+    "deal"
+   ],
+   [
+    "A contract. The oldest lie.",
+    "deal"
+   ],
+   [
+    "Silence is an answer too.",
+    "idle"
+   ],
+   [
+    "Take your time. Lies do not run.",
+    "idle"
+   ],
+   [
+    "The candles… going out…",
+    "bossLow"
+   ],
+   [
+    "Hear me… one last word…",
+    "bossLow"
+   ],
+   [
+    "All rise for the sermon.",
+    "qpre"
+   ],
+   [
+    "Let me finish—",
+    "qpre"
+   ],
+   [
+    "Amen.",
+    "qwin"
+   ],
+   [
+    "You listened.",
+    "qwin"
+   ],
+   [
+    "Mmph—!",
+    "qlose"
+   ],
+   [
+    "The thread… broke again…",
+    "qlose"
+   ],
+   [
+    "A few boxes, a single truth.",
+    "tbl"
+   ],
+   [
+    "Come, hear their confessions.",
+    "tbl"
+   ],
+   [
+    "You trusted the wrong box.",
+    "tblwin"
+   ],
+   [
+    "…You listen too closely.",
+    "tbllose"
+   ],
+   [
+    "I have met many who fear the truth.",
+    "tblno"
+   ]
+  ],
+  "crawler": [
+   [
+    "Hello? Is someone there? Open the door.",
+    "intro"
+   ],
+   [
+    "Don't be scared, it's me. Don't be scared, it's me.",
+    "intro"
+   ],
+   [
+    "The way out is over here. Follow me.",
+    "intro"
+   ],
+   [
+    "I can see you.",
+    "near"
+   ],
+   [
+    "Almost there.",
+    "near"
+   ],
+   [
+    "Give me your hand.",
+    "near"
+   ],
+   [
+    "Don't shoot! It's me!",
+    "hurt"
+   ],
+   [
+    "It hurts… it hurts…",
+    "hurt"
+   ],
+   [
+    "You shot the wrong one!",
+    "hurt"
+   ],
+   [
+    "It doesn't hurt.",
+    "hit"
+   ],
+   [
+    "Hush now.",
+    "hit"
+   ],
+   [
+    "Soon be over.",
+    "hit"
+   ],
+   [
+    "Ha… haha…",
+    "dodge"
+   ],
+   [
+    "Did you hear that?",
+    "dodge"
+   ],
+   [
+    "Over here.",
+    "miss"
+   ],
+   [
+    "Thanks for telling me where you are.",
+    "miss"
+   ],
+   [
+    "…Who?",
+    "youBlank"
+   ],
+   [
+    "Was that over there?",
+    "youBlank"
+   ],
+   [
+    "What are you looking for?",
+    "item"
+   ],
+   [
+    "Let me see too.",
+    "item"
+   ],
+   [
+    "I'm here. I'm here.",
+    "enrage"
+   ],
+   [
+    "Can you tell which one is me?",
+    "enrage"
+   ],
+   [
+    "Just close your eyes.",
+    "lowYou"
+   ],
+   [
+    "There are six of us. You'd be seven.",
+    "lowYou"
+   ],
+   [
+    "Why isn't it morning yet…",
+    "overtime"
+   ],
+   [
+    "The light, don't turn off the light…",
+    "overtime"
+   ],
+   [
+    "Mum… I'm home…",
+    "die"
+   ],
+   [
+    "The door… it's open…",
+    "die"
+   ],
+   [
+    "Hello? Is someone there?",
+    "win"
+   ],
+   [
+    "Don't be scared, it's me.",
+    "win"
+   ],
+   [
+    "Where are you?",
+    "bossItem"
+   ],
+   [
+    "Come out.",
+    "bossItem"
+   ],
+   [
+    "I can hear you breathing.",
+    "bossItem"
+   ],
+   [
+    "I'll sign! I'll sign anything!",
+    "deal"
+   ],
+   [
+    "Just let me out.",
+    "deal"
+   ],
+   [
+    "…Still there?",
+    "idle"
+   ],
+   [
+    "Quiet. It's coming.",
+    "idle"
+   ],
+   [
+    "I don't want to be here…",
+    "bossLow"
+   ],
+   [
+    "Help me…",
+    "bossLow"
+   ],
+   [
+    "Got you.",
+    "qpre"
+   ],
+   [
+    "Hold still—",
+    "qpre"
+   ],
+   [
+    "What a lovely face.",
+    "qwin"
+   ],
+   [
+    "Share it with me.",
+    "qwin"
+   ],
+   [
+    "Aah—!",
+    "qlose"
+   ],
+   [
+    "Why did you kick me…",
+    "qlose"
+   ],
+   [
+    "The light is broken. You go first.",
+    "tbl"
+   ],
+   [
+    "The door is right there, honest.",
+    "tbl"
+   ],
+   [
+    "You stepped on my hand.",
+    "tblwin"
+   ],
+   [
+    "Wait for me… wait for me…",
+    "tbllose"
+   ],
+   [
+    "That's all right. I'll come to you.",
+    "tblno"
+   ]
+  ],
+  "twins": [
+   [
+    "Laugh: A guest! At last, a guest! Weep: …Please don't go.",
+    "intro"
+   ],
+   [
+    "Laugh: Guess who falls first? Weep: Whoever it is, she gets up again.",
+    "intro"
+   ],
+   [
+    "Weep: I'm sorry. Laugh: She's apologising already!",
+    "intro"
+   ],
+   [
+    "The one still standing: Get up. The show isn't over.",
+    "sib"
+   ],
+   [
+    "The one still standing: Quick, up. It is your line.",
+    "sib"
+   ],
+   [
+    "Laugh: Look, she's up again! Weep: …So tired.",
+    "up"
+   ],
+   [
+    "Weep: I thought I could rest this time.",
+    "up"
+   ],
+   [
+    "Laugh: Applause!",
+    "up"
+   ],
+   [
+    "Laugh: Ha, a hit! Weep: It hurts…",
+    "hurt"
+   ],
+   [
+    "Weep: Why me…",
+    "hurt"
+   ],
+   [
+    "Laugh: Again, again!",
+    "hurt"
+   ],
+   [
+    "Laugh: Bullseye! Weep: …You're bleeding.",
+    "hit"
+   ],
+   [
+    "Weep: Sorry, sorry. Laugh: Don't be!",
+    "hit"
+   ],
+   [
+    "Laugh: Not a sound! Weep: That scared me.",
+    "dodge"
+   ],
+   [
+    "Weep: I thought it was over.",
+    "dodge"
+   ],
+   [
+    "Laugh: Missed! Weep: …Thank you.",
+    "miss"
+   ],
+   [
+    "Laugh: Was that for her or for me?",
+    "miss"
+   ],
+   [
+    "Laugh: What nerve!",
+    "youBlank"
+   ],
+   [
+    "Weep: Don't do that to yourself…",
+    "youBlank"
+   ],
+   [
+    "Laugh: A present? For me? Weep: Not for you.",
+    "item"
+   ],
+   [
+    "Weep: Rummaging again.",
+    "item"
+   ],
+   [
+    "Laugh: My turn to weep! Weep: My turn to laugh!",
+    "enrage"
+   ],
+   [
+    "Weep: Give me your face. Laugh: Here!",
+    "enrage"
+   ],
+   [
+    "Weep: He won't last. Laugh: Then hurry!",
+    "lowYou"
+   ],
+   [
+    "Laugh: Final scene!",
+    "lowYou"
+   ],
+   [
+    "Laugh: Encore! Weep: Another encore…",
+    "overtime"
+   ],
+   [
+    "Weep: The lights are going.",
+    "overtime"
+   ],
+   [
+    "Laugh: And… curtain. Weep: No more shows… at last.",
+    "die"
+   ],
+   [
+    "Weep: The strings… Laugh: How nice.",
+    "die"
+   ],
+   [
+    "Laugh: Take a bow! Weep: …Next, please.",
+    "win"
+   ],
+   [
+    "Weep: Stay and play with us.",
+    "win"
+   ],
+   [
+    "Laugh: Hand it over! Weep: Here.",
+    "bossItem"
+   ],
+   [
+    "Weep: We only have the one hand for it…",
+    "bossItem"
+   ],
+   [
+    "Laugh: Sign, sign! Weep: Don't…",
+    "deal"
+   ],
+   [
+    "Weep: We signed once, too.",
+    "deal"
+   ],
+   [
+    "Laugh: Is he asleep? Weep: Hush.",
+    "idle"
+   ],
+   [
+    "Weep: Could we just sit here?",
+    "idle"
+   ],
+   [
+    "Weep: I can't stand. Laugh: Lean on me.",
+    "bossLow"
+   ],
+   [
+    "Laugh: Don't cry, don't cry.",
+    "bossLow"
+   ],
+   [
+    "Laugh: Get his hands! Weep: …Got them.",
+    "qpre"
+   ],
+   [
+    "Weep: Hold still, it hurts less.",
+    "qpre"
+   ],
+   [
+    "Laugh: All tied up! Weep: Sorry…",
+    "qwin"
+   ],
+   [
+    "Laugh: Now you're a puppet too!",
+    "qwin"
+   ],
+   [
+    "Laugh: My strings! Weep: He cut them…",
+    "qlose"
+   ],
+   [
+    "Weep: …You're quick.",
+    "qlose"
+   ],
+   [
+    "Laugh: Sweets! Weep: Save me the last one.",
+    "tbl"
+   ],
+   [
+    "Weep: A jar each, you promised.",
+    "tbl"
+   ],
+   [
+    "Laugh: The last one! Weep: …I don't even like sweets.",
+    "tblwin"
+   ],
+   [
+    "Laugh: Cheater! Weep: He can just count.",
+    "tbllose"
+   ],
+   [
+    "Weep: He doesn't want to play with us.",
+    "tblno"
+   ]
+  ],
+  "glutton": [
+   [
+    "Sit, sit. I eat, you serve.",
+    "intro"
+   ],
+   [
+    "I smell gunpowder… is that the main course?",
+    "intro"
+   ],
+   [
+    "The last guest was a bit bland.",
+    "intro"
+   ],
+   [
+    "Urk! That one… has a kick.",
+    "hurt"
+   ],
+   [
+    "Ow… seconds, please?",
+    "hurt"
+   ],
+   [
+    "Who put powder in this? Delicious!",
+    "hurt"
+   ],
+   [
+    "Mm. Salty.",
+    "hit"
+   ],
+   [
+    "Just a bite. Don't be stingy.",
+    "hit"
+   ],
+   [
+    "*burp*",
+    "dodge"
+   ],
+   [
+    "No taste at all.",
+    "dodge"
+   ],
+   [
+    "Undercooked?",
+    "miss"
+   ],
+   [
+    "Bland.",
+    "miss"
+   ],
+   [
+    "An empty? Crunchy.",
+    "youBlank"
+   ],
+   [
+    "That won't fill me.",
+    "youBlank"
+   ],
+   [
+    "Can I eat that too?",
+    "item"
+   ],
+   [
+    "Smells good. Give it here.",
+    "item"
+   ],
+   [
+    "More! More! MORE!",
+    "enrage"
+   ],
+   [
+    "Bring me the table as well!",
+    "enrage"
+   ],
+   [
+    "You look… tender.",
+    "lowYou"
+   ],
+   [
+    "Don't faint, it spoils the meat.",
+    "lowYou"
+   ],
+   [
+    "Where is the rest of my order?",
+    "overtime"
+   ],
+   [
+    "Any longer and I eat the cook.",
+    "overtime"
+   ],
+   [
+    "I'm… full…",
+    "die"
+   ],
+   [
+    "That last bite… lovely…",
+    "die"
+   ],
+   [
+    "My compliments.",
+    "win"
+   ],
+   [
+    "Next cook, please.",
+    "win"
+   ],
+   [
+    "Something else now.",
+    "bossItem"
+   ],
+   [
+    "Quick, the next course!",
+    "bossItem"
+   ],
+   [
+    "My belly is talking again.",
+    "bossItem"
+   ],
+   [
+    "A grease stain counts as a signature, yes?",
+    "deal"
+   ],
+   [
+    "Let me see that menu.",
+    "deal"
+   ],
+   [
+    "Hungry…",
+    "idle"
+   ],
+   [
+    "May I start with the tablecloth?",
+    "idle"
+   ],
+   [
+    "A little full… I'm joking.",
+    "bossLow"
+   ],
+   [
+    "There is thunder… in my stomach.",
+    "bossLow"
+   ],
+   [
+    "Aaah—",
+    "qpre"
+   ],
+   [
+    "My mouth is open. Hurry!",
+    "qpre"
+   ],
+   [
+    "Fingers count too!",
+    "qwin"
+   ],
+   [
+    "Too slow. I'll help myself.",
+    "qwin"
+   ],
+   [
+    "Mmph! Mmmph!",
+    "qlose"
+   ],
+   [
+    "It won't… fit…",
+    "qlose"
+   ],
+   [
+    "Who can eat more? The last plate is yours.",
+    "tbl"
+   ],
+   [
+    "Come, down to the last one.",
+    "tbl"
+   ],
+   [
+    "You ate too fast.",
+    "tblwin"
+   ],
+   [
+    "That plate… was a little hot.",
+    "tbllose"
+   ],
+   [
+    "On a diet? Poor thing.",
+    "tblno"
+   ]
+  ],
+  "weigher": [
+   [
+    "Please sit. The left pan is yours.",
+    "intro"
+   ],
+   [
+    "First, let us weigh what you carried in.",
+    "intro"
+   ],
+   [
+    "I do not judge. The scale does.",
+    "intro"
+   ],
+   [
+    "…A faulty reading.",
+    "hurt"
+   ],
+   [
+    "Who touched my weights?",
+    "hurt"
+   ],
+   [
+    "That entry… must be redone.",
+    "hurt"
+   ],
+   [
+    "Overweight. Noted.",
+    "hit"
+   ],
+   [
+    "Heavier than you look.",
+    "hit"
+   ],
+   [
+    "A little lighter.",
+    "dodge"
+   ],
+   [
+    "Mm. A feather.",
+    "dodge"
+   ],
+   [
+    "No substance.",
+    "miss"
+   ],
+   [
+    "Empty words.",
+    "miss"
+   ],
+   [
+    "Lightening your sentence?",
+    "youBlank"
+   ],
+   [
+    "Clever, and light.",
+    "youBlank"
+   ],
+   [
+    "What is in the bag counts too.",
+    "item"
+   ],
+   [
+    "Can you let go of it?",
+    "item"
+   ],
+   [
+    "Then let us weigh my heart as well.",
+    "enrage"
+   ],
+   [
+    "In fairness, I step on too.",
+    "enrage"
+   ],
+   [
+    "Your account is nearly settled.",
+    "lowYou"
+   ],
+   [
+    "Any lighter and only a name is left.",
+    "lowYou"
+   ],
+   [
+    "So long on the scale, even the needle is tired.",
+    "overtime"
+   ],
+   [
+    "Time to close this account.",
+    "overtime"
+   ],
+   [
+    "So… I weigh something too…",
+    "die"
+   ],
+   [
+    "The books… are balanced.",
+    "die"
+   ],
+   [
+    "Your drawer is ready.",
+    "win"
+   ],
+   [
+    "Next, please. On the scale.",
+    "win"
+   ],
+   [
+    "Now, which side for this one.",
+    "bossItem"
+   ],
+   [
+    "Watch the needle, not me.",
+    "bossItem"
+   ],
+   [
+    "Not a grain more.",
+    "bossItem"
+   ],
+   [
+    "Sign here. Charged by weight.",
+    "deal"
+   ],
+   [
+    "Light terms, heavy consequences.",
+    "deal"
+   ],
+   [
+    "The needle waits for no one.",
+    "idle"
+   ],
+   [
+    "Thinking makes you heavier.",
+    "idle"
+   ],
+   [
+    "The needle… is shaking.",
+    "bossLow"
+   ],
+   [
+    "How can I… be sinking.",
+    "bossLow"
+   ],
+   [
+    "Balance it, please.",
+    "qpre"
+   ],
+   [
+    "Not an ounce over.",
+    "qpre"
+   ],
+   [
+    "Over.",
+    "qwin"
+   ],
+   [
+    "Numbers will not plead for you.",
+    "qwin"
+   ],
+   [
+    "…Exact to the grain.",
+    "qlose"
+   ],
+   [
+    "Have you kept books?",
+    "qlose"
+   ],
+   [
+    "One of these is false. Find it.",
+    "tbl"
+   ],
+   [
+    "Two weighings. That is plenty.",
+    "tbl"
+   ],
+   [
+    "Eyes deceive.",
+    "tblwin"
+   ],
+   [
+    "Well judged.",
+    "tbllose"
+   ],
+   [
+    "Afraid of the scale? That weighs something as well.",
+    "tblno"
+   ]
+  ],
+  "writer": [
+   [
+    "Sit down. Your ending is already written.",
+    "intro"
+   ],
+   [
+    "Relax. Just follow the script.",
+    "intro"
+   ],
+   [
+    "You are the lead. Leads do not always live.",
+    "intro"
+   ],
+   [
+    "I did not write that line…",
+    "hurt"
+   ],
+   [
+    "Wait, that is not the plot.",
+    "hurt"
+   ],
+   [
+    "Who touched my draft?",
+    "hurt"
+   ],
+   [
+    "That is the mood.",
+    "hit"
+   ],
+   [
+    "Good. We keep that take.",
+    "hit"
+   ],
+   [
+    "Exactly the twist I wanted.",
+    "hit"
+   ],
+   [
+    "Ahem. Foreshadowing.",
+    "dodge"
+   ],
+   [
+    "Leave that part blank.",
+    "dodge"
+   ],
+   [
+    "Wrong line.",
+    "miss"
+   ],
+   [
+    "That bit gets cut.",
+    "miss"
+   ],
+   [
+    "Improvising?",
+    "youBlank"
+   ],
+   [
+    "You are stealing the scene.",
+    "youBlank"
+   ],
+   [
+    "That pen is not yours.",
+    "item"
+   ],
+   [
+    "Edit all you like. Mind my style.",
+    "item"
+   ],
+   [
+    "Extra scenes! Rewrite everything!",
+    "enrage"
+   ],
+   [
+    "They want a crueler ending!",
+    "enrage"
+   ],
+   [
+    "Nearly the last page.",
+    "lowYou"
+   ],
+   [
+    "After the climax, the curtain.",
+    "lowYou"
+   ],
+   [
+    "This play runs long.",
+    "overtime"
+   ],
+   [
+    "The readers are skipping ahead.",
+    "overtime"
+   ],
+   [
+    "So that… is how it ends…",
+    "die"
+   ],
+   [
+    "Finished… at last…",
+    "die"
+   ],
+   [
+    "The end.",
+    "win"
+   ],
+   [
+    "Next lead, please.",
+    "win"
+   ],
+   [
+    "A little more conflict here.",
+    "bossItem"
+   ],
+   [
+    "Readers love to see you suffer.",
+    "bossItem"
+   ],
+   [
+    "The next act is better.",
+    "bossItem"
+   ],
+   [
+    "Sign here. I keep the rights.",
+    "deal"
+   ],
+   [
+    "The ending is negotiable. The price is not.",
+    "deal"
+   ],
+   [
+    "Inspiration comes and goes.",
+    "idle"
+   ],
+   [
+    "Your line.",
+    "idle"
+   ],
+   [
+    "The ribbon… is dry…",
+    "bossLow"
+   ],
+   [
+    "No, it is not the end yet…",
+    "bossLow"
+   ],
+   [
+    "Out of order, a story dies.",
+    "qpre"
+   ],
+   [
+    "Go on. Tell it to me.",
+    "qpre"
+   ],
+   [
+    "It makes no sense.",
+    "qwin"
+   ],
+   [
+    "Rejected.",
+    "qwin"
+   ],
+   [
+    "…You understood it.",
+    "qlose"
+   ],
+   [
+    "This version is better…",
+    "qlose"
+   ],
+   [
+    "I hid three props. Guess the script.",
+    "tbl"
+   ],
+   [
+    "Readers always guess the ending. Try it.",
+    "tbl"
+   ],
+   [
+    "You did not read closely.",
+    "tblwin"
+   ],
+   [
+    "Spoiled…",
+    "tbllose"
+   ],
+   [
+    "You would rather not know? Wise.",
+    "tblno"
    ]
   ],
   "dealer": [
@@ -2616,6 +5284,22 @@
    [
     "Shuffle. Again.",
     "qlose"
+   ],
+   [
+    "The house opens a table of 21.",
+    "tbl"
+   ],
+   [
+    "The deck is shuffled. Sit.",
+    "tbl"
+   ],
+   [
+    "The house concedes… this time.",
+    "tbllose"
+   ],
+   [
+    "No? Wise. Or not.",
+    "tblno"
    ]
   ],
   "mimic": [
@@ -2782,6 +5466,26 @@
    [
     "This time you reflected it back.",
     "qlose"
+   ],
+   [
+    "Which hand holds the coin? Last time you chose…",
+    "tbl"
+   ],
+   [
+    "I'll follow your lead.",
+    "tbl"
+   ],
+   [
+    "Your reflection wins.",
+    "tblwin"
+   ],
+   [
+    "…You changed.",
+    "tbllose"
+   ],
+   [
+    "You're running from yourself.",
+    "tblno"
    ]
   ],
   "pale": [
@@ -2920,6 +5624,22 @@
    [
     "You can't hide for long.",
     "qlose"
+   ],
+   [
+    "Draw a card. The low one… stays with me.",
+    "tbl"
+   ],
+   [
+    "The last game.",
+    "tbl"
+   ],
+   [
+    "…Not yet.",
+    "tbllose"
+   ],
+   [
+    "You have no choice.",
+    "tblno"
    ]
   ]
  },
@@ -3088,6 +5808,26 @@
    [
     "次はもっと速い。",
     "qlose"
+   ],
+   [
+    "銃を置け。サイコロだ。勝てばお前のもの、負けたら……一切れもらう。",
+    "tbl"
+   ],
+   [
+    "さあ、どっちの目がでかいか。",
+    "tbl"
+   ],
+   [
+    "ハッ！肉はいただきだ。",
+    "tblwin"
+   ],
+   [
+    "……もう一回だ！",
+    "tbllose"
+   ],
+   [
+    "臆病な肉め。",
+    "tblno"
    ]
   ],
   "gambler": [
@@ -3254,6 +5994,26 @@
    [
     "この勝負はくれてやる。",
     "qlose"
+   ],
+   [
+    "撃つだけじゃつまらない。大小を一勝負どうだ？",
+    "tbl"
+   ],
+   [
+    "大か小か。人生なんてそんなもんさ。",
+    "tbl"
+   ],
+   [
+    "チップはいただいた、毎度あり。",
+    "tblwin"
+   ],
+   [
+    "ツイてるね！もう少し賭けるかい？",
+    "tbllose"
+   ],
+   [
+    "賭けない？じゃあ何しに来たんだ。",
+    "tblno"
    ]
   ],
   "doctor": [
@@ -3420,6 +6180,26 @@
    [
     "ゴホッ……ゴホッ。",
     "qlose"
+   ],
+   [
+    "ちょっとした視力検査だ。薬瓶を追いたまえ。",
+    "tbl"
+   ],
+   [
+    "診断の前に検査を。",
+    "tbl"
+   ],
+   [
+    "視力不良。処方しよう。",
+    "tblwin"
+   ],
+   [
+    "……反射は正常。",
+    "tbllose"
+   ],
+   [
+    "検査を拒むのは賢明ではない。",
+    "tblno"
    ]
   ],
   "tactician": [
@@ -3582,6 +6362,26 @@
    [
     "面白い一手だ。",
     "qlose"
+   ],
+   [
+    "じゃんけんだ。君の手はもう読めている。",
+    "tbl"
+   ],
+   [
+    "簡単なゲーム理論の演習だ。",
+    "tbl"
+   ],
+   [
+    "予想どおり。",
+    "tblwin"
+   ],
+   [
+    "……ノイズだ。ただのノイズ。",
+    "tbllose"
+   ],
+   [
+    "投了もまた一手。",
+    "tblno"
    ]
   ],
   "digger": [
@@ -3748,6 +6548,26 @@
    [
     "シャベルが滑った。",
     "qlose"
+   ],
+   [
+    "くじを引け。短いのは……お前のだ。",
+    "tbl"
+   ],
+   [
+    "誰が先に土に入るか、土が決める。",
+    "tbl"
+   ],
+   [
+    "お前のほうが短い。",
+    "tblwin"
+   ],
+   [
+    "……それは俺のだ。",
+    "tbllose"
+   ],
+   [
+    "いずれ引くことになる。",
+    "tblno"
    ]
   ],
   "collector": [
@@ -3914,6 +6734,1218 @@
    [
     "また取りに来るよ。",
     "qlose"
+   ],
+   [
+    "ハイ＆ローといこう。負けたら……君のあれが気に入っていてね。",
+    "tbl"
+   ],
+   [
+    "コレクションを一つ賭けないか。",
+    "tbl"
+   ],
+   [
+    "収蔵。",
+    "tblwin"
+   ],
+   [
+    "……惜しい。",
+    "tbllose"
+   ],
+   [
+    "残念、私のものになるはずだったのに。",
+    "tblno"
+   ]
+  ],
+  "priest": [
+   [
+    "座りなさい。嘘は一つしか言わない。",
+    "intro"
+   ],
+   [
+    "罪を話しなさい。代わりに弾の場所を教えよう。",
+    "intro"
+   ],
+   [
+    "口は縫われたが、胸の口はまだ話せる。",
+    "intro"
+   ],
+   [
+    "聞きなさい。一つは本当だ。",
+    "preach"
+   ],
+   [
+    "この銃にかけて誓う……",
+    "preach"
+   ],
+   [
+    "言葉は二つ、良心は一つ。",
+    "preach"
+   ],
+   [
+    "私を信じるか、もう一つを信じるか。",
+    "preach"
+   ],
+   [
+    "……なぜ分かった。",
+    "psok"
+   ],
+   [
+    "黙れ！それは告解の秘密だ！",
+    "psok"
+   ],
+   [
+    "嘘が……聞こえてしまった。",
+    "psok"
+   ],
+   [
+    "ひざまずきなさい。",
+    "psno"
+   ],
+   [
+    "信じる相手を間違えるのも罪だ。",
+    "psno"
+   ],
+   [
+    "信じてくれてありがとう。",
+    "psno"
+   ],
+   [
+    "痛みもまた祈りだ。",
+    "hurt"
+   ],
+   [
+    "その一発、記録しておこう。",
+    "hurt"
+   ],
+   [
+    "それは償いにならない。",
+    "hurt"
+   ],
+   [
+    "これがあなたへの償いだ。",
+    "hit"
+   ],
+   [
+    "聖句をあと十回。",
+    "hit"
+   ],
+   [
+    "罪の報酬、受け取った。",
+    "hit"
+   ],
+   [
+    "まだお召しではない。",
+    "dodge"
+   ],
+   [
+    "空だ。言った通り……いや、言わなかったか。",
+    "dodge"
+   ],
+   [
+    "あなたは嘘を狙った。",
+    "miss"
+   ],
+   [
+    "空だ。よく聞くべきだった。",
+    "miss"
+   ],
+   [
+    "どちらを信じた？",
+    "youBlank"
+   ],
+   [
+    "運は信仰ではない。",
+    "youBlank"
+   ],
+   [
+    "施しか？ 私も受け取ろう。",
+    "item"
+   ],
+   [
+    "手の中の物では救われない。",
+    "item"
+   ],
+   [
+    "もうよい！三つのうち本当は一つだけだ！",
+    "enrage"
+   ],
+   [
+    "取り消す——すべて！",
+    "enrage"
+   ],
+   [
+    "では、最後の告解を。",
+    "lowYou"
+   ],
+   [
+    "言い残すことは？",
+    "lowYou"
+   ],
+   [
+    "ミサが長引いた。",
+    "overtime"
+   ],
+   [
+    "蝋燭がもうすぐ尽きる。",
+    "overtime"
+   ],
+   [
+    "私は……本当のことを……",
+    "die"
+   ],
+   [
+    "許してくれ……ずっと嘘を……",
+    "die"
+   ],
+   [
+    "安らかに。これは本当だ。",
+    "win"
+   ],
+   [
+    "あなたの秘密は次の人に話そう。",
+    "win"
+   ],
+   [
+    "献金箱から借りた。",
+    "bossItem"
+   ],
+   [
+    "聖遺物を拝借。",
+    "bossItem"
+   ],
+   [
+    "契約の前に、まず私に懺悔を。",
+    "deal"
+   ],
+   [
+    "契約。最も古い嘘だ。",
+    "deal"
+   ],
+   [
+    "沈黙も答えの一つだ。",
+    "idle"
+   ],
+   [
+    "ゆっくり考えなさい。嘘は逃げない。",
+    "idle"
+   ],
+   [
+    "蝋燭が……消えていく……",
+    "bossLow"
+   ],
+   [
+    "聞いてくれ……最後の一言……",
+    "bossLow"
+   ],
+   [
+    "起立。説教を始める。",
+    "qpre"
+   ],
+   [
+    "最後まで言わせ——",
+    "qpre"
+   ],
+   [
+    "アーメン。",
+    "qwin"
+   ],
+   [
+    "聞き入ったね。",
+    "qwin"
+   ],
+   [
+    "むぐっ——！",
+    "qlose"
+   ],
+   [
+    "糸が……また切れた……",
+    "qlose"
+   ],
+   [
+    "箱がいくつか、真実は一つ。",
+    "tbl"
+   ],
+   [
+    "さあ、箱の告解を聞こう。",
+    "tbl"
+   ],
+   [
+    "信じる箱を間違えたね。",
+    "tblwin"
+   ],
+   [
+    "……よく聞きすぎだ。",
+    "tbllose"
+   ],
+   [
+    "真実を恐れる者は大勢見てきた。",
+    "tblno"
+   ]
+  ],
+  "crawler": [
+   [
+    "誰かいますか……開けて……",
+    "intro"
+   ],
+   [
+    "怖がらないで、私だよ 怖がらないで、私だよ",
+    "intro"
+   ],
+   [
+    "出口はこっち、ついてきて",
+    "intro"
+   ],
+   [
+    "見つけた",
+    "near"
+   ],
+   [
+    "あと少し",
+    "near"
+   ],
+   [
+    "手を貸して",
+    "near"
+   ],
+   [
+    "撃たないで！私だよ！",
+    "hurt"
+   ],
+   [
+    "痛い……痛い……",
+    "hurt"
+   ],
+   [
+    "人違いだ！",
+    "hurt"
+   ],
+   [
+    "痛くないよ",
+    "hit"
+   ],
+   [
+    "しーっ、静かに",
+    "hit"
+   ],
+   [
+    "すぐ終わるから",
+    "hit"
+   ],
+   [
+    "ハ……ハハ……",
+    "dodge"
+   ],
+   [
+    "聞こえた？",
+    "dodge"
+   ],
+   [
+    "こっちだよ",
+    "miss"
+   ],
+   [
+    "居場所を教えてくれてありがとう",
+    "miss"
+   ],
+   [
+    "……誰？",
+    "youBlank"
+   ],
+   [
+    "あっちで音がした？",
+    "youBlank"
+   ],
+   [
+    "何を探してるの？",
+    "item"
+   ],
+   [
+    "私にも見せて",
+    "item"
+   ],
+   [
+    "ここだよ ここだよ",
+    "enrage"
+   ],
+   [
+    "どっちが私か分かる？",
+    "enrage"
+   ],
+   [
+    "目を閉じればいい",
+    "lowYou"
+   ],
+   [
+    "私たちは六人。あなたが七人目",
+    "lowYou"
+   ],
+   [
+    "どうして朝が来ないの……",
+    "overtime"
+   ],
+   [
+    "明かりを、消さないで……",
+    "overtime"
+   ],
+   [
+    "お母さん……ただいま……",
+    "die"
+   ],
+   [
+    "扉が……開いた……",
+    "die"
+   ],
+   [
+    "誰かいますか……",
+    "win"
+   ],
+   [
+    "怖がらないで、私だよ",
+    "win"
+   ],
+   [
+    "どこにいるの？",
+    "bossItem"
+   ],
+   [
+    "出ておいで",
+    "bossItem"
+   ],
+   [
+    "息が聞こえるよ",
+    "bossItem"
+   ],
+   [
+    "サインする！何でもする！",
+    "deal"
+   ],
+   [
+    "出してくれるなら",
+    "deal"
+   ],
+   [
+    "……まだいる？",
+    "idle"
+   ],
+   [
+    "静かに。来るよ",
+    "idle"
+   ],
+   [
+    "ここにいたくない……",
+    "bossLow"
+   ],
+   [
+    "助けて……",
+    "bossLow"
+   ],
+   [
+    "捕まえた",
+    "qpre"
+   ],
+   [
+    "動かないで——",
+    "qpre"
+   ],
+   [
+    "きれいな顔だね",
+    "qwin"
+   ],
+   [
+    "少し分けて",
+    "qwin"
+   ],
+   [
+    "ぎゃっ——！",
+    "qlose"
+   ],
+   [
+    "なんで蹴るの……",
+    "qlose"
+   ],
+   [
+    "明かりが壊れてる。先に行って",
+    "tbl"
+   ],
+   [
+    "扉はすぐそこ、本当だよ",
+    "tbl"
+   ],
+   [
+    "私の手を踏んだね",
+    "tblwin"
+   ],
+   [
+    "待って……待って……",
+    "tbllose"
+   ],
+   [
+    "いいよ、こっちから行くから",
+    "tblno"
+   ]
+  ],
+  "twins": [
+   [
+    "笑：お客さん！やっと来た！泣：……帰らないで。",
+    "intro"
+   ],
+   [
+    "笑：どっちが先に倒れるでしょう？泣：どっちでも、また起きるよ。",
+    "intro"
+   ],
+   [
+    "泣：ごめんなさい。笑：もう謝ってる！",
+    "intro"
+   ],
+   [
+    "残った方：起きて。まだ幕は下りてない。",
+    "sib"
+   ],
+   [
+    "残った方：早く起きて。次はあなたの台詞。",
+    "sib"
+   ],
+   [
+    "笑：ほら、また立った！泣：……疲れた。",
+    "up"
+   ],
+   [
+    "泣：今度こそ休めると思ったのに。",
+    "up"
+   ],
+   [
+    "笑：拍手！",
+    "up"
+   ],
+   [
+    "笑：あはは、当たった！泣：痛い……",
+    "hurt"
+   ],
+   [
+    "泣：どうして私……",
+    "hurt"
+   ],
+   [
+    "笑：もう一回！",
+    "hurt"
+   ],
+   [
+    "笑：命中！泣：……血が出てる。",
+    "hit"
+   ],
+   [
+    "泣：ごめん、ごめん。笑：謝らなくていいの！",
+    "hit"
+   ],
+   [
+    "笑：鳴らない！泣：怖かった。",
+    "dodge"
+   ],
+   [
+    "泣：終わるかと思った。",
+    "dodge"
+   ],
+   [
+    "笑：はずれ！泣：……ありがとう。",
+    "miss"
+   ],
+   [
+    "笑：今の、私？それとも彼女？",
+    "miss"
+   ],
+   [
+    "笑：いい度胸！",
+    "youBlank"
+   ],
+   [
+    "泣：自分にそんなことしないで……",
+    "youBlank"
+   ],
+   [
+    "笑：プレゼント？私に？泣：違うよ。",
+    "item"
+   ],
+   [
+    "泣：また何か探してる。",
+    "item"
+   ],
+   [
+    "笑：今度は私が泣く番！泣：私が笑う番！",
+    "enrage"
+   ],
+   [
+    "泣：あなたの顔をちょうだい。笑：どうぞ！",
+    "enrage"
+   ],
+   [
+    "泣：もうもたない。笑：じゃあ急ごう！",
+    "lowYou"
+   ],
+   [
+    "笑：最後の場面！",
+    "lowYou"
+   ],
+   [
+    "笑：アンコール！泣：また……",
+    "overtime"
+   ],
+   [
+    "泣：明かりが消えそう。",
+    "overtime"
+   ],
+   [
+    "笑：これにて……幕。泣：やっと……終われる。",
+    "die"
+   ],
+   [
+    "泣：糸が……切れた。笑：よかったね。",
+    "die"
+   ],
+   [
+    "笑：お辞儀！泣：……次の方。",
+    "win"
+   ],
+   [
+    "泣：ここに残って、一緒に演じて。",
+    "win"
+   ],
+   [
+    "笑：それ取って！泣：はい。",
+    "bossItem"
+   ],
+   [
+    "泣：持てる手は一つだけ……",
+    "bossItem"
+   ],
+   [
+    "笑：サイン、サイン！泣：しないで……",
+    "deal"
+   ],
+   [
+    "泣：私たちも昔した。",
+    "deal"
+   ],
+   [
+    "笑：寝ちゃった？泣：静かに。",
+    "idle"
+   ],
+   [
+    "泣：このまま座ってるだけじゃだめ？",
+    "idle"
+   ],
+   [
+    "泣：立てない。笑：寄りかかって。",
+    "bossLow"
+   ],
+   [
+    "笑：泣かないで。",
+    "bossLow"
+   ],
+   [
+    "笑：手をつかまえて！泣：……つかまえた。",
+    "qpre"
+   ],
+   [
+    "泣：動くともっと痛いよ。",
+    "qpre"
+   ],
+   [
+    "笑：ぐるぐる巻き！泣：ごめん……",
+    "qwin"
+   ],
+   [
+    "笑：これであなたも人形！",
+    "qwin"
+   ],
+   [
+    "笑：私の糸が！泣：切られた……",
+    "qlose"
+   ],
+   [
+    "泣：……速いね。",
+    "qlose"
+   ],
+   [
+    "笑：飴だよ！泣：最後の一つは私にね。",
+    "tbl"
+   ],
+   [
+    "泣：一人一びん、約束だよ。",
+    "tbl"
+   ],
+   [
+    "笑：最後の一つ！泣：……本当は飴、好きじゃない。",
+    "tblwin"
+   ],
+   [
+    "笑：ずるい！泣：計算しただけだよ。",
+    "tbllose"
+   ],
+   [
+    "泣：遊んでくれないんだって。",
+    "tblno"
+   ]
+  ],
+  "glutton": [
+   [
+    "まあ座れ。食うのは私、出すのは君だ。",
+    "intro"
+   ],
+   [
+    "火薬の匂いがする……メインかな？",
+    "intro"
+   ],
+   [
+    "前の客は、味が薄かった。",
+    "intro"
+   ],
+   [
+    "ごふっ！これは……後から来る。",
+    "hurt"
+   ],
+   [
+    "いてて……おかわりは？",
+    "hurt"
+   ],
+   [
+    "火薬入りか？うまい！",
+    "hurt"
+   ],
+   [
+    "うむ、塩味。",
+    "hit"
+   ],
+   [
+    "一口だけだ、けちるな。",
+    "hit"
+   ],
+   [
+    "げふっ",
+    "dodge"
+   ],
+   [
+    "味がしない。",
+    "dodge"
+   ],
+   [
+    "生焼けか？",
+    "miss"
+   ],
+   [
+    "薄いな。",
+    "miss"
+   ],
+   [
+    "空の殻？歯ごたえはある。",
+    "youBlank"
+   ],
+   [
+    "腹の足しにならん。",
+    "youBlank"
+   ],
+   [
+    "それも食えるのか？",
+    "item"
+   ],
+   [
+    "いい匂いだ、よこせ。",
+    "item"
+   ],
+   [
+    "足りん！足りん！足りん！",
+    "enrage"
+   ],
+   [
+    "テーブルも持ってこい！",
+    "enrage"
+   ],
+   [
+    "君は……柔らかそうだ。",
+    "lowYou"
+   ],
+   [
+    "倒れるな、肉が固くなる。",
+    "lowYou"
+   ],
+   [
+    "料理はまだか？",
+    "overtime"
+   ],
+   [
+    "これ以上待たせると料理人を食うぞ。",
+    "overtime"
+   ],
+   [
+    "腹……いっぱいだ……",
+    "die"
+   ],
+   [
+    "最後の一口……うまかった……",
+    "die"
+   ],
+   [
+    "ごちそうさま。",
+    "win"
+   ],
+   [
+    "次の料理人、どうぞ。",
+    "win"
+   ],
+   [
+    "別の物が食べたい。",
+    "bossItem"
+   ],
+   [
+    "早く、次の皿！",
+    "bossItem"
+   ],
+   [
+    "また腹が鳴った。",
+    "bossItem"
+   ],
+   [
+    "油染みも署名になるだろう？",
+    "deal"
+   ],
+   [
+    "品書きを見せてくれ。",
+    "deal"
+   ],
+   [
+    "腹が減った……",
+    "idle"
+   ],
+   [
+    "先にテーブルクロスを食べても？",
+    "idle"
+   ],
+   [
+    "少し苦しい……嘘だ。",
+    "bossLow"
+   ],
+   [
+    "腹の中で……雷が鳴ってる。",
+    "bossLow"
+   ],
+   [
+    "あーん——",
+    "qpre"
+   ],
+   [
+    "口は開けた、急げ！",
+    "qpre"
+   ],
+   [
+    "指も料理のうち！",
+    "qwin"
+   ],
+   [
+    "遅い、自分で取る。",
+    "qwin"
+   ],
+   [
+    "むぐっ！むぐぐ！",
+    "qlose"
+   ],
+   [
+    "もう……入らん……",
+    "qlose"
+   ],
+   [
+    "大食い勝負だ。最後の皿は君に。",
+    "tbl"
+   ],
+   [
+    "さあ、最後の一皿まで。",
+    "tbl"
+   ],
+   [
+    "急いで食べすぎだ。",
+    "tblwin"
+   ],
+   [
+    "あの皿……少し熱かった。",
+    "tbllose"
+   ],
+   [
+    "ダイエットか？かわいそうに。",
+    "tblno"
+   ]
+  ],
+  "weigher": [
+   [
+    "お掛けください。左の皿があなたです。",
+    "intro"
+   ],
+   [
+    "まず、持ち込んだ物を量りましょう。",
+    "intro"
+   ],
+   [
+    "裁くのは私ではない。秤です。",
+    "intro"
+   ],
+   [
+    "……読み違いだ。",
+    "hurt"
+   ],
+   [
+    "私の分銅に触れたのは誰だ？",
+    "hurt"
+   ],
+   [
+    "この欄は……書き直しだ。",
+    "hurt"
+   ],
+   [
+    "重量超過。記録しました。",
+    "hit"
+   ],
+   [
+    "見た目より重いですね。",
+    "hit"
+   ],
+   [
+    "少し軽くなった。",
+    "dodge"
+   ],
+   [
+    "ふむ、羽ですか。",
+    "dodge"
+   ],
+   [
+    "中身がない。",
+    "miss"
+   ],
+   [
+    "空言ですね。",
+    "miss"
+   ],
+   [
+    "罪を軽くするおつもりで？",
+    "youBlank"
+   ],
+   [
+    "賢く、そして軽い。",
+    "youBlank"
+   ],
+   [
+    "鞄の中身も数えます。",
+    "item"
+   ],
+   [
+    "手放せますか？",
+    "item"
+   ],
+   [
+    "では、私の心臓も量りましょう。",
+    "enrage"
+   ],
+   [
+    "公平に、私も載ります。",
+    "enrage"
+   ],
+   [
+    "あなたの勘定はもうすぐ終わる。",
+    "lowYou"
+   ],
+   [
+    "これ以上軽くなれば、残るのは名前だけ。",
+    "lowYou"
+   ],
+   [
+    "長く量りすぎて、針も疲れている。",
+    "overtime"
+   ],
+   [
+    "そろそろ帳簿を閉じましょう。",
+    "overtime"
+   ],
+   [
+    "私にも……重さが……",
+    "die"
+   ],
+   [
+    "帳尻が……合った。",
+    "die"
+   ],
+   [
+    "引き出しはご用意済みです。",
+    "win"
+   ],
+   [
+    "次の方、秤へどうぞ。",
+    "win"
+   ],
+   [
+    "さて、どちらに置こうか。",
+    "bossItem"
+   ],
+   [
+    "私ではなく針を見なさい。",
+    "bossItem"
+   ],
+   [
+    "一粒の差も許しません。",
+    "bossItem"
+   ],
+   [
+    "こちらに署名を。目方で頂きます。",
+    "deal"
+   ],
+   [
+    "条件は軽く、結果は重い。",
+    "deal"
+   ],
+   [
+    "針は待ちません。",
+    "idle"
+   ],
+   [
+    "考えるほど重くなりますよ。",
+    "idle"
+   ],
+   [
+    "針が……揺れている。",
+    "bossLow"
+   ],
+   [
+    "なぜ私が……沈む。",
+    "bossLow"
+   ],
+   [
+    "つり合わせなさい。",
+    "qpre"
+   ],
+   [
+    "一匁の超過も許さない。",
+    "qpre"
+   ],
+   [
+    "超過です。",
+    "qwin"
+   ],
+   [
+    "数字は庇ってくれません。",
+    "qwin"
+   ],
+   [
+    "……寸分違わず。",
+    "qlose"
+   ],
+   [
+    "帳簿をつけたことが？",
+    "qlose"
+   ],
+   [
+    "一枚は偽物。見つけなさい。",
+    "tbl"
+   ],
+   [
+    "二回量れば十分です。",
+    "tbl"
+   ],
+   [
+    "目は欺くものです。",
+    "tblwin"
+   ],
+   [
+    "お見事な目利き。",
+    "tbllose"
+   ],
+   [
+    "量られるのが怖い？それも重さのうちです。",
+    "tblno"
+   ]
+  ],
+  "writer": [
+   [
+    "お掛けください。結末はもう書いてあります。",
+    "intro"
+   ],
+   [
+    "力を抜いて。台本どおりに。",
+    "intro"
+   ],
+   [
+    "あなたが主役です。主役が生き残るとは限りません。",
+    "intro"
+   ],
+   [
+    "そんな台詞は書いていない……",
+    "hurt"
+   ],
+   [
+    "待て、筋が違う。",
+    "hurt"
+   ],
+   [
+    "原稿に触ったのは誰だ？",
+    "hurt"
+   ],
+   [
+    "その表情です。",
+    "hit"
+   ],
+   [
+    "良い。今のを使おう。",
+    "hit"
+   ],
+   [
+    "まさに欲しかった転回だ。",
+    "hit"
+   ],
+   [
+    "こほん、伏線です。",
+    "dodge"
+   ],
+   [
+    "ここは余白に。",
+    "dodge"
+   ],
+   [
+    "台詞が違う。",
+    "miss"
+   ],
+   [
+    "そこは削ります。",
+    "miss"
+   ],
+   [
+    "アドリブですか？",
+    "youBlank"
+   ],
+   [
+    "見せ場を取らないで。",
+    "youBlank"
+   ],
+   [
+    "そのペンはあなたのではない。",
+    "item"
+   ],
+   [
+    "直すのは結構。文体は守って。",
+    "item"
+   ],
+   [
+    "場面追加！全部書き直しだ！",
+    "enrage"
+   ],
+   [
+    "観客はもっと酷い結末を望んでいる！",
+    "enrage"
+   ],
+   [
+    "もう最後の頁です。",
+    "lowYou"
+   ],
+   [
+    "山場の次は、幕です。",
+    "lowYou"
+   ],
+   [
+    "長い芝居だ。",
+    "overtime"
+   ],
+   [
+    "読者が頁を飛ばし始めた。",
+    "overtime"
+   ],
+   [
+    "結末は……こう書くのか……",
+    "die"
+   ],
+   [
+    "ようやく……書き終えた……",
+    "die"
+   ],
+   [
+    "完。",
+    "win"
+   ],
+   [
+    "次の主役、どうぞ。",
+    "win"
+   ],
+   [
+    "ここに、もう少し対立を。",
+    "bossItem"
+   ],
+   [
+    "読者はあなたの苦しみが好きだ。",
+    "bossItem"
+   ],
+   [
+    "次の幕はもっと面白い。",
+    "bossItem"
+   ],
+   [
+    "契約を。版権は私に。",
+    "deal"
+   ],
+   [
+    "結末は相談に乗る。代償は譲らない。",
+    "deal"
+   ],
+   [
+    "霊感は来ては去る。",
+    "idle"
+   ],
+   [
+    "あなたの台詞です。",
+    "idle"
+   ],
+   [
+    "リボンの……インクが……",
+    "bossLow"
+   ],
+   [
+    "いや、まだ終わりでは……",
+    "bossLow"
+   ],
+   [
+    "順番を誤れば、物語は死ぬ。",
+    "qpre"
+   ],
+   [
+    "さあ、語ってみなさい。",
+    "qpre"
+   ],
+   [
+    "筋が通らない。",
+    "qwin"
+   ],
+   [
+    "没。",
+    "qwin"
+   ],
+   [
+    "……読み解いたか。",
+    "qlose"
+   ],
+   [
+    "この版の方が良い……",
+    "qlose"
+   ],
+   [
+    "小道具を三つ隠した。台本を当てて。",
+    "tbl"
+   ],
+   [
+    "読者は結末を当てたがる。どうぞ。",
+    "tbl"
+   ],
+   [
+    "読み込みが浅い。",
+    "tblwin"
+   ],
+   [
+    "先を読まれた……",
+    "tbllose"
+   ],
+   [
+    "結末は知りたくない？賢明です。",
+    "tblno"
    ]
   ],
   "dealer": [
@@ -4080,6 +8112,26 @@
    [
     "シャッフル、もう一度。",
     "qlose"
+   ],
+   [
+    "親が21の卓を開く。",
+    "tbl"
+   ],
+   [
+    "カードは切った。座りたまえ。",
+    "tbl"
+   ],
+   [
+    "親の勝ち。",
+    "tblwin"
+   ],
+   [
+    "親の負けだ……今回はな。",
+    "tbllose"
+   ],
+   [
+    "降りるか。賢明か、それとも。",
+    "tblno"
    ]
   ],
   "mimic": [
@@ -4246,6 +8298,26 @@
    [
     "今回は映し返されたな。",
     "qlose"
+   ],
+   [
+    "コインはどっちの手？前回お前が選んだのは……",
+    "tbl"
+   ],
+   [
+    "お前のまねをしよう。",
+    "tbl"
+   ],
+   [
+    "お前の鏡像の勝ちだ。",
+    "tblwin"
+   ],
+   [
+    "……変わったな。",
+    "tbllose"
+   ],
+   [
+    "自分から逃げるのか。",
+    "tblno"
    ]
   ],
   "pale": [
@@ -4384,6 +8456,26 @@
    [
     "いつまでも隠れてはいられない。",
     "qlose"
+   ],
+   [
+    "一枚引け。小さいほうは……ここに残る。",
+    "tbl"
+   ],
+   [
+    "最後の遊びだ。",
+    "tbl"
+   ],
+   [
+    "残りなさい。",
+    "tblwin"
+   ],
+   [
+    "……まだその時ではない。",
+    "tbllose"
+   ],
+   [
+    "選択肢はない。",
+    "tblno"
    ]
   ]
  }

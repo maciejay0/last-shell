@@ -174,14 +174,6 @@ endDuel = function () { if (S && !S.over && glOn() && S.hp[1] > 0 && S.gl.made.l
 const _bossHp75 = bossHp;
 bossHp = function () { return _bossHp75.apply(this, arguments) + (S.boss && S.boss.id === 'glutton' ? GL_HP[S.diff] || 0 : 0); };
 const GL_HP = {easy: 2, normal: 5, hard: 5};
-const _pickOrder75 = pickOrder;
-pickOrder = function () {
-  const o = _pickOrder75.apply(this, arguments);
-  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_glutton', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('glutton')) {
-    const keep = [['priest', 'br_new_priest'], ['crawler', 'br_new_crawler'], ['twins', 'br_new_twins']].filter(x => !store.get(x[1], false)).map(x => x[0]), i = [1, 2, 0, 3].filter(j => !keep.includes(o[j])); if (i.length) o[i[0]] = 'glutton';
-  }
-  return o;
-};
 /* the item rules that make no sense without a second pair of hands */
 const _useItem75 = useItem;
 useItem = function (name, pid) { if (pid === 1 && glOn() && GL_FEEDONLY.includes(name)) return {st: 'invalid'}; return _useItem75.apply(this, arguments); };

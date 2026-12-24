@@ -11,7 +11,7 @@
 **▶ Play online:** https://maciejay0.github.io/last-shell/web/
 (Offline: download [`web/index.html`](web/index.html) together with the `vo/` folder next to it and open `index.html` in a browser)
 
-Current version: **v78** · see [CHANGELOG.md](CHANGELOG.md)
+Current version: **v81** · see [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30-second trailer
 
@@ -32,7 +32,7 @@ You and a demon take turns with one shotgun. Each load tells everyone how many l
 - a live shell costs the target HP.
 
 Whoever drops the other to 0 HP wins. Around that, a run is a roguelite campaign:
-- five duels in a row, with your HP carried over;
+- five duels in a row, each demon drawn at random from 14, with your HP carried over;
 - between duels you pick a route, take relics and meet encounters, building your own style;
 - clear stage 5 while cursed and a hidden sixth stage (the true ending) opens.
 
@@ -55,8 +55,8 @@ Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature m
 | 🍽️ The Bottomless Glutton | Cooking: nobody shoots; feed him shells and items until the dish blows up in his belly (new in v75) |
 | ⚖️ The Heart Weigher | The scale: nobody shoots; you each sit on a pan, the heavier side falls, and your items count (new in v76) |
 | ✒️ The Last-Page Writer | The script: he writes the next scenes, you edit them, then all of it happens in order (new in v77) |
-| 🃏 Dealer (stage 5) | Copies your relics; in rage it fires two events at once and announces a new rule |
-| 🪞 The Mirror Double (stage 5, instead of the Dealer) | Copies your relics and gets every item you get |
+| 🃏 The Midnight Dealer | Copies your relics; in rage it fires two events at once and announces a new rule |
+| 🪞 The Mirror Double | Copies your relics and gets every item you get |
 | 👁 The Pale Monarch (hidden stage 6) | Every live shell it fires is a random special shell; it never misses |
 
 ### Roguelite building
@@ -113,7 +113,7 @@ cd web && ./build.sh
 ## 📁 Layout
 | Path | Contents |
 | :--- | :--- |
-| `web/` | **Current web version v78**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
+| `web/` | **Current web version v81**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
 | `archive/godot-prototype/` | Early Godot prototype |
 | `archive/early-web-devlog/` | Early web builds, design notes, assets |
 

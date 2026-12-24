@@ -13,7 +13,7 @@ const twName = i => t('tw_' + twMask(i));
 const twSum = () => S.tw.hp[0] + S.tw.hp[1];
 const twAlive = i => S.tw.hp[i] > 0;
 /* both together: early on no more than a single demon of that stage would have, later 1.2 times that */
-const twTotal = h => S.stage <= 2 ? Math.max(4, h) : 2 * Math.ceil(h * 0.6);
+const twTotal = h => S.stage <= 2 ? Math.max(4, h) : 2 * Math.ceil(h * 0.55);
 const _bossHp68 = bossHp;
 bossHp = function () { const h = _bossHp68.apply(this, arguments); return S.boss && S.boss.id === 'twins' ? twTotal(h) : h; };
 const _startDuel68 = startDuel;
@@ -128,12 +128,6 @@ addEventListener('keydown', e => {
 }, true);
 const _endDuel68 = endDuel;
 endDuel = function () { if (S && !S.over && twOn() && S.hp[1] > 0 && !S.tw.revs) unlock(48); return _endDuel68.apply(this, arguments); };
-const _pickOrder68 = pickOrder;
-pickOrder = function () {
-  const o = _pickOrder68.apply(this, arguments);
-  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_twins', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('twins')) { const keep = [['priest', 'br_new_priest'], ['crawler', 'br_new_crawler']].filter(x => !store.get(x[1], false)).map(x => x[0]); const i = [3, 2, 1, 0].filter(j => !keep.includes(o[j])); o[i[0]] = 'twins'; }
-  return o;
-};
 /* ---- the panel over your hand: one card each ---- */
 (() => {
   const s = document.createElement('style');
