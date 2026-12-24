@@ -334,11 +334,11 @@ async function atkPost(q, res, line) {
   const B = SC.boss; mgReact = null;
   if (!B || BOT) { SC.atk = false; $('app').classList.remove('atkcam'); return; }
   B.stance = null;
-  const per = PERSONA[q.boss] || {}, act = (res === 'fail' ? per.fail : res === 'perfect' ? per.perfect : per.good) || (res === 'fail' ? 'laugh' : 'stagger');
+  const per = PERSONA[q.boss] || {}, act = (res === 'skip' ? per.gloat || 'laugh' : res === 'fail' ? per.fail : res === 'perfect' ? per.perfect : per.good) || (res === 'fail' ? 'laugh' : 'stagger');
   if (q.boss === 'butcher' && res === 'perfect') B.flags.cleaverGone = true;
   bossAct(act, true);
   if (res === 'fail') buzz([40, 30, 90]);
-  setTimeout(() => taunt(res === 'fail' ? 'qwin' : 'qlose', 1, true), D(250));
+  if (res !== 'skip') setTimeout(() => taunt(res === 'fail' ? 'qwin' : 'qlose', 1, true), D(250));
   atkBanner(`<b class="h">${t('qres_' + res)}</b><span>${esc(line)}</span>`, 'post r-' + res, ACTS[act][0] * 1000 + 200);
   await wait(ACTS[act][0] * 1000);
   $('app').classList.remove('tense', 'atkcam');

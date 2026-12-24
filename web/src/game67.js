@@ -101,7 +101,7 @@ function crHurt(n) {
 const _applyQte67 = applyQte;
 applyQte = function (q, res) {
   let line = _applyQte67.apply(this, arguments);
-  if (q.id === 'grab' && S && S.cr) { S.cr.res = res; const d = crHurt(res === 'perfect' ? 0 : res === 'good' ? 2 : 3); line = res === 'perfect' ? t('qr_grab_p') + ' · ' + line : t('qr_grab_n', {n: d}); }
+  if (q.id === 'grab' && S && S.cr) { S.cr.res = res; const d = crHurt({perfect: 0, good: 1, skip: 2}[res] ?? 4); line = res === 'perfect' ? t('qr_grab_p') + ' · ' + line : t('qr_grab_n', {n: d}); }
   return line;
 };
 /* no random attack on top of the bite */
