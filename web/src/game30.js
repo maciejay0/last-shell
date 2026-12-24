@@ -53,7 +53,7 @@ function qte(kind, o) {
     const old = $('qte'); if (old) old.remove();
     const el = document.createElement('div'); el.id = 'qte'; el.className = 'qte ' + (o.boss ? 'atk' : 'ev');
     el.innerHTML = `<div class="qbox"><div class="qhd">${o.bossv ? `<span class="qbv"><canvas width="120" height="120"></canvas><i class="qbvfx"></i></span>` : `<span class="qi">${o.icon}</span>`}<div><b>${esc(o.title)}</b><small>${esc(o.desc)}</small></div></div>
-      <div class="qins">${auto ? t('qi_auto') : t('qi_' + kind)}</div>${auto ? '' : `<div class="qkb">⌨️ ${t('qkb_' + kind)}</div>`}${o.stakes && !auto ? o.stakes : ''}<div class="qw"></div><div class="qtime"><i></i></div>${o.no && !auto && QTE_WAIT() ? `<button class="qno">${t(o.boss ? 'qx_no_atk' : 'qx_no')}</button>` : ''}</div>`;
+      <div class="qins">${auto ? t('qi_auto') : t('qi_' + kind)}</div>${auto ? '' : `<div class="qkb">⌨️ ${t('qkb_' + kind)}</div>`}${o.stakes && !auto ? o.stakes : ''}<div class="qw"></div><div class="qtime"><i></i></div>${o.no && !auto && QTE_WAIT() ? `<button class="qno">${qxNo(o.id, !o.boss, o.up)}</button>` : ''}</div>`;
     $('app').appendChild(el);
     if (o.bossv) atkFace(el.querySelector('.qbv canvas'), el);
     anim(el.querySelector('.qbox'), [{transform: 'scale(.6)', opacity: 0}, {transform: 'scale(1.04)', opacity: 1, offset: .7}, {transform: 'none', opacity: 1}], 260, {fill: 'none'});
@@ -133,7 +133,7 @@ function knowCur(n) {
 /* applies the outcome and returns the line shown on the result card */
 function applyQte(q, res) {
   const id = q.id;
-  return qxApply(id, res); /* v72: the table of stakes is in game72 */
+  return qxApply(id, res, q.up); /* v72: the table of stakes is in game72 */
 }
 async function runQte(q, next) {
   const g0 = gen; S.busy = true; sel = null; forgeSel = []; render();
@@ -143,23 +143,24 @@ async function runQte(q, next) {
   const atk = q.side === 'boss' && !BOT;
   if (atk) { await atkPre(q); if (g0 !== gen || !S) { SC.atk = false; return; } }
   else if (q.side === 'boss') taunt('bossItem', 0.5);
-  const {res, el} = await qte(def.kind, {icon: def.icon, title, desc: t('qd_' + q.id), boss: q.side === 'boss', bossv: atk, n: def.n, id: q.id, no: qxMayRefuse(q), stakes: qxStakes(q.id, !qxMayRefuse(q))});
-  if (res === 'abort' || g0 !== gen || !S) { if (atk) { SC.atk = false; mgReact = null; if (SC.boss) SC.boss.stance = null; $('app').classList.remove('atkcam', 'tense'); atkCam(false, 1); } return; }
-  if (res === 'skip') { /* v72: turned down — nothing won, nothing lost */
-    if (el) { anim(el, [{opacity: 1}, {opacity: 0}], 160); await new Promise(r => setTimeout(r, 150)); el.remove(); }
-    addLog('log_qte_skip', {t: '$qt_' + q.id}); hl(['Q', q.side === 'ev' ? 1 : 2, q.id, res]);
-    if (atk && g0 === gen && S) { mgReact = null; if (SC.boss) SC.boss.stance = null; $('app').classList.remove('tense', 'atkcam'); await atkCam(false, 380); SC.atk = false; SC.nextAct = SC.t + 1; }
-    if (g0 !== gen || !S) return; S.busy = false; render(); return next();
+  let up = false, res, el;
+  for (;;) {
+  ({res, el} = await qte(def.kind, {icon: def.icon, title, desc: t('qd_' + q.id), boss: q.side === 'boss', bossv: atk, n: def.n, id: q.id, no: true, up, stakes: qxStakes(q.id, up)}));
+  /* v73: the first refusal may be answered with a raise */
+  if (res !== 'skip' || up || !QXR[q.id] || g0 !== gen || !S || Math.random() >= QXR[q.id].ch) break;
+  up = true; addLog('log_qte_raise', {t: '$qt_' + q.id}); if (!BOT) { sfx('chip'); buzz([30, 30, 60]); if (atk) bossAct('laugh', true); }
   }
+  q.up = up;
+  if (res === 'abort' || g0 !== gen || !S) { if (atk) { SC.atk = false; mgReact = null; if (SC.boss) SC.boss.stance = null; $('app').classList.remove('atkcam', 'tense'); atkCam(false, 1); } return; }
   const line = applyQte(q, res);
   addLog('log_qte', {t: '$qt_' + q.id, r: '$qres_' + res});
   hl(['Q', q.side === 'ev' ? 1 : 2, q.id, res]);
-  if (!BOT) {
+  if (!BOT && res !== 'skip') {
     stats.qteN = (stats.qteN || 0) + 1; if (res === 'perfect') stats.qteP = (stats.qteP || 0) + 1; if (res === 'fail') stats.qteF = (stats.qteF || 0) + 1; saveStats();
     if ((stats.qteP || 0) >= 10) unlock(42);
   }
-  if (q.side === 'boss' && res !== 'fail') { S.qteDodge = (S.qteDodge || 0) + 1; if (S.qteDodge >= 5) unlock(43); }
-  sfx(res === 'perfect' ? 'relic' : res === 'good' ? 'item' : 'hurt'); if (res === 'fail') buzz([40, 30, 90]);
+  if (q.side === 'boss' && res !== 'fail' && res !== 'skip') { S.qteDodge = (S.qteDodge || 0) + 1; if (S.qteDodge >= 5) unlock(43); }
+  sfx(res === 'perfect' ? 'relic' : res === 'good' ? 'item' : res === 'skip' ? 'deal' : 'hurt'); if (res === 'fail') buzz([40, 30, 90]);
   render();
   if (el) {
     const box = el.querySelector('.qbox');
@@ -179,5 +180,5 @@ function qteRules() {
   const row = (ic, b, d) => `<div class="row2"><span class="ri">${ic}</span><div><b>${b}</b><span class="d">${d}</span></div></div>`;
   return `<h3>${t('qte_lbl')}</h3><p class="stats" style="text-align:left">${t('qte_lead')}</p>
     <h3>${t('qte_ev_lbl')}</h3><div class="list">${Object.keys(QTE_EV).map(id => row(QTE_EV[id].icon, t('qt_' + id) + ' · ' + t('mg_' + QTE_EV[id].kind), t('qd_' + id) + qxText(id))).join('')}</div>
-    <h3>${t('qte_atk_lbl')}</h3><div class="list">${Object.keys(BOSS_QTE).filter(b => b !== 'pale' || seen.boss.includes('pale')).map(b => { const q = BOSS_QTE[b]; return row(q.icon, t('b_' + b) + ' · ' + t('qt_' + q.id) + ' · ' + t('mg_' + q.kind), t('qd_' + q.id) + qxText(q.id) + (QX_FREE.includes(b) ? '' : `<br>${t('qx_must')}`)); }).join('')}</div>`;
+    <h3>${t('qte_atk_lbl')}</h3><div class="list">${Object.keys(BOSS_QTE).filter(b => b !== 'pale' || seen.boss.includes('pale')).map(b => { const q = BOSS_QTE[b]; return row(q.icon, t('b_' + b) + ' · ' + t('qt_' + q.id) + ' · ' + t('mg_' + q.kind), t('qd_' + q.id) + qxText(q.id)); }).join('')}</div>`;
 }
