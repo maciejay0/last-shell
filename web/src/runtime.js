@@ -145,7 +145,7 @@ function updateScene(dt) {
   }
   const sh = SC.shake;
   /* v49: shake and the shot's push-in move the finished picture (a CSS transform), not the 3D camera, so the cached textured layers stay valid */
-  SC.cam.pos = SC.base.pos.slice(); SC.cam.tgt = SC.base.tgt.slice();
+  SC.cam.pos = SC.base.pos.slice(); SC.cam.tgt = SC.base.tgt.slice(); if (SC.pan) { SC.cam.pos[0] += SC.pan; SC.cam.tgt[0] += SC.pan; } /* v81: steps aside for the note */
   const px = SC.W / 0.9, kk = SC.kick || 0;
   SC.cv.style.transform = sh > 0.002 || kk > 0.005 ? `translate(${((Math.random() - 0.5) * sh * px).toFixed(1)}px,${((Math.random() - 0.5) * sh * px).toFixed(1)}px) scale(${(1 + 0.045 * kk).toFixed(4)})` : '';
 }

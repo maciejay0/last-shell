@@ -548,6 +548,7 @@ function startLoad() {
     if (R('prophet')) { S.know[1][0] = m[0] ? 1 : 2; addLog('log_prophet', {r: m[0] ? '$live' : '$blank'}, 1); }
     let extra = 0;
     const see1 = (kind, id, n) => { extra += n; trig(kind, id, t('tx_see', {n: n >= total ? total : n})); };
+    if (S.fate === 'russian') see1('fate', 'russian', 1); /* v81: the one live shell hurts both the same, so you get a look */
     if (R('thirdeye')) see1('rel', 'thirdeye', 1);
     if (S.soul && S.soul.insight) see1('soul', 'insight', 1);
     if (set4('intel')) see1('set', 'intel:4', 2);

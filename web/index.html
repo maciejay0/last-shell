@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v80';
+const VERSION = 'v81';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -5401,6 +5401,49 @@ Object.assign(TEXT.ja, {sub: 'LAST SHELL · v79', lb_stage14: 'ステージ1〜5
 Object.assign(TEXT.zh, {sub: 'LAST SHELL · v80', run_lbl: '本局改装和诅咒'});
 Object.assign(TEXT.en, {sub: 'LAST SHELL · v80', run_lbl: 'Gun mod and curses this run'});
 Object.assign(TEXT.ja, {sub: 'LAST SHELL · v80', run_lbl: 'このランの改造と呪い'});
+/* ---------- v81 text: the note beside the special demons ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v81', nt_t: '这关怎么打',
+  fd_russian: '每次装填只有 1 发实弹，但它造成 3 点基础伤害；每次装填你看穿 1 发子弹', fd_arsenal: '双方每次装填 +1 道具，每场对决第一次装填你再 +1；背包上限 10', nt_fold: '收起提示', nt_now: '现在：',
+  nt_priest1: '他说几句弹舱的话，<b>只有一句是真的</b>', nt_priest2: '点两下指认真话：对了他 −1，错了你 −1', nt_priest3: '拿不准就先开一枪，看哪句对不上',
+  nn_ps: '再打 {n} 发就不能指认了', nn_ps_shut: '来不及指认了，正常对枪', nn_ps_ok: '指认对了，他下回合不能用道具', nn_ps_no: '指认错了',
+  nt_crawler1: '只有你有枪，它会一步步爬过来咬你', nt_crawler2: '实弹打<b>它那一面</b>，空弹打<b>没有它的一面</b>', nt_crawler3: '道具可以砸它，越重退得越远',
+  nn_cr: '它在{w}，离你 {d} 步，下次走 {n} 步', nn_cr_claw: '它在{w}，下次会爬到你跟前抓你', nn_cr_bite: '它在{w}，下次就咬到你！打退它或砸它', nn_cr2: '两只里有一只是空皮，认准真的',
+  nt_twins1: '两个人两条命，<b>你选打谁</b>', nt_twins2: '笑：打你更疼。哭：给另一个回血', nt_twins3: '倒下的会被扶起来，要<b>接连打倒两个</b>',
+  nn_tw_laugh: '下一个动手的是「笑」，伤害 +1', nn_tw_weep: '下一个是「哭」，她会给另一个回 1 HP', nn_tw1: '倒下的那个还有 {n} 回合就起来，抓紧打另一个',
+  nt_glutton1: '没人开枪。把子弹和道具<b>喂进他肚子</b>', nt_glutton2: '再捶一下，肚里的东西<b>一起炸他</b>', nt_glutton3: '每回合喂他想吃的，不然他咬你',
+  nn_gl: '他想吃 {w}，没喂到会咬你 −{n}', nn_gl_ok: '想吃的喂到了，这回合不咬你', nn_gl_calm: '他这回合不会咬你',
+  nt_weigher1: '你和他坐在天平两边，<b>重的会掉下去</b>', nt_weigher2: '每发子弹选一边放：实弹 +3，空弹 −1', nt_weigher3: '你手里的道具也算重量，可以扔给他',
+  nn_wg0: '两边一样重', nn_wg_me: '你重 {d}，再重 {n} 就掉下去', nn_wg_him: '他重 {d}，再重 {n} 他就掉下去',
+  nt_writer1: '他写好接下来的事，上面是<b>每格的子弹</b>', nt_writer2: '点 ⇄ 换顺序：<b>实弹对准「你打他」</b>，空弹留给「他打你」', nt_writer3: '按「开演」，从左到右发生',
+  nn_wr_bad: '第 {n} 格是实弹，打的是你，把它换掉', nn_wr_ok: '第 {n} 格是实弹，打的是他，留住它', nn_wr_q: '还没看到哪格是对着人的实弹', nn_wr_play: '正在上演'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v81', nt_t: 'How this works',
+  fd_russian: 'Every load has just 1 live shell, but it does 3 base damage; you see 1 shell each load', fd_arsenal: 'Both sides get +1 item every load, and you 1 more on the first load of each duel; item cap 10', nt_fold: 'Fold the note', nt_now: 'Now: ',
+  nt_priest1: 'He makes claims about the load. <b>Only one is true</b>', nt_priest2: 'Tap it twice to name it: right −1 for him, wrong −1 for you', nt_priest3: 'Not sure? Fire once and see which claim breaks',
+  nn_ps: '{n} more shots and it is too late to name', nn_ps_shut: 'too late to name, just shoot it out', nn_ps_ok: 'right! no items for him next turn', nn_ps_no: 'that was a lie',
+  nt_crawler1: 'Only you have a gun. It crawls closer to bite', nt_crawler2: 'Live shell: <b>its side</b>. Blank: <b>the empty side</b>', nt_crawler3: 'Throw items to push it back, heavier is better',
+  nn_cr: '{w}, {d} steps away, moves {n} next', nn_cr_claw: '{w}, next move it can claw you', nn_cr_bite: '{w}, next move it bites! Push it back', nn_cr2: 'one of the two is just a skin',
+  nt_twins1: 'Two of them, two lives. <b>You pick the target</b>', nt_twins2: 'Laugh hits harder. Weep heals the other', nt_twins3: 'A fallen twin gets back up: <b>drop both in a row</b>',
+  nn_tw_laugh: 'Laugh acts next, +1 damage', nn_tw_weep: 'Weep acts next and heals the other 1 HP', nn_tw1: 'the fallen one is back in {n} turns, hurry',
+  nt_glutton1: 'Nobody shoots. <b>Feed him</b> shells and items', nt_glutton2: 'Then punch: it all <b>goes off inside him</b>', nt_glutton3: 'Feed what he craves each turn or he bites',
+  nn_gl: 'he craves {w}, or bites you −{n}', nn_gl_ok: 'craving fed, no bite this turn', nn_gl_calm: 'he will not bite this turn',
+  nt_weigher1: 'You sit on a scale. <b>The heavy side falls</b>', nt_weigher2: 'Put each shell on a side: live +3, blank −1', nt_weigher3: 'Items in your hand weigh too. Throw them over',
+  nn_wg0: 'even', nn_wg_me: 'you are {d} heavier, {n} more and you fall', nn_wg_him: 'he is {d} heavier, {n} more and he falls',
+  nt_writer1: 'He wrote what happens next. On top: <b>the shell of each scene</b>', nt_writer2: 'Tap ⇄: <b>live shells to “You → him”</b>, blanks to “He → you”', nt_writer3: 'Press Play and it all happens, left to right',
+  nn_wr_bad: 'scene {n} is live and aimed at you, move it', nn_wr_ok: 'scene {n} is live and aimed at him, keep it', nn_wr_q: 'no live shell aimed at anyone that you can see', nn_wr_play: 'the show is on'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v81', nt_t: 'この悪魔の戦い方',
+  fd_russian: '装填ごとに実弾は1発だけ、ただし基礎ダメージ3。装填ごとに弾が1発見える', fd_arsenal: '双方、装填ごとにアイテム+1。各対戦の最初の装填であなたはさらに+1。所持上限10', nt_fold: 'メモをしまう', nt_now: 'いま：',
+  nt_priest1: '弾倉について語る。<b>本当は一つだけ</b>', nt_priest2: '2回タップで指名：正解で相手−1、外れで自分−1', nt_priest3: '迷ったら1発撃って、矛盾する言葉を探す',
+  nn_ps: 'あと{n}発で指名できなくなる', nn_ps_shut: '指名は締め切り。普通に撃ち合う', nn_ps_ok: '正解！次の番はアイテムなし', nn_ps_no: 'それは嘘だった',
+  nt_crawler1: '銃はあなただけ。這い寄って噛みつく', nt_crawler2: '実弾は<b>いる側</b>へ、空砲は<b>いない側</b>へ', nt_crawler3: 'アイテムを投げると下がる。重いほど遠くへ',
+  nn_cr: '{w}、あと{d}歩。次は{n}歩進む', nn_cr_claw: '{w}。次で目の前に来て引っかく', nn_cr_bite: '{w}。次で噛まれる！押し戻せ', nn_cr2: '片方は抜け殻。本物を見分けろ',
+  nt_twins1: '二人で命は二つ。<b>どちらを撃つか選ぶ</b>', nt_twins2: '笑：痛い一撃。泣：相手を回復', nt_twins3: '倒れても起こされる。<b>続けて二人倒す</b>',
+  nn_tw_laugh: '次に動くのは「笑」、ダメージ+1', nn_tw_weep: '次は「泣」、もう一人を1回復', nn_tw1: '倒れた方はあと{n}ターンで起きる。急げ',
+  nt_glutton1: '誰も撃たない。弾やアイテムを<b>食べさせる</b>', nt_glutton2: '腹を殴ると<b>中身がまとめて効く</b>', nt_glutton3: '欲しがる味をやらないと噛まれる',
+  nn_gl: '欲しいのは{w}。なければ−{n}噛まれる', nn_gl_ok: '満足した。このターンは噛まない', nn_gl_calm: 'このターンは噛まない',
+  nt_weigher1: '二人で天秤に乗る。<b>重い方が落ちる</b>', nt_weigher2: '弾をどちらかに置く：実弾+3、空砲−1', nt_weigher3: '手持ちのアイテムも重さになる。投げ渡せる',
+  nn_wg0: '釣り合っている', nn_wg_me: 'あなたが{d}重い。あと{n}で落ちる', nn_wg_him: '相手が{d}重い。あと{n}で落ちる',
+  nt_writer1: 'これから起きる場面。上は<b>その場面の弾</b>', nt_writer2: '⇄で入れ替え：<b>実弾は「相手を撃つ」に</b>、空砲は「撃たれる」に', nt_writer3: '「開演」で左から順に本当に起きる',
+  nn_wr_bad: '{n}コマ目は実弾であなた狙い。動かそう', nn_wr_ok: '{n}コマ目は実弾で彼狙い。残そう', nn_wr_q: '人を狙う実弾はまだ見えていない', nn_wr_play: '上演中'});
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -6411,7 +6454,7 @@ function updateScene(dt) {
   }
   const sh = SC.shake;
   /* v49: shake and the shot's push-in move the finished picture (a CSS transform), not the 3D camera, so the cached textured layers stay valid */
-  SC.cam.pos = SC.base.pos.slice(); SC.cam.tgt = SC.base.tgt.slice();
+  SC.cam.pos = SC.base.pos.slice(); SC.cam.tgt = SC.base.tgt.slice(); if (SC.pan) { SC.cam.pos[0] += SC.pan; SC.cam.tgt[0] += SC.pan; } /* v81: steps aside for the note */
   const px = SC.W / 0.9, kk = SC.kick || 0;
   SC.cv.style.transform = sh > 0.002 || kk > 0.005 ? `translate(${((Math.random() - 0.5) * sh * px).toFixed(1)}px,${((Math.random() - 0.5) * sh * px).toFixed(1)}px) scale(${(1 + 0.045 * kk).toFixed(4)})` : '';
 }
@@ -7353,6 +7396,7 @@ function startLoad() {
     if (R('prophet')) { S.know[1][0] = m[0] ? 1 : 2; addLog('log_prophet', {r: m[0] ? '$live' : '$blank'}, 1); }
     let extra = 0;
     const see1 = (kind, id, n) => { extra += n; trig(kind, id, t('tx_see', {n: n >= total ? total : n})); };
+    if (S.fate === 'russian') see1('fate', 'russian', 1); /* v81: the one live shell hurts both the same, so you get a look */
     if (R('thirdeye')) see1('rel', 'thirdeye', 1);
     if (S.soul && S.soul.insight) see1('soul', 'insight', 1);
     if (set4('intel')) see1('set', 'intel:4', 2);
@@ -13668,7 +13712,7 @@ function dealParts(pid) {
     if (BR('stock') && S.loadNo === 1) add('copy', 'stock', 1);
     if (S.boss.id === 'pale') add('boss', 'pale', 1);
   }
-  if (S.fate === 'arsenal') add('fate', 'arsenal', 1);
+  if (S.fate === 'arsenal') add('fate', 'arsenal', pid === 1 && S.loadNo === 1 ? 2 : 1); /* v81: one more for you on the first load */
   if (S.hexOn) add('ammo', 'hex', -1);
   return P;
 }
@@ -15003,7 +15047,7 @@ const twName = i => t('tw_' + twMask(i));
 const twSum = () => S.tw.hp[0] + S.tw.hp[1];
 const twAlive = i => S.tw.hp[i] > 0;
 /* both together: early on no more than a single demon of that stage would have, later 1.2 times that */
-const twTotal = h => S.stage <= 2 ? Math.max(4, h) : 2 * Math.ceil(h * 0.6);
+const twTotal = h => S.stage <= 2 ? Math.max(4, h) : 2 * Math.ceil(h * 0.55);
 const _bossHp68 = bossHp;
 bossHp = function () { const h = _bossHp68.apply(this, arguments); return S.boss && S.boss.id === 'twins' ? twTotal(h) : h; };
 const _startDuel68 = startDuel;
@@ -16709,7 +16753,7 @@ NAME_HTML.verdict = (id, ep) => `<div class="ep">⚖ ${ep}</div><div class="nm h
 /* ---- voice, brass noises and score ---- */
 VOICE2.weigher = {f0: 112, src: 'square', dur: 0.11, fk: 0.95, ring: 0.35, lp: 2800, rev: 0.45, glide: 0, jit: 0.05, vol: 0.5};
 TTS_PREF.weigher = ['m', 0.6, 0.9];
-VO_FX.weigher = {gain: 1.1, rate: 0.96, ring: 0.18, hp: 140, lp: 4400, rev: 0.45};
+VO_FX.weigher = {gain: 1.1, rate: 0.96, ring: 30, ringMix: 0.18, hp: 140, lp: 4400, rev: 0.45};
 DMP.weigher = {gain: 1.35, root: 61.7, sc: [0, 2, 3, 5, 7, 8, 11], bpm: 72, bar: 4, drone: ['triangle', 420, 0.035], tick: 1, toll: 1, bass: [0, 2], lead: ['bell', 0.32, 1]};
 Object.assign(SFX2, {
   wg_clank: t => { sO(t, 'triangle', 1700, 1500, 0.4, 0.26, {rev: 0.45}); sO(t, 'sine', 2660, 2500, 0.3, 0.12, {rev: 0.5}); sN(t, 0.04, 'bandpass', 3000, 1500, 0.3, {q: 1.5, rev: 0.3}); },
@@ -17470,6 +17514,66 @@ showTrial = function (b) {
   d.querySelectorAll('button').forEach(x => x.onclick = () => exPreview(b, x.dataset.ex)); return r;
 };
 { const s = document.createElement('style'); s.textContent = '.exrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}#ov-mode.exhide{visibility:hidden}'; document.head.appendChild(s); }
+/* ---------- v81: a note pinned beside the demons that do not play the usual game ----------
+   Three short lines say how this one works, a fourth says what is going on right now.
+   Open during the first two meetings, or until the player folds it; afterwards a small tab that opens it again. ---------- */
+const NOTE_PAN = {priest: 0.3, crawler: 0.3, twins: 0.36, glutton: 0.34, weigher: 0.36, writer: 0.33};
+const NOTE_IDS = ['priest', 'crawler', 'twins', 'glutton', 'weigher', 'writer'], NOTE = {open: null, id: '', html: ''};
+const noteSeen = id => store.get('br_note', {})[id] || 0;
+function noteMark(id, v) { const o = store.get('br_note', {}); o[id] = v; store.set('br_note', o); }
+/* the live line: [text, tone] */
+const NOTE_NOW = {
+  priest() { const q = S.psm; if (!q) return null; if (q.ans) return [t(q.ans.ok ? 'nn_ps_ok' : 'nn_ps_no'), q.ans.ok ? 'g' : 'b']; const l = Math.max(psDoor(q) - (q.o.length - S.mag.length), q.had ? 0 : 1); return q.shut || l <= 0 ? [t('nn_ps_shut'), 'b'] : [t('nn_ps', {n: l}), '']; },
+  crawler() { const c = S.cr; if (!c || c.skin) return c ? [t('nn_cr2'), 'b'] : null; const n = crSteps(), e = c.d - n; return [t(e <= 0 ? 'nn_cr_bite' : e === 1 ? 'nn_cr_claw' : 'nn_cr', {w: crName(c.lane), d: c.d, n}), e <= 1 ? 'b' : '']; },
+  twins() { const c = S.tw; if (!c) return null; if (!twAlive(0) || !twAlive(1)) return [t('nn_tw1', {n: c.cd}), 'b']; const k = twMask(twNext()); return [t('nn_tw_' + k), k === 'laugh' ? 'b' : '']; },
+  glutton() { const c = S.gl; if (!c) return null; const w = c.want.filter(x => !glFed(c.sto, x)); return c.calm ? [t('nn_gl_calm'), 'g'] : !w.length ? [t('nn_gl_ok'), 'g'] : [t('nn_gl', {w: w.map(x => GL_ICON[x] + t('gl_t_' + x)).join(' '), n: glBite()}), 'b']; },
+  weigher() { const c = S.wg; if (!c) return null; const d = wgMe() - wgHim(); return !d ? [t('nn_wg0'), ''] : [t(d > 0 ? 'nn_wg_me' : 'nn_wg_him', {d: Math.abs(d), n: WG_LIM - Math.abs(d)}), d > 0 ? 'b' : 'g']; },
+  writer() { const c = S.sc; if (!c || !c.acts.length) return null; if (c.at >= 0) return [t('nn_wr_play'), '']; const L = c.acts.map((a, j) => [a, j]).filter(([a, j]) => !a.m && !a.cut && wrKnow(j) === 1); const bad = L.find(([a]) => a.k === 'hy' || a.k === 'yy'), ok = L.find(([a]) => a.k === 'yh' || a.k === 'hh'); return bad ? [t('nn_wr_bad', {n: bad[1] + 1}), 'b'] : ok ? [t('nn_wr_ok', {n: ok[1] + 1}), 'g'] : [t('nn_wr_q'), '']; }
+};
+(() => {
+  const s = document.createElement('style');
+  s.textContent = `#bnote{display:none;position:absolute;right:8px;top:46px;z-index:5;width:min(41%,158px)}#bnote.on{display:block}
+#bnote .pp{background:linear-gradient(180deg,#f2e8cf,#e4d5b2);color:#2a1d12;border-radius:3px;padding:8px 9px 8px;box-shadow:0 5px 14px #000a;transform:rotate(1.2deg);transform-origin:100% 0;text-align:left;position:relative}
+#bnote .pp::before{content:'';position:absolute;left:50%;top:-5px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a,#a01c1c);box-shadow:0 2px 3px #0008}
+#bnote h4{margin:0 20px 5px 0;font-size:12.5px;line-height:1.2;font-weight:800;color:#8c1f18}
+#bnote ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}#bnote li{display:grid;grid-template-columns:15px 1fr;gap:4px;font-size:11.5px;line-height:1.32}#bnote li>i{font:700 10.5px/15px Oswald,sans-serif;height:15px;border-radius:50%;background:#8c1f18;color:#fff;text-align:center;font-style:normal}
+#bnote .nw{margin-top:6px;padding-top:5px;border-top:1.5px dashed #a98d63;font-size:11.5px;line-height:1.32;font-weight:700}#bnote .nw.b{color:#a8160f}#bnote .nw.g{color:#1d6a35}
+#bnote .cl{position:absolute;right:0;top:0;width:28px;height:28px;font-size:14px;line-height:28px;color:#6b4c33;background:none;border:0;padding:0;text-align:center}#bnote .cl::after{content:'';position:absolute;inset:-8px -8px -4px -4px}
+#bnote .tab{display:none}#bnote.min{width:auto}#bnote.min .pp{display:none}#bnote.min .tab{display:flex;align-items:center;gap:5px;min-height:30px;padding:4px 11px;border-radius:999px;background:#efe3c6;color:#8c1f18;font-size:12px;font-weight:800;border:0;box-shadow:0 3px 9px #0009;position:relative}#bnote.min .tab::after{content:'';position:absolute;inset:-8px}
+#bnote.in .pp{animation:bnin .45s cubic-bezier(.2,1.4,.4,1)}@keyframes bnin{from{opacity:0;transform:translateX(40px) rotate(9deg)}}
+#bnote.off{opacity:.4}#app.atkcam #bnote,#table.cine>#bnote{opacity:0;pointer-events:none}
+body.bnopen #crp .ft,body.bnopen #wgp .ft,body.bnopen #wrp .ft:not(.pk){display:none}
+@media (orientation:landscape) and (max-height:500px){#bnote{top:40px;width:min(40%,190px)}#bnote li,#bnote .nw{font-size:11px;line-height:1.25}#bnote ol{gap:2px}#bnote .pp{padding:6px 8px}}
+@media (min-width:900px) and (min-height:600px){#bnote{width:210px}#bnote li,#bnote .nw{font-size:13px}#bnote h4{font-size:14px}}
+html[lang=en] #bnote{width:min(46%,178px)}@media (min-width:900px) and (min-height:600px){html[lang=en] #bnote{width:230px}}
+#bnote.wide{left:7px;right:7px;top:9px;width:auto!important}#bnote.wide .pp{transform:none;padding:6px 9px}#bnote.wide ol{gap:2px}#bnote.wide li,#bnote.wide .nw{font-size:11px;line-height:1.25}#bnote.wide .nw{margin-top:4px;padding-top:3px}#bnote.wide h4{margin-bottom:3px}
+@media (prefers-reduced-motion:reduce){#bnote.in .pp{animation:none}}`;
+  document.head.appendChild(s);
+  const el = document.createElement('div'); el.id = 'bnote'; $('table').appendChild(el);
+})();
+function noteRender() {
+  const el = $('bnote'), id = S && S.boss && S.boss.id, on = !!S && pve() && NOTE_IDS.includes(id) && S.phase === 'play' && !S.over && S.loadNo > 0 && !BOT && !loadShow64;
+  if (!on) { el.className = ''; document.body.classList.remove('bnopen'); if (!S || S.over || !NOTE_IDS.includes(id)) NOTE.id = NOTE.html = ''; return; }
+  const fresh = NOTE.id !== id; if (fresh) { NOTE.id = id; NOTE.open = noteSeen(id) < 2; NOTE.html = ''; }
+  let now = null; try { now = NOTE_NOW[id](); } catch (e) { console.warn('note', e); }
+  const html = `<div class="pp" role="note"><h4>${t('nt_t')}</h4><button class="cl" aria-label="${t('nt_fold')}">✕</button><ol>${[1, 2, 3].map(i => `<li><i>${i}</i><span>${t('nt_' + id + i)}</span></li>`).join('')}</ol>${now ? `<div class="nw ${now[1]}">${t('nt_now')}${now[0]}</div>` : ''}</div><button class="tab" aria-expanded="${!!NOTE.open}">? ${t('nt_t')}</button>`;
+  if (html !== NOTE.html) { NOTE.html = html; el.innerHTML = html; el.querySelector('.cl').onclick = e => { e.stopPropagation(); NOTE.open = false; noteMark(id, 9); sfx('tick'); noteRender(); }; el.querySelector('.tab').onclick = e => { e.stopPropagation(); NOTE.open = true; sfx('tick'); noteRender(); }; }
+  el.className = 'on' + (NOTE.open ? '' : ' min') + (fresh && NOTE.open ? ' in' : ''); if (fresh && NOTE.open) setTimeout(() => el.classList.remove('in'), 600);
+  /* a scene too low for the tall note gets a flat one across the top */
+  if (NOTE.open) { const T = $('table').clientHeight; if (el.offsetTop + el.offsetHeight > T - 4) el.classList.add('wide'); }
+  document.body.classList.toggle('bnopen', !!NOTE.open);
+}
+/* the camera steps aside while the note is open, so it hangs beside the demon and not on its face */
+const _updateScene81 = updateScene;
+updateScene = function (dt) {
+  const el = $('bnote'), W = $('table').clientWidth || 1, open = NOTE.open && el.classList.contains('on') && !el.classList.contains('wide') && !SC.atk, share = open ? el.offsetWidth / W : 0, to = open && share > 0.2 ? NOTE_PAN[NOTE.id] * Math.min(1, share / 0.38) : 0, d = to - (SC.pan || 0);
+  SC.pan = Math.abs(d) < 0.004 || RM ? to : SC.pan + d * Math.min(1, dt * 7 || 1); return _updateScene81.apply(this, arguments);
+};
+const _render81 = render;
+render = function () { const r = _render81.apply(this, arguments); try { noteRender(); } catch (e) { console.warn('note', e); } return r; };
+/* a meeting counts once it is over; a trial from the codex does not (the store is frozen then) */
+const _endDuel81 = endDuel;
+endDuel = function () { if (S && !S.over && !BOT && S.boss && NOTE_IDS.includes(S.boss.id) && noteSeen(S.boss.id) < 9 && NOTE.id === S.boss.id) { noteMark(S.boss.id, noteSeen(S.boss.id) + 1); NOTE.id = ''; } return _endDuel81.apply(this, arguments); };
 /* ---------- v29: curses, special ammo, demon memory, dealer phases, route map, daily, challenges, history ---------- */
 let runCfg = {kind: 'camp'};
 const si = () => Math.max(0, Math.min(4, S.stage - 1));

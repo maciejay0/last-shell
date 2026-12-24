@@ -34,7 +34,7 @@ function dealParts(pid) {
     if (BR('stock') && S.loadNo === 1) add('copy', 'stock', 1);
     if (S.boss.id === 'pale') add('boss', 'pale', 1);
   }
-  if (S.fate === 'arsenal') add('fate', 'arsenal', 1);
+  if (S.fate === 'arsenal') add('fate', 'arsenal', pid === 1 && S.loadNo === 1 ? 2 : 1); /* v81: one more for you on the first load */
   if (S.hexOn) add('ammo', 'hex', -1);
   return P;
 }

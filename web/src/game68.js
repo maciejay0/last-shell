@@ -13,7 +13,7 @@ const twName = i => t('tw_' + twMask(i));
 const twSum = () => S.tw.hp[0] + S.tw.hp[1];
 const twAlive = i => S.tw.hp[i] > 0;
 /* both together: early on no more than a single demon of that stage would have, later 1.2 times that */
-const twTotal = h => S.stage <= 2 ? Math.max(4, h) : 2 * Math.ceil(h * 0.6);
+const twTotal = h => S.stage <= 2 ? Math.max(4, h) : 2 * Math.ceil(h * 0.55);
 const _bossHp68 = bossHp;
 bossHp = function () { const h = _bossHp68.apply(this, arguments); return S.boss && S.boss.id === 'twins' ? twTotal(h) : h; };
 const _startDuel68 = startDuel;
