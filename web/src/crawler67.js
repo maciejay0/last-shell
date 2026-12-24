@@ -192,56 +192,74 @@ Object.assign(SFX2, {
 });
 for (const k of ['cr_step', 'cr_rush', 'cr_hiss']) SFX_TRIM[k] = SFX_TRIM[k] || 1;
 
-/* ---- its bite: six hands come for your face; knock each one away before it gets there ----
-   from halfway some hands are only shadows (hollow): hitting those costs you a beat, and they never land */
-BOSS_QTE.crawler = {id: 'grab', icon: '🖐️', kind: 'pry'};
-MG_IDS.push('pry');
-const PRY_KEY = ['KeyQ', 'KeyW', 'KeyE', 'KeyA', 'KeyS', 'KeyD'], PRY_A = [[14, 26], [150, 4], [286, 26], [14, 178], [150, 198], [286, 178]];
-MG.pry = {
-  init(g) { g.T = 9600 * Math.sqrt(g.k); g.h = PRY_A.map(() => null); g.nx = 350; g.n = 0; g.hit = 0; g.wh = 0; g.sp = 1 / (1750 * Math.sqrt(g.k)); g.mute = 0; g.last = -1; },
-  pos(g, i) { const [x, y] = PRY_A[i], h = g.h[i], k = h ? h.p : 0; return [x + (150 - x) * k * 0.8, y + (102 - y) * k * 0.8]; },
+/* ---- its bite (v70): the light is out and you have a torch. Whatever stands in the beam shrinks back; whatever does not, keeps coming ----
+   in the dark only their eyes glint now and then. One pair of eyes is an empty skin: it never moves, and it only wastes your light */
+BOSS_QTE.crawler = {id: 'grab', icon: '🔦', kind: 'torch'};
+MG_IDS.push('torch'); if (mgBest.pry) delete mgBest.pry;
+const TO_A = 1.22, TO_B = 0.24; /* how far the beam turns to either side, half its width */
+MG.torch = {
+  init(g) { g.T = 11500; g.a = 0; g.want = 0; g.hit = 0; g.n = 0; g.v = (g.easy ? 0.85 : 1) / (2400 * Math.sqrt(g.k)); g.c = [this.mk(g, -0.75, 1), this.mk(g, 0.65, 1.12)]; g.husk = null; g.red = 0; },
+  mk(g, a, d) { return {a, d, to: a, nx: 0, gl: g.e + R01() * 700, lit: 0, back: 0, wob: R01() * 6}; },
+  xy(a, d) { const r = 22 + d * 158; return [150 + Math.sin(a) * r, 196 - Math.cos(a) * r]; },
+  /* eyes: seen for a third of a second about once a second, more often the closer they are */
+  glint(g, h) { const per = h.husk ? 1000 : 620 + 620 * h.d; return ((g.e - h.gl) % per + per) % per < 340; },
+  inBeam: (g, a) => Math.abs(a - g.a) < TO_B,
   step(g, dt) {
+    const turn = 0.0034 * dt; if (g.hL()) g.want -= turn; if (g.hR()) g.want += turn; g.want = clampN(g.want, -TO_A, TO_A); g.a += (g.want - g.a) * (1 - Math.exp(-dt / 55)); g.red = Math.max(0, g.red - dt / 500);
     const late = g.e / g.T;
-    if (g.e > g.nx && g.e < g.T - 1100) {
-      const f = [0, 1, 2, 3, 4, 5].filter(i => !g.h[i] && i !== g.last), i = f.length ? f[rnd(f.length)] : -1;
-      if (i >= 0) { g.last = i; g.h[i] = {p: 0, v: g.sp * (0.85 + R01() * 0.35 + late * 0.45), sh: late > 0.4 && R01() < (g.easy ? 0.15 : 0.28), t: g.e}; g.n++; }
-      g.nx = g.e + (720 - 330 * late) * Math.sqrt(g.k) * (0.8 + R01() * 0.4);
+    if (g.c.length < 3 && late > 0.30) g.c.push(this.mk(g, g.a > 0 ? -1.05 : 1.05, 1.1));
+    if (!g.husk && late > 0.24) { let a = 0; do a = (R01() * 2 - 1) * 1.05; while (g.c.some(h => Math.abs(h.a - a) < 0.35)); g.husk = {a, d: 0.55 + R01() * 0.25, husk: true, gl: g.e, lit: 0, wob: 0}; }
+    for (const h of g.c) {
+      if (this.inBeam(g, h.a) && h.d < 1.05) { h.lit += dt; if (h.lit > 110) { if (!h.back) { h.back = 1; mgTone(420 + R01() * 160, 0.09, 'sawtooth', 0.045); } h.d += g.v * 3.1 * dt; h.a += (h.a < g.a ? -1 : 1) * 0.00016 * dt; } }
+      else {
+        h.lit = 0; h.back = 0;
+        /* it comes in rushes: scuttle, stop, listen, scuttle — and never quite straight */
+        if (g.e > h.nx) { h.go = !h.go; h.nx = g.e + (h.go ? 420 + R01() * 380 : 160 + R01() * 260); if (h.go) h.to = clampN(h.a + (R01() * 2 - 1) * 0.55, -1.1, 1.1); }
+        if (h.go) { h.d -= g.v * (1.25 + late * 0.5) * dt; h.a += (h.to - h.a) * dt / 900; if (R01() < dt / 260) mgTone(1500 + R01() * 700, 0.012, 'square', 0.02 + 0.03 * (1 - Math.min(1, h.d))); }
+      }
+      if (h.d > 1.12 && h.back) { Object.assign(h, this.mk(g, clampN(-g.a + (R01() - 0.5) * 1.4, -1.1, 1.1), 1.1)); g.n++; mgOk(3); }
+      if (h.d <= 0) { g.hit++; g.red = 1; mgBad(); buzz(60); mgPop(g, '✕', 150, 150, '#ff6b5a'); Object.assign(h, this.mk(g, (R01() * 2 - 1) * 1.05, 1.1)); if (g.hit >= 3) return g.end('fail'); }
     }
-    for (let i = 0; i < 6; i++) { const h = g.h[i]; if (!h) continue; if (h.dead) { h.p -= dt * 0.006; if (h.p <= 0) g.h[i] = null; continue; } h.p += h.v * dt; if (h.p >= 1) { if (h.sh) { g.h[i] = null; continue; } g.hit++; h.dead = true; mgBad(); mgPop(g, '✕', 150, 78, '#ff6b5a'); buzz(40); if (g.hit >= 3) return g.end('fail'); } }
   },
-  hitI(g, i) {
-    if (g.ended || g.e < g.mute) return; const h = g.h[i], [x, y] = this.pos(g, i);
-    if (h && !h.dead && !h.sh) { h.dead = true; mgOk(2 + Math.floor(h.p * 4)); mgPop(g, '💥', x, y - 8); }
-    else { g.wh++; g.mute = g.e + 260; mgTone(170, 0.07, 'square', 0.12); if (h && h.sh) { g.h[i] = null; mgPop(g, '…', x, y - 8, '#9aa07c'); } }
+  aim(g, x, y) { g.want = clampN(Math.atan2(x - 150, Math.max(6, 196 - y)), -TO_A, TO_A); },
+  down(g, x, y) { this.aim(g, x, y); }, move(g, x, y) { this.aim(g, x, y); },
+  timeout: g => (g.hit === 0 ? 'perfect' : 'good'),
+  body(c, x, y, a, k, husk, e, wob) {
+    /* a small crawler from above: long arms, ribs, a turned head */
+    c.save(); c.translate(x, y); c.rotate(a); c.scale(k, k); c.lineCap = 'round'; c.strokeStyle = husk ? '#8f8a6a' : '#b7a894'; c.lineWidth = 3.4;
+    for (let i = 0; i < 3; i++) for (const s of [-1, 1]) { const w = husk ? 0 : Math.sin(e * 0.02 + i * 2 + (s > 0 ? 3 : 0) + wob) * 5; c.beginPath(); c.moveTo(s * 5, -8 + i * 8); c.lineTo(s * 17, -12 + i * 9 + w); c.lineTo(s * 21, -3 + i * 10 + w * 1.4); c.stroke(); }
+    if (husk) { c.setLineDash([3, 3]); c.lineWidth = 1.6; c.beginPath(); c.ellipse(0, 1, 8, 15, 0, 0, 7); c.stroke(); c.beginPath(); c.arc(0, 18, 7, 0, 7); c.stroke(); c.setLineDash([]); }
+    else { c.fillStyle = '#a08e7c'; c.beginPath(); c.ellipse(0, 1, 8.5, 15, 0, 0, 7); c.fill(); c.strokeStyle = '#5b4a40'; c.lineWidth = 1.2; for (let i = -1; i < 3; i++) { c.beginPath(); c.moveTo(-6, i * 5); c.lineTo(6, i * 5); c.stroke(); } c.fillStyle = '#d8ccb8'; c.beginPath(); c.arc(0, 19, 8, 0, 7); c.fill(); c.fillStyle = '#1a1210'; c.beginPath(); c.ellipse(0, 22, 4, 2.6, 0, 0, 7); c.fill(); }
+    c.restore();
   },
-  down(g, x, y) { let b = -1, bd = 1e9; for (let i = 0; i < 6; i++) { const h = g.h[i], [hx, hy] = this.pos(g, i), d = Math.hypot(x - hx, y - hy) - (h && !h.dead ? 24 : 0); if (d < bd) { bd = d; b = i; } } this.hitI(g, b); },
-  key(g, c, dn) { if (!dn) return; const i = PRY_KEY.indexOf(c); if (i >= 0) this.hitI(g, i); },
-  timeout: g => (g.hit === 0 && g.wh <= 3 ? 'perfect' : 'good'),
   draw(g, c) {
-    mgBg(c, '#1a1e14', '#060705');
-    const vg = c.createRadialGradient(150, 100, 20, 150, 100, 170); vg.addColorStop(0, 'rgba(210,235,70,.10)'); vg.addColorStop(1, 'rgba(0,0,0,.6)'); c.fillStyle = vg; c.fillRect(0, 0, MGW, MGH);
-    /* your face, seen from its side: a pale oval with wide eyes */
-    const sh = g.hit * 2; c.save(); c.translate(150 + (Math.random() - 0.5) * sh, 102 + (Math.random() - 0.5) * sh); c.fillStyle = '#cbb79c'; c.beginPath(); c.ellipse(0, 0, 21, 27, 0, 0, 7); c.fill(); c.fillStyle = '#fff'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * 8, -4, 5.4, 4.4 + g.hit, 0, 0, 7); c.fill(); } c.fillStyle = '#1b1410'; for (const s of [-1, 1]) { c.beginPath(); c.arc(s * 8, -4, 2, 0, 7); c.fill(); } c.beginPath(); c.ellipse(0, 12, 4.5 + g.hit, 2.5 + g.hit * 2, 0, 0, 7); c.fill(); c.restore();
-    c.strokeStyle = 'rgba(255,110,90,.5)'; c.setLineDash([4, 4]); c.lineWidth = 1.5; c.beginPath(); c.arc(150, 102, 34, 0, 7); c.stroke(); c.setLineDash([]);
-    const col = ['#b0a494', '#96705a', '#cebeac', '#80604e', '#a89c8c', '#beb2a0'];
-    for (let i = 0; i < 6; i++) {
-      const h = g.h[i], [x0, y0] = PRY_A[i], [x, y] = this.pos(g, i), a = Math.atan2(102 - y0, 150 - x0);
-      if (html_fine()) { c.globalAlpha = 0.5; mgTx(c, PRY_KEY[i].slice(3), x0 + (150 - x0) * 0.09, y0 + (102 - y0) * 0.09, 12, '#c8dc40'); c.globalAlpha = 1; }
-      if (!h) continue; const warn = !h.sh && !h.dead && h.p > 0.68;
-      c.save(); c.globalAlpha = h.sh ? 0.75 : 1; c.lineCap = 'round'; c.strokeStyle = h.sh ? '#4b5236' : col[i]; c.lineWidth = h.sh ? 2 : 11; if (h.sh) c.setLineDash([5, 4]); c.beginPath(); c.moveTo(x0 - Math.cos(a) * 30, y0 - Math.sin(a) * 30); const wob = Math.sin(g.e * 0.01 + i) * 5; c.quadraticCurveTo((x0 + x) / 2 - Math.sin(a) * (12 + wob), (y0 + y) / 2 + Math.cos(a) * (12 + wob), x, y); c.stroke(); c.setLineDash([]);
-      c.translate(x, y); c.rotate(a); if (warn) { c.shadowColor = '#ff5a40'; c.shadowBlur = 14; }
-      c.fillStyle = h.sh ? 'rgba(75,82,54,.35)' : col[i]; c.strokeStyle = h.sh ? '#7c8658' : '#2a2018'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(4, 0, 11, 9, 0, 0, 7); c.fill(); c.stroke();
-      const cl = h.p > 0.8 ? 0.6 : 0; for (let f = -2; f <= 2; f++) { c.save(); c.rotate(f * 0.3 * (1 - cl)); mgRR(c, 11, f * 1.6 - 2, 14, 4.4, 2); c.fill(); c.stroke(); c.restore(); }
-      c.restore();
+    mgBg(c, '#07090a', '#020303'); const R = 200, a0 = g.a - TO_B, a1 = g.a + TO_B, fl = 0.92 + 0.08 * Math.sin(g.e * 0.05);
+    const cone = () => { c.beginPath(); c.moveTo(150, 196); c.arc(150, 196, R, a0 - Math.PI / 2, a1 - Math.PI / 2); c.closePath(); };
+    c.save(); cone(); c.clip();
+    const lg = c.createRadialGradient(150, 196, 8, 150, 196, R); lg.addColorStop(0, `rgba(255,240,190,${0.62 * fl})`); lg.addColorStop(0.5, `rgba(214,190,130,${0.36 * fl})`); lg.addColorStop(1, 'rgba(120,100,60,.12)'); c.fillStyle = '#1c1912'; c.fillRect(0, 0, MGW, MGH);
+    /* floor boards running toward you */
+    c.strokeStyle = 'rgba(0,0,0,.45)'; c.lineWidth = 1.4; for (let i = -7; i <= 7; i++) { c.beginPath(); c.moveTo(150 + i * 10, 200); c.lineTo(150 + i * 36, 0); c.stroke(); } for (const y of [22, 58, 100, 146]) { c.beginPath(); c.moveTo(0, y); c.lineTo(300, y); c.stroke(); }
+    c.fillStyle = lg; c.fillRect(0, 0, MGW, MGH);
+    for (const h of g.c.concat(g.husk || [])) { const [x, y] = this.xy(h.a, h.d); this.body(c, x + (h.back ? (R01() - 0.5) * 3 : 0), y, h.a, 0.62 + (1 - Math.min(1, h.d)) * 0.62, h.husk, g.e, h.wob); }
+    c.restore();
+    c.strokeStyle = 'rgba(255,236,180,.16)'; c.lineWidth = 1; cone(); c.stroke();
+    /* eyes in the dark */
+    for (const h of g.c.concat(g.husk || [])) {
+      if (this.inBeam(g, h.a) || !this.glint(g, h)) continue; const [x, y] = this.xy(h.a, h.d), k = 1 + (1 - Math.min(1, h.d)) * 1.1, near = !h.husk && h.d < 0.34;
+      c.fillStyle = near ? '#ff5a3c' : '#d9ec5a'; c.shadowColor = c.fillStyle; c.shadowBlur = 8; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(x + s * 4.4 * k, y, 1.9 * k, 1.5 * k, 0, 0, 7); c.fill(); } c.shadowBlur = 0;
     }
+    /* you, with the torch */
+    c.save(); c.translate(150, 198); c.rotate(g.a); c.fillStyle = '#3a3f45'; mgRR(c, -5, -22, 10, 22, 3); c.fill(); c.fillStyle = '#6a727a'; mgRR(c, -7.5, -28, 15, 8, 2); c.fill(); c.fillStyle = '#fff3c8'; c.fillRect(-6, -29.5, 12, 2.4); c.restore();
+    c.strokeStyle = `rgba(255,90,64,${0.35 + 0.4 * g.red})`; c.setLineDash([4, 4]); c.lineWidth = 1.3; c.beginPath(); c.arc(150, 196, 34, Math.PI, 0); c.stroke(); c.setLineDash([]);
+    if (g.red) { c.fillStyle = `rgba(170,20,10,${0.34 * g.red})`; c.fillRect(0, 0, MGW, MGH); }
     for (let i = 0; i < 3; i++) mgTx(c, '✕', 262 + i * 13, 14, 12, i < g.hit ? '#ff6b5a' : 'rgba(255,255,255,.18)');
-    mgTx(c, t('mg_pry_in'), 150, 192, 11, 'rgba(255,255,255,.45)');
+    if (g.e < 1600) mgTx(c, t('mg_torch_in'), 150, 14, 11, 'rgba(255,236,180,.8)');
   }
 };
 const html_fine = () => document.documentElement.classList.contains('fine');
 
 /* ---- its table game: cross the dark room. Each safe tile tells how many of the tiles around it something is lying in ---- */
-TG_SIG.crawler = 'dark'; TG_ICON.dark = '🔦'; TG_BOTP.dark = 0.6; TG_PEN.crawler = 'lure';
+TG_SIG.crawler = 'dark'; TG_ICON.dark = '🚪'; TG_BOTP.dark = 0.6; TG_PEN.crawler = 'lure';
 TG_ALL.splice(TG_ALL.indexOf(TG_COMMON[0]), 0, 'dark');
 const DK_W = 4, DK_H = 5;
 const dkAround = i => { const x = i % DK_W, y = Math.floor(i / DK_W), o = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && x + dx >= 0 && x + dx < DK_W && y + dy >= 0 && y + dy < DK_H) o.push(i + dx + dy * DK_W); return o; };

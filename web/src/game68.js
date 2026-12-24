@@ -95,6 +95,9 @@ function twBotAim() {
 }
 const _fire68 = fire;
 fire = function (target) {
+  /* v70: one button to shoot them, then the question whom; with one of them down there is nothing to ask */
+  if (twOn() && S.turn === 1 && target === 'enemy' && !BOT) { if (!TWQ.sure && twAlive(0) && twAlive(1)) { if (canAct()) twAsk(); return Promise.resolve(); } TWQ.sure = false; }
+  twAskHide();
   if (twOn() && S.turn === 1) { if (BOT) S.tw.aim = twBotAim(); if (!twAlive(S.tw.aim)) S.tw.aim = twOther(S.tw.aim); }
   /* nine lives: once a duel, a shell that would kill you by your own hand turns out blank */
   if (S && pve() && S.turn === 1 && target === 'self' && R('cat9') && !S.cat9 && !dm('crawler') && S.mag[S.mag.length - 1] === 1 && !(ev('misfire') && S.jamFirst) && dmgCalc(1, 'self').net >= S.hp[1]) {
@@ -102,13 +105,26 @@ fire = function (target) {
   }
   return _fire68.apply(this, arguments);
 };
-/* which one a button or key means */
-$('b-enemy').addEventListener('click', () => { if (twOn()) S.tw.aim = 0; }, true);
-$('b-enemy2').onclick = () => { if (twOn() && canAct() && twAlive(1)) { S.tw.aim = 1; fire('enemy'); } };
-document.addEventListener('keydown', e => {
-  if (e.repeat || !twOn() || !canAct() || document.querySelector('#qte')) return;
-  if (e.code === 'KeyE' || e.code === 'KeyX') { if (twAlive(0)) S.tw.aim = 0; else { e.stopImmediatePropagation(); } }
-  if (e.code === 'KeyR' || e.code === 'KeyC') { if (twAlive(1)) { S.tw.aim = 1; fire('enemy'); } e.preventDefault(); }
+/* ---- "whom this time?": two cards over the hand and the buttons ---- */
+const TWQ = {on: false, sure: false, t0: 0};
+function twAskHide() { if (!TWQ.on) return; TWQ.on = false; $('twq').className = ''; $('twq').innerHTML = ''; for (const id of ['hand', 'controls']) $(id).inert = false; }
+function twAskPick(i) { if (!TWQ.on || !canAct() || !twAlive(i) || performance.now() - TWQ.t0 < 220) return; S.tw.aim = i; TWQ.sure = true; twAskHide(); fire('enemy'); }
+function twAsk() {
+  const el = $('twq'), c = S.tw, a0 = c.aim;
+  const card = i => {
+    c.aim = i; const e = dmgCalc(1, 'enemy'), left = c.hp[i] - Math.min(e.net, c.hp[i]), sum = S.hp[2] - Math.min(e.net, c.hp[i]), k = twMask(i), rage = !S.boss.phase2 && e.net > 0 && sum > 0 && sum <= rageAt();
+    return `<button data-i="${i}" class="${k === 'weep' ? 'w' : ''}">${TW_SVG[k]}<span><b>${t('tw_' + k)} <i>${c.hp[i]}/${c.max[i]}</i></b><small>${left <= 0 ? t('tw_q_down') : t('tw_sub', {d: e.net})}${e.absorbed ? ' ' + t('pv_armor', {n: e.absorbed}) : ''}</small>${rage ? `<em>${t('rage_btn')}</em>` : ''}</span></button>`;
+  };
+  el.innerHTML = `<div class="hd"><b>${t('tw_q')}</b><button class="no" aria-label="${t('tw_q_no')}">✕</button></div><div class="tw2">${card(0)}${card(1)}</div>`; c.aim = a0;
+  TWQ.on = true; TWQ.t0 = performance.now(); el.className = 'on'; for (const id of ['hand', 'controls']) $(id).inert = true; sfx('click');
+  el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => twAskPick(+b.dataset.i)); el.querySelector('.no').onclick = () => { sfx('tick'); twAskHide(); };
+}
+/* keys: E opens it, then E / 1 / ← for the left one, R / 2 / → for the right one, Esc to step back */
+addEventListener('keydown', e => {
+  if (e.repeat || !twOn() || !TWQ.on || document.querySelector('#qte')) return;
+  const i = ['KeyE', 'KeyX', 'Digit1', 'ArrowLeft'].includes(e.code) ? 0 : ['KeyR', 'KeyC', 'Digit2', 'ArrowRight'].includes(e.code) ? 1 : -1;
+  if (i < 0 && !['Escape', 'KeyQ', 'KeyZ', 'Backspace'].includes(e.code)) return;
+  e.stopImmediatePropagation(); e.preventDefault(); if (i < 0) twAskHide(); else twAskPick(i);
 }, true);
 const _endDuel68 = endDuel;
 endDuel = function () { if (S && !S.over && twOn() && S.hp[1] > 0 && !S.tw.revs) unlock(48); return _endDuel68.apply(this, arguments); };
@@ -146,12 +162,23 @@ applyQte = function (q, res) {
 #twp .pp i{height:8px;flex:1;max-width:26px;border-radius:3px;background:#3a2a2c}#twp .pp i.o{background:#e2473b}#twp .w .pp i{background:#22303c}#twp .w .pp i.o{background:#4f9fdc}
 #twp .rl{font-size:11.5px;color:#cdb9b0;margin-top:5px;line-height:1.3;min-height:15px}#twp .w .rl{color:#a9bccb}
 #twp .rl b{color:#ffd36b}
-#twp .ft{font-size:11.5px;color:#b8a9a0;margin-top:5px;line-height:1.35}
-body.twd #controls{gap:7px}.fine #b-enemy2::after{content:'R';position:absolute;top:5px;right:8px;font-size:11px;opacity:.6;font-family:Oswald,system-ui,sans-serif}body.twd .act{font-size:15.5px}body.twd #b-enemy.w,body.twd #b-enemy2.w{background:linear-gradient(160deg,#3f82b8,#234d73)}body.twd .act .ragew{display:block;font-size:9.5px;font-weight:800;color:#ffe08a;margin-top:0}#b-enemy2.ragehit{box-shadow:0 0 0 2px #ffcc66,0 0 16px rgba(255,180,80,.45)}
-@media (orientation:landscape) and (max-height:500px){#twp .tc{padding:3px 7px 4px}#twp .th{font-size:12.5px}#twp .th svg{width:18px;height:18px}#twp .pp{margin-top:3px}#twp .pp i{height:6px}#twp .rl{font-size:10.5px;margin-top:3px}#twp .ft{display:none}body.twd .act{font-size:13px}}
-@media (orientation:portrait) and (max-height:700px){#twp .tc{padding:4px 7px 5px}#twp .th{font-size:13.5px}#twp .th svg{width:20px;height:20px}#twp .rl{font-size:11px;margin-top:3px}#twp .ft{font-size:11px;margin-top:4px}#twp .ft.old{display:none}body.twd .act{font-size:14px}}`;
+#twp .ft.old{display:none}#twp .ft{font-size:11.5px;color:#b8a9a0;margin-top:5px;line-height:1.35}
+#dock{position:relative}
+@media (orientation:portrait){body.twd #trigs{top:auto;bottom:40px;width:31%}}
+#twq{display:none}#twq.on{display:block;position:absolute;left:0;right:0;bottom:0;z-index:30;border-radius:14px;padding:9px 10px 10px;background:linear-gradient(180deg,#241419f7,#120b0ef7);border:1px solid #ffd36b88;box-shadow:0 -10px 34px #000c;animation:twqin .2s ease-out}
+@keyframes twqin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#twq .hd{display:flex;align-items:center;justify-content:center;position:relative;min-height:30px;margin-bottom:7px}#twq .hd b{font-size:17px;color:#ffd36b;letter-spacing:.06em}
+#twq .no{position:absolute;right:0;top:-3px;width:40px;height:36px;border-radius:10px;color:#cbb9a6;font-size:16px;background:#ffffff10}
+#twq [data-i]{display:flex;align-items:center;gap:9px;text-align:left;min-height:74px;padding:8px 10px;border-radius:12px;background:linear-gradient(160deg,#c43d37,#7d1f22);color:#fff;min-width:0}
+#twq [data-i].w{background:linear-gradient(160deg,#3f82b8,#234d73)}#twq [data-i]:active{transform:scale(.97)}#twq [data-i] svg{width:40px;height:40px;flex:none}
+#twq span{min-width:0;display:flex;flex-direction:column;gap:2px}#twq span b{font-size:18px;white-space:nowrap}#twq span i{font:600 13px Oswald,sans-serif;opacity:.85;margin-left:3px}#twq small{font-size:12.5px;opacity:.92}#twq em{font-style:normal;font-size:10.5px;font-weight:800;color:#ffe08a}
+#twq .tw2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media (orientation:landscape) and (max-height:500px){#twp .tc{padding:3px 7px 4px}#twp .th{font-size:12.5px}#twp .th svg{width:18px;height:18px}#twp .pp{margin-top:3px}#twp .pp i{height:6px}#twp .rl{font-size:10.5px;margin-top:3px}#twp .ft{display:none}#twq.on{padding:5px 8px 7px}#twq .hd{margin-bottom:3px;min-height:26px}#twq [data-i]{min-height:52px;padding:4px 8px}#twq [data-i] svg{width:30px;height:30px}#twq span b{font-size:15px}#twq small{font-size:11px}}
+@media (orientation:portrait) and (max-height:700px){#twp .tc{padding:4px 7px 5px}#twp .th{font-size:13.5px}#twp .th svg{width:20px;height:20px}#twp .rl{font-size:11px;margin-top:3px}#twp .ft{font-size:11px;margin-top:4px}}
+@media (prefers-reduced-motion:reduce){#twq.on{animation:none}}`;
   document.head.appendChild(s);
   const d = document.createElement('div'); d.id = 'twp'; $('dock').insertBefore(d, $('dock').firstChild);
+  const q = document.createElement('div'); q.id = 'twq'; $('dock').appendChild(q);
 })();
 /* the two masks as small drawings, so they never depend on an emoji font */
 const TW_SVG = {
@@ -161,33 +188,30 @@ const TW_SVG = {
 /* whose turn comes next */
 function twNext() { const c = S.tw; if (S.turn === 2) return c.act; const o = twOther(c.act); return twAlive(o) ? o : c.act; }
 function twRender() {
-  const el = $('twp'), on = twOn() && S.phase === 'play' && !S.over && S.loadNo > 0 && !BOT, b2 = $('b-enemy2'), b1 = $('b-enemy');
-  el.className = on ? 'on' : ''; document.body.classList.toggle('twd', on); b2.style.display = on ? '' : 'none';
-  if (!on) { el.innerHTML = ''; b1.classList.remove('w'); return; }
+  const el = $('twp'), on = twOn() && S.phase === 'play' && !S.over && S.loadNo > 0 && !BOT, b1 = $('b-enemy');
+  el.className = on ? 'on' : ''; document.body.classList.toggle('twd', on);
+  if (TWQ.on && (!on || !canAct() || document.querySelector('#qte,#ovf'))) twAskHide();
+  if (!on) { el.innerHTML = ''; return; }
   const c = S.tw, nx = twNext(), ok = canAct(), alone = !(twAlive(0) && twAlive(1));
   const card = i => {
     const up = twAlive(i), k = twMask(i), role = !up ? t(c.cd <= 1 ? 'tw_cd1' : 'tw_cd', {n: c.cd}) : k === 'laugh' ? t('tw_r_laugh') : t(alone ? 'tw_r_weep1' : 'tw_r_weep');
     return `<div class="tc ${k === 'weep' ? 'w' : ''} ${up ? '' : 'dn'} ${i === nx && up ? 'now' : ''}"><div class="th">${TW_SVG[k]}<span>${t('tw_' + k)}</span>${i === nx && up ? `<em>${t(S.turn === 2 ? 'tw_now' : 'tw_next')}</em>` : ''}</div><div class="pp">${Array.from({length: c.max[i]}, (_, n) => `<i class="${n < c.hp[i] ? 'o' : ''}"></i>`).join('')}</div><div class="rl">${role}</div></div>`;
   };
-  const old = store.get('br_twp', false);
-  el.innerHTML = `<div class="tw2">${card(0)}${card(1)}</div><div class="ft ${old ? 'old' : ''}">${t(alone ? 'tw_ft_down' : S.boss.phase2 ? 'tw_ft_swap' : old ? 'tw_ft' : 'tw_ft_new')}</div>`;
-  if (S.loadNo > 1 && !old) store.set('br_twp', true);
+  el.innerHTML = `<div class="tw2">${card(0)}${card(1)}</div>`;
   $('hp2n').textContent = `${c.hp[0]}+${c.hp[1]}${S.armor[2] ? ' 🛡' + S.armor[2] : ''}`;
-  [[b1, 't-enemy', 's-enemy', 0], [b2, 't-enemy2', 's-enemy2', 1]].forEach(([b, tt, st, i]) => {
-    let rage = false; b.classList.toggle('w', twMask(i) === 'weep'); b.disabled = !ok || !twAlive(i); $(tt).textContent = t('tw_shoot', {who: twName(i)});
-    const a0 = c.aim; if (ok && twAlive(i)) { c.aim = i; const e = dmgCalc(1, 'enemy'); $(st).textContent = t('tw_sub', {d: e.net}) + (e.absorbed ? ' ' + t('pv_armor', {n: e.absorbed}) : ''); c.aim = a0; rage = !S.boss.phase2 && S.hp[2] - Math.min(e.net, c.hp[i]) <= rageAt() && e.net > 0 && S.hp[2] - Math.min(e.net, c.hp[i]) > 0; } else $(st).textContent = twAlive(i) ? '' : t('tw_sub_dn');
-    let w = b.querySelector('.ragew'); if (rage && !w) { w = document.createElement('span'); w.className = 'ragew'; b.appendChild(w); } if (w) { if (rage) { w.textContent = t('rage_btn'); w.style.display = ''; } else w.remove(); } b.classList.toggle('ragehit', rage);
-  });
+  /* the button: "shoot the Twins — pick one", or straight at the one still standing */
+  const one = twAlive(0) ? 0 : 1; b1.disabled = !ok; $('t-enemy').textContent = t(alone ? 'tw_shoot' : 'tw_shoot_any', {who: twName(one)});
+  if (!alone) { $('s-enemy').textContent = ok ? t('tw_sub_any') : ''; b1.classList.remove('ragehit'); const w = b1.querySelector('.ragew'); if (w) w.remove(); }
 }
 const _render68 = render;
 render = function () { if (S && twOn()) twSync(); const r = _render68.apply(this, arguments); try { twRender(); } catch (e) { console.warn('twp', e); } return r; };
 const _peekHtml68 = peekHtml;
 peekHtml = function (el) {
-  if (el && el.id === 'b-enemy2') { if (!twOn()) return ''; const a = S.tw.aim; S.tw.aim = 1; try { return _peekHtml68.call(this, {id: 'b-enemy', dataset: {}, closest: () => null}); } finally { S.tw.aim = a; } }
-  if (el && el.id === 'b-enemy' && twOn()) { const a = S.tw.aim; S.tw.aim = 0; try { return _peekHtml68.apply(this, arguments); } finally { S.tw.aim = a; } }
+  if (el && el.id === 'b-enemy' && twOn()) { const a = S.tw.aim; if (!twAlive(a)) S.tw.aim = twOther(a); try { return _peekHtml68.apply(this, arguments); } finally { S.tw.aim = a; } }
   return _peekHtml68.apply(this, arguments);
 };
 for (const k of ['fall', 'up', 'count', 'heal', 'swap']) TRIG_LOG['log_tw_' + k] = ['boss', 'twins'];
+TRIG_LOG.log_tw_fall = p => ['boss', 'twins', t('tx_tw_fall', {a: t(String(p.a).slice(1)), n: p.n})]; /* short: the card shows the count */
 
 /* ---------- loot ---------- */
 Object.assign(REL, {

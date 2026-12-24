@@ -62,7 +62,6 @@ function psSpeak() {
   if (!L || L === N) { addLog('log_ps_silent'); return; }
   const r = psMake(o, S.boss.phase2 && N >= 3 ? 3 : 2); if (!r) { addLog('log_ps_silent'); return; }
   S.psm = {o, s: r.s, t: r.t, ans: null, id: (S.psmId = (S.psmId || 0) + 1)};
-  addLog('log_ps_say', {n: r.s.length});
 }
 /* what `pid` knows about the original order: 1 / 0 / null */
 function psKnown(pid) {
@@ -157,31 +156,31 @@ aiStep = async function () {
 let psSel = -1, psShown = 0, psAt = 0;
 (() => {
   const s = document.createElement('style');
-  s.textContent = `#psm{display:none;border:1px solid #6d5a2e;border-radius:12px;background:linear-gradient(180deg,#211a26,#15111a);padding:7px 9px 8px;position:relative;overflow:hidden}
-#psm.on{display:block}
-#psm.in{animation:psin .5s ease-out}
+  s.textContent = `#psm{display:none}
+#psm.on{display:block}#psm.in{animation:psin .5s ease-out}
 @keyframes psin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#psm .ph{display:flex;align-items:center;gap:8px;font-size:12px;color:#e8c98a;min-height:22px}
-#psm .ph b{white-space:nowrap}
-#psm .dr{color:#e9a23c;font-size:11.5px;white-space:nowrap}
-#psm .strip{display:flex;gap:3px;margin-left:auto}
-#psm .strip i{font:700 10px/16px Oswald,sans-serif;width:16px;height:18px;border-radius:4px;text-align:center;background:#2c2733;color:#8d8598;border:1px solid #443c50}
-#psm .strip i.l{background:#8f2320;color:#ffd9d2;border-color:#c74a40}#psm .strip i.b{background:#1d4a68;color:#cfeaff;border-color:#3a83ad}
-#psm .strip i.x{opacity:.5}#psm .strip i.door{position:relative;margin-right:6px}#psm .strip i.door::after{content:'';position:absolute;right:-7px;top:-2px;bottom:-2px;width:3px;border-radius:2px;background:#e9a23c}#psm .strip i.cur{outline:2px solid #ffd36b;outline-offset:0}
-#psm .st{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin-top:5px;padding:7px 9px;border-radius:9px;background:#2a2230;border:1px solid #453a50;color:#f3ebdc;font-size:14px;line-height:1.3;min-height:36px}
-#psm .st em{font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #7d6d8c;display:grid;place-items:center;font-size:12px;font-weight:800;color:transparent}
-#psm .st.sel{border-color:#ffd36b;background:#3a2f22}#psm .st.sel em{border-color:#ffd36b;background:#ffd36b;color:#1b150c}
-#psm .st.t{border-color:#4fbf7a;background:#16301f}#psm .st.t em{border-color:#4fbf7a;background:#4fbf7a;color:#08130c}
-#psm .st.f{opacity:.55;text-decoration:line-through;text-decoration-color:#d0503f}#psm .st.f em{border-color:#b3422f;color:#ff8f7a}
+#psm .ph{display:flex;align-items:center;gap:7px;font-size:12px;color:#e8c98a;height:20px;margin-bottom:4px;white-space:nowrap}
+#psm .ph b{overflow:hidden;text-overflow:ellipsis}
+#psm .dr{color:#e9a23c;font-size:11.5px;margin-left:auto}
+#psm .q{width:24px;height:20px;border-radius:10px;background:#3a3044;color:#d9c9ea;font-size:12px;font-weight:800;position:relative}#psm .q::after{content:'';position:absolute;inset:-10px -8px}
+#psm .cs{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}#psm.n3 .cs{grid-template-columns:repeat(3,1fr);gap:5px}
+#psm .st{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;height:52px;padding:4px 5px;border-radius:10px;background:#2a2230;border:1px solid #54455f;color:#f3ebdc;overflow:hidden}
+#psm .st>b{font-size:13.5px;line-height:1.1;white-space:nowrap;letter-spacing:.01em}#psm.n3 .st>b{font-size:12px}
+#psm .sp{display:flex;gap:2.5px;align-items:center}
+#psm .sp i{font:700 9.5px/16px Oswald,sans-serif;width:15px;height:17px;border-radius:3.5px;text-align:center;background:#1d1824;color:#6f6680;border:1px solid #3a3246}
+#psm.n3 .sp{gap:1.5px}#psm.n3 .sp i{width:12px;height:15px;line-height:14px;font-size:8.5px}
+#psm .sp i.o{background:#5d4a26;color:#ffe6a8;border-color:#ffd36b}#psm .sp i.l{background:#8f2320;color:#ffd9d2;border-color:#c74a40}#psm .sp i.b{background:#1d4a68;color:#cfeaff;border-color:#3a83ad}
+#psm .sp i.o.l,#psm .sp i.o.b{box-shadow:0 0 0 1.5px #ffd36b}#psm .sp i.x{opacity:.5}
+#psm .st.sel{border-color:#ffd36b;background:#3a2f22}
+#psm .st.sel>b{position:absolute;left:0;right:0;bottom:0;height:27px;display:grid;place-items:center;background:linear-gradient(160deg,#f3d27c,#b8902f);color:#17130a;font-weight:800;font-size:14px;animation:psgo .2s ease-out}#psm .st.sel .sp{margin-bottom:24px}
+@keyframes psgo{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#psm .st.t{border-color:#4fbf7a;background:#16301f}#psm .st.f{opacity:.5}#psm .st.f>b{text-decoration:line-through;text-decoration-color:#d0503f}
 #psm .st:disabled{cursor:default}
-#psm .rw{position:relative}#psm .rw.on .st{padding-right:96px}
-#psm .go{position:absolute;right:4px;top:9px;bottom:4px;width:84px;border-radius:7px;background:linear-gradient(160deg,#f3d27c,#b8902f);color:#17130a;font-weight:800;font-size:14px;animation:psgo .25s ease-out}
-@keyframes psgo{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
-#psm .ft{font-size:11.5px;color:#b8abc2;margin-top:5px;line-height:1.35}
-#psm.sh{opacity:.75}#psm.r0{border-color:#8a2f28}#psm.r1{border-color:#4fbf7a}
-@media (orientation:landscape) and (max-height:500px){#psm{padding:3px 7px 4px}#psm .ph{min-height:18px;font-size:11.5px}#psm .strip i{height:16px;line-height:14px}#psm .st{min-height:27px;padding:2px 7px;font-size:12px;margin-top:3px}#psm.n3 .st{min-height:24px;padding:0 7px;margin-top:2px}#psm.n3 .st em{width:16px;height:16px;font-size:10px}#psm.n3 .go{top:4px;bottom:2px}#psm .go{top:6px;bottom:3px;font-size:12.5px}#psm .ft{display:none}}
-@media (orientation:portrait) and (max-height:700px){#psm{padding:5px 8px 6px}#psm .st{min-height:29px;padding:3px 8px;font-size:13px;margin-top:4px}#psm .go{top:7px;bottom:3px;font-size:13px}#psm .ph{min-height:19px}#psm .ft{font-size:11px;margin-top:3px}#psm .ft.old{display:none}}
-@media (prefers-reduced-motion:reduce){#psm.in,#psm .go{animation:none}}`;
+#psm .ft{font-size:12px;color:#c9bdd3;margin-top:5px;line-height:1.45;background:#1a1420;border-radius:8px;padding:6px 8px}
+#psm.sh .cs{opacity:.55}
+@media (orientation:landscape) and (max-height:500px){#psm .st{height:42px;gap:3px;padding:2px 4px}#psm .st>b{font-size:12px}#psm .st.sel>b{height:21px;font-size:12.5px}#psm .st.sel .sp{margin-bottom:19px}#psm .ph{height:17px;margin-bottom:2px;font-size:11px}#psm .sp i{height:14px;line-height:13px}}
+@media (orientation:portrait) and (max-height:700px){#psm .st{height:46px;gap:4px}#psm .ph{height:18px;margin-bottom:3px}#psm .st.sel>b{height:23px}#psm .st.sel .sp{margin-bottom:20px}}
+@media (prefers-reduced-motion:reduce){#psm.in,#psm .st.sel>b{animation:none}}`;
   document.head.appendChild(s);
   const d = document.createElement('div'); d.id = 'psm'; $('dock').insertBefore(d, $('dock').firstChild);
 })();
@@ -192,13 +191,18 @@ function psRender() {
   if (psSel >= n || q.ans || q.shut) psSel = -1;
   el.className = 'on' + (n > 2 ? ' n3' : '') + (q.ans ? ' r' + (q.ans.ok ? 1 : 0) : q.shut ? ' sh' : '') + (psShown !== q.id ? ' in' : '');
   if (psShown !== q.id) { psShown = q.id; psSel = -1; }
-  const left = psDoor(q.o) - cur, msg = q.ans ? t(q.ans.ok ? 'ps_ft_ok' : 'ps_ft_no') : q.shut || left <= 0 ? t('ps_ft_shut') : t(store.get('br_psm', false) ? 'ps_ft' : 'ps_ft_new', {n: left});
-  el.innerHTML = `<div class="ph"><b>⛪ ${t(n > 2 ? 'ps_head3' : 'ps_head')}</b><span class="dr">${q.ans ? '' : t(q.shut || left <= 0 ? 'ps_shut' : left === 1 ? 'ps_door1' : 'ps_door', {n: left})}</span><span class="strip" title="${t('ps_strip')}">${q.o.map((_, p) => `<i class="${K[p] === 1 ? 'l' : K[p] === 0 ? 'b' : ''} ${p < cur ? 'x' : p === cur ? 'cur' : ''} ${p === psDoor(q.o) - 1 ? 'door' : ''}">${p + 1}</i>`).join('')}</span></div>
-    ${q.s.map((s, i) => `<div class="rw ${psSel === i && can ? 'on' : ''}"><button class="st ${q.ans ? (q.t === i ? 't' : 'f') : q.cut === i ? 'f' : psSel === i ? 'sel' : ''}" data-ps="${i}" ${can && q.cut !== i ? '' : 'disabled'}><em>${q.ans ? (q.t === i ? '✓' : '✕') : q.cut === i ? '✕' : '✓'}</em><span>「${esc(psText(s))}」</span></button>${psSel === i && can ? `<button class="go" id="ps-go" aria-label="${t('ps_go')}">${t('ps_go2')}</button>` : ''}</div>`).join('')}
-    <div class="ft ${store.get('br_psm', false) ? 'old' : ''}">${msg}</div>`;
-  el.querySelectorAll('[data-ps]').forEach(b => b.onclick = () => { if (!canAct() || !psOn()) return; const i = +b.dataset.ps; psSel = psSel === i ? -1 : i; psAt = performance.now(); sfx('click'); psRender(); });
-  const g = $('ps-go'); if (g) g.onclick = () => { if (canAct() && psSel >= 0 && performance.now() - psAt > 300) psAccuse(psSel); };
+  const left = psDoor(q.o) - cur, over = q.ans || q.shut || left <= 0, head = q.ans ? t(q.ans.ok ? 'ps_ft_ok' : 'ps_ft_no') : t(over ? 'ps_shut' : 'ps_ask');
+  const strip = s => `<span class="sp">${q.o.map((_, p) => `<i class="${psIn(s, p, N) ? 'o' : ''} ${K[p] === 1 ? 'l' : K[p] === 0 ? 'b' : ''} ${p < cur ? 'x' : ''}">${p + 1}</i>`).join('')}</span>`;
+  el.innerHTML = `<div class="ph"><b>⛪ ${head}</b>${over ? '' : `<span class="dr">${t(left === 1 ? 'ps_left1' : 'ps_left', {n: left})}</span>`}<button class="q" id="ps-q" aria-label="${t('ps_help')}">?</button></div>
+    <div class="cs">${q.s.map((s, i) => { const sel = psSel === i && can; return `<button class="st ${q.ans ? (q.t === i ? 't' : 'f') : q.cut === i ? 'f' : sel ? 'sel' : ''}" data-ps="${i}" aria-label="${esc(psText(s))}${sel ? ' · ' + t('ps_go') : ''}" ${can && q.cut !== i ? '' : 'disabled'}>${strip(s)}<b>${sel ? t('ps_go2') : esc(psShort(s))}</b></button>`; }).join('')}</div>${psHelp ? `<div class="ft">${t('ps_ft_new')}</div>` : ''}`;
+  /* a tap marks a card, a second tap on it names it as the truth; a tap on another one moves the mark */
+  el.querySelectorAll('[data-ps]').forEach(b => b.onclick = () => { if (!canAct() || !psOn()) return; const i = +b.dataset.ps; if (psSel === i) { if (performance.now() - psAt > 300) psAccuse(i); return; } psSel = i; psAt = performance.now(); sfx('click'); psRender(); });
+  $('ps-q').onclick = () => { psHelp = !psHelp; sfx('tick'); psRender(); };
 }
+/* which places in the load a statement talks about, and its short form for the card */
+let psHelp = false;
+const psIn = (s, p, N) => s.k === 'at' || s.k === 'fl' ? p === s.a - 1 : s.k === 'eq' || s.k === 'ne' ? p === s.a - 1 || p === s.b - 1 : s.k === 'first' ? p < s.a : s.k === 'last' ? p >= N - s.a : false;
+const psShort = s => t('pz_' + s.k + (s.k === 'at' || s.k === 'adj' ? s.v : (s.k === 'first' || s.k === 'last') && s.v === 0 ? '0' : (s.k === 'first' || s.k === 'last') && s.v === s.a ? 'A' : ''), {a: s.a, b: s.b, n: s.v});
 const _render66 = render;
 render = function () { const r = _render66.apply(this, arguments); try { psRender(); } catch (e) { console.warn('psm', e); } return r; };
 /* keyboard: T steps through his words, Y confirms */
