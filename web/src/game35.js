@@ -324,7 +324,7 @@ function atkFace(cv, el) {
     if (!document.body.contains(cv) || !SC.boss) { mgReact = null; return; }
     if (now - last > 33) {
       last = now; c.fillStyle = '#100c0b'; c.fillRect(0, 0, W, H);
-      render3D(c, W, H, [SC.boss.root], {pos: [0.12, 1.66, -0.78], tgt: [0, 1.6, -1.45], fov: 0.6}, {amb: [0.2, 0.18, 0.2], lights: [{pos: [0.6, 2.2, -0.6], c: [1, 0.86, 0.7], i: 2.4, k: 0.3}, {pos: [0, 1.9, -2.6], c: [1, 0.2, 0.15], i: 1.4, k: 0.3}]});
+      render3D(c, W, H, [SC.boss.root], SC.boss.pcam || {pos: [0.12, 1.66, -0.78], tgt: [0, 1.6, -1.45], fov: 0.6}, {amb: [0.2, 0.18, 0.2], lights: [{pos: [0.6, 2.2, -0.6], c: [1, 0.86, 0.7], i: 2.4, k: 0.3}, {pos: [0, 1.9, -2.6], c: [1, 0.2, 0.15], i: 1.4, k: 0.3}]});
     }
     requestAnimationFrame(f);
   };

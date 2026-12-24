@@ -226,7 +226,7 @@ function showCodex() {
 }
 function renderPortrait(cv, id) {
   const B = BOSS_BUILD[id](), c = cv.getContext('2d'); c.fillStyle = '#0c0b0a'; c.fillRect(0, 0, cv.width, cv.height);
-  render3D(c, cv.width, cv.height, [B.root], {pos: [0.18, 1.7, -0.62], tgt: [0, 1.6, -1.45], fov: 0.62}, {amb: [0.22, 0.2, 0.22], lights: [{pos: [0.6, 2.2, -0.6], c: [1, 0.88, 0.7], i: 2.4, k: 0.3}, {pos: [-0.8, 1.7, -2.2], c: [0.5, 0.6, 0.9], i: 1.3, k: 0.3}]});
+  render3D(c, cv.width, cv.height, [B.root], B.pcam || {pos: [0.18, 1.7, -0.62], tgt: [0, 1.6, -1.45], fov: 0.62}, {amb: [0.22, 0.2, 0.22], lights: [{pos: [0.6, 2.2, -0.6], c: [1, 0.88, 0.7], i: 2.4, k: 0.3}, {pos: [-0.8, 1.7, -2.2], c: [0.5, 0.6, 0.9], i: 1.3, k: 0.3}]});
 }
 function achReward(id) { for (const cat in COS) for (const o of COS[cat]) if (o.ach === id) return t('cos_' + cat) + '·' + t('cos_' + cat + '_' + o.id); return ''; }
 function showAch() {
@@ -469,7 +469,7 @@ function newRun(mode, talent, fate, gunmod) {
   };
   if (mode === 'pve' && (S.diff === 'easy' || !stats.clears)) {
     /* the demons with the most to read wait until stages 3–4 for newcomers */
-    const hardIds = ['tactician', 'priest', 'crawler'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
+    const hardIds = ['tactician', 'priest', 'crawler', 'twins'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
     while (late.length > 2) { const x = late.pop(), k = pick(BOSS_POOL.filter(b => !hardIds.includes(b) && !S.order.includes(b))); S.order[S.order.indexOf(x)] = k; }
     if (late.length) { const rest = S.order.slice(0, 4).filter(b => !hardIds.includes(b)); S.order = rest.slice(0, 2).concat(shuffle(rest.slice(2).concat(late)), S.order.slice(4)); }
   }
@@ -1412,7 +1412,7 @@ function peekShow(html) {
   el.innerHTML = html; el.className = 'show';
 }
 function peekHide() { const el = $('peek'); if (el) el.className = ''; }
-const PEEK_SEL = '#b-self,#b-enemy,#evt,#fatep,#boss,#hand .it[data-k],#oppitems .oi[data-k]';
+const PEEK_SEL = '#b-self,#b-enemy,#b-enemy2,#evt,#fatep,#boss,#hand .it[data-k],#oppitems .oi[data-k]';
 $('app').addEventListener('pointerdown', e => {
   const el = e.target.closest(PEEK_SEL); PEEK.fired = false; clearTimeout(PEEK.tm);
   if (!el || e.pointerType === 'mouse') return;
