@@ -196,27 +196,28 @@ MG.stitch = {
 };
 
 /* ---- his table game: boxes that lie. Exactly one sentence is true, and only one box can hold the coin ---- */
-TG_SIG.priest = 'boxes'; TG_ICON.boxes = '⚱️'; TG_BOTP.boxes = 0.7; TG_PEN.priest = 'sin';
+TG_SIG.priest = 'boxes'; TG_ICON.boxes = '⚱️'; TG_BOTP.boxes = 0.8; TG_PEN.priest = 'sin';
 TG_ALL.splice(TG_ALL.indexOf(TG_COMMON[0]), 0, 'boxes');
 const TB_NAMES = {zh: ['甲', '乙', '丙', '丁'], en: ['A', 'B', 'C', 'D'], ja: ['甲', '乙', '丙', '丁']};
 const tbName = i => (TB_NAMES[lang] || TB_NAMES.en)[i];
 function tbTruth(s, i, coin, T) { switch (s.k) { case 'here': return coin === i; case 'not': return coin !== i; case 'at': return coin === s.a; case 'nat': return coin !== s.a; case 'or': return coin === s.a || coin === s.b; case 'true': return T[s.a]; case 'lie': return !T[s.a]; } }
 /* every (coin, which one is true) that is consistent */
 function tbWorlds(st) { const n = st.length, W = []; for (let c = 0; c < n; c++) for (let j = 0; j < n; j++) { const T = st.map((_, i) => i === j); if (st.every((s, i) => tbTruth(s, i, c, T) === T[i])) W.push([c, j]); } return W; }
-function tbMake(n, deep) {
+/* v74: easier — three boxes that speak only about the coin; no "that one lies" any more. Four boxes only at stage 5 and later */
+function tbMake(n, or) {
   for (let q = 0; q < 4000; q++) {
     const st = Array.from({length: n}, (_, i) => {
-      const o = shuffle(Array.from({length: n}, (_, j) => j).filter(j => j !== i)), k = pick(deep ? ['here', 'not', 'at', 'nat', 'or', 'true', 'lie', 'lie'] : ['here', 'not', 'at', 'nat']);
+      const o = shuffle(Array.from({length: n}, (_, j) => j).filter(j => j !== i)), k = pick(or ? ['here', 'not', 'at', 'nat', 'or'] : ['here', 'not', 'at', 'nat']);
       return {k, a: o[0], b: o[1]};
     });
-    if (new Set(st.map(s => s.k)).size < Math.min(3, n) || (deep && st.filter(s => s.k === 'true' || s.k === 'lie').length > 2)) continue;
+    if (new Set(st.map(s => s.k)).size < Math.min(3, n)) continue;
     const W = tbWorlds(st); if (W.length === 1) return {st, coin: W[0][0], t: W[0][1]};
   }
   return {st: [{k: 'here'}, {k: 'not'}, {k: 'nat', a: 0}], coin: 1, t: 2};
 }
 const tbText = s => t('tb_' + s.k, {x: s.a === undefined ? '' : tbName(s.a), y: s.b === undefined ? '' : tbName(s.b)});
 TGAMES.boxes = function (done) {
-  const area = tgEl('area'), lv = tgS(), G = tbMake(lv >= 3 ? 4 : 3, lv >= 3), n = G.st.length; window.__tb = G;
+  const area = tgEl('area'), lv = tgS(), G = tbMake(lv >= 5 ? 4 : 3, lv >= 4), n = G.st.length; window.__tb = G;
   const gone = tgIntel() ? pick(G.st.map((_, i) => i).filter(i => i !== G.coin)) : -1;
   area.innerHTML = `<div class="tg-bx">${G.st.map((s, i) => `<button class="tg-box ${i === gone ? 'no' : ''}" data-b="${i}"><b>${tbName(i)}</b><span>「${esc(tbText(s))}」</span><i class="r"></i></button>`).join('')}</div>`;
   tgMsg(gone >= 0 ? t('tg_boxes_tip', {x: tbName(gone)}) : t('tg_boxes_go')); tgBtns([]);

@@ -4,6 +4,8 @@
      at it:   live → damage, one step back, and it drops off the ceiling; blank → it hears the click and springs two steps closer
      away:    blank → nothing happens and you act again (a safe place for blanks); live → wasted
    After every turn of yours it does what it announced: crawl 1 · lunge 3 (a hit stops it) · change surface and crawl 1 · listen (crawl 1, plus 1 per item you used).
+   One step away it can already reach you: ending its turn there costs 1 HP (v74).
+   Your items work as always, or you throw one at it: the heavier, the further back it goes (v74).
    At zero steps it bites — a struggle mini-game decides how much it costs — and you kick it back two to four steps.
    Enraged it sheds its skin: a decoy on the other surface. Only the real one moves. ---------- */
 BOSSES.crawler = {icon: '🕷️', style: 'crawl'};
@@ -75,19 +77,55 @@ async function crawlTurn() {
   if (!BOT) { sfx(n >= 3 ? 'cr_rush' : n ? 'cr_step' : 'cr_hiss'); if (n >= 3) { SC.shake = 0.05; buzz([30, 20, 30]); } }
   render(); await wait(n ? 950 : 600); if (g0 !== gen || !S || S.over) return;
   if (c.d <= 0) return crBite(g0);
+  if (c.d === 1 && plan !== 'jam') return crClaw(g0);
   crPlan(); S.busy = false;
   if (Math.random() < 0.3) taunt(c.d <= 2 ? 'near' : 'bossItem', undefined);
   proceed(1);
+}
+/* one step away: a borrowed arm reaches you */
+async function crClaw(g0) {
+  const d = hurt(1, 1); if (d) { S.tookDmg = true; if (R('reactive')) { if (!S.reactive) trig('rel', 'reactive', t('tx_next1')); S.reactive = true; } }
+  addLog('log_cr_claw', {n: d}); if (!BOT) { sfx(d ? 'hurt' : 'clink'); SC.shake = 0.08; buzz([40, 20, 40]); bossAct('cr_rear', true); } render();
+  await wait(800); if (g0 !== gen || !S || S.over) return;
+  crPlan(); crSettle(g0);
+}
+/* after it hurt you: alive? then your turn */
+async function crSettle(g0) {
+  render(); rescue(); adrenCheck();
+  if (S.hp[1] <= 0) { S.busy = true; S.winLine = taunt('win', undefined, true) || bossLine('win'); await wait(1500); if (g0 !== gen || !S) return; return endDuel(); }
+  if (S.hp[2] <= 0) { S.busy = true; await bossDeathAnim(); if (g0 !== gen) return; return endDuel(); }
+  S.busy = false; proceed(1);
+}
+/* ---- throwing: how far back each item knocks it; the heavy ones also stop a lunge ---- */
+const CR_W = {smoke: 1, pills: 1, magnifier: 1, phone: 1, beer: 2, inverter: 2, jammer: 2, saw: 3, cuffs: 3}; /* the mirror drives it back by being used */
+const crCanThrow = k => !!(dm('crawler') && S.cr && CR_W[k] && S.items[1][k] > 0 && S.noItems !== 1);
+async function crThrow(k) {
+  if (!crCanThrow(k) || S.turn !== 1 || S.busy || S.over) return;
+  const g0 = gen, c = S.cr, w = CR_W[k]; S.busy = true; sel = null; selN = 1; S.items[1][k]--; render();
+  if (!BOT) { await crFly(k, w); if (g0 !== gen || !S || S.over) return; }
+  if (c.skin && Math.random() < 0.5) { c.skin = null; addLog('log_cr_tskin', {it: '#' + k}); }
+  else {
+    const d0 = c.d; crBack(w); addLog('log_cr_throw', {it: '#' + k, n: c.d - d0, d: c.d});
+    if (w >= 3 && c.plan === 'dash' && !c.hit) { c.hit = true; addLog('log_cr_stop'); }
+  }
+  S.busy = false; render(); if (S.phase === 'play' && !S.over) save();
+}
+/* the item tumbles down the corridor and hits it */
+async function crFly(k, w) {
+  const r = $('scene').getBoundingClientRect(), h = toApp(HEAD()), app = $('app').getBoundingClientRect(), x0 = r.left + r.width / 2 - app.left, y0 = r.bottom - app.top - 10;
+  const e = document.createElement('div'); e.style.cssText = `position:absolute;left:${x0}px;top:${y0}px;width:56px;height:56px;margin:-28px;z-index:30;pointer-events:none;font-size:44px;line-height:56px;text-align:center`;
+  const u = itemIconURL(k); e.innerHTML = u ? `<img src="${u}" style="width:100%;height:100%;object-fit:contain">` : ICON[k]; $('app').appendChild(e);
+  sfx('m_hover'); const dx = h[0] - x0, dy = h[1] - y0, ms = D(300 + w * 40);
+  anim(e, [{transform: 'none'}, {transform: `translate(${dx * 0.55}px,${dy * 0.55 - 70}px) rotate(400deg) scale(.8)`, offset: 0.55}, {transform: `translate(${dx}px,${dy}px) rotate(760deg) scale(.45)`}], ms, {fill: 'forwards'});
+  await new Promise(q => setTimeout(q, ms)); e.remove(); if (!S) return;
+  sfx(w >= 3 ? 'clank' : 'thud'); SC.shake = 0.03 + w * 0.025; SC.hit = 0.35 + w * 0.12; buzz(20 * w); bossAct('stagger', true); await wait(260);
 }
 /* it has arrived */
 function crBite(g0) {
   const c = S.cr; c.bites++; c.lane = 'floor'; c.rear = true; if (c.skin) { c.skin.lane = 'ceil'; } render();
   const after = async () => {
     if (g0 !== gen || !S || S.over) return;
-    c.rear = false; c.d = {perfect: 4, good: 3, fail: 2}[c.res] || 3; crPlan(); render(); rescue(); adrenCheck();
-    if (S.hp[1] <= 0) { S.busy = true; S.winLine = taunt('win', undefined, true) || bossLine('win'); await wait(1500); if (g0 !== gen || !S) return; return endDuel(); }
-    if (S.hp[2] <= 0) { S.busy = true; await bossDeathAnim(); if (g0 !== gen) return; return endDuel(); }
-    S.busy = false; proceed(1);
+    c.rear = false; c.d = {perfect: 4, good: 3, fail: 2}[c.res] || 3; crPlan(); return crSettle(g0);
   };
   if (sysOn('qte')) return runQte({side: 'boss', id: 'grab', boss: 'crawler'}, after);
   c.res = 'good'; crHurt(2); if (!BOT) { sfx('hurt'); SC.shake = 0.12; } render(); return wait(700).then(after);
@@ -110,7 +148,15 @@ qteRoll = function (pid) { return pid === 2 && dm('crawler') ? null : _qteRoll67
 
 /* ---- hooks ---- */
 const _aiStep67 = aiStep;
-aiStep = async function () { if (S && S.turn === 2 && dm('crawler')) return crawlTurn(); return _aiStep67.apply(this, arguments); };
+aiStep = async function () {
+  if (S && S.turn === 2 && dm('crawler')) return crawlTurn();
+  /* the balance bot throws the lightest thing that keeps it out of reach */
+  if (BOT && S && S.turn === 1 && dm('crawler') && S.cr && !S.busy && !S.over && !window.__NOTHROW && S.cr.d - crSteps() <= 1 && S.cr.d < CR_MAX) {
+    const need = 2 + crSteps() - S.cr.d, own = ['pills', 'smoke', 'phone', 'magnifier', 'beer', 'jammer', 'inverter', 'cuffs', 'saw'].filter(crCanThrow), k = own.find(x => CR_W[x] >= need) || own.find(x => CR_W[x] >= 2);
+    if (k) { await crThrow(k); return later(aiStep, 30); }
+  }
+ return _aiStep67.apply(this, arguments);
+};
 const _give67 = give;
 give = function (pid) { if (pid === 2 && dm('crawler')) return false; return _give67.apply(this, arguments); };
 const _demonLoad67 = demonLoad;
@@ -152,6 +198,8 @@ pickOrder = function () {
 #crp .ce{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 #crp .ce i{height:26px;border-radius:6px;background:#23281d;border:1px solid #363f2b;font:700 11px/24px Oswald,sans-serif;color:#66704f;text-align:center;position:relative}
 #crp .ce i.go{background:#3d3a1a;border-color:#8a8232;color:#e6dc7a}
+#crp .ce i.rch{color:#d88a6e;border-color:#6b3a2c}#crp .ph em{font-style:normal;color:#ff9a80}
+#sheet .crtb{display:grid;gap:6px}#sheet .use.thr{background:linear-gradient(160deg,#b9cf52,#7b8d2c);line-height:1.15;padding:4px 8px}#sheet .use.thr small{display:block;font-size:11px;font-weight:600}#sheet .use.thr:disabled{background:#2b2724}
 #crp .ce i.me{background:#4a1c18;border-color:#8f342c;color:#ffb8a8}
 #crp .ce i.at{background:#c9dc46;border-color:#f4ffb0;color:#10140a;font-size:16px;box-shadow:0 0 12px #c8dc4077}
 #crp .ce i.at::after{content:attr(data-d);position:absolute;right:2px;bottom:-1px;font:700 9px/10px Oswald,sans-serif;color:#2c3308}
@@ -169,9 +217,9 @@ function crRender() {
   const n = crSteps(), two = !!c.skin, has = l => c.lane === l || (two && c.skin.lane === l), at = l => (c.lane === l ? c.d : two && c.skin.lane === l ? c.skin.d : -1);
   const to = l => (c.plan === 'climb' ? crOther(l) : l), ends = {floor: [], ceil: []}; for (const l of ['floor', 'ceil']) if (has(l)) ends[to(l)].push(Math.max(0, at(l) - n));
   if (Math.min(...['floor', 'ceil'].filter(has).map(l => at(l) - n)) <= 0) el.classList.add('hot');
-  const row = l => `<div class="ln"><span>${crName(l)}</span><div class="ce">${[6, 5, 4, 3, 2, 1, 0].map(k => { const a = at(l) === k, g = !a && ends[l].includes(k); return `<i class="${a ? 'at' : g ? 'go' : k === 0 ? 'me' : ''}" data-d="${k}">${a ? '🕷️' : k === 0 ? t('cr_you') : k}</i>`; }).join('')}</div></div>`;
+  const row = l => `<div class="ln"><span>${crName(l)}</span><div class="ce">${[6, 5, 4, 3, 2, 1, 0].map(k => { const a = at(l) === k, g = !a && ends[l].includes(k); return `<i class="${k === 1 ? 'rch ' : ''}${a ? 'at' : g ? 'go' : k === 0 ? 'me' : ''}" data-d="${k}">${a ? '🕷️' : k === 0 ? t('cr_you') : k === 1 ? '✋' : k}</i>`; }).join('')}</div></div>`;
   const first = !store.get('br_crw', false);
-  el.innerHTML = `<div class="ph">${t('cr_next')} <b>${t('cr_p_' + c.plan)}</b><span>${t('cr_pd_' + c.plan + (c.plan === 'dash' && c.hit ? '0' : ''), {n, to: crName(to(c.lane))})}</span></div>${row('ceil')}${row('floor')}<div class="ft ${first || two ? '' : 'old'}">${t(two ? 'cr_ft2' : first ? 'cr_ft_new' : 'cr_ft')}</div>`;
+  el.innerHTML = `<div class="ph">${t('cr_next')} <b>${t('cr_p_' + c.plan)}</b><span>${t('cr_pd_' + c.plan + (c.plan === 'dash' && c.hit ? '0' : ''), {n, to: crName(to(c.lane))})}${!two && c.d - n === 1 ? ` · <em>${t('cr_reach')}</em>` : ''}</span></div>${row('ceil')}${row('floor')}<div class="ft ${first || two ? '' : 'old'}">${t(two ? 'cr_ft2' : first ? 'cr_ft_new' : 'cr_ft')}</div>`;
   $('t-self').textContent = t('cr_shoot_ceil'); $('t-enemy').textContent = t('cr_shoot_floor');
   if (canAct()) {
     const e = dmgCalc(1, 'enemy'), txt = l => (has(l) ? t(two ? 'cr_sub_maybe' : 'cr_sub_hit', {d: e.net}) : t('cr_sub_empty'));
@@ -183,10 +231,17 @@ function crRender() {
 }
 const _render67 = render;
 render = function () { const w0 = $('b-self').querySelector('.ragew'); if (w0) w0.remove(); const r = _render67.apply(this, arguments); try { crRender(); } catch (e) { console.warn('crp', e); } return r; };
+/* a second button on the item: throw it */
+function crThrowBtn() {
+  const u = $('sh-use'), k = sel, ok = canAct() && crCanThrow(k), far = S.cr.d >= CR_MAX, n = Math.min(CR_W[k], CR_MAX - S.cr.d), box = document.createElement('div'); box.className = 'crtb';
+  u.before(box); box.appendChild(u); const b = document.createElement('button'); b.className = 'use thr'; b.id = 'sh-throw'; b.disabled = !ok || far;
+  b.innerHTML = `${t('cr_throw')}<small>${far ? t('cr_far') : t(CR_W[k] >= 3 && S.cr.plan === 'dash' && !S.cr.hit ? 'cr_back_stop' : 'cr_back', {n})}</small>`; b.onclick = () => { if (canAct()) crThrow(k); }; box.appendChild(b);
+}
+document.addEventListener('keydown', e => { if (e.code === 'KeyT' && !e.repeat && S && sel && !topOverlay() && !$('qte')) { const b = $('sh-throw'); if (b && !b.disabled) { b.click(); e.preventDefault(); } } });
 /* two items do something else against it */
 const _renderSheet67 = renderSheet;
-renderSheet = function () { const r = _renderSheet67.apply(this, arguments); if (dm('crawler') && ['jammer', 'mirror', 'cuffs'].includes(sel)) { const sp = $('sheet').querySelector('div:nth-child(2)>span:last-child'); if (sp) sp.textContent = t('d_cr_' + sel); } return r; };
-for (const k of ['fall', 'stop', 'click', 'scare', 'skin', 'jam', 'cold', 'bite', 'reload', 'molt', 'mirror', 'hear']) TRIG_LOG['log_cr_' + k] = ['boss', 'crawler'];
+renderSheet = function () { const r = _renderSheet67.apply(this, arguments); if (dm('crawler') && S.cr && !BOT && CR_W[sel] && $('sh-use')) crThrowBtn(); if (dm('crawler') && ['jammer', 'mirror', 'cuffs'].includes(sel)) { const sp = $('sheet').querySelector('div:nth-child(2)>span:last-child'); if (sp) sp.textContent = t('d_cr_' + sel); } return r; };
+for (const k of ['claw', 'throw', 'tskin', 'fall', 'stop', 'click', 'scare', 'skin', 'jam', 'cold', 'bite', 'reload', 'molt', 'mirror', 'hear']) TRIG_LOG['log_cr_' + k] = ['boss', 'crawler'];
 
 /* ---------- loot ---------- */
 Object.assign(REL, {
