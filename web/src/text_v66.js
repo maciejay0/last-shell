@@ -1,0 +1,92 @@
+/* ---------- v66 text: the Confessor, demon loot ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v66',
+  b_priest: '告解神父', ep_priest: '缝口的听罪人', lore_priest: '他听过一千次忏悔，一次也没有替人保密。眼睛是自己缝的，嘴是信徒缝的。',
+  p_priest: '每次装填说两句弹舱的话，一真一假。指认真话：对，他 −1 HP、下回合不能用道具；错，你 −1 HP 并交出回合；打掉一半多就关门，没指认他回 1 HP。他会照着真话开枪',
+  mx_priest: '告解：每次装填两句话，一真一假，指认真话', en_priest: '改口，之后三句里只有一句真',
+  ps_at1: '第 {a} 发是实弹', ps_at0: '第 {a} 发是空弹', ps_eq: '第 {a} 发和第 {b} 发一样', ps_ne: '第 {a} 发和第 {b} 发不一样', ps_first: '前 {a} 发里正好有 {n} 发实弹', ps_last: '最后 {a} 发里正好有 {n} 发实弹', ps_adj1: '有实弹是挨在一起的', ps_adj0: '没有两发实弹挨在一起', ps_fl: '第一发实弹在第 {a} 发',
+  ps_first0: '前 {a} 发全是空弹', ps_firstA: '前 {a} 发全是实弹', ps_last0: '最后 {a} 发全是空弹', ps_lastA: '最后 {a} 发全是实弹', tx_ps_right0: '谎言戳穿：神父 −1 HP，下回合不能用道具',
+  ps_head: '一真一假', ps_head3: '三句只有一句真', ps_strip: '装填时的原始顺序', ps_go: '指认：这句是真话', ps_go2: '指认', ps_ft: '点一句指认真话。关门前没指认，他会回血', ps_ft_new: '只有一句是真的，点你认为真的那句：对，他 −1 HP；错，你 −1 HP 并交出回合。弹舱打掉一半多，告解室就关门，他会回血', ps_ft_shut: '告解室关门了，这次装填不能再指认', ps_shut: '已关门', ps_door: '再打 {n} 发关门', ps_door1: '再打 1 发就关门', log_ps_free0: '⛪ 告解室关门：没人戳穿他', ps_ft_ok: '谎言戳穿了', ps_ft_no: '你信了谎话',
+  log_ps_say: '⛪ 神父说了 {n} 句话，只有一句是真的', log_ps_silent: '⛪ 弹舱里没有悬念，神父无话可说', log_ps_recant: '⛪ 神父改口了：三句话，只有一句是真的', log_ps_right: '⛪ 指认正确：神父 −1 HP，下回合不能用道具', log_ps_wrong: '⛪ 指认错误：你 −1 HP，并交出回合', log_ps_free: '⛪ 告解室关门，没人戳穿他：神父回复 1 HP', log_ps_free2: '⛪ 告解室关门，没人戳穿他：神父 +1 护甲', log_ps_gag: '⛪ 神父的嘴被堵住：这回合不能用道具', log_ps_cut: '🪡 你缝住了一句谎话',
+  tx_ps_right: '谎言戳穿：神父 −1 HP，下回合不能用道具，推出了 {n} 发子弹', tx_ps_wrong: '你信了谎话：−1 HP，回合交给他',
+  ach_46: '真话', ad_46: '击败告解神父，至少指认对两次且没有指认错过',
+  qt_sermon: '布道', qd_sermon: '按顺序扎亮起的针孔，缝上他的嘴。没扎错且够快：划掉他一句假话（没有就 +1 道具）；扎错 3 次或太慢：−1 HP。',
+  qr_sermon_p: '嘴缝死了：划掉了一句假话', qr_sermon_p2: '嘴缝死了：+1 道具', qr_sermon_g: '你把他的嘴缝上了', qr_sermon_f: '他把话说完了：−1 HP',
+  mg_stitch: '缝嘴', qi_stitch: '点亮起的针孔，或按住拖过去；别碰另一排的假孔', qkb_stitch: '↑ 上排，↓ 下排', mg_sew: '缝住他的嘴',
+  tg_boxes: '说谎的告解盒', tgd_boxes: '一个盒子里有硬币，每个盒子上写着一句话。这些话里只有一句是真的。推理出硬币在哪。', tg_boxes_go: '硬币在哪个盒子？只有一句是真的', tg_boxes_yes: '你找到了真话', tg_boxes_no: '盒子是空的。硬币在 {x}', tg_boxes_tip: '{x} 肯定是空的', tb_next: '知道了', tb_here: '硬币在这里', tb_not: '硬币不在这里', tb_at: '硬币在 {x}', tb_nat: '硬币不在 {x}', tb_or: '硬币在 {x} 或 {y}', tb_true: '{x} 说的是真话', tb_lie: '{x} 在说谎',
+  tg_lp_sin: '背上一个新诅咒，并 −1 HP',
+  loot_tag: '⚜ {b}的战利品', rl_lamp: '审讯灯', rld_lamp: '恶魔出招的概率翻倍；挡住它的出招后，看穿接下来 2 发，完美还会让它下一件道具失效', rl_nerve: '胆魄勋章', rld_nerve: '胆识契约下打出空弹时，多拿 1 件道具并回复 1 HP', rl_assess: '风险评估', rld_assess: '装填时实弹不少于空弹：+1 护甲；否则这次装填里，你下一次香烟或过期药的回血翻倍', rl_vanguard: '先手防线', rld_vanguard: '每次装填，你第一次看穿实弹时 +1 护甲',
+  tx_lamp0: '完美挡住：它下一件道具会失效', tx_lamp: '挡住出招，看穿 {n} 发', tx_lamp2: '完美挡住：看穿 {n} 发，它下一件道具会失效', tx_assess: '实弹偏少：下一次香烟或过期药回血翻倍', tx_assess2: '回血翻倍，多回 {n} HP', tx_nerve: '+1 道具，回复 1 HP'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v66',
+  b_priest: 'The Confessor', ep_priest: 'Sewn-Shut Listener', lore_priest: 'He has heard a thousand confessions and kept none of them. He sewed his own eyes; the faithful sewed his mouth.',
+  p_priest: 'Each load he says two things about the shells, one true. Name the true one: right, he loses 1 HP and can\'t use items next turn; wrong, you lose 1 HP and the turn; not named before half the load is gone, he heals 1. He shoots by the truth',
+  mx_priest: 'Confession: two statements a load, one true — name it', en_priest: 'he recants; from then on three statements, one true',
+  ps_at1: 'Shell {a} is live', ps_at0: 'Shell {a} is blank', ps_eq: 'Shells {a} and {b} are the same', ps_ne: 'Shells {a} and {b} are different', ps_first: 'Exactly {n} of the first {a} are live', ps_last: 'Exactly {n} of the last {a} are live', ps_adj1: 'Two live shells sit side by side', ps_adj0: 'No two live shells are side by side', ps_fl: 'The first live shell is number {a}',
+  ps_first0: 'The first {a} are all blank', ps_firstA: 'The first {a} are all live', ps_last0: 'The last {a} are all blank', ps_lastA: 'The last {a} are all live', tx_ps_right0: 'lie exposed: he loses 1 HP, no items next turn',
+  ps_head: 'One true, one false', ps_head3: 'Only one is true', ps_strip: 'The order as loaded', ps_go: 'Name this as the truth', ps_go2: 'Truth!', ps_ft: 'Tap the true one before the booth shuts, or he heals', ps_ft_new: 'Only one is true. Tap the one you believe: right, he loses 1 HP; wrong, you lose 1 HP and the turn. Once over half the load is gone the booth shuts and he heals', ps_ft_shut: 'The booth is shut: no more naming this load', ps_shut: 'shut', ps_door: 'shuts in {n} shots', ps_door1: 'shuts after 1 shot', log_ps_free0: '⛪ The booth shuts: nobody called his lie', ps_ft_ok: 'You saw through him', ps_ft_no: 'You believed the lie',
+  log_ps_say: '⛪ The Confessor says {n} things; only one is true', log_ps_silent: '⛪ Nothing left to hide: the Confessor is silent', log_ps_recant: '⛪ The Confessor recants: three statements, one true', log_ps_right: '⛪ You named the truth: he loses 1 HP and can\'t use items next turn', log_ps_wrong: '⛪ Wrong: −1 HP and you hand over the turn', log_ps_free: '⛪ The booth shuts, his lie stands: he heals 1', log_ps_free2: '⛪ The booth shuts, his lie stands: he gains 1 armor', log_ps_gag: '⛪ The Confessor is gagged: no items this turn', log_ps_cut: '🪡 You sewed one lie shut',
+  tx_ps_right: 'lie exposed: he loses 1 HP, no items next turn, {n} shell(s) worked out', tx_ps_wrong: 'you believed the lie: −1 HP, his turn',
+  ach_46: 'Nothing but the Truth', ad_46: 'Beat the Confessor naming the truth at least twice and never wrong',
+  qt_sermon: 'Sermon', qd_sermon: 'Hit the lit holes in order and sew his mouth shut. No slips and quick: one of his lies is struck out (or +1 item). Three slips or too slow: −1 HP.',
+  qr_sermon_p: 'Sewn tight: one lie struck out', qr_sermon_p2: 'Sewn tight: +1 item', qr_sermon_g: 'You sewed his mouth shut', qr_sermon_f: 'He finished his sermon: −1 HP',
+  mg_stitch: 'Stitches', qi_stitch: 'Tap the lit hole, or hold and drag through it; avoid the false hole in the other row', qkb_stitch: '↑ top row, ↓ bottom row', mg_sew: 'Sew it shut',
+  tg_boxes: 'Lying Boxes', tgd_boxes: 'One box holds the coin, and each box has something written on it. Only one of these statements is true. Work out where the coin is.', tg_boxes_go: 'Which box? Only one statement is true', tg_boxes_yes: 'You found the truth', tg_boxes_no: 'Empty. The coin was in {x}', tg_boxes_tip: '{x} is empty for sure', tb_next: 'Got it', tb_here: 'The coin is here', tb_not: 'The coin is not here', tb_at: 'The coin is in {x}', tb_nat: 'The coin is not in {x}', tb_or: 'The coin is in {x} or {y}', tb_true: '{x} tells the truth', tb_lie: '{x} is lying',
+  tg_lp_sin: 'a new curse and −1 HP',
+  loot_tag: '⚜ Taken from {b}', rl_lamp: 'Interrogation Lamp', rld_lamp: 'Demons attack twice as often; fend one off and you see the next 2 shells — perfect also makes its next item fail', rl_nerve: 'Medal of Nerve', rld_nerve: 'A blank into yourself on a courage deal gives 1 more item and heals 1', rl_assess: 'Risk Assessment', rld_assess: 'On a load with at least as many live as blank: +1 armor. Otherwise your next cigarette or good pills this load heal double', rl_vanguard: 'First Line', rld_vanguard: 'The first time each load you see a live shell, +1 armor',
+  tx_lamp0: 'perfect: its next item fails', tx_lamp: 'attack fended off: {n} shell(s) seen', tx_lamp2: 'perfect: {n} shell(s) seen, its next item fails', tx_assess: 'more blanks: next cigarette or pills heal double', tx_assess2: 'healing doubled, {n} more HP', tx_nerve: '+1 item, heal 1'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v66',
+  b_priest: '告解神父', ep_priest: '口を縫われた聴罪師', lore_priest: '千の懺悔を聞き、ひとつも秘密にしなかった。目は自分で、口は信者が縫った。',
+  p_priest: '装填ごとに弾倉について二言、一つだけ本当。本当の方を指名：正解なら神父 HP−1・次はアイテム不可、不正解なら自分 HP−1でターンを渡す、半分を超えて撃つまでに指名しなければ神父 HP+1。神父は真実に従って撃つ',
+  mx_priest: '告解：装填ごとに二言、一つだけ本当。それを指名する', en_priest: '言い直し、以後は三言で本当は一つ',
+  ps_at1: '{a}発目は実弾だ', ps_at0: '{a}発目は空砲だ', ps_eq: '{a}発目と{b}発目は同じだ', ps_ne: '{a}発目と{b}発目は違う', ps_first: '最初の{a}発に実弾はちょうど{n}発', ps_last: '最後の{a}発に実弾はちょうど{n}発', ps_adj1: '隣り合う実弾がある', ps_adj0: '隣り合う実弾はない', ps_fl: '最初の実弾は{a}発目だ',
+  ps_first0: '最初の{a}発はすべて空砲', ps_firstA: '最初の{a}発はすべて実弾', ps_last0: '最後の{a}発はすべて空砲', ps_lastA: '最後の{a}発はすべて実弾', tx_ps_right0: '嘘を暴いた：神父 HP−1、次のターンはアイテム不可',
+  ps_head: '一つは本当、一つは嘘', ps_head3: '本当は一つだけ', ps_strip: '装填時の並び', ps_go: 'これが本当だと指名する', ps_go2: '指名', ps_ft: '扉が閉まる前に本当の方をタップ。逃すと回復される', ps_ft_new: '本当は一つだけ。信じる方をタップ：正解なら神父 HP−1、不正解なら自分 HP−1でターンを渡す。半分を超えて撃つと扉が閉まり、神父が回復する', ps_ft_shut: '告解室は閉まった。この装填ではもう指名できない', ps_shut: '閉室', ps_door: 'あと{n}発で閉室', ps_door1: 'あと1発で閉室', log_ps_free0: '⛪ 告解室が閉まった：誰も嘘を暴かなかった', ps_ft_ok: '嘘を見破った', ps_ft_no: '嘘を信じてしまった',
+  log_ps_say: '⛪ 神父が{n}言話した。本当は一つだけ', log_ps_silent: '⛪ 隠すことがなく、神父は黙っている', log_ps_recant: '⛪ 神父が言い直した：三言のうち本当は一つ', log_ps_right: '⛪ 正解：神父 HP−1、次のターンはアイテム不可', log_ps_wrong: '⛪ 不正解：HP−1、ターンを渡す', log_ps_free: '⛪ 告解室が閉まった：神父 HP+1', log_ps_free2: '⛪ 告解室が閉まった：神父アーマー+1', log_ps_gag: '⛪ 神父は口を塞がれ、このターンはアイテム不可', log_ps_cut: '🪡 嘘を一つ縫い留めた',
+  tx_ps_right: '嘘を暴いた：神父 HP−1、次のターンはアイテム不可、{n}発が判明', tx_ps_wrong: '嘘を信じた：HP−1、相手のターンへ',
+  ach_46: '真実のみ', ad_46: '告解神父を倒す。二回以上正しく指名し、一度も間違えないこと',
+  qt_sermon: '説教', qd_sermon: '光る針穴を順に刺して口を縫い閉じろ。ミスなしで素早ければ嘘を一つ消す（なければアイテム+1）。3回ミスか時間切れで HP−1。',
+  qr_sermon_p: '口を縫い留めた：嘘を一つ消した', qr_sermon_p2: '口を縫い留めた：アイテム+1', qr_sermon_g: '口を縫い閉じた', qr_sermon_f: '最後まで説教された：HP−1',
+  mg_stitch: '口縫い', qi_stitch: '光る針穴をタップ、または押したままなぞる。反対の列の偽の穴に触れないこと', qkb_stitch: '↑ 上の列、↓ 下の列', mg_sew: '口を縫え',
+  tg_boxes: '嘘つきの告解箱', tgd_boxes: 'どれか一つの箱にコインがあり、箱にはそれぞれ言葉が書いてある。本当なのは一つだけ。コインの場所を推理しよう。', tg_boxes_go: 'どの箱？ 本当の言葉は一つだけ', tg_boxes_yes: '真実を見つけた', tg_boxes_no: '空だった。コインは{x}', tg_boxes_tip: '{x}は確実に空', tb_next: 'わかった', tb_here: 'コインはここにある', tb_not: 'コインはここにない', tb_at: 'コインは{x}にある', tb_nat: 'コインは{x}にない', tb_or: 'コインは{x}か{y}にある', tb_true: '{x}は本当のことを言っている', tb_lie: '{x}は嘘をついている',
+  tg_lp_sin: '新しい呪いを一つ、さらに HP−1',
+  loot_tag: '⚜ {b}の戦利品', rl_lamp: '取調べランプ', rld_lamp: '悪魔が技を出す確率が2倍。防ぐと次の2発を見抜き、パーフェクトなら次のアイテムも無効にする', rl_nerve: '度胸の勲章', rld_nerve: '度胸の契約で空砲を撃つと、アイテムをもう1個得て HP 1回復', rl_assess: 'リスク評価', rld_assess: '装填時に実弾が空砲以上ならアーマー+1。そうでなければ、この装填で次のタバコか薬の回復が2倍', rl_vanguard: '先手の防線', rld_vanguard: '各装填で初めて実弾を見抜いたとき、アーマー+1',
+  tx_lamp0: 'パーフェクト：次のアイテムを無効化', tx_lamp: '技を防いだ：{n}発を見抜いた', tx_lamp2: 'パーフェクト：{n}発を見抜き、次のアイテムを無効化', tx_assess: '空砲が多い：次のタバコか薬の回復が2倍', tx_assess2: '回復2倍、さらに HP+{n}', tx_nerve: 'アイテム+1、HP+1'});
+/* his lines; `preach` = he makes his statements, psok / psno = you named the truth / believed the lie */
+TAUNT.zh.priest = {
+  intro: ['坐下吧，孩子。我只说一句谎。', '说说你的罪。作为交换，我告诉你子弹在哪儿。', '嘴缝上了，可我胸口这张还能说话。'],
+  preach: ['听好，一句是真的。', '我以此枪起誓……', '两句话，一颗良心。', '信我，或者信另一句。'],
+  psok: ['……你怎么会知道。', '住口！那是告解的秘密！', '谎言……被听见了。'], psno: ['跪下，孩子。', '信错了人，也是罪。', '谢谢你的信任。'],
+  hurt: ['疼痛也是一种祷告。', '我替你记下这一枪。', '这不算赎罪。'], hit: ['这是给你的补赎。', '再念十遍经文。', '罪的工价，收到了。'],
+  dodge: ['神还没叫我。', '空的。正如我所说……或者没说过。'], miss: ['你瞄准的是谎话。', '空的。你该听懂我的意思。'], youBlank: ['你信了哪一句？', '运气不是信仰。'],
+  item: ['施舍？我也收。', '你手里的东西，救不了你。'], enrage: ['够了！三句，只有一句是真的！', '我收回刚才的话——全部！'], lowYou: ['临终告解，现在开始。', '还有什么要说的吗，孩子？'],
+  overtime: ['弥撒拖得太久了。', '蜡烛快烧完了。'], die: ['我……说了实话……', '宽恕我……我一直在说谎……'], win: ['愿你安息。这句是真的。', '你的秘密，我会讲给下一位听。'],
+  bossItem: ['这是奉献箱里的。', '借用一下圣物。'], deal: ['和它签？那也得向我忏悔。', '契约。最古老的谎话。'], idle: ['沉默也是一种回答。', '慢慢想。谎话不会跑。'], bossLow: ['蜡烛……灭了几根……', '听我说……最后一句……'],
+  qpre: ['请起立，听道。', '让我说完——'], qwin: ['阿门。', '你听进去了。'], qlose: ['唔——！', '线……又断了……'],
+  tbl: ['这么多盒子，只有一句真话。', '来，听听它们的告解。'], tblwin: ['你信错了盒子。'], tbllose: ['……你听得太仔细了。'], tblno: ['不敢听真话的人，我见多了。']};
+TAUNT.en.priest = {
+  intro: ['Sit, child. I will tell only one lie.', 'Tell me your sins. In return, I tell you where the shells are.', 'My lips are sewn, but the mouth in my chest still speaks.'],
+  preach: ['Listen. One of these is true.', 'I swear upon this gun…', 'Two statements, one conscience.', 'Believe me. Or believe the other one.'],
+  psok: ['…How could you know.', 'Silence! That was said in confession!', 'The lie… was heard.'], psno: ['Kneel, child.', 'Misplaced faith is a sin too.', 'Thank you for your trust.'],
+  hurt: ['Pain is a kind of prayer.', 'I shall note that one down.', 'That is not penance.'], hit: ['Your penance.', 'Ten more verses.', 'The wages of sin, collected.'],
+  dodge: ['I am not called yet.', 'Empty. As I said… or did not say.'], miss: ['You aimed at the lie.', 'Empty. You should have listened.'], youBlank: ['Which one did you believe?', 'Luck is not faith.'],
+  item: ['Alms? I take those too.', 'Nothing in your hands will save you.'], enrage: ['Enough! Three statements, one truth!', 'I take it back — all of it!'], lowYou: ['Last rites, then.', 'Anything left to say, child?'],
+  overtime: ['This mass has run long.', 'The candles are almost out.'], die: ['I… told the truth…', 'Forgive me… I was lying all along…'], win: ['Rest in peace. That one is true.', 'I will tell your secrets to the next one.'],
+  bossItem: ['From the collection box.', 'Borrowing a relic.'], deal: ['Sign with it? Confess to me first.', 'A contract. The oldest lie.'], idle: ['Silence is an answer too.', 'Take your time. Lies do not run.'], bossLow: ['The candles… going out…', 'Hear me… one last word…'],
+  qpre: ['All rise for the sermon.', 'Let me finish—'], qwin: ['Amen.', 'You listened.'], qlose: ['Mmph—!', 'The thread… broke again…'],
+  tbl: ['A few boxes, a single truth.', 'Come, hear their confessions.'], tblwin: ['You trusted the wrong box.'], tbllose: ['…You listen too closely.'], tblno: ['I have met many who fear the truth.']};
+TAUNT.ja.priest = {
+  intro: ['座りなさい。嘘は一つしか言わない。', '罪を話しなさい。代わりに弾の場所を教えよう。', '口は縫われたが、胸の口はまだ話せる。'],
+  preach: ['聞きなさい。一つは本当だ。', 'この銃にかけて誓う……', '言葉は二つ、良心は一つ。', '私を信じるか、もう一つを信じるか。'],
+  psok: ['……なぜ分かった。', '黙れ！それは告解の秘密だ！', '嘘が……聞こえてしまった。'], psno: ['ひざまずきなさい。', '信じる相手を間違えるのも罪だ。', '信じてくれてありがとう。'],
+  hurt: ['痛みもまた祈りだ。', 'その一発、記録しておこう。', 'それは償いにならない。'], hit: ['これがあなたへの償いだ。', '聖句をあと十回。', '罪の報酬、受け取った。'],
+  dodge: ['まだお召しではない。', '空だ。言った通り……いや、言わなかったか。'], miss: ['あなたは嘘を狙った。', '空だ。よく聞くべきだった。'], youBlank: ['どちらを信じた？', '運は信仰ではない。'],
+  item: ['施しか？ 私も受け取ろう。', '手の中の物では救われない。'], enrage: ['もうよい！三つのうち本当は一つだけだ！', '取り消す——すべて！'], lowYou: ['では、最後の告解を。', '言い残すことは？'],
+  overtime: ['ミサが長引いた。', '蝋燭がもうすぐ尽きる。'], die: ['私は……本当のことを……', '許してくれ……ずっと嘘を……'], win: ['安らかに。これは本当だ。', 'あなたの秘密は次の人に話そう。'],
+  bossItem: ['献金箱から借りた。', '聖遺物を拝借。'], deal: ['契約の前に、まず私に懺悔を。', '契約。最も古い嘘だ。'], idle: ['沈黙も答えの一つだ。', 'ゆっくり考えなさい。嘘は逃げない。'], bossLow: ['蝋燭が……消えていく……', '聞いてくれ……最後の一言……'],
+  qpre: ['起立。説教を始める。', '最後まで言わせ——'], qwin: ['アーメン。', '聞き入ったね。'], qlose: ['むぐっ——！', '糸が……また切れた……'],
+  tbl: ['箱がいくつか、真実は一つ。', 'さあ、箱の告解を聞こう。'], tblwin: ['信じる箱を間違えたね。'], tbllose: ['……よく聞きすぎだ。'], tblno: ['真実を恐れる者は大勢見てきた。']};
+VOICE.priest = {f: 118, ty: 'sawtooth', v: 0.18, jit: 0.1, pitch: 0.6, rate: 0.8};
+(() => {
+  const sw = (L, a, b) => { for (const k of Object.keys(TEXT[L])) { const v = TEXT[L][k]; if (Array.isArray(v)) TEXT[L][k] = v.map(x => typeof x === 'string' ? x.replace(a, b) : x); } };
+  sw('zh', '掘墓人、收藏家中随机抽', '掘墓人、收藏家、告解神父中随机抽'); sw('en', 'Gravedigger and Collector at random', 'Gravedigger, Collector and Confessor at random'); sw('ja', '墓掘り、蒐集家から', '墓掘り、蒐集家、告解神父から');
+  sw('zh', '收藏家展柜（实弹打中它就拿走珍品）', '收藏家展柜（实弹打中它就拿走珍品）、神父告解（一真一假，指认真话）');
+})();

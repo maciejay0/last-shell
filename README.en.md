@@ -11,7 +11,7 @@
 **▶ Play online:** https://maciejay0.github.io/last-shell/web/
 (Offline: download [`web/index.html`](web/index.html) together with the `vo/` folder next to it and open `index.html` in a browser)
 
-Current version: **v65** · see [CHANGELOG.md](CHANGELOG.md)
+Current version: **v66** · see [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30-second trailer
 
@@ -49,6 +49,7 @@ Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature m
 | ♟️ Tactician | Battle plan: announces the item it will use next turn, and pulls it from its sleeve if needed |
 | ⚰️ Gravedigger | Grave bell: when the countdown ends, the earth caves in on whoever acts next |
 | 🏺 The Collector | Display case: hit the curio with a live shell to take it, or it keeps it |
+| ⛪ The Confessor | Confession: two statements a load, one true; name it before the booth shuts and he bleeds, name wrong and you do (new in v66) |
 | 🃏 Dealer (stage 5) | Copies your relics; in rage it fires two events at once and announces a new rule |
 | 🪞 The Mirror (stage 5, instead of the Dealer) | Copies your relics and gets every item you get |
 | 👁 The Pale One (hidden stage 6) | Every live shell it fires is a random special shell; it never misses |
@@ -107,7 +108,7 @@ cd web && ./build.sh
 ## 📁 Layout
 | Path | Contents |
 | :--- | :--- |
-| `web/` | **Current web version v65**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
+| `web/` | **Current web version v66**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
 | `archive/godot-prototype/` | Early Godot prototype |
 | `archive/early-web-devlog/` | Early web builds, design notes, assets |
 

@@ -1007,7 +1007,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v65';
+const VERSION = 'v66';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -1085,7 +1085,7 @@ const FATES = {bloodmoon:'🌕', arsenal:'🗃️', casino:'🌃', blind:'🕶�
 const ENC = {merchant:'🧙', table:'🎡', clinic:'💉', pact:'📜', armory:'🗄️', shrine:'⛩️', smith:'⚒️', seer:'🔮', ghost:'👻', altar:'🕯️'};
 const ENC_CHANCE = 0.65;
 const TALENTS = [{id:'eye',icon:'👁️'},{id:'pack',icon:'🎒'},{id:'luck',icon:'🎲'}];
-const ACH_N = 45;
+const ACH_N = 46;
 /* cosmetics unlocked by achievements */
 const COS = {
   gun: [{id: 'classic'}, {id: 'black', ach: 28}, {id: 'gold', ach: 11}, {id: 'neon', ach: 7}, {id: 'bone', ach: 29}, {id: 'cursed', ach: 37}],
@@ -4117,6 +4117,98 @@ Object.assign(TEXT.ja, {sub: 'LAST SHELL · v65',
   eo_smith_armor: '3💠を払う：以後すべての対戦でアーマー+1で開始（重複可）',
   eo_ghost_allin: 'チップを全部賭ける：50%で3倍 / 50%でゼロ', eo_ghost_swaprel: 'ランダムな遺物1つと最大 HP 1を渡し、ランダムな遺物を2つもらう', res_allin_win: '3倍になった！今は{n}💠',
   rnd_clinic: '自動回復なし。診療所で一つ選ぶ：HP 全回復、レア／ハイブリッド遺物を3つから1つ、HP 2を売って5💠。', tx_box: '武器庫の荷物：アイテム+{n}、アーマー+1', need_hp: 'HP が3以上必要', res_swaprel: '「{a}」と最大 HP 1を渡し、「{b}」を得た'});
+/* ---------- v66 text: the Confessor, demon loot ---------- */
+Object.assign(TEXT.zh, {sub: 'LAST SHELL · v66',
+  b_priest: '告解神父', ep_priest: '缝口的听罪人', lore_priest: '他听过一千次忏悔，一次也没有替人保密。眼睛是自己缝的，嘴是信徒缝的。',
+  p_priest: '每次装填说两句弹舱的话，一真一假。指认真话：对，他 −1 HP、下回合不能用道具；错，你 −1 HP 并交出回合；打掉一半多就关门，没指认他回 1 HP。他会照着真话开枪',
+  mx_priest: '告解：每次装填两句话，一真一假，指认真话', en_priest: '改口，之后三句里只有一句真',
+  ps_at1: '第 {a} 发是实弹', ps_at0: '第 {a} 发是空弹', ps_eq: '第 {a} 发和第 {b} 发一样', ps_ne: '第 {a} 发和第 {b} 发不一样', ps_first: '前 {a} 发里正好有 {n} 发实弹', ps_last: '最后 {a} 发里正好有 {n} 发实弹', ps_adj1: '有实弹是挨在一起的', ps_adj0: '没有两发实弹挨在一起', ps_fl: '第一发实弹在第 {a} 发',
+  ps_first0: '前 {a} 发全是空弹', ps_firstA: '前 {a} 发全是实弹', ps_last0: '最后 {a} 发全是空弹', ps_lastA: '最后 {a} 发全是实弹', tx_ps_right0: '谎言戳穿：神父 −1 HP，下回合不能用道具',
+  ps_head: '一真一假', ps_head3: '三句只有一句真', ps_strip: '装填时的原始顺序', ps_go: '指认：这句是真话', ps_go2: '指认', ps_ft: '点一句指认真话。关门前没指认，他会回血', ps_ft_new: '只有一句是真的，点你认为真的那句：对，他 −1 HP；错，你 −1 HP 并交出回合。弹舱打掉一半多，告解室就关门，他会回血', ps_ft_shut: '告解室关门了，这次装填不能再指认', ps_shut: '已关门', ps_door: '再打 {n} 发关门', ps_door1: '再打 1 发就关门', log_ps_free0: '⛪ 告解室关门：没人戳穿他', ps_ft_ok: '谎言戳穿了', ps_ft_no: '你信了谎话',
+  log_ps_say: '⛪ 神父说了 {n} 句话，只有一句是真的', log_ps_silent: '⛪ 弹舱里没有悬念，神父无话可说', log_ps_recant: '⛪ 神父改口了：三句话，只有一句是真的', log_ps_right: '⛪ 指认正确：神父 −1 HP，下回合不能用道具', log_ps_wrong: '⛪ 指认错误：你 −1 HP，并交出回合', log_ps_free: '⛪ 告解室关门，没人戳穿他：神父回复 1 HP', log_ps_free2: '⛪ 告解室关门，没人戳穿他：神父 +1 护甲', log_ps_gag: '⛪ 神父的嘴被堵住：这回合不能用道具', log_ps_cut: '🪡 你缝住了一句谎话',
+  tx_ps_right: '谎言戳穿：神父 −1 HP，下回合不能用道具，推出了 {n} 发子弹', tx_ps_wrong: '你信了谎话：−1 HP，回合交给他',
+  ach_46: '真话', ad_46: '击败告解神父，至少指认对两次且没有指认错过',
+  qt_sermon: '布道', qd_sermon: '按顺序扎亮起的针孔，缝上他的嘴。没扎错且够快：划掉他一句假话（没有就 +1 道具）；扎错 3 次或太慢：−1 HP。',
+  qr_sermon_p: '嘴缝死了：划掉了一句假话', qr_sermon_p2: '嘴缝死了：+1 道具', qr_sermon_g: '你把他的嘴缝上了', qr_sermon_f: '他把话说完了：−1 HP',
+  mg_stitch: '缝嘴', qi_stitch: '点亮起的针孔，或按住拖过去；别碰另一排的假孔', qkb_stitch: '↑ 上排，↓ 下排', mg_sew: '缝住他的嘴',
+  tg_boxes: '说谎的告解盒', tgd_boxes: '一个盒子里有硬币，每个盒子上写着一句话。这些话里只有一句是真的。推理出硬币在哪。', tg_boxes_go: '硬币在哪个盒子？只有一句是真的', tg_boxes_yes: '你找到了真话', tg_boxes_no: '盒子是空的。硬币在 {x}', tg_boxes_tip: '{x} 肯定是空的', tb_next: '知道了', tb_here: '硬币在这里', tb_not: '硬币不在这里', tb_at: '硬币在 {x}', tb_nat: '硬币不在 {x}', tb_or: '硬币在 {x} 或 {y}', tb_true: '{x} 说的是真话', tb_lie: '{x} 在说谎',
+  tg_lp_sin: '背上一个新诅咒，并 −1 HP',
+  loot_tag: '⚜ {b}的战利品', rl_lamp: '审讯灯', rld_lamp: '恶魔出招的概率翻倍；挡住它的出招后，看穿接下来 2 发，完美还会让它下一件道具失效', rl_nerve: '胆魄勋章', rld_nerve: '胆识契约下打出空弹时，多拿 1 件道具并回复 1 HP', rl_assess: '风险评估', rld_assess: '装填时实弹不少于空弹：+1 护甲；否则这次装填里，你下一次香烟或过期药的回血翻倍', rl_vanguard: '先手防线', rld_vanguard: '每次装填，你第一次看穿实弹时 +1 护甲',
+  tx_lamp0: '完美挡住：它下一件道具会失效', tx_lamp: '挡住出招，看穿 {n} 发', tx_lamp2: '完美挡住：看穿 {n} 发，它下一件道具会失效', tx_assess: '实弹偏少：下一次香烟或过期药回血翻倍', tx_assess2: '回血翻倍，多回 {n} HP', tx_nerve: '+1 道具，回复 1 HP'});
+Object.assign(TEXT.en, {sub: 'LAST SHELL · v66',
+  b_priest: 'The Confessor', ep_priest: 'Sewn-Shut Listener', lore_priest: 'He has heard a thousand confessions and kept none of them. He sewed his own eyes; the faithful sewed his mouth.',
+  p_priest: 'Each load he says two things about the shells, one true. Name the true one: right, he loses 1 HP and can\'t use items next turn; wrong, you lose 1 HP and the turn; not named before half the load is gone, he heals 1. He shoots by the truth',
+  mx_priest: 'Confession: two statements a load, one true — name it', en_priest: 'he recants; from then on three statements, one true',
+  ps_at1: 'Shell {a} is live', ps_at0: 'Shell {a} is blank', ps_eq: 'Shells {a} and {b} are the same', ps_ne: 'Shells {a} and {b} are different', ps_first: 'Exactly {n} of the first {a} are live', ps_last: 'Exactly {n} of the last {a} are live', ps_adj1: 'Two live shells sit side by side', ps_adj0: 'No two live shells are side by side', ps_fl: 'The first live shell is number {a}',
+  ps_first0: 'The first {a} are all blank', ps_firstA: 'The first {a} are all live', ps_last0: 'The last {a} are all blank', ps_lastA: 'The last {a} are all live', tx_ps_right0: 'lie exposed: he loses 1 HP, no items next turn',
+  ps_head: 'One true, one false', ps_head3: 'Only one is true', ps_strip: 'The order as loaded', ps_go: 'Name this as the truth', ps_go2: 'Truth!', ps_ft: 'Tap the true one before the booth shuts, or he heals', ps_ft_new: 'Only one is true. Tap the one you believe: right, he loses 1 HP; wrong, you lose 1 HP and the turn. Once over half the load is gone the booth shuts and he heals', ps_ft_shut: 'The booth is shut: no more naming this load', ps_shut: 'shut', ps_door: 'shuts in {n} shots', ps_door1: 'shuts after 1 shot', log_ps_free0: '⛪ The booth shuts: nobody called his lie', ps_ft_ok: 'You saw through him', ps_ft_no: 'You believed the lie',
+  log_ps_say: '⛪ The Confessor says {n} things; only one is true', log_ps_silent: '⛪ Nothing left to hide: the Confessor is silent', log_ps_recant: '⛪ The Confessor recants: three statements, one true', log_ps_right: '⛪ You named the truth: he loses 1 HP and can\'t use items next turn', log_ps_wrong: '⛪ Wrong: −1 HP and you hand over the turn', log_ps_free: '⛪ The booth shuts, his lie stands: he heals 1', log_ps_free2: '⛪ The booth shuts, his lie stands: he gains 1 armor', log_ps_gag: '⛪ The Confessor is gagged: no items this turn', log_ps_cut: '🪡 You sewed one lie shut',
+  tx_ps_right: 'lie exposed: he loses 1 HP, no items next turn, {n} shell(s) worked out', tx_ps_wrong: 'you believed the lie: −1 HP, his turn',
+  ach_46: 'Nothing but the Truth', ad_46: 'Beat the Confessor naming the truth at least twice and never wrong',
+  qt_sermon: 'Sermon', qd_sermon: 'Hit the lit holes in order and sew his mouth shut. No slips and quick: one of his lies is struck out (or +1 item). Three slips or too slow: −1 HP.',
+  qr_sermon_p: 'Sewn tight: one lie struck out', qr_sermon_p2: 'Sewn tight: +1 item', qr_sermon_g: 'You sewed his mouth shut', qr_sermon_f: 'He finished his sermon: −1 HP',
+  mg_stitch: 'Stitches', qi_stitch: 'Tap the lit hole, or hold and drag through it; avoid the false hole in the other row', qkb_stitch: '↑ top row, ↓ bottom row', mg_sew: 'Sew it shut',
+  tg_boxes: 'Lying Boxes', tgd_boxes: 'One box holds the coin, and each box has something written on it. Only one of these statements is true. Work out where the coin is.', tg_boxes_go: 'Which box? Only one statement is true', tg_boxes_yes: 'You found the truth', tg_boxes_no: 'Empty. The coin was in {x}', tg_boxes_tip: '{x} is empty for sure', tb_next: 'Got it', tb_here: 'The coin is here', tb_not: 'The coin is not here', tb_at: 'The coin is in {x}', tb_nat: 'The coin is not in {x}', tb_or: 'The coin is in {x} or {y}', tb_true: '{x} tells the truth', tb_lie: '{x} is lying',
+  tg_lp_sin: 'a new curse and −1 HP',
+  loot_tag: '⚜ Taken from {b}', rl_lamp: 'Interrogation Lamp', rld_lamp: 'Demons attack twice as often; fend one off and you see the next 2 shells — perfect also makes its next item fail', rl_nerve: 'Medal of Nerve', rld_nerve: 'A blank into yourself on a courage deal gives 1 more item and heals 1', rl_assess: 'Risk Assessment', rld_assess: 'On a load with at least as many live as blank: +1 armor. Otherwise your next cigarette or good pills this load heal double', rl_vanguard: 'First Line', rld_vanguard: 'The first time each load you see a live shell, +1 armor',
+  tx_lamp0: 'perfect: its next item fails', tx_lamp: 'attack fended off: {n} shell(s) seen', tx_lamp2: 'perfect: {n} shell(s) seen, its next item fails', tx_assess: 'more blanks: next cigarette or pills heal double', tx_assess2: 'healing doubled, {n} more HP', tx_nerve: '+1 item, heal 1'});
+Object.assign(TEXT.ja, {sub: 'LAST SHELL · v66',
+  b_priest: '告解神父', ep_priest: '口を縫われた聴罪師', lore_priest: '千の懺悔を聞き、ひとつも秘密にしなかった。目は自分で、口は信者が縫った。',
+  p_priest: '装填ごとに弾倉について二言、一つだけ本当。本当の方を指名：正解なら神父 HP−1・次はアイテム不可、不正解なら自分 HP−1でターンを渡す、半分を超えて撃つまでに指名しなければ神父 HP+1。神父は真実に従って撃つ',
+  mx_priest: '告解：装填ごとに二言、一つだけ本当。それを指名する', en_priest: '言い直し、以後は三言で本当は一つ',
+  ps_at1: '{a}発目は実弾だ', ps_at0: '{a}発目は空砲だ', ps_eq: '{a}発目と{b}発目は同じだ', ps_ne: '{a}発目と{b}発目は違う', ps_first: '最初の{a}発に実弾はちょうど{n}発', ps_last: '最後の{a}発に実弾はちょうど{n}発', ps_adj1: '隣り合う実弾がある', ps_adj0: '隣り合う実弾はない', ps_fl: '最初の実弾は{a}発目だ',
+  ps_first0: '最初の{a}発はすべて空砲', ps_firstA: '最初の{a}発はすべて実弾', ps_last0: '最後の{a}発はすべて空砲', ps_lastA: '最後の{a}発はすべて実弾', tx_ps_right0: '嘘を暴いた：神父 HP−1、次のターンはアイテム不可',
+  ps_head: '一つは本当、一つは嘘', ps_head3: '本当は一つだけ', ps_strip: '装填時の並び', ps_go: 'これが本当だと指名する', ps_go2: '指名', ps_ft: '扉が閉まる前に本当の方をタップ。逃すと回復される', ps_ft_new: '本当は一つだけ。信じる方をタップ：正解なら神父 HP−1、不正解なら自分 HP−1でターンを渡す。半分を超えて撃つと扉が閉まり、神父が回復する', ps_ft_shut: '告解室は閉まった。この装填ではもう指名できない', ps_shut: '閉室', ps_door: 'あと{n}発で閉室', ps_door1: 'あと1発で閉室', log_ps_free0: '⛪ 告解室が閉まった：誰も嘘を暴かなかった', ps_ft_ok: '嘘を見破った', ps_ft_no: '嘘を信じてしまった',
+  log_ps_say: '⛪ 神父が{n}言話した。本当は一つだけ', log_ps_silent: '⛪ 隠すことがなく、神父は黙っている', log_ps_recant: '⛪ 神父が言い直した：三言のうち本当は一つ', log_ps_right: '⛪ 正解：神父 HP−1、次のターンはアイテム不可', log_ps_wrong: '⛪ 不正解：HP−1、ターンを渡す', log_ps_free: '⛪ 告解室が閉まった：神父 HP+1', log_ps_free2: '⛪ 告解室が閉まった：神父アーマー+1', log_ps_gag: '⛪ 神父は口を塞がれ、このターンはアイテム不可', log_ps_cut: '🪡 嘘を一つ縫い留めた',
+  tx_ps_right: '嘘を暴いた：神父 HP−1、次のターンはアイテム不可、{n}発が判明', tx_ps_wrong: '嘘を信じた：HP−1、相手のターンへ',
+  ach_46: '真実のみ', ad_46: '告解神父を倒す。二回以上正しく指名し、一度も間違えないこと',
+  qt_sermon: '説教', qd_sermon: '光る針穴を順に刺して口を縫い閉じろ。ミスなしで素早ければ嘘を一つ消す（なければアイテム+1）。3回ミスか時間切れで HP−1。',
+  qr_sermon_p: '口を縫い留めた：嘘を一つ消した', qr_sermon_p2: '口を縫い留めた：アイテム+1', qr_sermon_g: '口を縫い閉じた', qr_sermon_f: '最後まで説教された：HP−1',
+  mg_stitch: '口縫い', qi_stitch: '光る針穴をタップ、または押したままなぞる。反対の列の偽の穴に触れないこと', qkb_stitch: '↑ 上の列、↓ 下の列', mg_sew: '口を縫え',
+  tg_boxes: '嘘つきの告解箱', tgd_boxes: 'どれか一つの箱にコインがあり、箱にはそれぞれ言葉が書いてある。本当なのは一つだけ。コインの場所を推理しよう。', tg_boxes_go: 'どの箱？ 本当の言葉は一つだけ', tg_boxes_yes: '真実を見つけた', tg_boxes_no: '空だった。コインは{x}', tg_boxes_tip: '{x}は確実に空', tb_next: 'わかった', tb_here: 'コインはここにある', tb_not: 'コインはここにない', tb_at: 'コインは{x}にある', tb_nat: 'コインは{x}にない', tb_or: 'コインは{x}か{y}にある', tb_true: '{x}は本当のことを言っている', tb_lie: '{x}は嘘をついている',
+  tg_lp_sin: '新しい呪いを一つ、さらに HP−1',
+  loot_tag: '⚜ {b}の戦利品', rl_lamp: '取調べランプ', rld_lamp: '悪魔が技を出す確率が2倍。防ぐと次の2発を見抜き、パーフェクトなら次のアイテムも無効にする', rl_nerve: '度胸の勲章', rld_nerve: '度胸の契約で空砲を撃つと、アイテムをもう1個得て HP 1回復', rl_assess: 'リスク評価', rld_assess: '装填時に実弾が空砲以上ならアーマー+1。そうでなければ、この装填で次のタバコか薬の回復が2倍', rl_vanguard: '先手の防線', rld_vanguard: '各装填で初めて実弾を見抜いたとき、アーマー+1',
+  tx_lamp0: 'パーフェクト：次のアイテムを無効化', tx_lamp: '技を防いだ：{n}発を見抜いた', tx_lamp2: 'パーフェクト：{n}発を見抜き、次のアイテムを無効化', tx_assess: '空砲が多い：次のタバコか薬の回復が2倍', tx_assess2: '回復2倍、さらに HP+{n}', tx_nerve: 'アイテム+1、HP+1'});
+/* his lines; `preach` = he makes his statements, psok / psno = you named the truth / believed the lie */
+TAUNT.zh.priest = {
+  intro: ['坐下吧，孩子。我只说一句谎。', '说说你的罪。作为交换，我告诉你子弹在哪儿。', '嘴缝上了，可我胸口这张还能说话。'],
+  preach: ['听好，一句是真的。', '我以此枪起誓……', '两句话，一颗良心。', '信我，或者信另一句。'],
+  psok: ['……你怎么会知道。', '住口！那是告解的秘密！', '谎言……被听见了。'], psno: ['跪下，孩子。', '信错了人，也是罪。', '谢谢你的信任。'],
+  hurt: ['疼痛也是一种祷告。', '我替你记下这一枪。', '这不算赎罪。'], hit: ['这是给你的补赎。', '再念十遍经文。', '罪的工价，收到了。'],
+  dodge: ['神还没叫我。', '空的。正如我所说……或者没说过。'], miss: ['你瞄准的是谎话。', '空的。你该听懂我的意思。'], youBlank: ['你信了哪一句？', '运气不是信仰。'],
+  item: ['施舍？我也收。', '你手里的东西，救不了你。'], enrage: ['够了！三句，只有一句是真的！', '我收回刚才的话——全部！'], lowYou: ['临终告解，现在开始。', '还有什么要说的吗，孩子？'],
+  overtime: ['弥撒拖得太久了。', '蜡烛快烧完了。'], die: ['我……说了实话……', '宽恕我……我一直在说谎……'], win: ['愿你安息。这句是真的。', '你的秘密，我会讲给下一位听。'],
+  bossItem: ['这是奉献箱里的。', '借用一下圣物。'], deal: ['和它签？那也得向我忏悔。', '契约。最古老的谎话。'], idle: ['沉默也是一种回答。', '慢慢想。谎话不会跑。'], bossLow: ['蜡烛……灭了几根……', '听我说……最后一句……'],
+  qpre: ['请起立，听道。', '让我说完——'], qwin: ['阿门。', '你听进去了。'], qlose: ['唔——！', '线……又断了……'],
+  tbl: ['这么多盒子，只有一句真话。', '来，听听它们的告解。'], tblwin: ['你信错了盒子。'], tbllose: ['……你听得太仔细了。'], tblno: ['不敢听真话的人，我见多了。']};
+TAUNT.en.priest = {
+  intro: ['Sit, child. I will tell only one lie.', 'Tell me your sins. In return, I tell you where the shells are.', 'My lips are sewn, but the mouth in my chest still speaks.'],
+  preach: ['Listen. One of these is true.', 'I swear upon this gun…', 'Two statements, one conscience.', 'Believe me. Or believe the other one.'],
+  psok: ['…How could you know.', 'Silence! That was said in confession!', 'The lie… was heard.'], psno: ['Kneel, child.', 'Misplaced faith is a sin too.', 'Thank you for your trust.'],
+  hurt: ['Pain is a kind of prayer.', 'I shall note that one down.', 'That is not penance.'], hit: ['Your penance.', 'Ten more verses.', 'The wages of sin, collected.'],
+  dodge: ['I am not called yet.', 'Empty. As I said… or did not say.'], miss: ['You aimed at the lie.', 'Empty. You should have listened.'], youBlank: ['Which one did you believe?', 'Luck is not faith.'],
+  item: ['Alms? I take those too.', 'Nothing in your hands will save you.'], enrage: ['Enough! Three statements, one truth!', 'I take it back — all of it!'], lowYou: ['Last rites, then.', 'Anything left to say, child?'],
+  overtime: ['This mass has run long.', 'The candles are almost out.'], die: ['I… told the truth…', 'Forgive me… I was lying all along…'], win: ['Rest in peace. That one is true.', 'I will tell your secrets to the next one.'],
+  bossItem: ['From the collection box.', 'Borrowing a relic.'], deal: ['Sign with it? Confess to me first.', 'A contract. The oldest lie.'], idle: ['Silence is an answer too.', 'Take your time. Lies do not run.'], bossLow: ['The candles… going out…', 'Hear me… one last word…'],
+  qpre: ['All rise for the sermon.', 'Let me finish—'], qwin: ['Amen.', 'You listened.'], qlose: ['Mmph—!', 'The thread… broke again…'],
+  tbl: ['A few boxes, a single truth.', 'Come, hear their confessions.'], tblwin: ['You trusted the wrong box.'], tbllose: ['…You listen too closely.'], tblno: ['I have met many who fear the truth.']};
+TAUNT.ja.priest = {
+  intro: ['座りなさい。嘘は一つしか言わない。', '罪を話しなさい。代わりに弾の場所を教えよう。', '口は縫われたが、胸の口はまだ話せる。'],
+  preach: ['聞きなさい。一つは本当だ。', 'この銃にかけて誓う……', '言葉は二つ、良心は一つ。', '私を信じるか、もう一つを信じるか。'],
+  psok: ['……なぜ分かった。', '黙れ！それは告解の秘密だ！', '嘘が……聞こえてしまった。'], psno: ['ひざまずきなさい。', '信じる相手を間違えるのも罪だ。', '信じてくれてありがとう。'],
+  hurt: ['痛みもまた祈りだ。', 'その一発、記録しておこう。', 'それは償いにならない。'], hit: ['これがあなたへの償いだ。', '聖句をあと十回。', '罪の報酬、受け取った。'],
+  dodge: ['まだお召しではない。', '空だ。言った通り……いや、言わなかったか。'], miss: ['あなたは嘘を狙った。', '空だ。よく聞くべきだった。'], youBlank: ['どちらを信じた？', '運は信仰ではない。'],
+  item: ['施しか？ 私も受け取ろう。', '手の中の物では救われない。'], enrage: ['もうよい！三つのうち本当は一つだけだ！', '取り消す——すべて！'], lowYou: ['では、最後の告解を。', '言い残すことは？'],
+  overtime: ['ミサが長引いた。', '蝋燭がもうすぐ尽きる。'], die: ['私は……本当のことを……', '許してくれ……ずっと嘘を……'], win: ['安らかに。これは本当だ。', 'あなたの秘密は次の人に話そう。'],
+  bossItem: ['献金箱から借りた。', '聖遺物を拝借。'], deal: ['契約の前に、まず私に懺悔を。', '契約。最も古い嘘だ。'], idle: ['沈黙も答えの一つだ。', 'ゆっくり考えなさい。嘘は逃げない。'], bossLow: ['蝋燭が……消えていく……', '聞いてくれ……最後の一言……'],
+  qpre: ['起立。説教を始める。', '最後まで言わせ——'], qwin: ['アーメン。', '聞き入ったね。'], qlose: ['むぐっ——！', '糸が……また切れた……'],
+  tbl: ['箱がいくつか、真実は一つ。', 'さあ、箱の告解を聞こう。'], tblwin: ['信じる箱を間違えたね。'], tbllose: ['……よく聞きすぎだ。'], tblno: ['真実を恐れる者は大勢見てきた。']};
+VOICE.priest = {f: 118, ty: 'sawtooth', v: 0.18, jit: 0.1, pitch: 0.6, rate: 0.8};
+(() => {
+  const sw = (L, a, b) => { for (const k of Object.keys(TEXT[L])) { const v = TEXT[L][k]; if (Array.isArray(v)) TEXT[L][k] = v.map(x => typeof x === 'string' ? x.replace(a, b) : x); } };
+  sw('zh', '掘墓人、收藏家中随机抽', '掘墓人、收藏家、告解神父中随机抽'); sw('en', 'Gravedigger and Collector at random', 'Gravedigger, Collector and Confessor at random'); sw('ja', '墓掘り、蒐集家から', '墓掘り、蒐集家、告解神父から');
+  sw('zh', '收藏家展柜（实弹打中它就拿走珍品）', '收藏家展柜（实弹打中它就拿走珍品）、神父告解（一真一假，指认真话）');
+})();
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -5734,7 +5826,7 @@ function showCodex() {
   const tab = tabSel.codex; let body = '', n = 0, m = 0;
   const unk = `<div class="row2 unk"><span class="ri">❔</span><div><b>${t('cx_unknown')}</b></div></div>`;
   if (tab === 'items') { m = ITEMS.length; body = ITEMS.map(k => { if (!seen.items.includes(k)) return unk; n++; return `<div class="row2 tierbg" style="--tc:${tierCol(ITEM_TIER[k])}"><span class="ri">${ICON[k]}</span><div><b>${t('i_' + k)}</b> ${tierBadge(ITEM_TIER[k])}<span class="d">${t('d_' + k)}</span></div></div>`; }).join(''); }
-  if (tab === 'rel') { const ids = Object.keys(REL).sort((a, b) => relTier(a) - relTier(b)); m = ids.length; body = ids.map(id => { if (!seen.rel.includes(id)) return unk; n++; return `<div class="row2 tierbg" style="--tc:${tierCol(relTier(id))}"><span class="ri">${REL[id].icon}</span><div><b>${t('rl_' + id)}</b> ${tierBadge(relTier(id))}<span class="d">${t('rld_' + id)}</span></div></div>`; }).join(''); }
+  if (tab === 'rel') { const ids = Object.keys(REL).sort((a, b) => relTier(a) - relTier(b)); m = ids.length; body = ids.map(id => { if (!seen.rel.includes(id)) return REL[id].loot && seen.boss.includes(REL[id].loot) ? unk.replace('</b>', `</b><span class="d">${t('loot_tag', {b: t('b_' + REL[id].loot)})}</span>`) : unk; n++; return `<div class="row2 tierbg" style="--tc:${tierCol(relTier(id))}"><span class="ri">${REL[id].icon}</span><div><b>${t('rl_' + id)}</b> ${tierBadge(relTier(id))}<span class="d">${REL[id].loot ? t('loot_tag', {b: t('b_' + REL[id].loot)}) + ' · ' : ''}${t('rld_' + id)}</span></div></div>`; }).join(''); }
   if (tab === 'boss') { m = BOSS_IDS.length; body = BOSS_IDS.map(b => { if (!seen.boss.includes(b)) return unk; n++; return `<div class="row2 bossrow"><canvas class="cxp" data-b="${b}" width="72" height="72"></canvas><div><b>${t('b_' + b)}</b> <span class="pc">${t('cx_kills', {n: (stats.bk || {})[b] || 0})}</span><span class="d">${t('p_' + b)}</span><span class="d">${t('en_' + b)}</span><span class="d lore">${t('lore_' + b)}</span></div></div>`; }).join(''); }
   if (tab === 'ev') { m = EVENTS.length; body = EVENTS.map(([id]) => { if (!seen.ev.includes(id)) return unk; n++; return `<div class="row2"><span class="ri">${EV_ICON[id]}</span><div><b>${t('ev_' + id)}</b><span class="d">${t('evd_' + id)}</span></div></div>`; }).join(''); }
   if (tab === 'fate') { const ids = Object.keys(FATES); m = ids.length; body = ids.map(f => { if (!seen.fate.includes(f)) return unk; n++; return `<div class="row2"><span class="ri">${FATES[f]}</span><div><b>${t('f_' + f)}</b><span class="d">${t('fd_' + f)}</span></div></div>`; }).join(''); }
@@ -5986,8 +6078,9 @@ function newRun(mode, talent, fate, gunmod) {
     stats: {dmg: 0, shots: 0}, log: [], phase: 'play', busy: false, viewer: 1, aiUses: 0, rewards: null, picks: 0, after: 'stage', enc: null, over: false, resume: 0
   };
   if (mode === 'pve' && (S.diff === 'easy' || !stats.clears)) {
-    const i = S.order.indexOf('tactician');
-    if (i === 0 || i === 1) { const j = 2 + rnd(2); [S.order[i], S.order[j]] = [S.order[j], S.order[i]]; }
+    /* the two demons with the most to read wait until stages 3–4 for newcomers */
+    const hardIds = ['tactician', 'priest'], late = S.order.slice(0, 4).filter(b => hardIds.includes(b));
+    if (late.length) { const rest = S.order.slice(0, 4).filter(b => !hardIds.includes(b)); S.order = rest.slice(0, 2).concat(shuffle(rest.slice(2).concat(late)), S.order.slice(4)); }
   }
   let mh = Math.max(4, DIFF[S.diff].php + fateHp(fate) + (cfg.hpd || 0));
   if (S.rules.maxHp) mh = S.rules.maxHp;
@@ -6669,7 +6762,7 @@ function endDuel() {
   S.over = false;
   S.picks = (S.fate === 'greedy' ? 2 : 1) + (curse('csoul') ? 1 : 0); S.after = 'stage'; S.rerolled = false;
   if (S.battleBonus) { S.battleBonus = false; S.picks++; S.chips += 3; S.lastGain.n += 3; S.lastGain.b = 3; }
-  S.rewards = rollRelics(S.fate === 'casino' ? 4 : 3);
+  S.rewards = withLoot(rollRelics(S.fate === 'casino' ? 4 : 3));
   S.phase = 'reward'; store.set(SAVE_KEY, S);
   showReward();
 }
@@ -6690,7 +6783,7 @@ function showReward() {
     </div>${S.after === 'stage' && sysOn('soul') ? soulRow(i++) : ''}`);
   $('ov-reward').querySelectorAll('[data-r]').forEach(b => b.onclick = () => chooseReward(b.dataset.r));
   const sk = $('rw-skip'); if (sk) sk.onclick = () => { heal(1, 2); S.picks = 1; chooseReward(null); };
-  const rr = $('rw-reroll'); if (rr) rr.onclick = () => { if (S.chips < 3 || S.rerolled) return; S.chips -= 3; S.rerolled = true; sfx('coin'); S.rewards = rollRelics(S.fate === 'casino' ? 4 : 3); store.set(SAVE_KEY, S); showReward(); };
+  const rr = $('rw-reroll'); if (rr) rr.onclick = () => { if (S.chips < 3 || S.rerolled) return; S.chips -= 3; S.rerolled = true; sfx('coin'); S.rewards = withLoot(rollRelics(S.fate === 'casino' ? 4 : 3)); store.set(SAVE_KEY, S); showReward(); };
   const rf = $('rw-refresh'); if (rf) rf.onclick = () => { if (S.chips < 1) return; S.chips--; sfx('coin'); S.rewards = rollRelics(3, {rare: true}); store.set(SAVE_KEY, S); showReward(); };
   $('rw-build').onclick = () => showBuild(true);
   soulBind();
@@ -11629,6 +11722,7 @@ function tgApply(win) {
     case 'items': { const k = takeItems(n); if (k) out.push(t('tg_r_lostitem', {n: k})); if (k < n) loseHp(1); break; }
     case 'maxhp': { const k = Math.min(n, Math.max(0, S.maxHp[1] - 3)); S.maxHp[1] -= k; S.hp[1] = Math.min(S.hp[1], S.maxHp[1]); out.push(t('tg_r_maxhp', {n: k})); if (!k) loseHp(1); break; }
     case 'relic': { const id = tgRelicToTake(); if (id) { if (S.rel[id] > 1) S.rel[id]--; else delete S.rel[id]; out.push(t('tg_r_relic', {r: t('rl_' + id)})); } else loseHp(2); break; }
+    case 'sin': { const c = freshCurse(); if (c) { addCurse(c); out.push(t('tg_r_curse', {c: t('cu_' + c)})); } loseHp(1); break; }
     case 'pale': { const c = freshCurse(); if (c) { addCurse(c); out.push(t('tg_r_curse', {c: t('cu_' + c)})); } loseHp(2); break; }
   }
   return out.join(' · ');
@@ -12623,6 +12717,515 @@ eligible = function () {
   const ids = _eligible64.apply(this, arguments);
   return S && pve() && S.fate === 'blind' ? ids.filter(id => id === 'gunsmith' || !relTags(id).includes('intel')) : ids;
 };
+/* ---------- v66: the Confessor (告解神父) — a demon that lies ----------
+   Every load he says two things about the shells; exactly one is true (enraged: three things, one true). Work out which one
+   from the shots, your items and the count — then name the true one, once per load, on your turn:
+   right  → he loses 1 HP, can't use items on his next turn, and every shell that can now be worked out is shown to you;
+   wrong  → you lose 1 HP (armor blocks) and hand him the turn;
+   he shuts the booth once more than half of the load is gone; not named by then → he heals 1 (or gains 1 armor at full HP).
+   Except on Easy he knows which one is true, and plays by it: how he shoots is a clue. ---------- */
+BOSSES.priest = {icon: '⛪', style: 'standard'};
+BOSS_IDS.splice(BOSS_IDS.indexOf('dealer'), 0, 'priest'); BOSS_POOL.push('priest');
+
+/* ---- statements: {k, a, b, v}; positions are 1-based in the order the shells would come out ---- */
+function psTrue(s, o) {
+  switch (s.k) {
+    case 'at': return o[s.a - 1] === s.v;
+    case 'eq': return o[s.a - 1] === o[s.b - 1];
+    case 'ne': return o[s.a - 1] !== o[s.b - 1];
+    case 'first': { let n = 0; for (let i = 0; i < s.a; i++) n += o[i]; return n === s.v; }
+    case 'last': { let n = 0; for (let i = o.length - s.a; i < o.length; i++) n += o[i]; return n === s.v; }
+    case 'adj': { let y = 0; for (let i = 1; i < o.length; i++) if (o[i] && o[i - 1]) y = 1; return y === s.v; }
+    case 'fl': return o.indexOf(1) === s.a - 1;
+  }
+}
+const psText = s => t('ps_' + s.k + (s.k === 'at' || s.k === 'adj' ? s.v : (s.k === 'first' || s.k === 'last') && s.v === 0 ? '0' : (s.k === 'first' || s.k === 'last') && s.v === s.a ? 'A' : ''), {a: s.a, b: s.b, n: s.v});
+/* every way to load N shells with L live */
+function psAll(N, L) { const out = []; for (let m = 0; m < 1 << N; m++) { const o = []; let c = 0; for (let i = 0; i < N; i++) { const b = m >> i & 1; o.push(b); c += b; } if (c === L) out.push(o); } return out; }
+function psPool(N, L, easy, hard) {
+  const P = [];
+  for (let a = 1; a <= N; a++) { if (!hard || N <= 3) P.push({k: 'at', a, v: 1}, {k: 'at', a, v: 0}); for (let b = a + 1; b <= N; b++) P.push({k: 'eq', a, b}, {k: 'ne', a, b}); }
+  for (let a = 2; a < N; a++) for (let v = 0; v <= Math.min(a, L); v++) { P.push({k: 'first', a, v}); if (!easy) P.push({k: 'last', a, v}); }
+  if (!easy) { if (L >= 2 && N >= 4) P.push({k: 'adj', v: 1}, {k: 'adj', v: 0}); for (let a = 1; a <= N - L + 1; a++) if (N >= 3) P.push({k: 'fl', a}); }
+  return P;
+}
+/* n statements, exactly one true for the real load; picked so that each could be the true one and knowing which one helps */
+function psMake(o, n) {
+  const N = o.length, L = o.reduce((a, b) => a + b, 0), all = psAll(N, L), P = psPool(N, L, S.diff === 'easy', S.diff === 'hard');
+  const T = P.filter(s => psTrue(s, o)), F = P.filter(s => !psTrue(s, o)); if (!T.length || F.length < n - 1) return null;
+  let best = null, bs = -9;
+  for (let k = 0; k < 160; k++) {
+    const f = shuffle(F).slice(0, n - 1), st = [pick(T), ...f], W = [];
+    for (const w of all) { let hit = -1, m = 0; for (let i = 0; i < n; i++) if (psTrue(st[i], w)) { m++; hit = i; } if (m === 1) W.push([w, hit]); }
+    const low = L => { const c = Array(n).fill(0); for (const x of L) c[x[1]]++; return Math.min(1, (1 - Math.max(...c) / L.length) * n / (n - 1)); };
+    /* still open now, and still open after any one shell is seen — so a single peek is rarely the whole answer */
+    let one = 0; for (let p = 0; p < N; p++) one += low(W.filter(x => x[0][p] === o[p])) / N;
+    const sc = low(W) * 0.7 + one * 1.4 + W.length / all.length * 0.25 + new Set(st.map(s => s.k)).size * 0.14 + Math.random() * 0.12;
+    if (sc > bs) { bs = sc; best = st; }
+  }
+  const ord = shuffle(best.map((_, i) => i));
+  return {s: ord.map(i => best[i]), t: ord.indexOf(0)};
+}
+const psLive = () => dm('priest') && S.psm && !S.psm.ans && !S.psm.shut;
+const psDoor = o => Math.floor(o.length / 2) + 1; /* the booth shuts when this many shells of the load are gone */
+const psOn = () => psLive() && S.psm.o.length - S.mag.length < psDoor(S.psm.o);
+/* called whenever a turn starts or you may act: too late to name anything? */
+function psShut(end) {
+  if (!psLive() || (!end && psOn())) return; S.psm.shut = true; psSel = -1;
+  if (S.hp[2] < S.maxHp[2]) { heal(2, 1); addLog('log_ps_free'); } else if ((S.armor[2] || 0) < 2) { S.armor[2] = (S.armor[2] || 0) + 1; addLog('log_ps_free2'); } else addLog('log_ps_free0');
+  if (!BOT) { sfx('mg_thud'); render(); }
+}
+function psSpeak() {
+  S.psm = null; if (!S.mag.length) return;
+  const N = S.mag.length, o = S.mag.slice().reverse().map(x => x ? 1 : 0), L = o.reduce((a, b) => a + b, 0);
+  if (!L || L === N) { addLog('log_ps_silent'); return; }
+  const r = psMake(o, S.boss.phase2 && N >= 3 ? 3 : 2); if (!r) { addLog('log_ps_silent'); return; }
+  S.psm = {o, s: r.s, t: r.t, ans: null, id: (S.psmId = (S.psmId || 0) + 1)};
+  addLog('log_ps_say', {n: r.s.length});
+}
+/* what `pid` knows about the original order: 1 / 0 / null */
+function psKnown(pid) {
+  const {o} = S.psm, N = o.length, out = N - S.mag.length;
+  return o.map((v, p) => { if (p < out) return v; const j = N - 1 - p, k = (S.know[pid] || [])[j]; if (!k) return null; return (k === 1 ? 1 : 0) ^ (S.mag[j] === v ? 0 : 1); });
+}
+/* loads that fit: for each statement, how many have it as the only true one, and how often the next shell is live in them */
+function psCount(pid) {
+  const {o, s} = S.psm, N = o.length, L = o.reduce((a, b) => a + b, 0), K = psKnown(pid), cur = N - S.mag.length, fl = S.mag.length ? (S.mag[S.mag.length - 1] === o[cur] ? 0 : 1) : 0;
+  const c = s.map(() => 0), lv = s.map(() => 0), sure = s.map(() => null);
+  for (const w of psAll(N, L)) {
+    let ok = true; for (let i = 0; i < N && ok; i++) if (K[i] !== null && K[i] !== w[i]) ok = false; if (!ok) continue;
+    let hit = -1, m = 0; for (let i = 0; i < s.length; i++) if (psTrue(s[i], w)) { m++; hit = i; }
+    if (m !== 1) continue;
+    c[hit]++; if (w[cur] ^ fl) lv[hit]++;
+    sure[hit] = sure[hit] ? sure[hit].map((v, i) => v === w[i] ? v : null) : w.slice();
+  }
+  return {c, lv, sure, tot: c.reduce((a, b) => a + b, 0)};
+}
+const _liveProb66 = liveProb;
+liveProb = function (pid) {
+  const p = _liveProb66(pid);
+  if (p <= 0 || p >= 1 || !dm('priest') || !S.psm || !((pid === 2 && S.diff !== 'easy') || (pid === 1 && BOT && !window.__PSN))) return p;
+  const q = psCount(pid), i = S.psm.t;
+  if (pid === 2 || S.psm.ans) return q.c[i] ? q.lv[i] / q.c[i] : p;
+  return q.tot ? q.lv.reduce((a, b) => a + b, 0) / q.tot : p;
+};
+/* everything that follows from the true statement is shown to you */
+function psReveal() {
+  const q = psCount(1), w = q.sure[S.psm.t], N = S.psm.o.length; let n = 0; if (!w) return 0;
+  w.forEach((v, p) => { const j = N - 1 - p; if (v === null || j >= S.mag.length || S.know[1][j]) return; S.know[1][j] = S.mag[j] ? 1 : 2; n++; });
+  return n;
+}
+async function psAccuse(i) {
+  if (!S || !psOn() || S.turn !== 1 || S.over || (S.busy && !BOT) || !S.psm.s[i]) return;
+  const g0 = gen, ok = i === S.psm.t; S.busy = true; sel = null; forgeSel = []; S.psm.ans = {p: i, ok}; psSel = -1;
+  if (!BOT) store.set('br_psm', true);
+  if (ok) {
+    S.psGag = true; S.psRight = (S.psRight || 0) + 1; S.hp[2]--; S.dmgDuel = (S.dmgDuel || 0) + 1; const n = psReveal();
+    addLog('log_ps_right', {n}); sfx('relic'); if (!BOT) { sfx('mg_bell'); bossAct('ps_choke', true); SC.shake = Math.max(SC.shake || 0, 0.06); }
+  } else {
+    S.psWrong = (S.psWrong || 0) + 1; const d = hurt(1, 1); if (d) S.tookDmg = true; rescue(); adrenCheck();
+    addLog('log_ps_wrong'); sfx('hurt'); buzz([40, 30, 90]); if (!BOT) bossAct('ps_rapture', true);
+  }
+  render(); taunt(ok ? 'psok' : 'psno', undefined, true);
+  await wait(ok ? 1300 : 1500); if (g0 !== gen || !S || S.over) return;
+  if (S.hp[2] <= 0) { S.dieLine = taunt('die', undefined, true) || bossLine('die'); await bossDeathAnim(); if (g0 !== gen) return; return endDuel(); }
+  if (S.hp[1] <= 0) { S.winLine = taunt('win', undefined, true) || bossLine('win'); await wait(1700); if (g0 !== gen) return; return endDuel(); }
+  if (!ok) return proceed(2);
+  const back = () => { S.busy = false; awaitAction(); };
+  if (!S.boss.phase2 && S.hp[2] <= S.maxHp[2] * 0.5) return enrage(() => { taunt('enrage'); back(); });
+  back();
+}
+
+/* ---- hooks ---- */
+const _demonLoad66 = demonLoad;
+demonLoad = function () {
+  if (S.loadNo > 1) psShut(true); /* the last load ran out and nobody called him on it */
+  _demonLoad66.apply(this, arguments);
+  S.psm = null; if (dm('priest')) psSpeak();
+};
+const _demonLoadDone66 = demonLoadDone;
+demonLoadDone = function () { if (dm('priest') && !BOT) { render(); if (S.psm && S.loadNo > 1) taunt('preach', 0.8); } return _demonLoadDone66.apply(this, arguments); };
+const _shuffleMag66 = shuffleMag;
+shuffleMag = function () { const r = _shuffleMag66.apply(this, arguments); if (dm('priest') && S.psm) { if (S.psm.ans) S.psm = null; else psSpeak(); } return r; };
+const _enrage66 = enrage;
+enrage = function (cb) { const r = _enrage66.apply(this, arguments); if (dm('priest') && S.mag.length) { psSpeak(); if (S.psm) addLog('log_ps_recant'); render(); } return r; };
+const _beginTurn66 = beginTurn;
+beginTurn = function (pid) {
+  if (S && !S.over) psShut();
+  const gag = S && S.psGag; const r = _beginTurn66.apply(this, arguments);
+  if (gag && pid === 2 && S && !S.over && S.turn === 2 && !S.resume) { S.psGag = false; S.noItems = 2; addLog('log_ps_gag'); render(); }
+  return r;
+};
+const _startDuel66 = startDuel;
+startDuel = function () { if (S) { S.psm = null; S.psGag = false; S.psRight = 0; S.psWrong = 0; S.assess = false; } return _startDuel66.apply(this, arguments); };
+const _endDuel66 = endDuel;
+endDuel = function () { if (S && !S.over && dm('priest') && S.hp[1] > 0 && !S.psWrong && S.psRight >= 2) unlock(46); if (S) { S.psm = null; S.psGag = false; } return _endDuel66.apply(this, arguments); };
+const _awaitAction66 = awaitAction;
+awaitAction = function () { if (S && !S.over) psShut(); return _awaitAction66.apply(this, arguments); };
+/* the balance bot reasons like a careful player */
+const _aiStep66 = aiStep;
+aiStep = async function () {
+  if (BOT && !window.__PSN && psOn() && S.turn === 1 && !S.busy && !S.over && S.mag.length) {
+    const q = psCount(1), m = Math.max(...q.c) / (q.tot || 1), last = S.psm.o.length - S.mag.length + 1 >= psDoor(S.psm.o), lim = last ? 0.6 : 0.88;
+    if (q.tot && m >= lim) return psAccuse(q.c.indexOf(Math.max(...q.c)));
+  }
+  return _aiStep66.apply(this, arguments);
+};
+
+/* ---- the panel over your hand: his words, the load in its original order, and your verdict ---- */
+let psSel = -1, psShown = 0, psAt = 0;
+(() => {
+  const s = document.createElement('style');
+  s.textContent = `#psm{display:none;border:1px solid #6d5a2e;border-radius:12px;background:linear-gradient(180deg,#211a26,#15111a);padding:7px 9px 8px;position:relative;overflow:hidden}
+#psm.on{display:block}
+#psm.in{animation:psin .5s ease-out}
+@keyframes psin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#psm .ph{display:flex;align-items:center;gap:8px;font-size:12px;color:#e8c98a;min-height:22px}
+#psm .ph b{white-space:nowrap}
+#psm .dr{color:#e9a23c;font-size:11.5px;white-space:nowrap}
+#psm .strip{display:flex;gap:3px;margin-left:auto}
+#psm .strip i{font:700 10px/16px Oswald,sans-serif;width:16px;height:18px;border-radius:4px;text-align:center;background:#2c2733;color:#8d8598;border:1px solid #443c50}
+#psm .strip i.l{background:#8f2320;color:#ffd9d2;border-color:#c74a40}#psm .strip i.b{background:#1d4a68;color:#cfeaff;border-color:#3a83ad}
+#psm .strip i.x{opacity:.5}#psm .strip i.door{position:relative;margin-right:6px}#psm .strip i.door::after{content:'';position:absolute;right:-7px;top:-2px;bottom:-2px;width:3px;border-radius:2px;background:#e9a23c}#psm .strip i.cur{outline:2px solid #ffd36b;outline-offset:0}
+#psm .st{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin-top:5px;padding:7px 9px;border-radius:9px;background:#2a2230;border:1px solid #453a50;color:#f3ebdc;font-size:14px;line-height:1.3;min-height:36px}
+#psm .st em{font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #7d6d8c;display:grid;place-items:center;font-size:12px;font-weight:800;color:transparent}
+#psm .st.sel{border-color:#ffd36b;background:#3a2f22}#psm .st.sel em{border-color:#ffd36b;background:#ffd36b;color:#1b150c}
+#psm .st.t{border-color:#4fbf7a;background:#16301f}#psm .st.t em{border-color:#4fbf7a;background:#4fbf7a;color:#08130c}
+#psm .st.f{opacity:.55;text-decoration:line-through;text-decoration-color:#d0503f}#psm .st.f em{border-color:#b3422f;color:#ff8f7a}
+#psm .st:disabled{cursor:default}
+#psm .rw{position:relative}#psm .rw.on .st{padding-right:96px}
+#psm .go{position:absolute;right:4px;top:9px;bottom:4px;width:84px;border-radius:7px;background:linear-gradient(160deg,#f3d27c,#b8902f);color:#17130a;font-weight:800;font-size:14px;animation:psgo .25s ease-out}
+@keyframes psgo{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+#psm .ft{font-size:11.5px;color:#b8abc2;margin-top:5px;line-height:1.35}
+#psm.sh{opacity:.75}#psm.r0{border-color:#8a2f28}#psm.r1{border-color:#4fbf7a}
+@media (orientation:landscape) and (max-height:500px){#psm{padding:3px 7px 4px}#psm .ph{min-height:18px;font-size:11.5px}#psm .strip i{height:16px;line-height:14px}#psm .st{min-height:27px;padding:2px 7px;font-size:12px;margin-top:3px}#psm.n3 .st{min-height:24px;padding:0 7px;margin-top:2px}#psm.n3 .st em{width:16px;height:16px;font-size:10px}#psm.n3 .go{top:4px;bottom:2px}#psm .go{top:6px;bottom:3px;font-size:12.5px}#psm .ft{display:none}}
+@media (orientation:portrait) and (max-height:700px){#psm{padding:5px 8px 6px}#psm .st{min-height:29px;padding:3px 8px;font-size:13px;margin-top:4px}#psm .go{top:7px;bottom:3px;font-size:13px}#psm .ph{min-height:19px}#psm .ft{font-size:11px;margin-top:3px}#psm .ft.old{display:none}}
+@media (prefers-reduced-motion:reduce){#psm.in,#psm .go{animation:none}}`;
+  document.head.appendChild(s);
+  const d = document.createElement('div'); d.id = 'psm'; $('dock').insertBefore(d, $('dock').firstChild);
+})();
+function psRender() {
+  const el = $('psm'), q = S && S.psm, on = !!q && dm('priest') && S.phase === 'play' && !S.over && !loadShow64 && !BOT;
+  el.classList.toggle('on', on); if (!on) { el.innerHTML = ''; psShown = 0; return; }
+  const N = q.o.length, cur = N - S.mag.length, K = psKnown(1), can = canAct() && psOn(), n = q.s.length;
+  if (psSel >= n || q.ans || q.shut) psSel = -1;
+  el.className = 'on' + (n > 2 ? ' n3' : '') + (q.ans ? ' r' + (q.ans.ok ? 1 : 0) : q.shut ? ' sh' : '') + (psShown !== q.id ? ' in' : '');
+  if (psShown !== q.id) { psShown = q.id; psSel = -1; }
+  const left = psDoor(q.o) - cur, msg = q.ans ? t(q.ans.ok ? 'ps_ft_ok' : 'ps_ft_no') : q.shut || left <= 0 ? t('ps_ft_shut') : t(store.get('br_psm', false) ? 'ps_ft' : 'ps_ft_new', {n: left});
+  el.innerHTML = `<div class="ph"><b>⛪ ${t(n > 2 ? 'ps_head3' : 'ps_head')}</b><span class="dr">${q.ans ? '' : t(q.shut || left <= 0 ? 'ps_shut' : left === 1 ? 'ps_door1' : 'ps_door', {n: left})}</span><span class="strip" title="${t('ps_strip')}">${q.o.map((_, p) => `<i class="${K[p] === 1 ? 'l' : K[p] === 0 ? 'b' : ''} ${p < cur ? 'x' : p === cur ? 'cur' : ''} ${p === psDoor(q.o) - 1 ? 'door' : ''}">${p + 1}</i>`).join('')}</span></div>
+    ${q.s.map((s, i) => `<div class="rw ${psSel === i && can ? 'on' : ''}"><button class="st ${q.ans ? (q.t === i ? 't' : 'f') : q.cut === i ? 'f' : psSel === i ? 'sel' : ''}" data-ps="${i}" ${can && q.cut !== i ? '' : 'disabled'}><em>${q.ans ? (q.t === i ? '✓' : '✕') : q.cut === i ? '✕' : '✓'}</em><span>「${esc(psText(s))}」</span></button>${psSel === i && can ? `<button class="go" id="ps-go" aria-label="${t('ps_go')}">${t('ps_go2')}</button>` : ''}</div>`).join('')}
+    <div class="ft ${store.get('br_psm', false) ? 'old' : ''}">${msg}</div>`;
+  el.querySelectorAll('[data-ps]').forEach(b => b.onclick = () => { if (!canAct() || !psOn()) return; const i = +b.dataset.ps; psSel = psSel === i ? -1 : i; psAt = performance.now(); sfx('click'); psRender(); });
+  const g = $('ps-go'); if (g) g.onclick = () => { if (canAct() && psSel >= 0 && performance.now() - psAt > 300) psAccuse(psSel); };
+}
+const _render66 = render;
+render = function () { const r = _render66.apply(this, arguments); try { psRender(); } catch (e) { console.warn('psm', e); } return r; };
+/* keyboard: T steps through his words, Y confirms */
+addEventListener('keydown', e => {
+  if (e.repeat || !S || !psOn() || !canAct() || document.querySelector('#qte')) return;
+  if (e.code === 'KeyT') { do psSel = (psSel + 1) % S.psm.s.length; while (S.psm.cut === psSel); sfx('click'); psRender(); }
+  if (e.code === 'KeyY' && psSel >= 0) psAccuse(psSel);
+});
+Object.assign(TRIG_LOG, {
+  log_ps_right: p => ['boss', 'priest', t(p.n ? 'tx_ps_right' : 'tx_ps_right0', p)], log_ps_wrong: p => ['boss', 'priest', t('tx_ps_wrong')], log_ps_free: ['boss', 'priest'], log_ps_free2: ['boss', 'priest'], log_ps_free0: ['boss', 'priest'],
+  log_ps_recant: ['boss', 'priest'], log_ps_silent: ['boss', 'priest'], log_ps_cut: ['boss', 'priest']});
+
+/* ---------- demon loot: relics only that demon drops. Beating it puts one of them first among the rewards ---------- */
+Object.assign(REL, {
+  lamp: {icon: '🔦', tag: 'intel', r: 2, loot: 'priest'}, nerve: {icon: '🏅', tag: 'luck', r: 2, loot: 'priest'},
+  assess: {icon: '📊', tags: ['intel', 'tank'], r: 4, loot: 'priest'}, vanguard: {icon: '🚧', tags: ['intel', 'tank'], r: 4, loot: 'priest'}
+});
+const _eligible66 = eligible;
+eligible = function () { return _eligible66.apply(this, arguments).filter(id => !REL[id].loot); };
+function lootOf(boss) {
+  return Object.keys(REL).filter(id => REL[id].loot === boss && !S.rel[id] && !(id === 'lamp' && !sysOn('qte')) && !(S.fate === 'blind' && relTags(id).includes('intel')));
+}
+function withLoot(list) { const L = lootOf(S.boss.id); if (!L.length || !list.length) return list; return [pick(L)].concat(list.slice(0, list.length - 1)); }
+const _relicCard66 = relicCard;
+relicCard = function (id, i) { const h = _relicCard66.apply(this, arguments), b = REL[id].loot; return b ? h.replace('<br>', `<br><span class="tagc" style="--c:#ffb36b;color:#ffb36b;font-size:12px;margin-right:6px">${t('loot_tag', {b: t('b_' + b)})}</span>`) : h; };
+
+/* interrogation lamp: demons attack twice as often; fend one off and the next 2 shells are seen (perfect: its next item fails too) */
+const _qteRoll66 = qteRoll;
+qteRoll = function (pid) { return _qteRoll66(pid) || (pid === 2 && S && pve() && R('lamp') ? _qteRoll66(pid) : null); };
+const _applyQte66 = applyQte;
+applyQte = function (q, res) {
+  let line = _applyQte66.apply(this, arguments);
+  if (q.id === 'sermon') {
+    if (res === 'fail') qteHurt(1);
+    if (res === 'perfect') { if (psOn() && S.psm.cut === undefined) { S.psm.cut = pick(S.psm.s.map((_, i) => i).filter(i => i !== S.psm.t)); addLog('log_ps_cut'); } else { deal(1, 1); line = t('qr_sermon_p2'); } }
+  }
+  if (q.side === 'boss' && res !== 'fail' && S && pve() && R('lamp')) { const n = knowCur(2); if (res === 'perfect' && !S.jam[2]) S.jam[2] = 1; if (n || res === 'perfect') trig('rel', 'lamp', t(!n ? 'tx_lamp0' : res === 'perfect' ? 'tx_lamp2' : 'tx_lamp', {n})); }
+  psGuard(); return line;
+};
+/* first line of defence: the first time each load that you see a live shell, +1 armor */
+function psGuard() { if (S && pve() && !S.over && R('vanguard') && S.armor[1] < 3 && (S.know[1] || []).some((k, j) => k === 1 && j < S.mag.length) && oncePerLoad('vanguard')) { S.armor[1]++; trig('rel', 'vanguard', t('tx_ar1')); } }
+/* risk assessment: half or more live → +1 armor, otherwise your next cigarette or good pills this load heal double */
+const _loadCine66 = loadCine;
+loadCine = function (live, blank) {
+  if (S && pve()) { S.assess = false; if (R('assess')) { if (live >= blank) { if (S.armor[1] < 3) { S.armor[1]++; trig('rel', 'assess', t('tx_ar1')); } } else { S.assess = true; trig('rel', 'assess', t('tx_assess')); } } psGuard(); }
+  return _loadCine66.apply(this, arguments);
+};
+const _useItem66 = useItem;
+useItem = function (name, pid) {
+  const h0 = S ? S.hp[1] : 0, r = _useItem66.apply(this, arguments);
+  if (pid === 1 && S && pve() && r && r.st === 'used') {
+    if (S.assess && (name === 'smoke' || name === 'pills') && S.hp[1] > h0) { S.assess = false; const d = S.hp[1] - h0; heal(1, d); trig('rel', 'assess', t('tx_assess2', {n: d})); render(); }
+    psGuard();
+  }
+  return r;
+};
+/* medal of nerve: a blank into yourself on a courage deal gives 1 more item and heals 1 */
+const _addLog66 = addLog;
+addLog = function (k, p) {
+  const r = _addLog66.apply(this, arguments);
+  if (k === 'log_mini_win' && p && p.who === '@1' && S && pve() && R('nerve')) { deal(1, 1); heal(1, 1); trig('rel', 'nerve', t('tx_nerve')); }
+  return r;
+};
+/* he starts two HP higher than other demons of the same stage (one on Easy): naming the truth takes HP off him without a shot */
+const _bossHp66 = bossHp;
+bossHp = function () { return _bossHp66.apply(this, arguments) + (S.boss && S.boss.id === 'priest' ? (S.diff === 'easy' ? 1 : 2) : 0); };
+/* the first campaign after the update is sure to include him (once), so nobody has to wait for the draw */
+const _pickOrder66 = pickOrder;
+pickOrder = function () {
+  const o = _pickOrder66.apply(this, arguments);
+  if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_priest', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('priest')) o[1 + rnd(2)] = 'priest';
+  return o;
+};
+const _bossIntro66 = startDuel;
+startDuel = function () { const r = _bossIntro66.apply(this, arguments); if (!BOT && dm('priest')) store.set('br_new_priest', true); return r; };
+/* ---------- v66: the Confessor's body, manner, room, entrance, attack and table game ---------- */
+/* a blindfolded priest with sewn lips and a crown of candles; the one that talks is the mouth behind the confessional lattice in his chest */
+function bPriest() {
+  const skin = [168, 156, 142], gold = [214, 170, 70], stole = [92, 34, 118], cloth = [58, 24, 74];
+  const c = {w: 1.0, coat: [30, 24, 36], sleeve: [38, 30, 46], skin, hand: skin, eye: [255, 170, 70]}, B = bossShell(c), hm = B.head.mesh, bm = B.body.mesh;
+  B.handCol = skin;
+  add(bm, gLathe([[0.4, 0.75], [0.37, 1.0], [0.31, 1.24], [0.2, 1.38], [0, 1.42]], 14), mS(1.08, 1, 0.74), [34, 27, 42]);
+  add(bm, gLathe([[0.35, 1.2], [0.33, 1.25], [0.27, 1.35], [0.16, 1.425], [0.1, 1.43]], 14), mS(1.12, 1, 0.84), [58, 32, 70]);
+  add(bm, gBox(0.07, 0.05, 0.02), mT(0, 1.385, 0.15), [236, 230, 214]);
+  /* the stole, with a cross on each end */
+  for (const s of [-1, 1]) {
+    add(bm, gBox(0.075, 0.6, 0.02), X(mT(s * 0.215, 1.04, 0.262), mRZ(s * 0.05), mRX(-0.1)), stole);
+    add(bm, gBox(0.006, 0.6, 0.022), X(mT(s * 0.215 - 0.034, 1.04, 0.263), mRZ(s * 0.05), mRX(-0.1)), gold, 0.2); add(bm, gBox(0.006, 0.6, 0.022), X(mT(s * 0.215 + 0.034, 1.04, 0.263), mRZ(s * 0.05), mRX(-0.1)), gold, 0.2);
+    add(bm, gBox(0.012, 0.07, 0.01), mT(s * 0.232, 0.86, 0.29), gold, 0.35, 0.02); add(bm, gBox(0.044, 0.012, 0.01), mT(s * 0.232, 0.872, 0.29), gold, 0.35, 0.02);
+  }
+  /* the confessional window in his chest: light, teeth, lattice, a pointed gilded frame */
+  add(bm, gDisc(0.125, 0.165, 18, 1), mT(0, 1.05, 0.285), [40, 8, 6], 0.2, 0.01);
+  add(bm, gDisc(0.1, 0.1, 14, 1), mT(0, 1.045, 0.29), B.eye, 0.9, 0.015);
+  add(bm, gDisc(0.088, 0.056, 14, 1), mT(0, 1.04, 0.293), [22, 4, 4], 0, 0.02);
+  for (let i = 0; i < 7; i++) { const x = (i - 3) * 0.022, y = Math.sqrt(Math.max(0, 1 - (x / 0.086) ** 2)) * 0.05; for (const s of [-1, 1]) add(bm, gBox(0.016, 0.026, 0.008), X(mT(x, 1.04 + s * (y - 0.01), 0.298), mRZ(s * x * 2)), [250, 238, 208], 0.75, 0.04); }
+  for (let i = -3; i <= 3; i++) for (const q of [1, -1]) { const d = i * 0.038, h = 2 * Math.sqrt(0.0196 - d * d); add(bm, gBox(0.006, h, 0.006), X(mT(d * 0.707, 1.05 + q * d * 0.8, 0.306), mRZ(q * 0.72)), [104, 72, 40], 0.1, 0.03); }
+  add(bm, gTorus(0.13, 0.014, 22, 5), X(mT(0, 1.05, 0.302), mRX(Math.PI / 2), mS(1, 1, 1.3)), gold, 0.55);
+  add(bm, gCyl(0, 0.022, 0.06, 6), mT(0, 1.255, 0.292), gold, 0.55);
+  /* a rosary from the belt */
+  for (let i = 0; i < 11; i++) { const a = -1.2 + i * 0.24; add(bm, gSphere(0.011, 6, 4), mT(Math.sin(a) * 0.17, 0.885 - Math.cos(a) * 0.055 + 0.02, 0.305), [120, 30, 34]); }
+  /* head: long and pale, sunken cheeks, blindfold, stitched mouth */
+  add(hm, gCyl(0.06, 0.075, 0.12, 10), mT(0, 0.02, 0), skin);
+  add(hm, gSphere(0.17, 14, 11), X(mT(0, 0.22, 0), mS(0.88, 1.22, 0.95)), skin);
+  add(hm, gBox(0.15, 0.08, 0.12), X(mT(0, 0.075, 0.05), mRX(-0.1)), skin);
+  add(hm, gCyl(0.012, 0.024, 0.075, 6), X(mT(0, 0.19, 0.163), mRX(-0.25)), [190, 176, 160]);
+  for (const s of [-1, 1]) add(hm, gDisc(0.03, 0.05, 8, 1), X(mT(s * 0.09, 0.125, 0.125), mRY(s * 0.6), mRZ(s * 0.3)), [160, 146, 134], 0, 0.02);
+  add(hm, gCyl(0.156, 0.156, 0.062, 16), X(mT(0, 0.265, 0.006), mS(0.97, 1, 1.06)), cloth);
+  add(hm, gCyl(0.158, 0.158, 0.007, 16), X(mT(0, 0.24, 0.006), mS(0.97, 1, 1.06)), [96, 48, 116]);
+  for (const s of [-1, 1]) { for (const q of [0.785, -0.785]) add(hm, gBox(0.008, 0.052, 0.004), X(mT(s * 0.058, 0.265, 0.17), mRZ(q)), gold, 0.7, 0.03); add(hm, gBox(0.008, 0.085, 0.003), X(mT(s * 0.06, 0.19, 0.155), mRX(-0.12)), [128, 16, 16], 0, 0.03); dot(hm, s * 0.06, 0.145, 0.15, 0.007, [128, 16, 16]); }
+  add(hm, gBox(0.03, 0.16, 0.006), X(mT(0.075, 0.18, -0.17), mRZ(0.2)), cloth);
+  add(hm, gBox(0.1, 0.007, 0.012), mT(0, 0.092, 0.122), [70, 26, 26], 0, 0.02);
+  for (let i = 0; i < 7; i++) add(hm, gBox(0.005, 0.034, 0.008), X(mT(-0.045 + i * 0.015, 0.092, 0.126), mRZ(i % 2 ? 0.25 : -0.25)), [24, 18, 18], 0, 0.03);
+  /* the crown: a gilded hoop of candles, wax run down his brow; the flames are his eyes */
+  add(hm, gTorus(0.148, 0.013, 20, 5), X(mT(0, 0.36, 0), mS(1, 1, 1.02)), gold, 0.5);
+  const lit = [];
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * Math.PI * 2 + Math.PI / 8, x = Math.sin(a) * 0.148, z = Math.cos(a) * 0.15, h = [0.1, 0.07, 0.12, 0.08, 0.11, 0.085, 0.125, 0.075][i];
+    add(hm, gCyl(0.017, 0.02, h, 7), mT(x, 0.365 + h / 2, z), [204, 190, 158]);
+    add(hm, gSphere(0.013, 5, 4), X(mT(x * 1.1, 0.345, z * 1.1), mS(0.8, 1.8, 0.8)), [196, 182, 150]);
+    const f = O(mesh(), B.head); f.pos = [x, 0.375 + h, z]; add(f.mesh, gSphere(0.016, 7, 6), X(mT(0, 0.018, 0), mS(0.8, 1.9, 0.8)), B.eye, 1.5); add(f.mesh, gSphere(0.008, 5, 4), mT(0, 0.012, 0), [255, 246, 214], 1.8, 0.02); lit.push(f);
+  }
+  B.parts.flames = lit;
+  /* on the table: an open prayer book and a stub of candle */
+  add(bm, gBox(0.27, 0.02, 0.19), X(mT(0.43, 0.782, 0.62), mRY(-0.25)), [70, 26, 30]);
+  for (const s of [-1, 1]) { add(bm, gBox(0.12, 0.018, 0.17), X(mT(0.43, 0.8, 0.62), mRY(-0.25), mT(s * 0.062, 0, 0), mRZ(-s * 0.08)), [232, 222, 196]); for (let i = 0; i < 5; i++) add(bm, gBox(0.085, 0.002, 0.006), X(mT(0.43, 0.812, 0.62), mRY(-0.25), mT(s * 0.062, 0, -0.06 + i * 0.028), mRZ(-s * 0.08)), [90, 74, 62]); }
+  dHands(B, skin, {len: 0.075, w: 0.017, nail: 0.018, nailCol: [150, 130, 110], rings: [1, -2], ringCol: gold});
+  return B;
+}
+{ const f = bPriest; BOSS_BUILD.priest = () => { HI_RES = LOWPOWER ? 0 : 1.5; try { return f(); } finally { HI_RES = 0; } }; }
+/* the candles flicker all the time, and go out one by one as he is hurt */
+const _bossActs66 = bossActs;
+bossActs = function (B, dt, frac, noSched) {
+  _bossActs66(B, dt, frac, noSched);
+  const L = B && B.parts && B.parts.flames; if (!L) return;
+  const t = SC.t || 0, n = L.length, lit = frac === undefined || frac === null ? n : Math.max(1, Math.ceil(n * Math.max(0, Math.min(1, frac))));
+  L.forEach((f, i) => { const on = (i * 3) % n < lit, k = on ? 1 + 0.16 * Math.sin(t * 11 + i * 2.1) + 0.1 * Math.sin(t * 23 + i) : 0.001; f.scl = [k, k * (1 + 0.12 * Math.sin(t * 7 + i * 1.7)), k]; });
+};
+
+Object.assign(ACTS, {
+  ps_pray: [2.4, (B, k, s, o) => { o.L = 0.05 * sm(s * 2); o.hx = -0.24 * sm(s * 2) + 0.03 * Math.sin(k * 30) * s; o.eyeK = -0.3 * s; }],
+  ps_whisper: [2.2, (B, k, s, o) => { o.L = 0.2 * sm(s * 1.8); o.hz = 0.16 * Math.sin(k * 9) * s; o.hy = 0.22 * Math.sin(k * 6) * s; o.eyeK = 0.35 * Math.abs(Math.sin(k * 34)) * s; }],
+  ps_bless: [1.9, (B, k, s, o) => { o.L = -0.05 * s; o.hx = 0.08 * s; o.eyeK = 0.4 * s; }],
+  ps_listen: [2.3, (B, k, s, o) => { o.hz = 0.34 * sm(s * 2); o.hy = 0.3 * sm(s * 2); o.L = 0.1 * sm(s * 2); o.eyeK = -0.2 * s; }],
+  ps_raise: [1.45, (B, k, s, o, a) => { const r = seg(k, 0, 0.6), l = bump(k, 0.62, 1); o.L = -0.1 * r + 0.24 * l; o.hx = 0.28 * r - 0.35 * l; o.eyeK = r * 1.4; if (k > 0.62 && !a.fired) { a.fired = true; mgTone(196, 0.5, 'sawtooth', 0.08); mgTone(294, 0.5, 'sawtooth', 0.06); } }],
+  ps_rapture: [2.1, (B, k, s, o) => { o.L = -0.12 * sm(s * 1.6); o.hx = 0.4 * sm(s * 1.6); o.hz = 0.07 * Math.sin(k * 40) * s; o.eyeK = 1.3 * s; }],
+  ps_choke: [1.8, (B, k, s, o) => { o.L = 0.16 * s + 0.03 * Math.sin(k * 60) * s; o.hx = -0.28 * s; o.hy = 0.28 * Math.sin(k * 26) * s; o.eyeK = -0.75 * sm(s * 2); if (Math.floor(k * 16) % 5 === 1) o.tint = [40, 10, 50, 0.4 * s]; }]
+});
+for (const k of ['ps_pray', 'ps_whisper', 'ps_bless', 'ps_listen', 'ps_raise', 'ps_rapture', 'ps_choke']) ACT_DUR[k] = ACTS[k][0];
+Object.assign(GEST, {
+  ps_pray: both((k, s, sd) => ({t: [sd * 0.035, 1.2, 0.42], w: sm(s * 1.6), g: 0})),
+  ps_whisper: one(1, (k, s) => ({t: [0.13, 1.18, 0.44], w: sm(s * 1.5), g: 0.15})),
+  ps_bless: one(1, (k, s) => ({t: [0.2 + 0.07 * Math.sin(k * 12), 1.44 + 0.09 * Math.cos(k * 12), 0.44], w: sm(s * 1.6), g: 0.2})),
+  ps_listen: one(-1, (k, s) => ({t: [-0.2, 1.66, 0.14], w: sm(s * 1.6), g: 0.25})),
+  ps_raise: both((k, s, sd) => ({t: [sd * 0.44, 1.62, 0.3], w: k < 0.62 ? gseg(k, 0, 0.5) : 1 - gseg(k, 0.62, 1), g: 0})),
+  ps_rapture: both((k, s, sd) => ({t: [sd * 0.52, 1.5, 0.28], w: sm(s * 1.6), g: 0})),
+  ps_choke: both((k, s, sd) => ({t: [sd * 0.06, 1.14 + 0.02 * Math.sin(k * 40 + sd), 0.36], w: sm(s * 1.9), g: 0.7}))
+});
+PERSONA.priest = {idle: [['ps_whisper', 3], ['ps_pray', 3], ['ps_listen', 2], ['ps_bless', 2]], gloat: 'ps_rapture', pre: 'ps_raise', fail: 'ps_rapture', good: 'stagger', perfect: 'ps_choke', ms: 'ps_whisper'};
+ACT_SIG.priest = 'ps_whisper';
+FOCUS.priest = (B, o, t) => { o.L += 0.12; o.hz += 0.2 * Math.sin(t * 1.1); o.eyeK = 0.5 + 0.5 * Math.abs(Math.sin(t * 6)); };
+MANGA.priest = {sfx: ['ヒソ…', 'ギリ…'], p2: 'tilt', roll: 0.05};
+
+/* ---- room: a chapel whose windows have slipped off true ---- */
+BG.priest = (w, m, anim) => {
+  bgWall(w, [40, 34, 46], [84, 66, 40]);
+  const glass = [[150, 40, 50], [50, 70, 150], [170, 130, 50], [60, 120, 84], [110, 50, 140]];
+  for (const [x, r, h] of [[-2.15, 0.07, 1.5], [-1.08, -0.05, 1.75], [1.08, 0.06, 1.75], [2.15, -0.08, 1.5]]) {
+    const F = (dx, dy) => X(mT(x, 1.95, WALL_Z + 0.06), mRZ(r), mT(dx, dy, 0));
+    add(m, gBox(0.62, h, 0.03), F(0, -0.05), [24, 20, 26]); add(m, gDisc(0.31, 0.31, 18, 1), X(F(0, h / 2 - 0.05), mT(0, 0, 0.016)), [24, 20, 26]);
+    const rows = 6; for (let j = 0; j < rows; j++) for (let i = 0; i < 3; i++) add(m, gQuad(0.165, h / rows - 0.02), X(F(-0.185 + i * 0.185, -h / 2 + (j + 0.5) * h / rows - 0.05), mT(0, 0, 0.02)), glass[(i * 2 + j * 3 + Math.round(x * 2) + 10) % 5], 0.42);
+    add(m, gDisc(0.25, 0.25, 16, 1), X(F(0, h / 2 - 0.05), mT(0, 0, 0.022)), glass[(Math.round(x) + 5) % 5], 0.5, 0.01); add(m, gDisc(0.11, 0.11, 12, 1), X(F(0, h / 2 - 0.05), mT(0, 0, 0.026)), [230, 200, 120], 0.6, 0.02);
+  }
+  /* confession booths with a lit lattice, benches of candles */
+  for (const s of [-1, 1]) {
+    bgB(m, s * 1.62, 0.95, -2.72, 0.7, 1.5, 0.3, [58, 36, 26]); bgB(m, s * 1.62, 1.74, -2.7, 0.8, 0.08, 0.36, [84, 54, 34]);
+    bgB(m, s * 1.62, 1.2, -2.56, 0.34, 0.42, 0.02, [150, 84, 34], 0.35);
+    for (let i = -3; i <= 3; i++) for (const r of [0.785, -0.785]) add(m, gBox(0.012, 0.44 - Math.abs(i) * 0.075, 0.01), X(mT(s * 1.62 + i * 0.055, 1.2, -2.54), mRZ(r)), [44, 26, 18]);
+  }
+  for (let i = 0; i < 9; i++) { const x = -0.88 + i * 0.22, h = 0.12 + (i * 7 % 5) * 0.04; bgC(m, x, 0.86 + h / 2, -2.75, 0.03, 0.034, h, [226, 214, 186], 0, 7); bgS(m, x, 0.9 + h, -2.75, 0.022, [255, 190, 96], 1.7, 0.8, 1.9, 0.8); }
+  bgB(m, 0, 0.82, -2.75, 2.1, 0.07, 0.24, [70, 44, 30]);
+  /* the hanging censer */
+  const cen = O(mesh(), null); cen.pos = [0.62, 3.1, -2.45]; cen.sway = 0.8;
+  bgC(cen.mesh, 0, -0.45, 0, 0.005, 0.005, 0.9, [150, 124, 60]); bgS(cen.mesh, 0, -0.96, 0, 0.085, [176, 140, 60], 0.15, 1, 1.1, 1); bgS(cen.mesh, 0, -0.94, 0.07, 0.03, [255, 140, 60], 1.2);
+  anim.push(cen);
+};
+
+/* ---- the entrance page: two arched panels like a diptych over a wide altar ---- */
+Object.assign(MANGA_SHOT, {chest: {pos: [0.05, 1.12, -0.62], tgt: [0, 1.05, -1.2], fov: 0.5, fovH: 1.0}, crown: {pos: [0.32, 2.08, -0.72], tgt: [0, 1.72, -1.42], fov: 0.56, fovH: 1.0}, altar: {pos: [0.06, 1.34, 0.1], tgt: [0, 1.62, -1.45], fov: 0.84, fovH: 1.15}});
+MG2.priest = {acc: [236, 122, 28], tone: 'linesV', layout: 'altar', bub: 'gothic', name: 'altar', exit: 'fog', paper: 'priest', slow: 1.15,
+  beats: [{shot: 'crown', lines: 'halo', act: 'ps_pray', ms: 780, sfx: ['ゴーン…', 'sx-chant', 50, 22, 0.8], snd: 'mg_bell'},
+    {shot: 'chest', lines: 'halo', act: 'ps_whisper', ms: 820, line: true, sfx: ['ヒソ…', 'sx-chant', 66, 82, 0.75], snd: 'mg_hiss'},
+    {shot: 'altar', lines: 'focusHi', act: 'ps_rapture', sig: 1, sfx: ['ギリ…', 'sx-chant big', 24, 50, 1], snd: 'mg_bell', fx: 'sparkle'}]};
+MG_LAYOUT.altar = {ph: [arch(3, 1.5, 45, 44), arch(52, 1.5, 45, 44), LR(0, 49, 100, 51)], la: [arch(1, 2, 22, 96), arch(25, 2, 22, 96), LR(50, 0, 50, 100)]};
+NAME_HTML.altar = (id, ep) => `<div class="ep">✠ ${ep} ✠</div><div class="nm h">${t('b_' + id)}</div>`;
+(() => { const s = document.createElement('style'); s.textContent = `
+#cine.mgs-priest{background:radial-gradient(circle at 50% 0,rgba(236,150,60,.35),transparent 55%),repeating-linear-gradient(90deg,#d9cdb4 0 34px,#d2c5aa 34px 36px)}
+#cine.mgs-priest .mp2.pl{filter:drop-shadow(0 0 0 #000) drop-shadow(0 5px 0 rgba(60,20,70,.45))}
+#cine.mg2 .sx-chant{color:#f7e6c4!important;-webkit-text-stroke:6px #2a1030!important;font-family:"Hiragino Mincho ProN","Noto Serif CJK JP",serif!important;letter-spacing:.12em!important;--sr:0deg}
+#cine.mg2 .sx-chant.big{font-size:clamp(34px,11vw,78px)}#cine.land .sx-chant.big{font-size:calc(clamp(36px,6vw,92px) * var(--fs,1))!important}
+#cine.mg2 .bb-gothic{background:#f6ecd4!important;border:3px double #4a1c58!important;border-radius:50% 50% 8px 8px / 26px 26px 8px 8px!important;padding:16px 16px 10px!important;font-family:Georgia,"Hiragino Mincho ProN","Noto Serif CJK SC",serif}
+#cine.mg2 .nm-altar{background:linear-gradient(180deg,#3a1646,#1c0a24);border:2px solid #c9a24a;box-shadow:0 0 0 4px #1c0a24,0 0 0 5px #c9a24a;padding:8px 22px 12px;align-items:center!important}
+#cine.mg2 .nm-altar .nm{color:#f7e2b0;padding:0!important;font-family:Georgia,"Hiragino Mincho ProN","Noto Serif CJK SC",serif}
+#cine.mg2 .nm-altar .ep{color:#d9b46a;letter-spacing:.2em;padding:0 0 2px!important;font-size:12px!important}
+.tg-bx{display:grid;gap:10px;width:100%}
+.tg-box{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:54px;padding:8px 12px;border-radius:12px;background:linear-gradient(180deg,#4a2f20,#2c1a11);border:2px solid #7a5532;color:#f3e6cc;font-size:15px;line-height:1.35;cursor:pointer}
+.tg-box b{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#1c110a;border:2px solid #c9a24a;color:#f1cf86;font-size:15px}
+.tg-box .r{margin-left:auto;font-size:22px;min-width:26px;text-align:center}
+.tg-box:disabled{cursor:default;color:#f3e6cc}.tg-box.no{opacity:.45}.tg-box.tr{border-color:#4fbf7a}.tg-box.ly span{text-decoration:line-through;text-decoration-color:#d0503f}
+.tg-box.hit{box-shadow:0 0 18px #ffd36b88;border-color:#ffd36b}
+@media (orientation:landscape) and (max-height:500px){.tg-bx{grid-template-columns:1fr 1fr;gap:6px}.tg-box{min-height:44px;padding:5px 8px;font-size:13px;gap:7px}.tg-box b{width:26px;height:26px;font-size:13px}.tg-box .r{min-width:20px;font-size:18px}}`; document.head.appendChild(s); })();
+
+/* ---- voice and score ---- */
+VOICE2.priest = {f0: 96, src: 'choir', dur: 0.15, fk: 0.86, breath: 1, lp: 2600, rev: 0.6, glide: -0.05, jit: 0.12, vol: 0.5};
+TTS_PREF.priest = ['m', 0.45, 0.8];
+VO_FX.priest = {gain: 1.15, rate: 0.95, chorus: 2, low: 3, lp: 5200, rev: 0.6};
+DMP.priest = {gain: 1.3, root: 65.4, sc: [0, 1, 3, 5, 7, 8, 11], bpm: 58, bar: 6, drone: ['sawtooth', 460, 0.03, 1], choir: 1, toll: 1, bass: [0, 3], lead: ['acc', 0.34, 1]};
+
+/* ---- his attack: sew the mouth shut, hole by hole ----
+   the lit hole is where the needle goes next; the hole opposite is false. From the fourth stitch he starts to lie:
+   the light can jump to the other row a moment after it appears */
+BOSS_QTE.priest = {id: 'sermon', icon: '🪡', kind: 'stitch'};
+MG_IDS.push('stitch');
+MG.stitch = {
+  btns: null,
+  init(g) { g.n = 9; g.i = 0; g.err = 0; g.pts = []; g.T = 9200 * Math.sqrt(g.k); g.r = clampN(20 * g.k, 15, 30); g.open = 1; g.words = []; g.nw = 200; g.cool = 0; this.next(g); },
+  next(g) { g.row = R01() < 0.5 ? 0 : 1; g.born = g.e; g.flip = g.i >= 3 && R01() < (g.easy ? 0.2 : 0.42) ? 260 + R01() * 190 : 0; g.ok = !g.flip; g.shown = g.flip ? 1 - g.row : g.row; },
+  hole(g, i, row) {
+    const x = 42 + i * 27, k = (x - 150) / 118, arc = Math.sqrt(Math.max(0, 1 - k * k)), tk = (g.ended ? g.endE : g.e) * 0.001;
+    const gap = i < g.i ? 4 : 13 + arc * (17 + 7 * Math.sin(tk * 4.4)), y = 104 + 5 * Math.sin(tk * 2.1) + (row ? gap : -gap) - arc * 2 * (row ? -1 : 1);
+    return [x + 5 * Math.sin(tk * 1.6), y];
+  },
+  step(g, dt) {
+    if (g.flip && g.e - g.born > g.flip) { g.flip = 0; g.shown = g.row; g.ok = true; mgTone(330, 0.06, 'square', 0.12); }
+    if (g.e > g.nw) { g.nw = g.e + 330; const W = ['…', '罪', '✠', 'amen', '信', '赦', '嘘', 'lie']; g.words.push({s: W[rnd(W.length)], t: g.e, x: 90 + R01() * 120, v: R01() - 0.5}); if (g.words.length > 14) g.words.shift(); }
+  },
+  put(g, row) {
+    if (g.ended || g.e < g.cool) return;
+    if (row === g.row && g.ok) { g.pts.push(row); const [x, y] = this.hole(g, g.i, row); g.i++; mgOk(Math.min(6, g.i)); mgPop(g, '✓', x, y - 12); if (g.i >= g.n) g.end(g.err === 0 && g.e < g.T * 0.86 ? 'perfect' : 'good'); else this.next(g); }
+    else { g.err++; g.cool = g.e + 420; const [x, y] = this.hole(g, g.i, row); mgBad(); mgPop(g, '✕', x, y - 12, '#ff6b5a'); if (g.err >= 3) g.end('fail'); else this.next(g); }
+  },
+  at(g, x, y, r) { let b = -1, bd = r; for (const row of [0, 1]) { const [hx, hy] = this.hole(g, g.i, row), d = Math.hypot(x - hx, (y - hy) * 0.9); if (d < bd) { bd = d; b = row; } } return b; },
+  down(g, x, y) { const b = this.at(g, x, y, g.r + 12); if (b >= 0) this.put(g, b); g.px = x; g.py = y; },
+  move(g, x, y, pd) { g.px = x; g.py = y; if (!pd) return; const b = this.at(g, x, y, g.r * 0.6); if (b >= 0 && b === g.shown) this.put(g, b); },
+  key(g, c, dn) { if (!dn) return; if (c === 'ArrowUp' || c === 'KeyW') this.put(g, 0); if (c === 'ArrowDown' || c === 'KeyS') this.put(g, 1); },
+  timeout: () => 'fail',
+  draw(g, c) {
+    mgBg(c, '#2a1c30', '#0d0811');
+    const L = i => this.hole(g, i, 0), U = i => this.hole(g, i, 1);
+    /* the words he is getting out */
+    for (const w of g.words) { const k = (g.e - w.t) / 1500; if (k > 1) continue; mgTx(c, w.s, w.x + w.v * 80 * k, 100 - k * 95, 12 + 6 * k, `rgba(255,190,110,${0.5 * (1 - k)})`); }
+    /* lips and the dark between them */
+    const lip = (f, off) => { c.beginPath(); for (let i = -1; i <= g.n; i++) { const [x, y] = f(clampN(i, 0, g.n - 1)); const X0 = i < 0 ? 18 : i >= g.n ? 282 : x, Y0 = i < 0 || i >= g.n ? 104 : y + off; i < 0 ? c.moveTo(X0, Y0) : c.lineTo(X0, Y0); } };
+    c.fillStyle = '#140406'; c.beginPath(); c.moveTo(18, 104); for (let i = 0; i < g.n; i++) c.lineTo(...L(i)); c.lineTo(282, 104); for (let i = g.n - 1; i >= 0; i--) c.lineTo(...U(i)); c.closePath(); c.fill();
+    c.fillStyle = '#e9dcbc'; for (let i = g.i; i < g.n - 1; i++) { const [x, y] = L(i), [x2, y2] = U(i); mgRR(c, x + 6, y + 6, 14, 8, 3); c.fill(); mgRR(c, x2 + 6, y2 - 14, 14, 8, 3); c.fill(); }
+    c.lineJoin = 'round'; c.lineCap = 'round'; c.lineWidth = 17; c.strokeStyle = '#8a5a58'; lip(L, -5); c.stroke(); lip(U, 5); c.stroke();
+    c.lineWidth = 3; c.strokeStyle = 'rgba(255,220,200,.18)'; lip(L, -10); c.stroke();
+    /* holes, thread, needle */
+    for (let i = 0; i < g.n; i++) for (const r of [0, 1]) { const [x, y] = this.hole(g, i, r); c.fillStyle = '#2a1210'; c.beginPath(); c.arc(x, y + (r ? 4 : -4), 3.6, 0, 7); c.fill(); }
+    c.strokeStyle = '#efe6d2'; c.lineWidth = 2.2; c.beginPath(); g.pts.forEach((r, i) => { const [x, y] = this.hole(g, i, r), [x2, y2] = this.hole(g, i, 1 - r); c.moveTo(x, y); c.lineTo(x2, y2); if (i + 1 < g.pts.length) { const [x3, y3] = this.hole(g, i + 1, g.pts[i + 1]); c.moveTo(x2, y2); c.lineTo(x3, y3); } }); c.stroke();
+    if (!g.ended && g.i < g.n) {
+      const pu = 0.5 + 0.5 * Math.sin(g.e * 0.012), [x, y0] = this.hole(g, g.i, g.shown), y = y0 + (g.shown ? 4 : -4), [fx, fy] = this.hole(g, g.i, 1 - g.shown);
+      const gl = c.createRadialGradient(x, y, 1, x, y, 20); gl.addColorStop(0, 'rgba(255,214,110,.95)'); gl.addColorStop(1, 'rgba(255,170,60,0)'); c.fillStyle = gl; c.beginPath(); c.arc(x, y, 20, 0, 7); c.fill();
+      c.strokeStyle = '#ffe08a'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 8 + 3 * pu, 0, 7); c.stroke();
+      c.strokeStyle = 'rgba(220,80,70,.65)'; c.lineWidth = 1.6; c.beginPath(); c.arc(fx, fy + (g.shown ? -4 : 4), 7, 0, 7); c.stroke();
+      const ny = y + (g.shown ? 34 : -34); c.strokeStyle = '#dfe6ee'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(x, y + (g.shown ? 12 : -12)); c.lineTo(x + 5, ny); c.stroke();
+      mgTx(c, g.shown ? '▲' : '▼', x + 5, ny + (g.shown ? 8 : -8), 9, '#dfe6ee');
+    }
+    for (let i = 0; i < 3; i++) mgTx(c, '✕', 262 + i * 13, 14, 12, i < g.err ? '#ff6b5a' : 'rgba(255,255,255,.18)');
+    mgTx(c, g.i + '/' + g.n, 20, 14, 12, '#ffd36b'); mgTx(c, t('mg_sew'), 150, 190, 11, 'rgba(255,255,255,.45)');
+  }
+};
+
+/* ---- his table game: boxes that lie. Exactly one sentence is true, and only one box can hold the coin ---- */
+TG_SIG.priest = 'boxes'; TG_ICON.boxes = '⚱️'; TG_BOTP.boxes = 0.7; TG_PEN.priest = 'sin';
+TG_ALL.splice(TG_ALL.indexOf(TG_COMMON[0]), 0, 'boxes');
+const TB_NAMES = {zh: ['甲', '乙', '丙', '丁'], en: ['A', 'B', 'C', 'D'], ja: ['甲', '乙', '丙', '丁']};
+const tbName = i => (TB_NAMES[lang] || TB_NAMES.en)[i];
+function tbTruth(s, i, coin, T) { switch (s.k) { case 'here': return coin === i; case 'not': return coin !== i; case 'at': return coin === s.a; case 'nat': return coin !== s.a; case 'or': return coin === s.a || coin === s.b; case 'true': return T[s.a]; case 'lie': return !T[s.a]; } }
+/* every (coin, which one is true) that is consistent */
+function tbWorlds(st) { const n = st.length, W = []; for (let c = 0; c < n; c++) for (let j = 0; j < n; j++) { const T = st.map((_, i) => i === j); if (st.every((s, i) => tbTruth(s, i, c, T) === T[i])) W.push([c, j]); } return W; }
+function tbMake(n, deep) {
+  for (let q = 0; q < 4000; q++) {
+    const st = Array.from({length: n}, (_, i) => {
+      const o = shuffle(Array.from({length: n}, (_, j) => j).filter(j => j !== i)), k = pick(deep ? ['here', 'not', 'at', 'nat', 'or', 'true', 'lie', 'lie'] : ['here', 'not', 'at', 'nat']);
+      return {k, a: o[0], b: o[1]};
+    });
+    if (new Set(st.map(s => s.k)).size < Math.min(3, n) || (deep && st.filter(s => s.k === 'true' || s.k === 'lie').length > 2)) continue;
+    const W = tbWorlds(st); if (W.length === 1) return {st, coin: W[0][0], t: W[0][1]};
+  }
+  return {st: [{k: 'here'}, {k: 'not'}, {k: 'nat', a: 0}], coin: 1, t: 2};
+}
+const tbText = s => t('tb_' + s.k, {x: s.a === undefined ? '' : tbName(s.a), y: s.b === undefined ? '' : tbName(s.b)});
+TGAMES.boxes = function (done) {
+  const area = tgEl('area'), lv = tgS(), G = tbMake(lv >= 3 ? 4 : 3, lv >= 3), n = G.st.length; window.__tb = G;
+  const gone = tgIntel() ? pick(G.st.map((_, i) => i).filter(i => i !== G.coin)) : -1;
+  area.innerHTML = `<div class="tg-bx">${G.st.map((s, i) => `<button class="tg-box ${i === gone ? 'no' : ''}" data-b="${i}"><b>${tbName(i)}</b><span>「${esc(tbText(s))}」</span><i class="r"></i></button>`).join('')}</div>`;
+  tgMsg(gone >= 0 ? t('tg_boxes_tip', {x: tbName(gone)}) : t('tg_boxes_go')); tgBtns([]);
+  const go = i => {
+    const bs = [...area.querySelectorAll('.tg-box')]; if (bs[0].disabled) return; bs.forEach(b => b.disabled = true); sfx('clink');
+    bs[i].querySelector('.r').textContent = '…';
+    later(() => {
+      bs.forEach((b, j) => { b.classList.add(j === G.t ? 'tr' : 'ly'); b.querySelector('.r').textContent = j === G.coin ? '🪙' : ''; if (j === G.coin) b.classList.add('hit'); });
+      const win = i === G.coin; sfx(win ? 'coin' : 'empty'); tgMsg(win ? t('tg_boxes_yes') : t('tg_boxes_no', {x: tbName(G.coin)}), win ? 'good' : 'bad'); tgBtns([[t('tb_next'), () => done(win), 'go']]);
+    }, 600);
+  };
+  area.querySelectorAll('.tg-box').forEach(b => b.onclick = () => go(+b.dataset.b));
+};
+if (devUnlocked()) devUnlockAll();
 /* ---------- v29: curses, special ammo, demon memory, dealer phases, route map, daily, challenges, history ---------- */
 let runCfg = {kind: 'camp'};
 const si = () => Math.max(0, Math.min(4, S.stage - 1));
