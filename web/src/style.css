@@ -926,3 +926,27 @@ body.vet .act{min-height:0}
 .vrow input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#f3e6cf;border:2px solid #8a6a2e}
 body.gpad .gpfocus{outline:3px solid #ffd36b!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,211,107,.18),0 0 18px rgba(255,211,107,.45)!important}
 body:not(.gpad) .gpfocus{outline:none}
+/* ===== v84: nothing cut off on small or sideways screens ===== */
+.act{height:auto;min-height:64px;padding:5px 4px;line-height:1.2;text-align:center}
+@media (max-height:690px){.act{height:auto;min-height:56px}}
+@media (orientation:landscape) and (min-width:640px) and (min-height:700px){.act{height:auto;min-height:72px}}
+@media (orientation:landscape) and (max-height:500px){
+  #app{row-gap:4px}
+  .act{height:auto;min-height:46px;padding:3px 4px;line-height:1.12}.act small{margin-top:1px;line-height:1.15}#b-enemy .ragew,#b-self .ragew{margin-top:0;font-size:10px;line-height:1.1}
+  .top{min-height:30px}.top .chip{min-height:30px;padding:4px 10px}.top .stage{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #boss{padding-top:4px;padding-bottom:4px;row-gap:2px}.bname{font-size:15px}.bitems{min-height:0}.bitems>span:only-child:not(.oi){display:none}
+  #dock{gap:5px}
+  #rageh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px!important}
+  .bitems{flex-wrap:nowrap;overflow:hidden}.bitems .oi{padding:0 4px;line-height:17px}
+  #hand:has(.it:nth-child(6)) .it{height:35px}#hand:has(.it:nth-child(6)) .it .nm{display:none}
+  #controls{position:sticky;bottom:0;z-index:3}
+  .ovf{padding:8px}.ovf .obox{width:min(100%,620px);padding:8px 12px;gap:6px}.ovf .ogrid{grid-template-columns:repeat(8,minmax(0,1fr))}.ovf .ogrid button{padding:4px 2px}.ovf .okeep{padding:8px}
+}
+@media (max-width:350px){#hand:has(.it:nth-child(5)) .it{height:38px}#hand:has(.it:nth-child(5)) .it .nm{display:none}}
+@media (max-height:600px){#controls{position:sticky;bottom:0;z-index:3}}
+/* the "hands are full" window scrolls inside itself, its last button always stays in reach */
+.ovf .obox{max-height:100%;overflow-y:auto}.ovf .okeep{position:sticky;bottom:0}
+@media (max-width:365px){.fetitle{font-size:clamp(17px,6.2vw,22px)!important;letter-spacing:.04em!important;white-space:normal!important}.ov .fego,.ov .card,.ov .mbtn{min-width:0}}
+#trigs.one{top:40px}#trigs.one .tr{max-width:100%;padding:0 7px 1px 5px;font-size:11px;line-height:1.3}#trigs.one .tr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#trigs.one .tr i{font-size:12px}
+@media (max-width:365px) and (orientation:portrait){.top .stage{font-size:12.5px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .chip{padding:6px 10px}.bname{font-size:16px}#fatep,#evt{font-size:11px;padding-left:7px;padding-right:7px}#fatep{max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#evt{max-width:40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:350px) and (orientation:portrait){.bname{font-size:14.5px}#rageh{font-size:10.5px!important}.act{font-size:14.5px}.act small{font-size:10px}}

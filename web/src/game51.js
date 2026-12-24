@@ -40,6 +40,8 @@ const cheat = () => Math.random() < tgEdge();
 .tg-msg.good{color:#9ff0bf}.tg-msg.bad{color:#ff9d8f}
 .tg-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(100%,380px)}
 .tg-btns .mbtn{flex:1 1 140px;width:auto;min-height:50px;font-size:16px}
+/* v84: on a phone held sideways the buttons lay below the edge with nothing to say so — they stick to the bottom now */
+@media (max-height:560px){.tg-btns:not(:empty){position:sticky;bottom:-22px;z-index:5;padding:8px 0 10px;background:linear-gradient(180deg,#0b080800,#0b0808f2 30%)}.tg-btns .mbtn{min-height:44px}}
 .tg-die{width:46px;height:46px;border-radius:10px;background:linear-gradient(145deg,#fffaf0,#e2d9c6);box-shadow:0 3px 0 #9b917f,0 6px 12px #0008;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:6px;gap:2px}
 .tg-die.red{background:linear-gradient(145deg,#c43b32,#8f1f1a);box-shadow:0 3px 0 #5a110e,0 6px 12px #0008}
 .tg-die i{border-radius:50%;background:transparent}.tg-die i.p{background:#1c1714}.tg-die.red i.p{background:#fff3e6}

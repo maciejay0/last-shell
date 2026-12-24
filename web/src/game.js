@@ -104,7 +104,7 @@ function bossHp() {
 }
 const stageHeal = () => DIFF[S.diff].heal;
 const sawMult = pid => ((pid === 1 && pve() && R('sharp')) || (isAI(pid) && (BR('sharp') || (S.boss && S.boss.elite === 'sharp')))) ? 3 : 2;
-const fateHp = f => f === 'bloodmoon' ? 2 : f === 'glass' ? -2 : 0;
+const fateHp = f => f === 'bloodmoon' ? 1 : f === 'glass' ? -2 : 0;
 function hurt(pid, dmg, pierce) {
   const r = applyHit(S.hp[pid], pierce ? 0 : S.armor[pid] || 0, dmg);
   if (r.absorbed) addLog('log_armor', {who: '@' + pid, n: r.absorbed});
@@ -117,7 +117,7 @@ function heal(pid, n) { S.hp[pid] = Math.min(S.maxHp[pid], S.hp[pid] + n); }
 function rescue() {
   if (!pve() || S.hp[1] > 0) return;
   if (set4('tank') && !S.undyingUsed) { S.undyingUsed = true; S.hp[1] = 1; addLog('log_undying'); return; }
-  if (R('phoenix') && !S.phoenixUsed) { S.phoenixUsed = true; S.hp[1] = S.maxHp[1]; addLog('log_phoenix'); sfx('relic'); }
+  if (R('phoenix') && !S.phoenixUsed) { S.phoenixUsed = true; S.hp[1] = Math.ceil(S.maxHp[1] / 2); addLog('log_phoenix'); sfx('relic'); }
 }
 function adrenCheck() {
   if (!pve()) return;
@@ -421,7 +421,8 @@ function armIdle() {
 const gentleStage = () => !!S && S.mode === 'pve' && S.stage <= 2 && (S.diff === 'easy' || !stats.clears);
 const dealerResist = () => !!S && S.mode === 'pve' && S.boss && S.boss.id === 'dealer' && (S.diff === 'hard' || S.twisted);
 /* events some demons cannot have, for the double-event rule too */
-const evBan = () => !pve() ? [] : dm('crawler') ? CR_NOEV : dm('glutton') ? GL_NOEV : dm('weigher') ? WG_NOEV : dm('writer') ? WR_NOEV : [];
+const evBan = () => evBanB().concat(S && S.fate === 'russian' ? ['misfire'] : []); /* v84: a jam would throw out the only live shell */
+const evBanB = () => !pve() ? [] : dm('crawler') ? CR_NOEV : dm('glutton') ? GL_NOEV : dm('weigher') ? WG_NOEV : dm('writer') ? WR_NOEV : dm('twins') ? TW_NOEV : [];
 const evPairs = () => { const no = evBan(); return EV_COMBOS.filter(p => !no.includes(p[0]) && !no.includes(p[1])); };
 const overtime = () => S && S.mag !== undefined ? Math.max(0, (S.loadNo || 0) - 2) : 0;
 
@@ -487,7 +488,7 @@ function startDuel() {
   see('boss', S.boss.id);
   S.items = {1: emptyInv(), 2: emptyInv()}; S.ovf = [];
   S.armor = {1: (set2('tank') ? 1 : 0) + (S.smithArmor || 0), 2: elite === 'armored' ? 1 : 0};
-  S.mem = {self: 0, mag: 0, saw: 0, heal: 0, deal: 0}; S.ctimeUsed = false; S.trigUsed = false; S.luckyUsed = false; S.luckyB = false;
+  S.mem = {self: 0, mag: 0, saw: 0, heal: 0, deal: 0}; S.ctimeUsed = false; S.trigUsed = false; S.luckyUsed = false; S.luckyN = 0; S.luckyB = false;
   S.poison = {1: 0, 2: 0}; S.freeze = 0; S.hexNext = false; S.hexOn = false; S.mods = []; S.hl = []; S.curio = null; S.plan = null;
   S.loadNo = 0; S.luckSave = false; S.coinUsed = false; S.adrenUsed = false; S.adrenB = false; S.undyingUsed = false; S.magUses = {1: 0, 2: 0}; S.streak = {1: 0, 2: 0};
   S.jam = {1: 0, 2: 0}; S.cuffed = 0; S.cuffLock = {1: false, 2: false}; S.saw = 0; S.sawKeep = false; S.deal = false;
@@ -532,10 +533,7 @@ function startLoad() {
     if (gentleStage() || (pve() && S.stage === 1)) pool = pool.filter(e => GENTLE_EV.includes(e[0]));
     if (chaos) pool = pool.filter(e => e[0] !== 'normal');
     if (pve() && R('gunsmith')) pool = pool.map(e => e[0] === 'misfire' ? [e[0], e[1] * 2] : e);
-    if (dm('crawler')) pool = pool.filter(e => !CR_NOEV.includes(e[0]));
-    if (dm('glutton')) pool = pool.filter(e => !GL_NOEV.includes(e[0]));
-    if (dm('weigher')) pool = pool.filter(e => !WG_NOEV.includes(e[0]));
-    if (dm('writer')) pool = pool.filter(e => !WR_NOEV.includes(e[0]));
+    const no = evBan(); if (no.length) pool = pool.filter(e => !no.includes(e[0]));
     S.event = weighted(pool); S.duelEv = S.event;
   }
   eventStart(S.event, m); if (S.event2) eventStart(S.event2, m);
@@ -719,7 +717,7 @@ async function fire(target) {
       if (target === 'self' && isAI(pid) && BR('coin') && !S.coinB) { S.coinB = true; dmg = 0; addLog('log_coin_b'); }
       if (target === 'self' && pid === 1 && pve() && S.talent === 'luck' && !S.luckSave && dmg > 0) { S.luckSave = true; dmg = Math.max(0, dmg - 1); addLog('log_luck_save'); }
       if (dmg && target === 'self' && S.gunmod === 'lucky') {
-        if (pid === 1 && S.luckyUsed !== (pve() ? S.loadNo : 1)) { S.luckyUsed = pve() ? S.loadNo : 1; dmg = 0; addLog('log_lucky'); if (pve()) next = pid; }
+        if (pid === 1 && S.luckyUsed !== (pve() ? S.loadNo : 1) && (S.luckyN || 0) < LUCKY_N) { S.luckyN = (S.luckyN || 0) + 1; S.luckyUsed = pve() ? S.loadNo : 1; dmg = 0; addLog('log_lucky'); if (pve()) next = pid; }
         else if (isAI(pid) && !S.luckyB) { S.luckyB = true; dmg = 0; addLog('log_lucky_b'); }
       }
       const wasFull = victim === 2 && S.hp[2] >= S.maxHp[2];
@@ -887,7 +885,7 @@ function useItem(name, pid) {
         if (pid === 1 && pve() && R('scope') && i >= 1) { S.know[1][i - 1] = S.mag[i - 1] ? 1 : 2; addLog('log_scope', {r: S.mag[i - 1] ? '$live' : '$blank'}, 1); }
       } else {
         addLog('log_mag_ai', {who});
-        if (R('insight') && Math.random() < 0.5) { S.know[1][i] = cur ? 1 : 2; addLog('log_insight', {r: RR}); fx.reveal = !!cur; }
+        if (R('insight')) { S.know[1][i] = cur ? 1 : 2; addLog('log_insight', {r: RR}); fx.reveal = !!cur; }
       }
       break;
     case 'beer': {
@@ -919,7 +917,7 @@ function useItem(name, pid) {
         addLog('log_oracle', {a: S.mag.length - a, r1: S.mag[a] ? '$live' : '$blank', b: S.mag.length - b, r2: S.mag[b] ? '$live' : '$blank'}, 1);
         break;
       }
-      { const j = rnd(S.mag.length - 1); S.know[pid][j] = S.mag[j] ? 1 : 2;
+      { const j = rnd(S.mag.length - 1); S.know[pid][j] = S.mag[j] ? 1 : 2; if (!hum && isAI(pid) && R('insight')) { S.know[1][j] = S.know[pid][j]; addLog('log_insight', {r: S.mag[j] ? '$live' : '$blank'}); }
         if (hum) addLog('log_phone', {n: S.mag.length - j, r: S.mag[j] ? '$live' : '$blank'}, pid); else addLog('log_phone_ai', {who}); }
       break;
     case 'pills':
@@ -1061,7 +1059,7 @@ async function aiStep() {
   else if (p === 0) target = 'self';
   else {
     /* test bot only: a devil's deal doubles a live shell into yourself, so ask for better odds (v78) */
-    target = p >= (BOT && me === 1 && S.gunmod === 'lucky' && S.luckyUsed !== S.loadNo ? Math.max(P.thr, 0.6) : BOT && me === 1 && (S.deal || S.sharedDeal) ? Math.min(P.thr, 0.34) : P.thr) ? 'enemy' : 'self';
+    target = p >= (BOT && me === 1 && S.gunmod === 'lucky' && S.luckyUsed !== S.loadNo && (S.luckyN || 0) < LUCKY_N ? Math.max(P.thr, 0.6) : BOT && me === 1 && (S.deal || S.sharedDeal) ? Math.min(P.thr, 0.34) : P.thr) ? 'enemy' : 'self';
     if (Math.random() < P.mistake) target = target === 'enemy' ? 'self' : 'enemy';
     if (S.saw === me) target = 'enemy';
   }
@@ -1573,7 +1571,7 @@ function render() {
   $('b-self').classList.toggle('cursed', ok && (S.deal || S.sharedDeal));
   $('b-self').classList.toggle('mini', ok && !S.deal && !S.sharedDeal && !!S.mini[S.turn]);
   $('t-self').textContent = t('shoot_self');
-  $('t-enemy').textContent = t('shoot_enemy', {who: pvp ? t('p' + (3 - S.turn)) : t('b_' + b)});
+  $('t-enemy').textContent = t('shoot_enemy', {who: pvp ? t('p' + (3 - S.turn)) : lang === 'en' ? 'the demon' : t('b_' + b)});
   if (ok) {
     const pid = S.turn, ce = dmgCalc(pid, 'enemy'), cs = dmgCalc(pid, 'self'), de = ce.net, ds = cs.net;
     const calc = pve() && R('calc'), pl = calc ? Math.round(liveProb(1) * 100) : 0;
