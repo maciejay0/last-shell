@@ -7,7 +7,7 @@ function showSetup(kind, go, chal) {
   show('ov-mode', `<h2 class="h" style="color:var(--gold)">${head}</h2><p>${sub}</p>
     <div class="msec">${t('setup_diff')}</div>
     <div class="seg" role="group">${diffs.map(d => `<button data-diff="${d}" class="${menuDiff === d ? 'on' : ''}">${t('diff_' + d)}</button>`).join('')}</div>
-    <div class="hint">${t('diffd_' + menuDiff)}</div>
+    <div class="hint">${t('diffd_' + menuDiff, {p: DIFF[menuDiff].php, a: DIFF[menuDiff].boss[0], b: DIFF[menuDiff].boss[4]})}</div>
     ${kind === 'camp' ? sysBlock() : ''}
     <button class="tog ${menuTwisted ? 'on' : ''}" id="m-tw"><span class="bx">${menuTwisted ? '✔' : ''}</span><span><b>${t('twisted')}</b><small>${t('twistd')}</small></span></button>
     <button class="mbtn red big" id="su-go">${t('setup_go')}</button>

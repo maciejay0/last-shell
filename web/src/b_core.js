@@ -143,7 +143,7 @@ function pf(p) {
   if (!PF.run) { PF.run = true; PF.last = performance.now(); requestAnimationFrame(pfLoop); }
 }
 function pfLoop(now) {
-  const dt = Math.min(0.04, (now - PF.last) / 1000) / (window.__PFSLOW || 1), c = PF.ctx; PF.last = now;
+  const dt = Math.max(0, Math.min(0.04, (now - PF.last) / 1000)) / (window.__PFSLOW || 1), c = PF.ctx; PF.last = now;
   c.clearRect(0, 0, PF.w, PF.h);
   PF.list = PF.list.filter(p => {
     if (p.delay > 0) { p.delay -= dt; return true; }

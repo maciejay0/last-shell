@@ -24,7 +24,7 @@ async def main():
     for d in ('easy','normal','hard'):
       for i in ('gambler','collector','priest','mimic','dealer','butcher'):
         hp[(d,i)]=await ev(f"(()=>{{const a=S.diff,b=S.boss.id,c=S.stage,e=S.boss.elite,f=S.fate;S.diff='{d}';S.boss.id='{i}';S.boss.elite=null;S.stage={5 if i in('mimic','dealer') else 2};S.fate='none';const h=bossHp();S.diff=a;S.boss.id=b;S.stage=c;S.boss.elite=e;S.fate=f;return h}})()")
-    print(hp); ok('HP: gambler / collector / priest +1, mimic above dealer', all(hp[(d,i)]==hp[(d,'butcher')]+(i=='priest' or d!='easy') for d in ('easy','normal','hard') for i in ('gambler','collector','priest')) and hp[('normal','mimic')]>hp[('normal','dealer')])
+    print(hp); EX={'gambler':(0,1,2),'collector':(1,2,2),'priest':(2,1,0)}; ok('HP: the offsets of v78 and v84, mimic above dealer', all(hp[(d,i)]==hp[(d,'butcher')]+EX[i][k] for k,d in enumerate(('easy','normal','hard')) for i in EX) and hp[('normal','mimic')]>hp[('normal','dealer')])
     # two talents to choose from
     r=await ev("(()=>{const c={};for(let i=0;i<400;i++){const o=talentOffer();if(o.length!==2)return 'len '+o.length;o.forEach(x=>c[x]=(c[x]||0)+1)}return Object.keys(c).length})()"); ok('talent offer: always 2, all five come up', r==5, r)
     print('errors',errs[:3]); await b.close(); print('BAD' if bad or errs else 'ALL OK',bad)

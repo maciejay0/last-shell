@@ -144,10 +144,11 @@ useItem = function (name, pid) {
   if (pid === 2 && pve() && R('signal') && jamBefore > 0 && !S.jam[2] && r.fx && r.fx.fail) { heal(1, 1); addLog('log_signal'); }
   if (!me) return r;
   if (ok) {
+    if (name === 'mirror' && R('funhouse')) { const it = rollItem(1); give(1, it); addLog('log_funhouse', {it: '#' + it}); }
     if (name === 'beer' && R('bartender') && r.fx.live && !S.barUsed) { S.barUsed = true; heal(1, 1); addLog('log_bartender'); }
     if (name === 'inverter' && R('flip') && S.mag[i0] === 1) { S.flipAt = i0 + 1; addLog('log_flip'); }
     if (name === 'phone' && R('redial') && Math.random() < 0.4) { S.items[1].phone++; addLog('log_redial'); }
-    if (name === 'magnifier' && R('detective') && S.know[1][i0] === 2 && S.mag.length > 1) {
+    if (name === 'magnifier' && R('detective') && S.mag.length > 1) {
       const pool = S.mag.map((_, j) => j).filter(j => j < i0 && !S.know[1][j]);
       if (pool.length) { const j = pick(pool); S.know[1][j] = S.mag[j] ? 1 : 2; addLog('log_detective', {n: S.mag.length - j, r: S.mag[j] ? '$live' : '$blank'}, 1); }
     }

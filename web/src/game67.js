@@ -255,7 +255,7 @@ hurt = function (pid, dmg, pierce) { return _hurt67.call(this, pid, dmg, pierce 
 { const f = beginTurn; beginTurn = function (pid) { if (S) S.itemsTurn = 0; return f.apply(this, arguments); }; }
 { const f = demonShot; demonShot = function (pid, target, live) { if (pid === 1 && live) S.itemsTurn = 0; return f.apply(this, arguments); }; }
 /* ember: a sawn-off shot that leaves a demon staggering gives the saw back */
-{ const f = addLog; addLog = function (k) { const r = f.apply(this, arguments); if (k === 'log_stagger' && S && pve() && S.turn === 1 && S.saw === 1 && R('ember')) { give(1, 'saw'); trig('rel', 'ember', t('tx_saw')); } return r; }; }
+/* ember: see bal84.js */
 /* like the Confessor it starts higher than its stage: nothing it does costs it HP, and every live shell is yours */
 const _bossHp67 = bossHp;
 bossHp = function () { return _bossHp67.apply(this, arguments) + (S.boss && S.boss.id === 'crawler' ? (S.diff === 'easy' ? 1 : 2) : 0); };

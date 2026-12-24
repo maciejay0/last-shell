@@ -5,6 +5,7 @@
    Cuffs (or a stagger) hold the count for a turn. At half of their combined HP they swap masks, and again on every load after that. ---------- */
 BOSSES.twins = {icon: '🎭', style: 'standard'};
 BOSS_IDS.splice(BOSS_IDS.indexOf('dealer'), 0, 'twins'); BOSS_POOL.push('twins');
+const TW_NOEV = ['blood']; /* v84: ending your turn on every blank against two shooters cost 12 points of win rate */
 const TW_CD = 2; /* turns the survivor needs */
 const LAUGH = 0, WEEP = 1, twOther = i => 1 - i;
 const twOn = () => !!(dm('twins') && S.tw);
@@ -101,7 +102,7 @@ fire = function (target) {
   twAskHide();
   if (twOn() && S.turn === 1) { if (BOT) S.tw.aim = twBotAim(); if (!twAlive(S.tw.aim)) S.tw.aim = twOther(S.tw.aim); if (!BOT) twLook(); }
   /* nine lives: once a duel, a shell that would kill you by your own hand turns out blank */
-  if (S && pve() && S.turn === 1 && target === 'self' && R('cat9') && !S.cat9 && !noDuel() && S.mag[S.mag.length - 1] === 1 && !(ev('misfire') && S.jamFirst) && dmgCalc(1, 'self').net >= S.hp[1]) {
+  if (S && pve() && S.turn === 1 && target === 'self' && R('cat9') && !S.cat9 && !noDuel() && S.mag[S.mag.length - 1] === 1 && !(ev('misfire') && S.jamFirst)) {
     S.cat9 = true; const i = S.mag.length - 1; S.mag[i] = 0; if (S.know[1][i]) S.know[1][i] = 2; if (S.know[2] && S.know[2][i]) S.know[2][i] = 2; if (S.mods) S.mods[i] = 0; trig('rel', 'cat9', t('tx_cat9'));
   }
   return _fire68.apply(this, arguments);
@@ -220,8 +221,7 @@ const _useItem68 = useItem;
 useItem = function (name, pid) {
   const r = _useItem68.apply(this, arguments);
   if (pid === 1 && S && pve() && r && r.st === 'used') {
-    if (name === 'mirror' && r.fx && r.fx.stolen) S.snare = r.fx.stolen;
-    else if (S.snare === name) { S.snare = null; if (R('snare')) { S.snareOn = true; trig('rel', 'snare', t('tx_snare')); } }
+    if (name === 'mirror' && r.fx && r.fx.stolen && R('snare')) { S.snareOn = true; trig('rel', 'snare', t('tx_snare')); }
     const U = S.turnUse || (S.turnUse = {}); U[name] = (U[name] || 0) + 1;
     if (U[name] === 2 && R('echocan') && oncePerLoad('echocan')) { give(1, name); trig('rel', 'echocan', t('tx_echocan', {it: ICON[name]})); render(); }
   }

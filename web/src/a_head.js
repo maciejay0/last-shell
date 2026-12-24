@@ -9,7 +9,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v83';
+const VERSION = 'v84';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -24,9 +24,9 @@ const ITEM_CHANCE = (() => { const tot = ITEMS.reduce((s, k) => s + ITEM_W[k], 0
 
 /* ---------- difficulty table (also printed in the rules) ---------- */
 const DIFF = {
-  easy:   {php: 11, boss: [3, 4, 5, 6, 7],  heal: 99, pItems: '2', bItems: [1, 1, 1, 1, 1], mist: [0.34, 0.28, 0.24, 0.2, 0.17], smartFrom: 3},
-  normal: {php: 10, boss: [4, 5, 6, 7, 12],  heal: 4,  pItems: '2·1', bItems: [1, 1, 1, 1, 1], mist: [0.22, 0.16, 0.12, 0.08, 0.05], smartFrom: 2},
-  hard:   {php: 8,  boss: [4, 6, 7, 7, 12], heal: 3,  pItems: '2·1', bItems: [1, 1, 1, '2·1', '2·1'], mist: [0.16, 0.12, 0.08, 0.06, 0.04], smartFrom: 1}
+  easy:   {php: 10, boss: [4, 6, 7, 9, 12],  heal: 99, pItems: '2', bItems: [1, 1, 1, 1, 1], mist: [0.34, 0.28, 0.24, 0.2, 0.17], smartFrom: 3},
+  normal: {php: 10, boss: [4, 6, 7, 8, 13],  heal: 4,  pItems: '2·1', bItems: [1, 1, 1, 1, 1], mist: [0.22, 0.16, 0.12, 0.08, 0.05], smartFrom: 2},
+  hard:   {php: 8,  boss: [4, 6, 7, 8, 12], heal: 3,  pItems: '2·1', bItems: [1, 1, 1, '2·1', '2·1'], mist: [0.16, 0.12, 0.08, 0.06, 0.04], smartFrom: 1}
 };
 const DEAL_BASE = 0.18;
 
@@ -44,6 +44,7 @@ const ITEM_SKIN_NEED = 12;
 /* ---------- v29 data ---------- */
 const AMMO = {burst: '💥', pierce: '🗡️', freeze: '❄️', poison: '☠️', hex: '🕸️'};
 const CURSES = {cblood: '🩸', ctime: '⌛', cblind: '🌑', csoul: '👻'};
+const LUCKY_N = 3; /* v84: how often a duel the charm saves you — without an end to it a duel need never end */
 const GUN_MODS = {none: '▫️', longbarrel: '📏', scope: '🔭', bigmag: '🧱', trigger: '⚡', lucky: '🍀'};
 const ELITE_PASSIVES = ['armored', 'stocked', 'regen', 'sharp'];
 const ROUTE_NODES = {battle: '⚔️', shop: '🛒', clinic: '🏥', elite: '💀', mystery: '❓'};
@@ -53,8 +54,8 @@ const DEALER_RULES = ['firstlive', 'armorfeed', 'noselfkeep', 'special'];
 const CHALLENGES = [
   {id: 'noheal', icon: '🚫', rules: {ban: ['smoke', 'pills']}},
   {id: 'nointel', icon: '🙈', rules: {ban: ['magnifier', 'phone']}},
-  {id: 'double', icon: '🎴', rules: {double: true}},
-  {id: 'glass3', icon: '💔', rules: {maxHp: 4}},
+  {id: 'double', icon: '🎴', rules: {double: true, bossHp: 2}},
+  {id: 'glass3', icon: '💔', rules: {maxHp: 5}},
   {id: 'cursed', icon: '☠️', rules: {cursed: true}},
   {id: 'feast', icon: '🍖', rules: {bossItem: 1}}
 ];
