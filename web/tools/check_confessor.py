@@ -1,4 +1,4 @@
-"""v66 rules check: the Confessor's statements, naming the truth, loot relics. python3 priest66.py [URL]"""
+"""v66 rules check: the Confessor's statements, naming the truth, loot relics. python3 check_confessor.py [URL]"""
 import asyncio, sys, os, json
 from playwright.async_api import async_playwright
 URL=sys.argv[1] if len(sys.argv)>1 else 'file://'+os.path.abspath(os.path.join(os.path.dirname(__file__),'..','index.html'))
@@ -38,7 +38,8 @@ async def main():
         a=json.loads(await ev("JSON.stringify([S.boss.phase2,S.psm&&S.psm.id>window.__id0,S.psm&&S.psm.s.length,S.mag.length,S.turn,canAct()])")); ck('enrage after naming: new statements, still your turn',a[0] and a[4]==1 and (a[1] or a[3]<2 or a[2] is None),a); print('    ',a)
         # silent load
         await start(); await ev("void (S.hp[2]=1,S.maxHp[2]=5,S.boss.phase2=true,S.mag=[],S.know={1:[],2:[]},S.tgDone=true,startLoad())"); await pg.wait_for_timeout(500); x=await ev("[S.hp[2],S.loadNo]"); ck('not named: he heals 1',x[0]>=2,x)
-        await start(); r=json.loads(await ev("(()=>{S.hp[2]=2;S.maxHp[2]=5;S.boss.phase2=true;const N=S.psm.o.length,d=psDoor(S.psm.o),out=[];while(S.mag.length>1){S.mag.pop();out.push(psOn()?1:0)}psShut();psShut();return JSON.stringify([N,d,out,S.hp[2],S.psm.shut])})()")); ck('the booth shuts once over half is gone, one heal',r[2]==[1 if i+1<r[1] else 0 for i in range(r[0]-1)] and r[3]==3 and r[4],r)
+        await start(); r=json.loads(await ev("(()=>{S.hp[2]=2;S.maxHp[2]=5;S.mag=[0,1,0,1,1];S.know={1:[0,0,0,0,0],2:[0,0,0,0,0]};psSpeak();S.turn=2;S.mag.pop();S.mag.pop();S.mag.pop();psShut();const a=[S.psm.shut||false,S.hp[2]];S.turn=1;psShut();a.push(psOn(),S.psm.shut||false);S.mag.pop();psShut();a.push(psOn(),S.psm.shut,S.hp[2]);return JSON.stringify(a)})()")); ck('he fires first past the door: you still get one chance',r==[False,2,True,False,False,True,3],r)
+        await start(); r=json.loads(await ev("(()=>{S.hp[2]=2;S.maxHp[2]=5;S.boss.phase2=true;const N=S.psm.o.length,d=psDoor(S.psm),out=[];while(S.mag.length>1){S.mag.pop();out.push(psOn()?1:0)}psShut();psShut();return JSON.stringify([N,d,out,S.hp[2],S.psm.shut])})()")); ck('the booth shuts once half is gone, one heal',r[1]==max(1,r[0]//2) and r[2]==[1 if i+1<r[1] else 0 for i in range(r[0]-1)] and r[3]==3 and r[4],r)
         # loot
         r=json.loads(await ev("(()=>{const f=S.rel;S.rel={};const e=eligible().filter(i=>REL[i].loot).length;const L=lootOf('priest').length;const w=withLoot(['a','b','c']);S.fate='blind';const bl=lootOf('priest');S.fate=null;S.rel=f;return JSON.stringify([e,L,w.length,REL[w[0]].loot,bl])})()")); ck('loot: only from him, one slot, blind fate drops intel ones',r[0]==0 and r[1]==4 and r[2]==3 and r[3]=='priest' and r[4]==['nerve'],r)
         await start(); r=json.loads(await ev("(()=>{S.rel={vanguard:1};S.armor[1]=0;S.opl={};S.mag=[1,0,1];S.know[1]=[0,0,0];knowCur(1);psGuard();const a=S.armor[1];psGuard();return JSON.stringify([a,S.armor[1]])})()")); ck('first line: +1 armor once a load',r==[1,1],r)
