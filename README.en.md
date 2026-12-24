@@ -11,7 +11,7 @@
 **▶ Play online:** https://maciejay0.github.io/last-shell/web/
 (Offline: download [`web/index.html`](web/index.html) together with the `vo/` folder next to it and open `index.html` in a browser)
 
-Current version: **v74** · see [CHANGELOG.md](CHANGELOG.md)
+Current version: **v76** · see [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30-second trailer
 
@@ -52,6 +52,8 @@ Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature m
 | ⛪ The Confessor | Confession: two statements a load, one true; name it before the booth shuts and he bleeds, name wrong and you do (new in v66) |
 | 🕷️ The Crawler | The corridor: it has no gun and crawls at you along floor or ceiling; live shells where it is, blanks where it isn't (new in v67) |
 | 🎭 The Twins | Double act: two lives taking turns, you pick the target; when one falls the other picks her up again (new in v68) |
+| 🍽️ The Glutton | Cooking: nobody shoots; feed him shells and items until the dish blows up in his belly (new in v75) |
+| ⚖️ The Weigher | The scale: nobody shoots; you each sit on a pan, the heavier side falls, and your items count (new in v76) |
 | 🃏 Dealer (stage 5) | Copies your relics; in rage it fires two events at once and announces a new rule |
 | 🪞 The Mirror (stage 5, instead of the Dealer) | Copies your relics and gets every item you get |
 | 👁 The Pale One (hidden stage 6) | Every live shell it fires is a random special shell; it never misses |
@@ -81,7 +83,7 @@ Table events on your turn, demon attacks on theirs: 15 short mini-games, from sh
 - A door cinematic on victory, short scenes on the route and in the clinic.
 
 ### Collection and modes
-- Codex, 45 achievements, gun skins, table cloths, item effects.
+- Codex, 50 achievements, gun skins, table cloths, item effects.
 - Daily run, 6 rule challenges, stats and replays of recent duels.
 - Easy, Normal, Hard and a Twisted mode; new players can switch systems on one by one.
 
@@ -110,7 +112,7 @@ cd web && ./build.sh
 ## 📁 Layout
 | Path | Contents |
 | :--- | :--- |
-| `web/` | **Current web version v74**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
+| `web/` | **Current web version v76**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
 | `archive/godot-prototype/` | Early Godot prototype |
 | `archive/early-web-devlog/` | Early web builds, design notes, assets |
 
