@@ -134,17 +134,6 @@ pickOrder = function () {
   if (!BOT && (runCfg.kind || 'camp') === 'camp' && stats.duels > 0 && !store.get('br_new_twins', false) && Array.isArray(o) && o.length >= 4 && !o.slice(0, 4).includes('twins')) { const keep = [['priest', 'br_new_priest'], ['crawler', 'br_new_crawler']].filter(x => !store.get(x[1], false)).map(x => x[0]); const i = [3, 2, 1, 0].filter(j => !keep.includes(o[j])); o[i[0]] = 'twins'; }
   return o;
 };
-/* their attack: cut the right strings */
-const _applyQte68 = applyQte;
-applyQte = function (q, res) {
-  let line = _applyQte68.apply(this, arguments);
-  if (q.id === 'tangle' && S) {
-    if (res === 'fail') { qteHurt(1); const k = stealItem(1, 2); line = t(k ? 'qr_tangle_f' : 'qr_tangle_f0', {it: k ? ICON[k] : ''}); }
-    if (res === 'perfect') deal(1, 1);
-  }
-  return line;
-};
-
 /* ---- the panel over your hand: one card each ---- */
 (() => {
   const s = document.createElement('style');

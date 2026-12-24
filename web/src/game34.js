@@ -60,7 +60,7 @@ function mgRun(id, h) {
     bt.addEventListener('pointerup', bu); bt.addEventListener('pointercancel', bu); bt.addEventListener('contextmenu', ev => ev.preventDefault());
   });
   window.__qkey = (code, down, rep) => {
-    if (g.wait) { if (down && !rep && ['Space', 'Enter', 'NumpadEnter'].includes(code)) go(); return true; }
+    if (g.wait) { if (down && !rep && h.no && ['Escape', 'Backspace', 'KeyN'].includes(code)) { h.no(); return true; } if (down && !rep && ['Space', 'Enter', 'NumpadEnter'].includes(code)) go(); return true; }
     if (down) g.held.add(code); else g.held.delete(code);
     if (live() && !rep && G.key) G.key(g, code, down);
     return true;
