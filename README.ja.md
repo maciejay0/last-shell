@@ -15,7 +15,7 @@
 
 ## 🎬 30 秒トレーラー
 
-<p align="center"><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4"><img src="docs/promo_preview.gif" width="270" alt="最後の一発 トレーラー：悪魔を撃つ、ナイフ QTE、サイコロ勝負"></a></p>
+<p align="center"><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4"><img src="docs/promo_preview.gif" width="270" alt="最後の一発 トレーラー：悪魔を撃つ、特別な悪魔、処刑シーン"></a></p>
 <p align="center"><b><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4">▶ トレーラーを見る（音声あり）</a></b> · <a href="docs/promo.mp4">mp4 をダウンロード</a> · <a href="docs/promo_cover.jpg">カバー画像</a></p>
 <p align="center"><sub>トレーラーは中国語です。ゲーム本体は 中文 / English / 日本語 を切り替えられます。</sub></p>
 

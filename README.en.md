@@ -15,7 +15,7 @@ Current version: **v84** · see [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30-second trailer
 
-<p align="center"><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4"><img src="docs/promo_preview.gif" width="270" alt="Last Shell trailer preview: shooting a demon, knife QTE, dice table game"></a></p>
+<p align="center"><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4"><img src="docs/promo_preview.gif" width="270" alt="Last Shell trailer preview: shooting a demon, the special demons, the execution page"></a></p>
 <p align="center"><b><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4">▶ Watch the full trailer (with sound)</a></b> · <a href="docs/promo.mp4">Download mp4</a> · <a href="docs/promo_cover.jpg">Cover image</a></p>
 <p align="center"><sub>The trailer is in Chinese; the game itself switches between 中文 / English / 日本語.</sub></p>
 

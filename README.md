@@ -15,7 +15,7 @@
 
 ## 🎬 30 秒宣传片
 
-<p align="center"><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4"><img src="docs/promo_preview.gif" width="270" alt="最后一发 宣传片预览：对恶魔开枪、飞刀 QTE、赌桌猜大小"></a></p>
+<p align="center"><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4"><img src="docs/promo_preview.gif" width="270" alt="最后一发 宣传片预览：对恶魔开枪、特殊恶魔、处决漫画"></a></p>
 <p align="center"><b><a href="https://maciejay0.github.io/last-shell/docs/promo.mp4">▶ 观看完整宣传片（有声音）</a></b> · <a href="docs/promo.mp4">下载 mp4</a> · <a href="docs/promo_cover.jpg">封面图</a></p>
 
 ---
