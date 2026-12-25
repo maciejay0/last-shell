@@ -8,15 +8,15 @@
 @media (max-height:520px){.qbtn2{min-height:44px;font-size:17px}}
 /* landscape phones: the box was taller than the screen (402 px on a 390 px screen even before the buttons), so it goes
    two columns — title, rules and keys on the left, the game (and its buttons) on the right, the timer along the bottom */
-@media (orientation:landscape) and (max-height:520px){
+@media (orientation:landscape) and (max-height:700px){
   .qte .qbox{width:min(96vw,860px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"hd w" "ins w" "kb w" "tm tm";
     grid-template-rows:auto auto 1fr auto;column-gap:14px;row-gap:6px;align-items:start;justify-items:stretch;padding:10px}
   .qte .qhd{grid-area:hd}.qte .qins{grid-area:ins}.qte .qkb{grid-area:kb}.qte .qw{grid-area:w;align-self:center}.qte .qtime{grid-area:tm}
   .qte .qhd small{display:-webkit-box}
   .qte .qbox.qbox .qhd small:not(.open){-webkit-line-clamp:4;font-size:12px}
   .qte .qins{font-size:12.5px}
-  .qte .qcv{width:auto;max-width:none;height:min(300px,calc(100vh - 78px),calc((100vw - 300px) / 1.5))}
-  .qte .qw:has(.qbtns) .qcv,.qte .qw:has(.qbtn) .qcv{height:min(260px,calc(100vh - 128px),calc((100vw - 300px) / 1.5))}
+  .qte .qcv{width:auto;max-width:none;height:min(360px,calc(100vh - 78px),calc((100vw - 300px) / 1.5))}
+  .qte .qw:has(.qbtns) .qcv,.qte .qw:has(.qbtn) .qcv{height:min(320px,calc(100vh - 128px),calc((100vw - 300px) / 1.5))}
 }`;
   document.head.appendChild(s);
 })();
