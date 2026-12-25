@@ -63,13 +63,14 @@ startLoad = function () {
   if (!S || !pve() || S.loadNo === before || !S.mag.length) return r;
   S.penUsed = false;
   let n = 0;
-  const demo = S.talent === 'demo' && oddLoad(); /* v78: loads 1, 3, 5… — every load made it better than any other talent */
+  const demo = S.talent === 'demo';
   if (demo) n++;
   if (R('nitro')) n++;
   if (set4('blast')) n++;
   for (let k = 0; k < n; k++) { const tal = k === 0 && demo; if (!plantShell(tal ? '$t_demo' : k === 0 && R('nitro') ? '$rl_nitro' : '$tag_blast', tal ? ['pierce', 'freeze', 'poison'] : null)) break; }
   if (R('spotter')) {
-    let c = 0; S.mag.forEach((x, j) => { if (x === 1 && S.know[1][j] === 1 && !S.mods[j] && Math.random() < 0.5) { S.mods[j] = pick(BLAST_AMMO); c++; } });
+    { const L = S.mag.map((x, j) => j).filter(j => S.mag[j] === 1 && S.know[1][j] !== 1); if (L.length) S.know[1][pick(L)] = 1; }
+    let c = 0; S.mag.forEach((x, j) => { if (x === 1 && S.know[1][j] === 1 && !S.mods[j]) { S.mods[j] = pick(BLAST_AMMO); c++; } });
     if (c) addLog('log_spotter', {n: c}, 1);
   }
   if (set2('blast')) { let c = 0; S.mag.forEach((x, j) => { if (x === 1 && S.mods[j] && S.know[1][j] !== 1) { S.know[1][j] = 1; c++; } }); if (c) addLog('log_fuse', {n: c}, 1); }
@@ -94,11 +95,12 @@ calcDamage = function (c) {
   const meHit = pid === 1 && target === 'enemy', victim = target === 'self' ? pid : 3 - pid;
   const adds = (c.adds || []).slice();
   if (meHit) {
-    if (S.talent === 'martyr' && nCurse()) adds.push(['martyr', nCurse() >= 3 ? 2 : 1]);
+    if (S.talent === 'martyr' && nCurse() && !S.fire86) adds.push(['martyr', 1]);
     if (R('crown')) adds.push(['crown', 1]);
     if (R('stigma') && S.stig) adds.push(['stigma', 1]);
     if (mod && R('deton')) adds.push(['deton', 1]);
-    if (mod && set4('blast')) adds.push(['blast4', 2]);
+    if (mod && set4('blast')) adds.push(['blast4', 1]);
+    if (R('chainrx') && S.chain86) adds.push(['chainrx', 2]);
   }
   let armor = c.armor;
   if (victim === 1 && mod && suitOn()) { const k = adds.findIndex(a => a[0] === 'burst'); if (k >= 0) adds.splice(k, 1); if (mod === 'pierce') armor = S.armor[1] || 0; }
@@ -110,7 +112,7 @@ hurt = function (pid, dmg, pierce) {
   const lost = _hurt50(pid, dmg, pierce);
   if (lost && pid === 1 && pve()) {
     if (R('stigma')) { if (!S.stig) trig('rel', 'stigma', t('tx_next1')); S.stig = true; }
-    if (R('penance') && !S.penUsed && (S.armor[1] || 0) < 3) { S.penUsed = true; S.armor[1] = (S.armor[1] || 0) + 1; addLog('log_penance'); }
+    if (R('penance') && !S.penUsed && (S.pen86 || 0) < 2 && (S.armor[1] || 0) < 3) { S.penUsed = true; S.pen86 = (S.pen86 || 0) + 1; S.armor[1] = (S.armor[1] || 0) + 1; addLog('log_penance'); }
   }
   return lost;
 };
@@ -127,14 +129,12 @@ hl = function (e) {
   if (!S || !pve() || !e || e[0] !== 'S' || e[1] !== 1) return;
   const [, , self, live, dealt, mod] = e;
   if (!self && live && S.stig) S.stig = false;
+  if (!self && live) S.chain86 = false;
   if (!self && live && dealt && mod) {
-    if (R('quake') && oncePerLoad('quake')) { deal(1, 1); addLog('log_quake'); }
-    if (R('chainrx') && BLAST_AMMO.includes(mod)) {
-      const js = S.mag.map((x, j) => j).filter(j => S.mag[j] === 1 && !S.mods[j]);
-      if (js.length) { const j = js[js.length - 1]; S.mods[j] = mod; S.know[1][j] = 1; addLog('log_chainrx', {n: S.mag.length - j, a: '$am_' + mod}, 1); }
-    }
+    if (R('quake')) { deal(1, 1); heal(1, 1); addLog('log_quake'); }
+    if (R('chainrx')) { S.chain86 = true; trig('rel', 'chainrx', t('tx_next2')); }
   }
-  if (self && !live && R('mass') && (S.deal || S.sharedDeal || S.miniWin50) && nCurse()) { const k = 1; deal(1, k); heal(1, 1); addLog('log_mass', {n: k}); }
+  if (self && !live && R('mass') && nCurse() && oncePerLoad('mass')) { const h = S.hp[1] < S.maxHp[1]; deal(1, 1); if (h) heal(1, 1); trig('rel', 'mass', t(h ? 'tx_mass2' : 'tx_plus1')); }
   S.miniWin50 = false;
 };
 /* the guts mini-deal is spent inside fire(); note it before the shot so Black Mass can see it */
@@ -154,8 +154,8 @@ startDuel = function () {
   if (S && pve() && S.talent === 'martyr' && !S.martyrInit) { S.martyrInit = true; if (S.sys) S.sys.curse = true; if (!nCurse()) { const c = freshCurse(); if (c) addCurse(c); } }
   const r = _startDuel50.apply(this, arguments);
   if (S && pve()) {
-    S.martyrUsed = false; S.stig = false;
-    if (set2('sac') && nCurse()) S.armor[1] = Math.min(3, (S.armor[1] || 0) + (nCurse() >= 3 ? 2 : 1));
+    S.martyrUsed = false; S.stig = false; S.chain86 = false; S.pen86 = 0;
+    if (set2('sac') && nCurse()) S.armor[1] = Math.min(3, (S.armor[1] || 0) + 1);
   }
   return r;
 };
@@ -163,7 +163,7 @@ const _applyRelic50 = applyRelic;
 applyRelic = function (id) {
   _applyRelic50(id);
   if (SAC_NEW_CURSE.includes(id)) takeCurse('$rl_' + id);
-  if (id === 'bloodbond') { S.maxHp[1] += 2; heal(1, 2); }
+  if (id === 'bloodbond') { S.maxHp[1] += 1; heal(1, 2); }
 };
 const _showReward50 = showReward;
 showReward = function () {

@@ -1,4 +1,4 @@
-"""v68 rules check: the Twins' turns, targets, falls and returns, masks, attack and loot. python3 check_twins.py [URL]"""
+"""v68 rules check: the Twins' turns, targets, falls and returns, masks, attack and loot. python3 twins68.py [URL]"""
 import asyncio, sys, os, json
 from playwright.async_api import async_playwright
 URL=sys.argv[1] if len(sys.argv)>1 else 'file://'+os.path.abspath(os.path.join(os.path.dirname(__file__),'..','index.html'))
@@ -59,9 +59,9 @@ async def main():
         # loot
         x=await js("[lootOf('twins').length,eligible().filter(i=>REL[i].loot).length]"); ck('loot: 4 of its own',x==[4,0],x)
         await start("S.rel={twobarrel:1}"); await mag('[0,0,0,1]'); await shoot(0); await pg.wait_for_timeout(60); a=await st(); ck('double barrel: the other one takes 1',a['tw']['hp'][0]==5 and a['tw']['falls']==0 and (a['tw']['hp'][1]==5 or 'log_tw_heal' in a['log']),a)
-        await start("S.rel={echocan:1},S.items[1].beer=2,S.mag=[0,1,0,1,0,1,0]"); x=await js("(()=>{useItem('beer',1);const a=S.items[1].beer;useItem('beer',1);return [a,S.items[1].beer]})()"); ck('echo can: one comes back',x==[1,1],x)
+        await start("S.rel={echocan:1},S.items[1].beer=2,S.mag=[0,1,0,1,0,1,0]"); x=await js("(()=>{const R=Math.random;Math.random=()=>0.1;useItem('beer',1);const a=S.items[1].beer;useItem('beer',1);Math.random=R;return [a,S.items[1].beer]})()"); ck('echo can: the first one of a load can come back (v86)',x==[2,1],x)
         await start("S.rel={snare:1},S.items[1].mirror=1,S.items[2].smoke=1,S.hp[1]=5"); x=await js("(()=>{const r=useItem('mirror',1);const u=useItem('smoke',1);return [r,S.snareOn,u,S.hp,S.items]})()"); ck('snare: stolen and used',x[1] is True,x)
-        await start("S.rel={cat9:1},S.hp[1]=1,S.boss.phase2=true"); await mag('[0,0,1]'); await pg.click('#b-self'); await wait(); x=await js("[S.hp[1],S.cat9,S.over]"); ck('nine lives: the last shell turns blank',x[0]==1 and x[1] is True and not x[2],x)
+        await start("S.rel={cat9:1},S.hp[1]=1,S.boss.phase2=true"); await mag('[0,0,1]'); await pg.click('#b-self'); await wait(); x=await js("[S.hp[1],S.cat9,S.over]"); ck('nine lives: the last shell turns blank',x[0]==1 and x[1]>0 and not x[2],x)
         # other demons untouched
         await ev("void (hideAll(),newRun('pve','luck',null,'none'),__game.forceBoss('butcher'))"); await pg.wait_for_timeout(1200); x=await js("[S.tw,document.querySelector('#twp').className,TWQ.on,document.body.classList.contains('twd'),SC.twBars||null]"); ck('gone with another demon',x==[None,'',False,False,None],x)
         ck('no errors',not errs,errs[:3]); await b.close(); print('FAILED' if bad else 'ALL OK',bad); sys.exit(1 if bad else 0)

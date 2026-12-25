@@ -9,7 +9,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v85';
+const VERSION = 'v86';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -24,9 +24,9 @@ const ITEM_CHANCE = (() => { const tot = ITEMS.reduce((s, k) => s + ITEM_W[k], 0
 
 /* ---------- difficulty table (also printed in the rules) ---------- */
 const DIFF = {
-  easy:   {php: 10, boss: [4, 6, 7, 9, 12],  heal: 99, pItems: '2', bItems: [1, 1, 1, 1, 1], mist: [0.34, 0.28, 0.24, 0.2, 0.17], smartFrom: 3},
-  normal: {php: 10, boss: [4, 6, 7, 8, 13],  heal: 4,  pItems: '2·1', bItems: [1, 1, 1, 1, 1], mist: [0.22, 0.16, 0.12, 0.08, 0.05], smartFrom: 2},
-  hard:   {php: 8,  boss: [4, 6, 7, 8, 12], heal: 3,  pItems: '2·1', bItems: [1, 1, 1, '2·1', '2·1'], mist: [0.16, 0.12, 0.08, 0.06, 0.04], smartFrom: 1}
+  easy:   {php: 10, boss: [5, 7, 10, 14, 17],  heal: 99, pItems: '2', bItems: [1, 1, 1, 1, 1], mist: [0.34, 0.28, 0.24, 0.2, 0.17], smartFrom: 3},
+  normal: {php: 10, boss: [4, 7, 10, 12, 18],  heal: 4,  pItems: '2·1', bItems: [1, 1, 1, 1, 1], mist: [0.22, 0.16, 0.12, 0.08, 0.05], smartFrom: 2},
+  hard:   {php: 8,  boss: [4, 7, 10, 12, 18], heal: 3,  pItems: '2·1', bItems: [1, 1, 1, '2·1', '2·1'], mist: [0.16, 0.12, 0.08, 0.06, 0.04], smartFrom: 1}
 };
 const DEAL_BASE = 0.18;
 
@@ -70,7 +70,7 @@ const REL = {
   sharp:{icon:'🔪',tag:'fire',r:2}, chainsaw:{icon:'⛓️',tag:'fire',r:1}, slaughter:{icon:'🥩',tag:'fire',r:2}, hollow:{icon:'🎯',tag:'fire',r:1}, overkill:{icon:'💢',tag:'fire',r:2},
   insight:{icon:'🧠',tag:'intel',r:1}, prophet:{icon:'🔮',tag:'intel',r:1}, scope:{icon:'🔭',tag:'intel',r:2}, calc:{icon:'🧮',tag:'intel',r:1}, oracle:{icon:'☎️',tag:'intel',r:2},
   coin:{icon:'🪙',tag:'luck',r:1}, dice:{icon:'🎲',tag:'luck',r:1}, jackpot:{icon:'🎰',tag:'luck',r:2}, streak:{icon:'🍀',tag:'luck',r:1}, allin:{icon:'♠️',tag:'luck',r:2},
-  maxhp:{icon:'🦺',tag:'tank',r:1,rep:true}, chain:{icon:'🚬',tag:'tank',r:1}, adren:{icon:'💉',tag:'tank',r:1}, leech:{icon:'🦇',tag:'tank',r:2}, thorns:{icon:'🌵',tag:'tank',r:2},
+  maxhp:{icon:'🦺',tag:'tank',r:2,rep:true}, chain:{icon:'🚬',tag:'tank',r:1}, adren:{icon:'💉',tag:'tank',r:1}, leech:{icon:'🦇',tag:'tank',r:2}, thorns:{icon:'🌵',tag:'tank',r:2},
   bag:{icon:'🎒',tag:'ctrl',r:2,max:2}, keys:{icon:'🗝️',tag:'ctrl',r:1}, thief:{icon:'🧤',tag:'ctrl',r:2}, stock:{icon:'📦',tag:'ctrl',r:1}, jamsteal:{icon:'📡',tag:'ctrl',r:1},
   mark:{icon:'🩸',tags:['intel','fire'],r:4}, gunsmith:{icon:'🔧',tags:['ctrl','intel'],r:4}, warhead:{icon:'🧨',tag:'fire',r:2}, gshield:{icon:'🛡️',tags:['luck','tank'],r:4}, recycler:{icon:'♻️',tags:['ctrl','tank'],r:4},
   coldshot:{icon:'❄️',tags:['fire','ctrl'],r:4}, readbet:{icon:'🎴',tags:['intel','luck'],r:4}, reactive:{icon:'⚡',tags:['tank','fire'],r:4},

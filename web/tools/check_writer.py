@@ -82,8 +82,8 @@ async def main():
         await st('hy yh:m hd hs',[1,0,1,0]); await G("S.sc.sw=1;save()"); r=await J("(store.get(SAVE_KEY)||{}).sc||{}"); ck('the script is in the save',[a['k'] for a in r.get('acts',[])]==['hy','yh','hd','hs'] and r.get('sw')==1,r)
         # loot
         await st('yh',[1,0,1],know=[0,0,0],extra="S.rel={earshot:1};S.oncePL={};"); await G("awaitAction()"); ck('keen ear',await G("S.know[1][S.mag.length-1]")==1)
-        await st('yh hy',[1,0,1,1],'inverter',know=[1,2,0,0],extra="S.rel={reveng:1};"); await item('inverter',0); ck('reverse engineering',await G("S.know[1].filter(x=>!x).length")==1)
-        await st('yy yh',[0,1,0,0],extra="S.rel={nagant:1};"); await show(); ck('russian revolver: +1',await G("S.hp[2]")==7,await G("S.hp[2]"))
+        await st('yh hy',[1,0,1,1],'inverter',know=[1,2,0,0],extra="S.rel={reveng:1};"); await item('inverter',0); ck('reverse engineering: 2 shells (v86)',await G("S.know[1].filter(x=>!x).length")==0)
+        await st('yy yh',[0,1,0,0],extra="S.rel={nagant:1};"); await show(); ck('russian revolver: +2 (v86)',await G("S.hp[2]")==6,await G("S.hp[2]"))
         # names
         r=await J("BOSS_IDS.map(b=>TEXT.zh['b_'+b])"); ck('fifteen names of four characters',len(r)==15 and all(len(x)==4 for x in r),r)
         # mini-games in the codex

@@ -155,7 +155,7 @@ const TRIG_LOG = {
   log_take_curse: p => { const r = String(p.r); return r.startsWith('$rl_') ? ['rel', r.slice(4), t('tx_take_curse', p)] : null; },
   /* sets */
   log_undying: p => ['set', 'tank:4', t('tx_undying')], log_gambler_god: p => ['set', 'luck:4', t('tx_dicegod')], log_free: p => ['set', 'ctrl:4', t('tx_free', p)], log_martyr: p => ['set', 'sac:4', t('tx_martyr', p)], log_fuse: ['set', 'blast:2'],
-  log_hint: p => [R('thirdeye') ? 'rel' : 'set', R('thirdeye') ? 'thirdeye' : 'intel:2', trigText('log_hint', p)],
+  log_hint: ['set', 'intel:2'],
   /* curses, gun mods */
   log_cblood: p => ['curse', 'cblood', t('tx_cblood')], log_cblind: p => ['curse', 'cblind', t('tx_cblind')],
   log_lucky: p => ['gun', 'lucky', t('tx_lucky')], log_lucky_b: p => ['gun', 'lucky', t('tx_lucky_b')],
@@ -204,7 +204,7 @@ addLog = function (k, p, priv) {
 function dealWhy() {
   if (R('horn')) return t('tx_why', {s: t('rl_horn') + ' 100%'});
   const w = [];
-  if (S.talent === 'luck') w.push(t('t_luck') + ' ×2'); if (R('dice')) w.push(t('rl_dice') + ' ×2'); if (S.fate === 'casino') w.push(t('f_casino') + ' ×2'); if (set2('luck')) w.push(trigName('set', 'luck:2') + ' ×1.5');
+  if (S.talent === 'luck') w.push(t('t_luck') + ' ×2'); if (R('jackpot')) w.push(t('rl_jackpot') + ' ×2'); if (S.fate === 'casino') w.push(t('f_casino') + ' ×2'); if (set2('luck')) w.push(trigName('set', 'luck:2') + ' ×2');
   return w.length ? t('tx_why', {s: w.join(lang === 'en' ? ', ' : '、')}) : '';
 }
 /* the shot: every bonus that went into the number */
@@ -218,7 +218,7 @@ function trigDuelStart() {
   (S.curses || []).forEach(c => trig('curse', c, t(cs[c])));
   if (S.pact) trig('rule', '', t('tx_pact', {n: S.pact}));
   if (set2('tank')) trig('set', 'tank:2', t('tx_ar1'));
-  if (set2('sac') && nCurse()) trig('set', 'sac:2', t('tx_arn', {n: nCurse() >= 3 ? 2 : 1}));
+  if (set2('sac') && nCurse()) trig('set', 'sac:2', t('tx_ar1'));
   if (S.smithArmor) trig('rule', '', t('tx_smith', {n: S.smithArmor}));
   if (S.boss.elite) trig('elite', S.boss.elite, t('tx_elite', {d: t('eld_' + S.boss.elite)}));
   if (S.boss.id === 'gambler') trig('boss', 'gambler', t('tx_gamblerlast'));
@@ -263,7 +263,7 @@ showReward = function () {
     const w = [], g = S.lastGain || {};
     if (S.fate === 'greedy') w.push(t('f_greedy') + ' ' + t('tx_pick1')); if (curse('csoul')) w.push(t('cu_csoul') + ' ' + t('tx_pick1')); if (g.b) w.push(t('tx_battle'));
     if (S.fate === 'casino') w.push(t('f_casino') + ' ' + t('tx_casino'));
-    if (R('pawn') && g.i) w.push(t('rl_pawn') + ' ' + t('tx_pawn', {n: g.i / 2})); if (g.ind) w.push(t('rl_indulge') + ' +' + g.ind + '💠'); if (S.soul && S.soul.greed) w.push(t('su_greed') + ' +1💠');
+    if (R('pawn') && g.i) w.push(t('rl_pawn') + ' ' + t('tx_pawn', {n: (g.i + 2) / 2})); if (g.ind) w.push(t('rl_indulge') + ' +' + g.ind + '💠'); if (S.soul && S.soul.greed) w.push(t('su_greed') + ' +1💠');
     if (w.length) { const h = $('ov-reward').querySelector('.chipgain') || $('ov-reward').querySelector('.stats'); if (h) h.insertAdjacentHTML('afterend', `<p class="chipgain">${w.map(esc).join(' · ')}</p>`); }
   } catch (e) {}
   return r;
@@ -280,5 +280,5 @@ function seesShells(talent, midRun) {
 const _eligible64 = eligible;
 eligible = function () {
   const ids = _eligible64.apply(this, arguments);
-  return S && pve() && S.fate === 'blind' ? ids.filter(id => id === 'gunsmith' || !relTags(id).includes('intel')) : ids;
+  return S && pve() && S.fate === 'blind' ? ids.filter(id => !relTags(id).includes('intel')) : ids;
 };

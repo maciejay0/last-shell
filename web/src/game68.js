@@ -19,7 +19,7 @@ const _bossHp68 = bossHp;
 bossHp = function () { const h = _bossHp68.apply(this, arguments); return S.boss && S.boss.id === 'twins' ? twTotal(h) : h; };
 const _startDuel68 = startDuel;
 startDuel = function () {
-  if (S) { S.tw = null; S.cat9 = false; S.snare = null; S.snareOn = false; S.turnUse = {}; }
+  if (S) { S.tw = null; S.cat9 = 0; S.snare = null; S.snareOn = false; S.turnUse = {}; }
   const r = _startDuel68.apply(this, arguments);
   if (dm('twins')) { const m = S.maxHp[2], h = [Math.ceil(m / 2), Math.floor(m / 2)]; S.tw = {hp: h.slice(), max: h, mask: [LAUGH, WEEP], act: 0, fresh: true, aim: 0, cd: 0, revs: 0, falls: 0, hitI: 0}; if (S.boss.elite === 'regen') S.boss.elite = 'armored'; if (!BOT) store.set('br_new_twins', true); }
   return r;
@@ -102,8 +102,8 @@ fire = function (target) {
   twAskHide();
   if (twOn() && S.turn === 1) { if (BOT) S.tw.aim = twBotAim(); if (!twAlive(S.tw.aim)) S.tw.aim = twOther(S.tw.aim); if (!BOT) twLook(); }
   /* nine lives: once a duel, a shell that would kill you by your own hand turns out blank */
-  if (S && pve() && S.turn === 1 && target === 'self' && R('cat9') && !S.cat9 && !noDuel() && S.mag[S.mag.length - 1] === 1 && !(ev('misfire') && S.jamFirst)) {
-    S.cat9 = true; const i = S.mag.length - 1; S.mag[i] = 0; if (S.know[1][i]) S.know[1][i] = 2; if (S.know[2] && S.know[2][i]) S.know[2][i] = 2; if (S.mods) S.mods[i] = 0; trig('rel', 'cat9', t('tx_cat9'));
+  if (S && pve() && S.turn === 1 && target === 'self' && R('cat9') && S.cat9 !== S.totLoads && !noDuel() && S.mag[S.mag.length - 1] === 1 && !(ev('misfire') && S.jamFirst)) {
+    S.cat9 = S.totLoads; const i = S.mag.length - 1; S.mag[i] = 0; if (S.know[1][i]) S.know[1][i] = 2; if (S.know[2] && S.know[2][i]) S.know[2][i] = 2; if (S.mods) S.mods[i] = 0; trig('rel', 'cat9', t('tx_cat9'));
   }
   return _fire68.apply(this, arguments);
 };
@@ -222,8 +222,7 @@ useItem = function (name, pid) {
   const r = _useItem68.apply(this, arguments);
   if (pid === 1 && S && pve() && r && r.st === 'used') {
     if (name === 'mirror' && r.fx && r.fx.stolen && R('snare')) { S.snareOn = true; trig('rel', 'snare', t('tx_snare')); }
-    const U = S.turnUse || (S.turnUse = {}); U[name] = (U[name] || 0) + 1;
-    if (U[name] === 2 && R('echocan') && oncePerLoad('echocan')) { give(1, name); trig('rel', 'echocan', t('tx_echocan', {it: ICON[name]})); render(); }
+    if (R('echocan') && oncePerLoad('echocan') && Math.random() < 0.5) { give(1, name); trig('rel', 'echocan', t('tx_echocan', {it: ICON[name]})); render(); }
   }
   return r;
 };
