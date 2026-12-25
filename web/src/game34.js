@@ -680,7 +680,7 @@ function showArcade() {
 async function playArcade(id) {
   hide('ov-hub'); audioInit();
   const s = mgSource(id), g0 = gen;
-  const {res, el} = await qte(id, {icon: s.icon, title: t('mg_' + id) + ' · ' + s.title, desc: s.desc, boss: s.boss, practice: true});
+  const {res, el} = await qte(id, {icon: s.icon, title: s.title.includes(t('mg_' + id)) ? s.title : t('mg_' + id) + ' · ' + s.title, desc: s.desc, boss: s.boss, practice: true});
   if (res === 'abort' || g0 !== gen) return;
   const ord = {fail: 0, good: 1, perfect: 2};
   if (!mgBest[id] || ord[res] > ord[mgBest[id]]) { mgBest[id] = res; store.set('br_mg', mgBest); }
