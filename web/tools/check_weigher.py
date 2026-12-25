@@ -64,8 +64,8 @@ async def main():
         await st(extra="S.rel={acid:1};S.armor[2]=3;"); await G("hurt(2,1)"); ck('acid: one more layer',await G("S.armor[2]")<=1,await G("S.armor[2]"))
         n=0
         for i in range(6):
-          await st(items='smoke smoke smoke',extra="S.rel={recast:1};S.recastUsed=false;S.forgeUsed={};"); await G("forgeSel=['smoke','smoke']"); await go('doForge()'); n+=await G("S.items[1].saw+S.items[1].cuffs")
-        ck('recast: saw or cuffs every time',n>=6,n)
+          await st(items='smoke smoke smoke',extra="S.rel={recast:1};S.once=null;S.forgeUsed={};"); await G("forgeSel=['smoke','smoke']"); await go('doForge()'); n+=await G("S.items[1].saw+S.items[1].cuffs")
+        ck('recast: a saw and cuffs, first forge of a load (v86)',n>=12,n)
       # the panel in this size
       await st('["live","blank","live"]','["live","smoke","saw","blank"]','beer pills cuffs phone',extra="S.boss.phase2=true;S.wg.heart=6;"); await pg.wait_for_timeout(200)
       r=json.loads(await ev("(()=>{const g=document.getElementById('wgp'),r=g.getBoundingClientRect(),e=document.getElementById('b-enemy').getBoundingClientRect(),o=[...g.querySelectorAll('.r *,.p *')].filter(x=>{const q=x.getBoundingClientRect();return q.right>r.right+1||q.bottom>r.bottom+1||q.left<r.left-1}).length;return JSON.stringify([o,e.bottom<=innerHeight+1,r.height,document.getElementById('s-enemy').textContent,g.innerText])})()")); ck(f'{w} panel fits',r[0]==0 and r[1],r); ck(f'{w} no missing text','wg_' not in r[4] and '{' not in r[4],r[4])

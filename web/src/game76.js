@@ -200,5 +200,5 @@ Object.assign(REL, {
 { const f = hurt; hurt = function (pid, dmg, pierce) {
   if (S && pid === 2 && dmg > 0 && S.turn === 1 && pve() && R('acid') && (S.armor[2] || 0) > 0) { const r = f.apply(this, arguments); if (S.armor[2] > 0) { S.armor[2]--; trig('rel', 'acid', t('tx_acid')); } return r; }
   const r = f.apply(this, arguments); if (S && pid === 1 && r > 0 && pve() && R('cover') && !S.coverUsed && S.hp[1] > 0) { S.coverUsed = true; if (S.armor[1] < 3) { S.armor[1]++; trig('rel', 'cover', t('tx_armor1')); } } return r; }; }
-{ const f = demonShot; demonShot = function (pid, target, live) { const r = f.apply(this, arguments); if (S && pve() && pid === 1 && target === 'self' && !live && R('lastbet') && count(1) <= 3 && Math.random() < 0.5) { deal(1, 1); trig('rel', 'lastbet', t('tx_plus1')); } return r; }; }
+{ const f = demonShot; demonShot = function (pid, target, live) { const r = f.apply(this, arguments); if (S && pve() && pid === 1 && target === 'self' && !live && R('lastbet') && count(1) <= 4) { deal(1, 1); trig('rel', 'lastbet', t('tx_plus1')); } return r; }; }
 { const f = startDuel; startDuel = function () { if (S) { S.coverUsed = false; S.recastUsed = false; } return f.apply(this, arguments); }; }

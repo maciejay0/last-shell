@@ -7,16 +7,17 @@ const banned = k => !!(S && S.rules && (S.rules.ban || []).includes(k));
 const NEEDS84 = {chain: ['smoke'], ashtray: ['smoke'], pharma: ['pills'], spray: ['smoke', 'pills'], alcohol: ['smoke', 'beer'], bartender: ['beer'], gunsmith: ['beer'], scope: ['magnifier'], detective: ['magnifier'], oracle: ['phone'], redial: ['phone'],
   sharp: ['saw'], chainsaw: ['saw'], slaughter: ['saw'], ember: ['saw'], coldshot: ['cuffs'], keys: ['cuffs'], jamsteal: ['jammer'], signal: ['jammer'], flip: ['inverter'], funhouse: ['mirror'], snare: ['mirror']};
 { const f = eligible; eligible = function () { const L = f.apply(this, arguments); return S && S.rules && (S.rules.ban || []).length ? L.filter(id => !NEEDS84[id] || !NEEDS84[id].every(banned)) : L; }; }
-const KIT84 = {scope: ['magnifier', 1], ashtray: ['smoke', 1], chainsaw: ['saw', 1], coldshot: ['cuffs', 1], gunsmith: ['beer', 2]};
+const KIT84 = {scope: ['magnifier', 1], ashtray: ['smoke', 1], chainsaw: ['saw', 1], coldshot: ['cuffs', 1], gunsmith: ['beer', 2],
+  /* v86 */ keys: ['cuffs', 1], jamsteal: ['jammer', 1], signal: ['jammer', 1], pharma: ['pills', 1], bartender: ['beer', 1], redial: ['phone', 1], funhouse: ['mirror', 1], ember: ['saw', 1]};
 { const f = startLoad; startLoad = function () {
   const r = f.apply(this, arguments);
   if (S && pve() && !S.over && S.loadNo === 1 && !S.kit84) {
     S.kit84 = true;
     for (const id in KIT84) if (R(id) && !banned(KIT84[id][0])) { let n = 0; for (let i = 0; i < KIT84[id][1]; i++) if (give(1, KIT84[id][0])) n++; if (n) trig('rel', id, t('tx_got', {it: ICON[KIT84[id][0]].repeat(n)})); }
-    if (R('nerve') && !noDuel()) { S.guts[1] = Math.max(S.guts[1], 2); trig('rel', 'nerve', t('tx_nerve0')); }
+    if (R('nerve') && !noDuel()) { S.guts[1] = 3; S.mini[1] = true; trig('rel', 'nerve', t('tx_nerve0')); }
   }
   return r; }; }
-{ const f = startDuel; startDuel = function () { if (S) { S.kit84 = false; S.ember84 = false; S.acid84 = false; } return f.apply(this, arguments); }; }
+{ const f = startDuel; startDuel = function () { if (S) { S.kit84 = false; S.ember84 = false; S.alc86 = 0; S.acid84 = false; } return f.apply(this, arguments); }; }
 { const f = hurt; hurt = function (pid) {
   const mine = S && pid === 2 && S.turn === 1 && pve(), saw = mine && S.saw === 1, r = f.apply(this, arguments);
   if (mine && r > 0 && !S.over) {

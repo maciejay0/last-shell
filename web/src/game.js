@@ -59,10 +59,9 @@ function give(pid, it) {
   S.items[pid][it]++; if (human(pid)) see('items', it); return true;
 }
 function rollItem(pid) {
-  const boost = pid === 1 && pve() && tagCount('fire') >= 2, ban = (pid === 1 && S.rules && S.rules.ban) || [];
+  const ban = (pid === 1 && S.rules && S.rules.ban) || [], whet = pid === 1 && pve() && R('sharp');
   const pool = ITEMS.filter(k => !ban.includes(k));
-  const k0 = weighted(pool.map(k => [k, ITEM_W[k] * (boost && k === 'saw' ? 3 : 1)]));
-  if (boost && k0 === 'saw') trig('set', 'fire:2', t('tx_fire2'));
+  const k0 = weighted(pool.map(k => [k, ITEM_W[k] * (whet && k === 'saw' ? 3 : 1)]));
   return k0;
 }
 function deal(pid, n) { for (let i = 0; i < n; i++) give(pid, rollItem(pid)); }
@@ -99,7 +98,7 @@ function revealRandom(pid, k) {
 function bossHp() {
   let h = DIFF[S.diff].boss[si()];
   if (S.twisted) h += 2; if (S.fate === 'greedy') h += 1;
-  if (S.boss.elite) h += 2; if (curse('csoul')) h += 3; if (S.boss.id === 'pale') h += 4; /* v79: 6 → 4, because stage 5 went up by 2 */
+  if (S.boss.elite) h += 2; if (curse('csoul')) h += 6; if (S.boss.id === 'pale') h += 4; /* v79: 6 → 4, because stage 5 went up by 2 */
   return h + (S.pact || 0);
 }
 const stageHeal = () => DIFF[S.diff].heal;
@@ -490,7 +489,7 @@ function startDuel() {
   S.armor = {1: (set2('tank') ? 1 : 0) + (S.smithArmor || 0), 2: elite === 'armored' ? 1 : 0};
   S.mem = {self: 0, mag: 0, saw: 0, heal: 0, deal: 0}; S.ctimeUsed = false; S.trigUsed = false; S.luckyUsed = false; S.luckyN = 0; S.luckyB = false;
   S.poison = {1: 0, 2: 0}; S.freeze = 0; S.hexNext = false; S.hexOn = false; S.mods = []; S.hl = []; S.curio = null; S.plan = null;
-  S.loadNo = 0; S.luckSave = false; S.coinUsed = false; S.adrenUsed = false; S.adrenB = false; S.undyingUsed = false; S.magUses = {1: 0, 2: 0}; S.streak = {1: 0, 2: 0};
+  S.leech86 = 0; S.loadNo = 0; S.luckSave = false; S.coinUsed = false; S.adrenUsed = false; S.adrenB = false; S.undyingUsed = false; S.magUses = {1: 0, 2: 0}; S.streak = {1: 0, 2: 0};
   S.jam = {1: 0, 2: 0}; S.cuffed = 0; S.cuffLock = {1: false, 2: false}; S.saw = 0; S.sawKeep = false; S.deal = false;
   S.alert = 0; S.noItems = 0; S.sharedDeal = false; S.hint = null; S.guts = {1: 0, 2: 0}; S.mini = {1: false, 2: false}; S.doubleEv = !!S.rules.double; S.event2 = null;
   S.reactive = false; S.tookDmg = false; S.dcopy = null; S.mcopy = S.boss.id === 'mimic' ? mimicCopy() : null; S.dig = 0; S.dieLine = ''; S.winLine = '';
@@ -510,7 +509,7 @@ function startLoad() {
   if (S.over) return;
   S.loadNo++; S.luckSave = false; S.busy = true; S.heat = 0; S.saw = 0; S.sawKeep = false; S.resume = 0; sel = null; forgeSel = []; clearTable();
   S.hint = null; S.sharedDeal = false; S.blindSelf = 0; S.tray = []; S.forgeUsed = {1: 0, 2: 0}; S.event2 = null; S.jamFirst = false;
-  S.loadHit = 0; S.loadHitB = 0; S.trigUsed = false; S.leechUsed = false; S.leechB = false; S.coinB = false; S.goldUsed = false; S.oracleUsed = false;
+  S.loadHit = 0; S.loadHitB = 0; S.trigUsed = false; S.leechUsed = false; S.leechB = false; S.coinB = false; S.goldUsed = false; S.fire86 = false; S.mark86 = false; S.oracleUsed = false;
   S.totLoads = (S.totLoads || 0) + 1; S.hexOn = !!S.hexNext; S.hexNext = false;
   let total = Math.min(8, 2 + S.loadNo + rnd(3));
   let live = Math.random() < 0.5 ? Math.floor(total / 2) : Math.ceil(total / 2);
@@ -523,6 +522,7 @@ function startLoad() {
   if (S.boss.id === 'gambler' && m[0] !== 1) { const j = m.indexOf(1); m[j] = 0; m[0] = 1; }
   if (S.boss.id === 'gambler') { S.know[1][0] = 1; S.know[2][0] = 1; }
   if (dRule('firstlive')) { const c = total - 1; if (m[c] !== 1) { const j = m.indexOf(1); m[j] = 0; m[c] = 1; } S.know[1][c] = S.know[2][c] = 1; addLog('log_rule_firstlive'); }
+  else if (pve() && R('dice')) { const c = total - 1; if (m[c]) { const j = m.lastIndexOf(0); m[j] = 1; m[c] = 0; } S.know[1][c] = 2; trig('rel', 'dice', t('tx_dice')); } /* v86: the loaded dice — the first shell is blank, and only you know */
   S.mag = m; S.gold = Array(total).fill(0); S.mods = Array(total).fill(0);
   /* v47: one event per duel — rolled on the first load, kept for every load of that duel, rolled again for the next demon */
   if (S.doubleEv) { if (!S.duelPair) S.duelPair = pick(evPairs()); S.event = S.duelPair[0]; S.event2 = S.duelPair[1]; }
@@ -532,7 +532,6 @@ function startLoad() {
     let pool = EVENTS;
     if (gentleStage() || (pve() && S.stage === 1)) pool = pool.filter(e => GENTLE_EV.includes(e[0]));
     if (chaos) pool = pool.filter(e => e[0] !== 'normal');
-    if (pve() && R('gunsmith')) pool = pool.map(e => e[0] === 'misfire' ? [e[0], e[1] * 2] : e);
     const no = evBan(); if (no.length) pool = pool.filter(e => !no.includes(e[0]));
     S.event = weighted(pool); S.duelEv = S.event;
   }
@@ -545,20 +544,17 @@ function startLoad() {
   hl(['L', live, total - live, [S.event, S.event2].filter(Boolean), modCount()]);
   if (overtime()) addLog('log_ot', {n: overtime()});
   if (pve()) {
-    if (S.talent === 'eye') { const j = rnd(total); S.know[1][j] = m[j] ? 1 : 2; addLog('log_eye', {n: total - j, r: m[j] ? '$live' : '$blank'}, 1); }
-    if (R('prophet')) { S.know[1][0] = m[0] ? 1 : 2; addLog('log_prophet', {r: m[0] ? '$live' : '$blank'}, 1); }
+    for (let q = 0; S.talent === 'eye' && q < 2; q++) { const L = m.map((x, j) => j).filter(j => !S.know[1][j]); if (!L.length) break; const j = pick(L); S.know[1][j] = m[j] ? 1 : 2; addLog('log_eye', {n: total - j, r: m[j] ? '$live' : '$blank'}, 1); }
+    if (R('prophet')) { S.know[1][0] = m[0] ? 1 : 2; S.know[1][1] = m[1] ? 1 : 2; addLog('log_prophet', {r: m[1] ? '$live' : '$blank', r2: m[0] ? '$live' : '$blank'}, 1); }
     let extra = 0;
     const see1 = (kind, id, n) => { extra += n; trig(kind, id, t('tx_see', {n: n >= total ? total : n})); };
     if (S.fate === 'russian') see1('fate', 'russian', 1); /* v81: the one live shell hurts both the same, so you get a look */
-    if (R('thirdeye')) see1('rel', 'thirdeye', 1);
+    if (R('thirdeye')) see1('rel', 'thirdeye', total);
     if (S.soul && S.soul.insight) see1('soul', 'insight', 1);
-    if (set4('intel')) see1('set', 'intel:4', 2);
     if (S.gunmod === 'scope') see1('gun', 'scope', 1);
     if (S.seerNext) { S.seerNext = false; see1('rule', '', total); }
-    if (set2('intel') || R('thirdeye')) { const half = Math.ceil(total / 2); let l = 0; for (let j = total - 1; j >= total - half; j--) l += m[j]; S.hint = {n: half, l}; addLog('log_hint', {n: half, l}, 1); }
     if (extra) { const n = revealRandom(1, extra); if (n) addLog('log_reveal', {n}, 1); }
   }
-  if (ev('misfire') && R('gunsmith')) trig('rel', 'gunsmith', t('tx_gunsmith'));
   if (S.boss.id === 'dealer') {
     let pool = DEALER_COPY.filter(id => S.rel[id]); if (!pool.length) pool = DEALER_COPY;
     S.dcopy = pick(pool); addLog('log_dcopy', {r: '$rl_' + S.dcopy});
@@ -615,7 +611,7 @@ function beginTurn(pid) {
   if (isAI(pid) && S.boss.id === 'doctor' && S.hp[2] < S.maxHp[2] && Math.random() < 0.2) { heal(2, 1); addLog('log_doctor'); }
   if (human(pid) && !noDuel()) {
     let ch = DEAL_BASE;
-    if (pve()) { if (S.talent === 'luck') ch *= 2; if (R('dice')) ch *= 2; if (S.fate === 'casino') ch *= 2; if (set2('luck')) ch *= 1.5; if (R('horn')) ch = 1; }
+    if (pve()) { if (S.talent === 'luck') ch *= 2; if (R('jackpot')) ch *= 2; if (S.fate === 'casino') ch *= 2; if (set2('luck')) ch *= 2; if (R('horn') ) ch = 1; }
     S.deal = Math.random() < Math.min(1, ch);
     if (S.deal && pid === 1 && S.boss.learned === 'deal') { const k = rollItem(2); if (give(2, k)) addLog('log_mem_deal'); }
     if (S.deal) { if (pid === 1 && pve()) trig('pact', '', t('tx_dealon') + dealWhy()); sfx('deal'); if (pid === 1 && pve()) later(() => taunt('deal', 0.5), 400); if (pve() && pid === 1 && R('readbet') && S.mag.length) { const i = S.mag.length - 1; S.know[1][i] = S.mag[i] ? 1 : 2; addLog('log_readbet', {r: S.mag[i] ? '$live' : '$blank'}, 1); } }
@@ -651,8 +647,10 @@ function dmgCalc(pid, target, real) {
   if (meHit) {
     if (R('hollow') && S.hp[2] === S.maxHp[2]) adds.push(['hollow', 1]);
     if (R('overkill')) adds.push(['overkill', S.loadHit]);
+    if (set2('fire') && !S.fire86) adds.push(['fire2', 1]);
     if (set4('fire')) adds.push(['fire4', 1]);
-    if (R('mark') && known) adds.push(['mark', 1]);
+    if (set2('intel') && known) adds.push(['intel4', set4('intel') ? 2 : 1]);
+    if (R('mark') && known && !S.mark86) adds.push(['mark', 1]);
     if (R('coldshot') && S.cuffed === 2) adds.push(['coldshot', 1]);
     if (R('reactive') && S.reactive) adds.push(['reactive', 1]);
     if (curse('cblood')) adds.push(['cblood', 1]);
@@ -667,7 +665,7 @@ function dmgCalc(pid, target, real) {
   if (gold) adds.push(['gold', 2]);
   if (S.saw === pid) mults.push(['saw', sawMult(pid)]);
   if (meHit && R('golden') && !S.goldUsed) mults.push(['golden', 2]);
-  if (meHit && R('allin') && S.hp[1] <= 2) mults.push(['allin', 2]);
+  if (meHit && R('allin') && S.hp[1] * 2 <= S.maxHp[1]) mults.push(['allin', 2]);
   if (meHit && curse('ctime') && !S.ctimeUsed) mults.push(['ctime', 2]);
   if (ev('stakes')) mults.push(['stakes', 2]);
   if (target === 'self') { if (dealOn && !(pid === 1 && pve() && set2('luck'))) mults.push(['deal', 2]); if (ev('blood')) mults.push(['blood', 2]); }
@@ -692,7 +690,7 @@ async function fire(target) {
   let res = null, next = op;
   const bang = () => {
     if (g0 !== gen || !S) return null;
-    if (ev('misfire') && S.jamFirst && !(isAI(pid) && R('gunsmith'))) {
+    if (ev('misfire') && S.jamFirst) {
       S.jamFirst = false; const [sh] = popShell(); S.tray.push(sh ? 'L' : 'B', '|');
       addLog('log_misfire', {who: '@' + pid, r: sh ? '$live' : '$blank'});
       if (S.saw === pid) S.sawKeep = true;
@@ -710,10 +708,11 @@ async function fire(target) {
       trigDmg(pid, victim, calc);
       if (ev('overheat')) S.heat++;
       if (meHit && R('golden') && !S.goldUsed) S.goldUsed = true;
+      if (meHit) { S.fire86 = true; if (knewIt) S.mark86 = true; }
       if (meHit && R('reactive') && S.reactive) S.reactive = false;
       if (calc.gold) addLog('log_golden_live');
       if (calc.extra) addLog('log_capped', {n: calc.extra});
-      if (target === 'self' && pid === 1 && pve() && R('coin') && (S.coinUsed | 0) < 2) { S.coinUsed = (S.coinUsed | 0) + 1; dmg = 0; addLog('log_coin'); }
+      if (target === 'self' && pid === 1 && pve() && R('coin') && (S.coinUsed | 0) < 2) { S.coinUsed = (S.coinUsed | 0) + 1; dmg = 0; addLog('log_coin'); next = pid; deal(1, 1); }
       if (target === 'self' && isAI(pid) && BR('coin') && !S.coinB) { S.coinB = true; dmg = 0; addLog('log_coin_b'); }
       if (target === 'self' && pid === 1 && pve() && S.talent === 'luck' && !S.luckSave && dmg > 0) { S.luckSave = true; dmg = Math.max(0, dmg - 1); addLog('log_luck_save'); }
       if (dmg && target === 'self' && S.gunmod === 'lucky') {
@@ -732,10 +731,10 @@ async function fire(target) {
       if (target === 'self' && dealOn) addLog('log_deal_lose');
       addLog(target === 'self' ? 'log_live_self' : 'log_live_enemy', {who: '@' + pid, tg: '@' + victim, d: dealt});
       if (target === 'self' && S.mini[pid]) { S.mini[pid] = false; S.guts[pid] = 0; }
-      if (meHit && dealt) { S.loadHit++; if (R('leech') && !S.leechUsed && S.hp[1] < S.maxHp[1]) { S.leechUsed = true; heal(1, 1); addLog('log_leech'); } }
+      if (meHit && dealt) { S.loadHit++; if (R('leech') && dealt > 1 && !S.leechUsed && (S.leech86 || 0) < 2 && S.hp[1] < S.maxHp[1]) { S.leechUsed = true; S.leech86 = (S.leech86 || 0) + 1; heal(1, 1); addLog('log_leech'); } }
       if (isAI(pid) && victim === 1 && dealt) {
         S.loadHitB++;
-        if (BR('leech') && !S.leechB) { S.leechB = true; heal(2, 1); addLog('log_leech_b'); }
+        if (BR('leech') && dealt > 1 && !S.leechB) { S.leechB = true; heal(2, 1); addLog('log_leech_b'); }
         if (R('thorns')) { hurt(2, 1); addLog('log_thorns', {who: '@2'}); }
       }
       if (pve() && victim === 1 && dealt && R('reactive')) { if (!S.reactive) trig('rel', 'reactive', t('tx_next1')); S.reactive = true; }
@@ -756,6 +755,8 @@ async function fire(target) {
         if (dealOn) {
           const jp = pid === 1 && pve() && R('jackpot'); deal(pid, jp ? 2 : 1); if (jp) heal(1, 2);
           if (pid === 1 && pve() && S.fate === 'casino') { deal(1, 1); trig('fate', 'casino', t('tx_plus1')); } /* v78 */
+          if (pid === 1 && pve() && R('horn')) { const d = hurt(2, 2); if (d) trig('rel', 'horn', t('tx_dmgn', {n: d})); }
+          if (pid === 1 && pve() && set2('luck') && S.hp[1] < S.maxHp[1]) { heal(1, 1); trig('set', 'luck:2', t('tx_hp1')); }
           addLog('log_deal_win'); if (jp) trig('rel', 'jackpot', t('tx_jackpot')); if (human(pid)) unlock(14);
         } else if (S.mini[pid]) {
           S.mini[pid] = false; S.guts[pid] = 0; deal(pid, 1); addLog('log_mini_win', {who: '@' + pid});
@@ -766,7 +767,7 @@ async function fire(target) {
         if (pid === 1 && pve()) {
           if (S.talent === 'luck' && oncePerLoad('luck')) { deal(1, 1); trig('talent', 'luck', t('tx_plus1')); }
           if (R('streak') && oncePerLoad('streak')) { deal(1, 1); trig('rel', 'streak', t('tx_plus1')); }
-          if (R('gshield') && S.armor[1] < 3) { S.armor[1]++; addLog('log_gshield'); if (S.armor[1] >= 3) unlock(20); }
+          if (R('gshield') && S.armor[1] < 3 && oncePerLoad('gshield')) { S.armor[1]++; addLog('log_gshield'); if (S.armor[1] >= 3) unlock(20); }
           if (set4('luck')) { hurt(2, 2); addLog('log_gambler_god', {who: '@2'}); }
         }
         if (ev('blood')) addLog('log_blank_blood');
@@ -882,10 +883,9 @@ function useItem(name, pid) {
       S.know[pid][i] = cur ? 1 : 2; S.magUses[pid]++;
       if (hum) {
         addLog('log_mag_self', {r: RR}, pid); if (S.magUses[pid] >= 3) unlock(5); fx.reveal = !!cur;
-        if (pid === 1 && pve() && R('scope') && i >= 1) { S.know[1][i - 1] = S.mag[i - 1] ? 1 : 2; addLog('log_scope', {r: S.mag[i - 1] ? '$live' : '$blank'}, 1); }
+        if (pid === 1 && pve() && R('scope') && i >= 1) { const L = [i - 1, i - 2].filter(j => j >= 0); L.forEach(j => { S.know[1][j] = S.mag[j] ? 1 : 2; addLog('log_scope', {n: S.mag.length - j, r: S.mag[j] ? '$live' : '$blank'}, 1); }); }
       } else {
         addLog('log_mag_ai', {who});
-        if (R('insight')) { S.know[1][i] = cur ? 1 : 2; addLog('log_insight', {r: RR}); fx.reveal = !!cur; }
       }
       break;
     case 'beer': {
@@ -917,12 +917,12 @@ function useItem(name, pid) {
         addLog('log_oracle', {a: S.mag.length - a, r1: S.mag[a] ? '$live' : '$blank', b: S.mag.length - b, r2: S.mag[b] ? '$live' : '$blank'}, 1);
         break;
       }
-      { const j = rnd(S.mag.length - 1); S.know[pid][j] = S.mag[j] ? 1 : 2; if (!hum && isAI(pid) && R('insight')) { S.know[1][j] = S.know[pid][j]; addLog('log_insight', {r: S.mag[j] ? '$live' : '$blank'}); }
+      { const j = rnd(S.mag.length - 1); S.know[pid][j] = S.mag[j] ? 1 : 2;
         if (hum) addLog('log_phone', {n: S.mag.length - j, r: S.mag[j] ? '$live' : '$blank'}, pid); else addLog('log_phone_ai', {who}); }
       break;
     case 'pills':
       curePoison(pid);
-      if (Math.random() < (pid === 1 && pve() && R('pharma') ? 0.75 : 0.6)) { fx.good = true; heal(pid, 2); addLog('log_pills_good', {who}); if (pid === 1 && pve() && R('pharma')) trig('rel', 'pharma', t('tx_pharma')); if (hum) unlock(15); }
+      if (Math.random() < (pid === 1 && pve() && R('pharma') ? 0.8 : 0.6)) { fx.good = true; heal(pid, 2); addLog('log_pills_good', {who}); if (pid === 1 && pve() && R('pharma')) trig('rel', 'pharma', t('tx_pharma')); if (hum) unlock(15); }
       else {
         hurt(pid, 1); addLog('log_pills_bad', {who}); sfx('hurt');
         if (pid === 1 && curse('cblood')) { hurt(1, 1); addLog('log_cblood'); }
@@ -964,7 +964,7 @@ async function doItem(name, pid) {
   return 'ok';
 }
 /* forge: melt two items into one random item */
-const forgeLimit = () => S && pve() && set2('ctrl') ? 2 : 1;
+const forgeLimit = () => S && pve() ? 1 + (set2('ctrl') ? 1 : 0) : 1;
 const forgeLeft = () => Math.max(0, forgeLimit() - ((S.forgeUsed || {})[S.turn] || 0));
 function forgeValid() { if (forgeSel.length !== 2) return false; const inv = S.items[S.turn], [a, b] = forgeSel; return a === b ? inv[a] >= 2 : inv[a] >= 1 && inv[b] >= 1; }
 async function doForge() {
@@ -973,8 +973,8 @@ async function doForge() {
   inv[a]--; inv[b]--; S.forgeUsed[pid] = (S.forgeUsed[pid] || 0) + 1; forgeSel = []; sel = null; S.busy = true; render();
   await forgeFx(a, b);
   if (g0 !== gen || !S) return;
-  let it = rollItem(pid); if (pid === 1 && pve() && R('slag') && ITEM_TIER[it] < 2 && Math.random() < 0.5) { it = weighted(ITEMS.filter(k => ITEM_TIER[k] >= 2).map(k => [k, ITEM_W[k]])); trig('rel', 'slag', t('tx_slag')); }
-  if (pid === 1 && pve() && R('recast') && !S.recastUsed) { S.recastUsed = true; it = pick(['saw', 'cuffs']); trig('rel', 'recast', t('tx_recast')); }
+  let it = rollItem(pid); if (pid === 1 && pve() && R('slag')) { inv[b]++; trig('rel', 'slag', t('tx_slag', {it: ICON[b]})); }
+  if (pid === 1 && pve() && R('recast') && oncePerLoad('recast')) { it = 'cuffs'; if (give(pid, 'saw')) see('items', 'saw'); trig('rel', 'recast', t('tx_recast')); }
   S.items[pid][it]++; if (human(pid)) see('items', it);
   addLog('log_forge', {a: '#' + a, b: '#' + b, c: '#' + it});
   if (pid === 1 && S.forgeUsed[1] === 2 && set2('ctrl')) trig('set', 'ctrl:2', t('tx_forge2'));
@@ -1023,7 +1023,7 @@ async function aiStep() {
   const P = aiParams(me), inv = S.items[me], has = n => inv[n] > 0;
   const p = liveProb(me), unknown = p > 0 && p < 1, sawReady = S.saw !== me;
   let pickIt = null;
-  if (ev('misfire') && S.jamFirst && !(isAI(me) && R('gunsmith'))) { later(() => fire('self'), isAI(me) ? 350 : 30); return; }
+  if (ev('misfire') && S.jamFirst) { later(() => fire('self'), isAI(me) ? 350 : 30); return; }
   const st = P.style;
   if (S.aiUses < 7 && S.noItems !== me) pickIt = demonPlan(me);
   if (!pickIt && S.aiUses < 7 && S.noItems !== me) {
@@ -1148,7 +1148,7 @@ function endDuel() {
   /* v36: chips were 1 per leftover item (+2 at full HP) — hoarding gave 8–10 a fight. Now: 1 for the win, 1 per 3 leftover items (max 2), 1 at full HP */
   /* v36b: + 1 per 3 damage the demon took this duel (max 4); hard difficulty adds 3 more per win */
   /* v46: leftover items are worth points by rarity (common 1, uncommon 2, rare 3); every 4 points is a chip, up to 3 (pawnshop doubles it) */
-  const lp = ITEMS.reduce((a, k) => a + (S.items[1][k] || 0) * [1, 2, 3, 3][ITEM_TIER[k]], 0), left = Math.min(3, Math.floor(lp / 2)) * (R('pawn') ? 2 : 1), full = S.hp[1] === S.maxHp[1] ? 1 : 0, dmg = Math.min(4, Math.floor((S.dmgDuel || 0) / 3)), hard = S.diff === 'hard' ? 3 : 0;
+  const lp = ITEMS.reduce((a, k) => a + (S.items[1][k] || 0) * [1, 2, 3, 3][ITEM_TIER[k]], 0), left = Math.min(3, Math.floor(lp / 2)) * (R('pawn') ? 2 : 1) + (R('pawn') ? 2 : 0), full = S.hp[1] === S.maxHp[1] ? 1 : 0, dmg = Math.min(4, Math.floor((S.dmgDuel || 0) / 3)), hard = S.diff === 'hard' ? 3 : 0;
   const gain = 1 + left + full + dmg + hard + (S.soul && S.soul.greed ? 1 : 0);
   S.lastGain = {n: gain, i: left, lp, f: full, d: dmg, h: hard, dd: S.dmgDuel || 0}; S.chips += gain; S.dmgDuel = 0; if (S.chips >= 10) unlock(18);
   // the duel is over: clear per-duel state (overtime, heat, saw, cuffs, event, shells) so nothing carries into the next demon

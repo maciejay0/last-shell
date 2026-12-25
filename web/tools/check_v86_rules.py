@@ -1,0 +1,90 @@
+"""v86: every reworked relic, set, talent and curse does what its text says (one check each)"""
+import asyncio, sys, os
+from playwright.async_api import async_playwright
+URL=sys.argv[1] if len(sys.argv)>1 else "file://"+os.path.abspath(os.path.join(os.path.dirname(__file__),"..","index.html")); bad=[]
+def ok(n,c,x=''):
+    print('ok ' if c else 'BAD',n,x)
+    if not c: bad.append(n)
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(args=["--no-sandbox"]); pg=await b.new_page(viewport={'width':390,'height':844}); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
+    await pg.add_init_script("localStorage.setItem('br_lang',JSON.stringify('zh'));localStorage.setItem('br_pro','true');localStorage.setItem('br_diff',JSON.stringify('normal'));window.__SPEED=0;window.__NOEX=true"); await pg.goto(URL); await pg.wait_for_timeout(900)
+    async def ev(c):
+      try: return await pg.evaluate("c=>__game._ev(c)",c)
+      except Exception as e: return ['ERR',str(e)[:160]]
+    async def run(boss,tal='pack',fate='none',gun='none',diff='normal'):
+      await pg.evaluate("([t,f,b,g,d])=>{__game._ev(`runCfg={kind:'camp',diff:'${d}',rules:{}}`);__game.newRun('pve',t,f,g);__game.forceBoss(b)}",[tal,fate,boss,gun,diff]); await pg.wait_for_timeout(200); await ev("S.tgDone=true;gen++;S.busy=false;S.over=false;1")
+    # a duel's load number n with these relics; a table with this chamber (last = current shell)
+    LD=lambda n,rel,extra='':"S.busy=false;S.over=false;S.turn=1;S.rel=%s;S.kit84=false;S.event='normal';S.duelEv='normal';S.doubleEv=false;S.event2=null;S.hp={1:9,2:9};S.maxHp={1:9,2:9};S.armor={1:0,2:0};S.guts={1:0,2:0};S.mini={1:false,2:false};S.items={1:emptyInv(),2:emptyInv()};S.loadNo=%d;%sstartLoad();gen++;"%(rel,n-1,extra)
+    TB=lambda rel,mag='[1,0,1]',extra='':"document.querySelectorAll('.ov.show').forEach(x=>x.classList.remove('show'));{const c=$('cine');if(c)c.classList.remove('show')}S.block=false;S.turn=1;S.busy=false;S.over=false;S.phase='play';S.loadNo=1;S.totLoads=(S.totLoads||0)+1;S.once=null;S.rel=%s;S.mag=%s;S.mods=S.mag.map(()=>0);S.gold=S.mag.map(()=>0);S.know={1:S.mag.map(()=>0),2:S.mag.map(()=>0)};S.event='normal';S.event2=null;S.hp={1:9,2:9};S.maxHp={1:9,2:9};S.armor={1:0,2:0};S.saw=0;S.deal=false;S.sharedDeal=false;S.mini={1:false,2:false};S.guts={1:0,2:0};S.items={1:emptyInv(),2:emptyInv()};S.jam={1:0,2:0};S.cuffed=0;S.stig=false;S.chain86=false;S.nagant=false;S.fire86=false;S.mark86=false;S.loadHit=0;S.leechUsed=false;S.leech86=0;S.alc86=0;S.pen86=0;S.penUsed=false;S.coinUsed=0;S.cat9=0;S.ember84=false;S.noItems=0;S.boss.phase2=true;S.boss.learned=null;S.curses=[];S.hint=null;%s"%(rel,mag,extra)
+    f=lambda body:ev("(async()=>{%s})()"%body)
+    seen="S.know[1].filter(x=>x).length"
+    await run('butcher'); await ev("EVENTS.forEach(e=>e[1]=e[0]==='normal'?1:0);1")
+    for rel,it,n in (('ember','saw',1),('keys','cuffs',1),('jamsteal','jammer',1),('signal','jammer',1),('pharma','pills',1),('bartender','beer',1),('redial','phone',1),('funhouse','mirror',1),('gunsmith','beer',2)):
+      r=await f("let a=99,z=0;for(let i=0;i<10;i++){"+LD(1,'{%s:1}'%rel)+f"a=Math.min(a,S.items[1].{it})}}for(let i=0;i<30;i++){{"+LD(2,'{%s:1}'%rel)+f"z+=S.items[1].{it}>={n}?1:0}}return [a,z]"); ok(f'{rel}: starts a duel with {n} {it}, not later loads',r[0]>=n and r[1]<25,r)
+    for rel,it in (('detective','magnifier'),('oracle','phone'),('snare','mirror')):
+      r=await f("let o=[];for(const n of [1,3,5]){let a=99;for(let i=0;i<8;i++){"+LD(99,'{%s:1}'%rel).replace('S.loadNo=98','S.loadNo=n-1')+f"a=Math.min(a,S.items[1].{it})}}o.push(a)}}let z=0;for(let i=0;i<30;i++){{"+LD(2,'{%s:1}'%rel)+f"z+=S.items[1].{it}?1:0}}return o.concat(z)"); ok(f'{rel}: a {it} on loads 1, 3, 5',min(r[:3])>=1 and r[3]<20,r)
+    r=await f("let a=[];for(let i=0;i<8;i++){"+LD(1,'{prophet:1}')+"a.push(S.know[1][0]>0&&S.know[1][1]>0&&"+seen+"===2)}return a"); ok('prophet: exactly the last two',all(r),r)
+    r=await f("let a=[];for(let i=0;i<8;i++){"+LD(2,'{thirdeye:1}')+"a.push("+seen+"===S.mag.length)}return a"); ok('third eye: the whole chamber',all(r),r)
+    r=await f("let a=0;for(let i=0;i<60;i++){"+LD(1+0,'{dice:1}')+"const c=S.mag.length-1;a+=S.mag[c]===0&&S.know[1][c]===2&&S.know[2][c]===0&&S.mag.some(x=>x)?1:0}return a"); ok('dice: first shell blank and only you know',r==60,r)
+    r=await f("let a=[];for(let i=0;i<8;i++){"+LD(1,'{spotter:1}')+"const L=S.mag.map((x,j)=>j).filter(j=>S.mag[j]&&S.know[1][j]===1);a.push(L.length>=1&&L.every(j=>S.mods[j]))}return a"); ok('spotter: sees a live shell; every seen live shell is special',all(r),r)
+    r=await f("let a=[];for(let i=0;i<40;i++){"+LD(1,'{assess:1}')+"const l=S.mag.filter(x=>x).length,b=S.mag.length-l;a.push((l>b)===(S.armor[1]===1)&&(l>b)!==!!S.assess)}return a.filter(x=>!x).length"); ok('assess: armor only with more live than blank',r==0,r)
+    r=await f("let a=[];for(const n of [1,2,3]){let c=0;for(let i=0;i<8;i++){"+LD(99,'{vanguard:1,thirdeye:1}').replace('S.loadNo=98','S.loadNo=n-1')+"c+=S.armor[1]}a.push(c)}return a"); ok('vanguard: loads 1 and 3, not 2',r==[8,0,8],r)
+    r=await f("let a=99,h=0;for(let i=0;i<10;i++){"+LD(1,'{bag:1,thief:1}')+"a=Math.min(a,count(1));}"+LD(1,'{keys:1,bag:1}')+"return [tagCount('ctrl'),S.trigs?1:1,a]"); 
+    r=await f(LD(1,'{nerve:1}')+"return [S.guts[1],S.mini[1]]"); ok('nerve: full courage at the start',r==[3,True],r)
+    r=await f(TB('{nerve:1}','[1,1,0]','S.guts[1]=3;S.mini[1]=true;S.hp[1]=5;')+"await fire('self');gen++;return [count(1),S.hp[1],S.armor[1],S.guts[1]]"); ok('nerve: 2 items, +1 HP, +1 armor, 1 courage left',r==[2,6,1,1],r)
+    r=await f(TB('{coin:1}','[0,0,1]')+"await fire('self');gen++;return [S.hp[1],S.turn,count(1),S.coinUsed]"); ok('coin: no damage, still your turn, 1 item',r==[9,1,1,1],r)
+    r=await f(TB('{coin:1}','[0,0,1]','S.coinUsed=2;')+"await fire('self');gen++;return S.hp[1]"); ok('coin: the third one hurts',r<9,r)
+    r=await f("let a=0;for(let i=0;i<40;i++){S.talent='eye';"+TB('{jackpot:1}','[1,1,1]')+"beginTurn(1);gen++;a+=S.deal?1:0}return a"); ok('jackpot: deals more often (about 36%)',5<=r<=26,r)
+    r=await f(TB('{jackpot:1}','[1,1,0]','S.deal=true;S.hp[1]=5;')+"await fire('self');gen++;return [count(1),S.hp[1]]"); ok('jackpot: 2 items and 2 HP',r==[2,7],r)
+    r=await f(TB('{horn:1}','[1,1,0]','S.deal=true;')+"await fire('self');gen++;return S.hp[2]"); ok('horn: a won deal takes 2 HP off the demon',r==7,r)
+    r=await f(TB('{cat9:1}','[0,1,1]')+"await fire('self');gen++;const h=S.hp[1];S.busy=false;S.turn=1;S.mag=[0,1];S.mods=[0,0];S.gold=[0,0];await fire('self');gen++;const h2=S.hp[1];S.totLoads++;S.busy=false;S.turn=1;S.mag=[0,1];S.mods=[0,0];S.gold=[0,0];await fire('self');gen++;return [h,h2<h,S.hp[1]===h2]"); ok('cat9: once every load',r==[9,True,True],r)
+    r=await f(TB('{lastbet:1}','[1,1,0]','S.items[1].beer=4;')+"await fire('self');gen++;return count(1)"); ok('lastbet: with 4 items, +1',r==5,r)
+    r=await f(TB('{nagant:1}','[0,1,0]')+"await fire('self');const a=dmgCalc(1,'enemy').net;S.rel={};const c=dmgCalc(1,'enemy').net;gen++;return a-c"); ok('nagant: +2 after a blank into yourself',r==2,r)
+    r=await f(TB('{gshield:1}','[1,0,0]')+"await fire('self');gen++;const a=S.armor[1];S.busy=false;S.turn=1;await fire('self');gen++;return [a,S.armor[1]]"); ok('gshield: once per load',r==[1,1],r)
+    r=await f(TB('{mass:1}','[1,1,0]',"S.curses=['cblind'];S.hp[1]=5;")+"await fire('self');gen++;return [count(1),S.hp[1]]"); ok('mass: +1 item and +1 HP while cursed',r==[1,6],r)
+    r=await f(TB('{mass:1}','[1,1,0]')+"await fire('self');gen++;return count(1)"); ok('mass: nothing without a curse',r==0,r)
+    r=await f(TB('{sleight:1}','[1,1,0]','S.items[2].saw=1;')+"await fire('self');gen++;return [S.items[1].saw,count(1),count(2)]"); ok('sleight: takes its last item, nothing more',r==[1,1,0],r)
+    r=await f(TB('{sleight:1}','[1,1,0]')+"await fire('self');gen++;return count(1)"); ok('sleight: +1 item from an empty demon',r==1,r)
+    r=await f("S.talent='pack';"+TB('{mark:1}','[1,1,1]','S.know[1]=[1,1,1];')+"const a=dmgCalc(1,'enemy').net;await fire('enemy');gen++;S.turn=1;const c=dmgCalc(1,'enemy').net;return [a,c]"); ok('mark: +1 once per load',r==[2,1],r)
+    r=await f("const o=[];for(const h of [6,4]){"+TB('{allin:1}','[1,1]')+"S.hp[1]=h;S.maxHp[1]=9;o.push(dmgCalc(1,'enemy').net)}return o"); ok('allin: at half HP or less',r==[1,2],r)
+    r=await f(TB('{leech:1}','[1,1,1]','S.hp[1]=5;')+"await fire('enemy');gen++;const a=S.hp[1];S.busy=false;S.turn=1;S.saw=1;await fire('enemy');gen++;return [a,S.hp[1],S.leech86]"); ok('leech: only for 2 HP or more',r==[5,6,1],r)
+    r=await f(TB('{leech:1}','[1,1,1]','S.hp[1]=5;S.leech86=2;S.saw=1;')+"await fire('enemy');gen++;return S.hp[1]"); ok('leech: twice a duel',r==5,r)
+    r=await f("const o=[];"+TB('{alcohol:1}','[1,0,1,0]','S.items[1].smoke=4;S.hp[1]=5;')+"for(let i=0;i<4;i++){useItem('smoke',1);o.push(S.armor[1]);if(i)S.totLoads++}return o"); ok('alcohol: once a load, twice a duel',r==[1,1,2,2],r)
+    r=await f(TB('{bartender:1}','[1,0,1,0,1]','S.items[1].beer=2;S.hp[1]=5;')+"useItem('beer',1);useItem('beer',1);return S.hp[1]"); ok('bartender: every beer heals 1',r==7,r)
+    r=await f(TB('{pharma:1}')+"let g=0;for(let i=0;i<400;i++){S.items[1].pills=1;S.hp[1]=5;useItem('pills',1);g+=S.hp[1]>5?1:0}return g/4"); ok('pharma: 80%',73<r<87,r)
+    r=await f(TB('{penance:1}')+"const o=[];for(let i=0;i<3;i++){S.penUsed=false;S.armor[1]=0;hurt(1,1);o.push(S.pen86)}return o"); ok('penance: twice a duel',r==[1,2,2],r)
+    r=await f(TB('{bombsuit:1}')+"return 1"); 
+    r=await f("const o=[];S.rel={bombsuit:1};S.boss.elite=null;startDuel();gen++;o.push(S.armor[1]);S.rel={};startDuel();gen++;o.push(S.armor[1]);return o"); ok('bomb suit: +1 armor at the start of a duel',r==[1,0],r); await ev("S.tgDone=true;1"); await run('butcher')
+    r=await f(TB('{echocan:1}','[1,0,1,0]')+"let n=0;for(let i=0;i<200;i++){S.totLoads++;S.items[1]=emptyInv();S.items[1].smoke=1;S.hp[1]=5;useItem('smoke',1);n+=count(1)}return n"); ok('echo can: half of the time',75<r<125,r)
+    r=await f(TB('{slag:1}','[1,0]','S.items[1].smoke=1;S.items[1].beer=1;S.forgeUsed={1:0,2:0};forgeSel=["smoke","beer"];')+"await doForge();gen++;return [count(1),S.items[1].beer>=1]"); ok('slag: the second item comes back',r==[2,True],r)
+    r=await f("S.talent='eye';"+LD(1,'{slag:1}')+"const a=count(1);let m=99;for(let i=0;i<8;i++){"+LD(1,'{}')+"m=Math.max(m===99?0:m,count(1))}return [a,m]"); ok('slag: +1 item to start with',r[0]==r[1]+1,r)
+    r=await f(TB('{recast:1}','[1,0]','S.items[1].smoke=2;S.forgeUsed={1:0,2:0};forgeSel=["smoke","smoke"];')+"await doForge();gen++;return [S.items[1].saw,S.items[1].cuffs,count(1)]"); ok('recast: a saw and handcuffs',r==[1,1,2],r)
+    r=await f(TB('{redial:1}','[1,0,1,0]','S.items[1].phone=2;')+"useItem('phone',1);const a=S.items[1].phone;useItem('phone',1);return [a,S.items[1].phone]"); ok('redial: only the first one each load is free',r==[2,1],r)
+    r=await f(TB('{reveng:1}','[1,0,1,0,1]','S.items[1].smoke=2;S.hp[1]=3;')+"useItem('smoke',1);const a="+seen+";useItem('smoke',1);return [a,"+seen+"]"); ok('reverse engineering: 2 shells, once a load',r==[2,2],r)
+    r=await f(TB('{insight:1}','[1,0,1,0,1]','S.items[2].smoke=1;S.hp[2]=3;')+"useItem('smoke',2);return "+seen); ok('mind reader: 2 shells per demon item',r==2,r)
+    r=await f(TB('{scope:1}','[1,0,1,0,1]','S.items[1].magnifier=1;')+"useItem('magnifier',1);return S.know[1]"); ok('scope: the current one and the 2 after',r==[0,0,1,2,1],r)
+    r=await f(TB('{gunsmith:1}','[1,0,1,0,1]','S.items[1].beer=1;')+"useItem('beer',1);return S.know[1]"); ok('gunsmith: the next shell after a beer',r==[0,0,0,2],r)
+    r=await f("const o=[];for(const m of ['[0,1]','[0,0,0,1]']){"+TB('{calc:1}','MAG')+"awaitAction();gen++;o.push(S.know[1][S.mag.length-1])}return o".replace('MAG','x') if False else "const o=[];"+TB('{calc:1}','[0,1]')+"awaitAction();gen++;o.push(S.know[1][1]);"+TB('{calc:1}','[0,0,0,1]')+"awaitAction();gen++;o.push(S.know[1][3]);return o"); ok('card counter: sees it at 50%, not at 25%',r==[1,0],r)
+    r=await f("const o=[];"+TB('{earshot:1}','[0,1,1]')+"awaitAction();gen++;o.push(S.know[1][2]);S.mag.pop();S.know[1].pop();S.busy=false;awaitAction();gen++;o.push(S.know[1][1]);"+TB('{earshot:1}','[0,1,1,1]')+"awaitAction();gen++;o.push(S.know[1][3]);return o"); ok('earshot: always with 3 or fewer',r==[1,1,0],r)
+    r=await f(TB('{chainrx:1}','[1,1,1]',"S.mods=[0,0,'pierce'];S.know[1]=[0,0,1];")+"await fire('enemy');gen++;S.turn=1;const a=dmgCalc(1,'enemy').net;S.busy=false;await fire('enemy');gen++;S.turn=1;return [a,dmgCalc(1,'enemy').net]"); ok('chain reaction: the next live hit +2, once',r==[3,1],r)
+    r=await f(TB('{quake:1}','[1,1,1]',"S.mods=[0,0,'pierce'];S.hp[1]=5;")+"await fire('enemy');gen++;return [count(1),S.hp[1]]"); ok('aftershock: 1 item and 1 HP',r==[1,6],r)
+    r=await f(TB('{}')+"S.maxHp[1]=9;S.hp[1]=5;S.curses=[];applyRelic('bloodbond');return [S.maxHp[1]-(S.curses.includes('cblood')?-2:0),S.curses.length]"); ok('bloodbond: +1 max HP and a curse',r==[10,1],r)
+    r=await f("S.talent='eye';"+TB('{lamp:1}','[1,0,1,0]')+"applyQte({id:'grab',side:'boss'},'good');return [S.armor[1],count(1),"+seen+"]" ) ; ok('lamp: fended off → +1 armor (and items, 2 shells)',isinstance(r,list) and len(r)==3 and r[0]>=1 and r[1]>=1 and r[2]>=2,r)
+    # saw odds
+    r=await f("S.talent='eye';S.fate=null;S.rel={sharp:1};let a=0;for(let i=0;i<6000;i++)a+=rollItem(1)==='saw'?1:0;S.rel={};let c=0;for(let i=0;i<6000;i++)c+=rollItem(1)==='saw'?1:0;return a/c"); ok('whetstone: saws about 3 times as often (2.7 after the total grows)',2.2<r<3.4,round(r,2))
+    # sets
+    r=await f(TB('{hollow:1,flip:1}','[1,1,1]','S.hp[2]=8;')+"const a=dmgCalc(1,'enemy').net;await fire('enemy');gen++;S.turn=1;return [a,dmgCalc(1,'enemy').net]"); ok('fire 2: first live hit of a load +1',r==[2,1],r)
+    r=await f("S.talent='pack';let a=[];for(let i=0;i<8;i++){"+LD(2,'{calc:1,redial:1}')+"a.push("+seen+")}"+TB('{calc:1,redial:1}','[1,1]','S.know[1]=[0,1];')+"a.push(dmgCalc(1,'enemy').net);return a"); ok('intel 2: 2 shells, and +1 with one you know',r==[2]*9,r)
+    r=await f(TB('{calc:1,redial:1,oracle:1,insight:1}','[1,1]','S.know[1]=[0,1];')+"const a=dmgCalc(1,'enemy').net;S.know[1]=[0,0];return [a,dmgCalc(1,'enemy').net]"); ok('intel 4: +2 with a shell you know',r==[3,1],r)
+    r=await f(TB('{streak:1,pawn:1}','[1,1,0]','S.deal=true;S.hp[1]=5;')+"await fire('self');gen++;return S.hp[1]"); ok('luck 2: a won deal heals 1',r==6,r)
+    r=await f("S.talent='eye';const o=[];"+LD(1,'{keys:1,jamsteal:1}')+"o.push(count(1));"+LD(1,'{keys:1}')+"o.push(count(1));return o"); ok('control 2: +1 item (and its jammer)',r[0]==r[1]+2,r)
+    r=await f("S.talent='eye';"+TB('{deton:1,quake:1,nitro:1,chainrx:1}','[1,1]',"S.mods=[0,'pierce'];S.know[1]=[0,1];")+"return dmgCalc(1,'enemy').net"); ok('blast 4: +1 (with the detonator +2)',r==3,r)
+    r=await f("S.talent='martyr';"+TB('{}','[1,1,1]',"S.curses=['cblind','csoul','ctime'];S.ctimeUsed=true;S.hp[2]=8;")+"const a=dmgCalc(1,'enemy').net;await fire('enemy');gen++;S.turn=1;return [a,dmgCalc(1,'enemy').net]"); ok('martyr: first live hit of a load +1, also with 3 curses',r==[2,1],r)
+    r=await f("S.talent='eye';let a=[];for(let i=0;i<8;i++){"+LD(2,'{}')+"a.push("+seen+")}return a"); ok('eagle eye: 2 shells',r==[2]*8,r)
+    r=await f("S.talent='demo';let a=[];for(let i=0;i<8;i++){"+LD(2,'{}')+"a.push(S.mods.filter(x=>x).length)}return a"); ok('demolitionist: every load',min(r)>=1,r)
+    r=await f("S.rel={};S.talent='eye';S.boss.elite=null;S.curses=[];const a=bossHp();S.curses=['csoul'];return bossHp()-a"); ok('soul curse: demon +6 HP',r==6,r)
+    r=await f("return [REL.maxhp.r,t('td_eye').includes('2'),t('cud_csoul').includes('6')]"); ok('vest is rare now',r==[2,True,True],r)
+    r=await f("const o=[];for(const l of ['en','ja'])for(const k of Object.keys(TEXT.zh))if(/^(rld_|setd_|td_|tx_|log_|fx_)/.test(k)&&TEXT[l][k]===undefined)o.push(l+k);return o"); ok('no text missing in English or Japanese',r==[],r[:6])
+    print('errors',errs[:3]); await b.close(); print('BAD' if bad or errs else 'ALL OK',bad)
+asyncio.run(main())

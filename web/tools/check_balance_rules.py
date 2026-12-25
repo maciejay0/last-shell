@@ -13,7 +13,7 @@ async def main():
     async def run(tal,boss,fate='none'):
       await pg.evaluate("([t,f,b])=>{__game.setCfg({kind:'camp'});__game.newRun('pve',t,f,'none');__game.forceBoss(b)}",[tal,fate,boss]); await pg.wait_for_timeout(250); await ev("S.tgDone=true;gen++;const o=$('ovf');if(o)o.remove();S.busy=true")
     await run('pack','doctor'); ok('pack: +1 on odd and on even loads', await ev("(()=>{const o=S.loadNo;S.loadNo=1;const a=dealParts(1).reduce((x,p)=>x+p[2],0);S.loadNo=2;const b=dealParts(1).reduce((x,p)=>x+p[2],0);S.loadNo=o;return a===3&&b===2})()"))
-    for n,want in ((1,1),(2,0)):
+    for n,want in ((1,1),(2,1)):
       await run('demo','butcher'); r=await ev(f"(()=>{{let c=0;for(let i=0;i<12;i++){{S.loadNo={n-1};S.busy=false;S.rel={{}};S.event='normal';S.hp={{1:9,2:5}};startLoad();gen++;c+=S.log.slice(0,40).some(l=>JSON.stringify(l).includes('t_demo'))?1:0;S.log=[]}}return c}})()"); ok(f'demo: load {n} plants {"a" if want else "no"} shell', (r==12) if want else r==0, r)
     # gambler
     await run('eye','gambler'); r=await ev("(()=>{const h=S.hp[1];S.mag=[1,0,1];S.items[1].beer=1;S.bet={pick:'blank',n:4};S.armor[1]=0;shellOut(1);const a=h-S.hp[1];S.hp[1]=1;S.bet={pick:'blank',n:4};shellOut(1);const b=S.hp[1];const c0=S.hp[1];S.bet={pick:'live',n:4};shellOut(1);return [a,b,S.hp[1]===c0]})()"); ok('gambler: a lost bet costs 1 HP, never the last', r==[1,1,True], r)

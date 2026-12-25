@@ -29,7 +29,7 @@ async def main():
     for (W,H,lang) in [(390,844,'zh'),(360,640,'zh'),(844,390,'zh'),(1280,760,'zh'),(1180,820,'zh'),(390,844,'en'),(360,640,'ja')]:
       pg=await page(W,H,lang)
       await ev(pg,"window.__QTE=0,runCfg={kind:'camp'},hideAll(),void newRun('pve','martyr','chaos','bigmag')"); await pg.wait_for_timeout(300)
-      await ev(pg,"""S.tgDone=true,S.over=false,S.curses=['cblood','ctime','csoul'],S.rel={thirdeye:1,prophet:1,slaughter:1,stock:1,leech:1,thorns:1,hollow:1,gunsmith:1},gen++,skipCine(),void 0""")
+      await ev(pg,"""S.tgDone=true,S.over=false,S.curses=['cblood','ctime','csoul'],S.rel={thirdeye:1,prophet:1,slaughter:1,overkill:1,leech:1,thorns:1,hollow:1,gunsmith:1},gen++,skipCine(),void 0""")
       await ev(pg,"hideAll(),$('cine').classList.remove('show'),document.querySelectorAll('#doorcine,#manga,#rcine').forEach(e=>e.remove()),S.loadNo=0,S.boss.id='doctor',setBoss('doctor'),S.busy=false,S.items={1:emptyInv(),2:emptyInv()},void startLoad()")
       first=await ev(pg,"$('trigs').children.length")
       

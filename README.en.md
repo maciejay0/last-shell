@@ -11,7 +11,7 @@
 **▶ Play online:** https://maciejay0.github.io/last-shell/web/
 (Offline: download [`web/index.html`](web/index.html) together with the `vo/` folder next to it and open `index.html` in a browser)
 
-Current version: **v85** · see [CHANGELOG.md](CHANGELOG.md)
+Current version: **v86** · see [CHANGELOG.md](CHANGELOG.md)
 
 ## 🎬 30-second trailer
 
@@ -61,7 +61,7 @@ Every demon has its own 3D model, a passive, a half-HP **rage**, a **signature m
 
 ### Roguelite building
 - **Talents, fates and gun mods:** pick one of each at the start; every one has a cost.
-- **60 relics in 7 schools:** firepower, intel, luck, survival, control, demolition, martyrdom — 2- and 4-piece set bonuses; demolition and martyrdom each have their own starting talent.
+- **84 relics in 7 schools:** firepower, intel, luck, survival, control, demolition, martyrdom — 2- and 4-piece set bonuses; demolition and martyrdom each have their own starting talent.
 - **Routes:** hard fight, merchant, clinic, elite, unknown — always at least one option without a fight.
 - **Soul chips and encounters:** leftovers become chips to spend at the merchant, the back-room table, the smith, the curse altar and more.
 - **Demon memory:** your most obvious habit gets punished by the next demon.
@@ -113,7 +113,7 @@ cd web && ./build.sh
 ## 📁 Layout
 | Path | Contents |
 | :--- | :--- |
-| `web/` | **Current web version v85**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
+| `web/` | **Current web version v86**: `index.html`, `src/` sources, `vo/` voices, `tools/` |
 | `archive/godot-prototype/` | Early Godot prototype |
 | `archive/early-web-devlog/` | Early web builds, design notes, assets |
 

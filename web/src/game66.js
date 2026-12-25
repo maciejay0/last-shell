@@ -242,22 +242,22 @@ applyQte = function (q, res) {
   if (q.id === 'sermon') {
     if (res === 'perfect') { if (psOn() && S.psm.cut === undefined) { S.psm.cut = pick(S.psm.s.map((_, i) => i).filter(i => i !== S.psm.t)); addLog('log_ps_cut'); line = t('qr_sermon_p') + ' · ' + line; } }
   }
-  if (q.side === 'boss' && res !== 'fail' && res !== 'skip' && S && pve() && R('lamp')) { const n = knowCur(2); if (res === 'perfect' && !S.jam[2]) S.jam[2] = 1; if (n || res === 'perfect') trig('rel', 'lamp', t(!n ? 'tx_lamp0' : res === 'perfect' ? 'tx_lamp2' : 'tx_lamp', {n})); }
+  if (q.side === 'boss' && res !== 'fail' && res !== 'skip' && S && pve() && R('lamp')) { const n = knowCur(2); deal(1, 1); S.armor[1] = Math.min(3, S.armor[1] + 1); if (res === 'perfect' && !S.jam[2]) S.jam[2] = 1; trig('rel', 'lamp', t(res === 'perfect' ? 'tx_lamp2' : n ? 'tx_lamp' : 'tx_lamp0', {n})); }
   psGuard(); return line;
 };
 /* first line of defence: the first time each load that you see a live shell, +1 armor */
-function psGuard() { if (S && pve() && !S.over && R('vanguard') && S.armor[1] < 3 && (S.know[1] || []).some((k, j) => k === 1 && j < S.mag.length) && oncePerLoad('vanguard')) { S.armor[1]++; trig('rel', 'vanguard', t('tx_ar1')); } }
+function psGuard() { if (S && pve() && !S.over && R('vanguard') && oddLoad() && S.armor[1] < 3 && (S.know[1] || []).some((k, j) => k === 1 && j < S.mag.length) && oncePerLoad('vanguard')) { S.armor[1]++; trig('rel', 'vanguard', t('tx_ar1')); } }
 /* risk assessment: half or more live → +1 armor, otherwise your next cigarette or good pills this load heal double */
 const _loadCine66 = loadCine;
 loadCine = function (live, blank) {
-  if (S && pve()) { S.assess = false; if (R('assess')) { if (live >= blank) { if (S.armor[1] < 3) { S.armor[1]++; trig('rel', 'assess', t('tx_ar1')); } } else { S.assess = true; trig('rel', 'assess', t('tx_assess')); } } psGuard(); }
+  if (S && pve()) { S.assess = false; if (R('assess')) { if (live > blank) { if (S.armor[1] < 3) { S.armor[1]++; trig('rel', 'assess', t('tx_ar1')); } } else { S.assess = true; trig('rel', 'assess', t('tx_assess')); } } psGuard(); }
   return _loadCine66.apply(this, arguments);
 };
 const _useItem66 = useItem;
 useItem = function (name, pid) {
   const h0 = S ? S.hp[1] : 0, r = _useItem66.apply(this, arguments);
   if (pid === 1 && S && pve() && r && r.st === 'used') {
-    if (S.assess && (name === 'smoke' || name === 'pills') && S.hp[1] > h0) { S.assess = false; const d = S.hp[1] - h0; heal(1, d); trig('rel', 'assess', t('tx_assess2', {n: d})); render(); }
+    if (S.assess && (name === 'smoke' || name === 'pills') && S.hp[1] > h0) { S.assess = false; const d = 1; heal(1, d); trig('rel', 'assess', t('tx_assess2', {n: d})); render(); }
     psGuard();
   }
   return r;
@@ -266,7 +266,7 @@ useItem = function (name, pid) {
 const _addLog66 = addLog;
 addLog = function (k, p) {
   const r = _addLog66.apply(this, arguments);
-  if (k === 'log_mini_win' && p && p.who === '@1' && S && pve() && R('nerve')) { deal(1, 1); heal(1, 1); trig('rel', 'nerve', t('tx_nerve')); }
+  if (k === 'log_mini_win' && p && p.who === '@1' && S && pve() && R('nerve')) { deal(1, 1); heal(1, 1); S.armor[1] = Math.min(3, S.armor[1] + 1); S.guts[1] = 1; trig('rel', 'nerve', t('tx_nerve')); }
   return r;
 };
 /* he starts one HP higher than other demons of the same stage (two on Normal and Hard before v78): naming the truth takes HP off him without a shot */

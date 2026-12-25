@@ -254,9 +254,9 @@ Object.assign(REL, {
 });
 /* alcohol: a cigarette or beer used at full HP gives 1 armor · spray: after a cigarette or pills the next damage you take this load is 1 lower (each once per load) */
 { const f = useItem; useItem = function (name, pid) {
-  const full = S && pid === 1 && pve() && S.hp[1] >= S.maxHp[1], r = f.apply(this, arguments);
+  const r = f.apply(this, arguments);
   if (S && pid === 1 && pve() && r && (r.st === 'used' || r.st === 'reload')) {
-    if (R('alcohol') && full && (name === 'smoke' || name === 'beer') && S.armor[1] < 3 && oncePerLoad('alcohol')) { S.armor[1]++; trig('rel', 'alcohol', t('tx_armor1')); }
+    if (R('alcohol') && (name === 'smoke' || name === 'beer') && S.armor[1] < 3 && (S.alc86 || 0) < 2 && oncePerLoad('alcohol')) { S.alc86 = (S.alc86 || 0) + 1; S.armor[1]++; trig('rel', 'alcohol', t('tx_armor1')); }
     if (R('spray') && (name === 'smoke' || name === 'pills') && !S.sprayOn && oncePerLoad('spray')) { S.sprayOn = true; trig('rel', 'spray', t('tx_spray')); }
   }
   return r; }; }
