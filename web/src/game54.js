@@ -95,12 +95,16 @@ function prologue() {
     const later = (ms, f) => timers.push(setTimeout(f, ms));
     const say = line => {
       if (voiceMode === 'off') return;
-      const l = line.replace(/[「」"“”\n]/g, '');
+      const l = line.replace(/[「」"“”]/g, '').replace(/\n/g, lang === 'en' ? ' ' : '');
+      VO.last = {id: 'dealer', line: l};   // recorded since v88: the first typed character starts the clip
       if (voiceMode === 'tts') return voiceSpeak('dealer', l);
       [...l].forEach((ch, i) => { if (i % 2 === 0) later(i * 55, () => voiceBlip('dealer', ch, i)); });
     };
+    const hush = () => { if (VO.src) try { VO.src.forEach(s => s.stop()); } catch (e) {} VO.src = null; VO.until = 0; VO.last = null; };
+    /* the house's clips must be decoded before its first word (about 8 s in) */
+    const warm = setInterval(() => { try { voIndex(lang); voPrefetch('dealer'); } catch (e) {} }, 400);
     const go = i => {
-      timers.forEach(clearTimeout); timers = [];
+      timers.forEach(clearTimeout); timers = []; hush();
       bi = i; beat = PRO_BEATS[i]; bt0 = performance.now(); typed = false; shown = 0;
       if (!beat) return finish();
       (beat.fx || []).forEach(([ms, k]) => later(ms, () => sfx(k)));
@@ -121,7 +125,7 @@ function prologue() {
       later(beat.wait || 300, () => { if (beat.who) say(s); });
     };
     const finish = () => {
-      if (done) return; done = true; timers.forEach(clearTimeout);
+      if (done) return; done = true; timers.forEach(clearTimeout); clearInterval(warm); hush();
       document.removeEventListener('keydown', key, true);
       el.classList.add('out'); setTimeout(() => { el.remove(); res(); }, 600);
     };
@@ -149,7 +153,7 @@ function prologue() {
       if (typed && !b.title) {
         const hold = Math.min(2600, 900 + chars.length * (lang === 'en' ? 9 : 20));
         if (now - typedAt > 500) tap.classList.add('on');
-        if (now - typedAt > hold) go(bi + 1);
+        if (now - typedAt > hold && now > VO.until + 60) go(bi + 1);
       }
       /* the picture */
       const k = 1 - Math.pow(0.04, 1 / 60);
