@@ -5,23 +5,23 @@
    [key, n]: it items · ra a rare item · sw a saw · ch chips · hp heal · ar armor · kn shells seen · st take from it · cp copy from it · jm its next item fails · da its armor · nx next live shell +n
              li lose items · tk it takes items · dc it copies items · hl lose HP · lc lose chips · po poison · fz no items next turn · cf cuffed · sh reshuffle · di it draws items · dr its armor +n · bt bite (crawler67) */
 const QX = {
-  shellcatch: {p: [['it', 2], ['ch', 2]], g: [['it', 1], ['ch', 1]], f: [['hl', 1]]},
-  rat: {p: [['it', 2], ['ch', 1]], g: [['it', 1]], f: [['li', 2]]},
+  shellcatch: {p: [['it', 1], ['ch', 3]], g: [['it', 1], ['ch', 1]], f: [['hl', 1]]},
+  rat: {p: [['it', 1], ['ch', 2]], g: [['ar', 1]], f: [['li', 2]]},
   crate: {p: [['ar', 2], ['ra', 1]], g: [['ar', 1], ['it', 1]], f: [['po', 2]]},
-  chandelier: {p: [['it', 2], ['ar', 1]], g: [['it', 1]], f: [['hl', 1], ['li', 1]]},
+  chandelier: {p: [['it', 1], ['ar', 2]], g: [['ar', 1]], f: [['hl', 1], ['li', 1]]},
   bet: {p: [['ch', 4], ['it', 1]], g: [['ch', 2], ['hp', 1]], f: [['lc', 3], ['di', 1]]},
   whisper: {p: [['kn', 3], ['it', 1]], g: [['kn', 2]], f: [['sh', 1], ['di', 1]]},
-  knife: {p: [['sw', 1], ['nx', 1]], g: [['it', 1]], f: [['hl', 2]]},
+  knife: {p: [['sw', 1], ['nx', 1]], g: [['ar', 1]], f: [['hl', 2]]},
   dice: {p: [['st', 2]], g: [['st', 1]], f: [['tk', 2]]},
   needle: {p: [['hp', 2], ['it', 1]], g: [['hp', 1]], f: [['hl', 1], ['po', 2]]},
   check: {p: [['jm', 1], ['ra', 1]], g: [['jm', 1]], f: [['cf', 1]]},
   shovel: {p: [['da', 1], ['ar', 1], ['nx', 1]], g: [['ar', 1]], f: [['hl', 1], ['dr', 1]]},
   snatch: {p: [['st', 1], ['ra', 1]], g: [['it', 1]], f: [['tk', 1], ['dr', 1]]},
-  cards: {p: [['kn', 2], ['it', 1], ['ch', 2]], g: [['kn', 1], ['it', 1]], f: [['hl', 1], ['di', 1]]},
-  reflect: {p: [['cp', 2]], g: [['it', 1]], f: [['hl', 1], ['dc', 1]]},
-  gaze: {p: [['hp', 2], ['it', 1]], g: [['it', 1]], f: [['hl', 1], ['fz', 1]]},
-  sermon: {p: [['cut', 1], ['it', 1]], g: [['it', 1]], f: [['hl', 1], ['li', 1]]},
-  tangle: {p: [['it', 2]], g: [['it', 1]], f: [['hl', 1], ['tk', 1]]},
+  cards: {p: [['kn', 2], ['it', 1], ['ch', 2]], g: [['kn', 1], ['ch', 1]], f: [['hl', 1], ['di', 1]]},
+  reflect: {p: [['cp', 2]], g: [['ar', 1]], f: [['hl', 1], ['dc', 1]]},
+  gaze: {p: [['hp', 2], ['it', 1]], g: [['hp', 1]], f: [['hl', 1], ['fz', 1]]},
+  sermon: {p: [['cut', 1], ['it', 1]], g: [['ar', 1]], f: [['hl', 1], ['li', 1]]},
+  tangle: {p: [['it', 1], ['ar', 1]], g: [['ar', 1]], f: [['hl', 1], ['tk', 1]]},
   grab: {p: [['it', 1]], g: [['bt', 1]], f: [['bt', 4]]}
 };
 /* the price of turning it down */
