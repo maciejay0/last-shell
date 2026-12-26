@@ -11,7 +11,7 @@
 - `trim_directions.py`：接口生成的录音有时会把风格说明也念出来，先裁掉开头那段。
 - `add_pack.py`：新恶魔单独成一个 mp3，补录的台词接到原来的 mp3 后面，音量统一。
 - `check_pack.py`：按游戏的取法逐句回听成品；`reindex.py`：录音不动，只重新对时间。
-- `aistudio_runner.js` + `jobs_*.json`：在 AI Studio 的 Generate speech 页面里批量生成，额度和 API 分开算，也不会念出风格说明。`jobs_tbl.json` 里 `x_en_*`、`x_ja_*` 是还没录的赌桌台词。
+- `aistudio_runner.js` + `jobs_*.json`：在 AI Studio 的 Generate speech 页面里批量生成，额度和 API 分开算，也不会念出风格说明。v88 起所有台词都有录音；`jobs_v88.json` 是最后一批（英、日赌桌台词和序章 3 句）。台词开头的「…」有时会被念成一口气，把后面的词吞掉，配音稿里去掉省略号再录。序章的台词不在 TAUNT 里，录音放在庄家（dealer）名下。
 
 ## 手动制作步骤（AI Studio 网页）
 1. `python3 dump_lines.py ../../index.html lines.json` —— 从构建好的游戏导出全部台词（去掉只有省略号的台词）。

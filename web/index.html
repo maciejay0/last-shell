@@ -1031,7 +1031,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v87';
+const VERSION = 'v88';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -5599,6 +5599,8 @@ Object.assign(TEXT.ja, {tg_w2: '悪魔 −{n} HP', rld_scope: '各対戦の最�
 TEXT.zh.rb_basic[1] = TEXT.zh.rb_basic[1].replace('你在第 1、3、5… 次装填拿 2 件，第 2、4、6… 次拿 1 件（简单难度每次 2 件），恶魔通常每次 1 件。', '你在每场对决的第一次装填拿 2 件，之后每次 1 件，恶魔通常每次 1 件。');
 TEXT.en.rb_basic[1] = TEXT.en.rb_basic[1].replace('you get 2 on loads 1, 3, 5… and 1 on loads 2, 4, 6… (Easy: always 2), the demon usually 1.', 'you get 2 on the first load of a duel and 1 on every later one, the demon usually 1.');
 TEXT.ja.rb_basic[1] = TEXT.ja.rb_basic[1].replace('あなたは奇数回の装填で2個、偶数回で1個（イージーは毎回2個）、悪魔はふつう1個。', 'あなたは各対戦の最初の装填で2個、以降は毎回1個、悪魔はふつう1個。');
+/* ---------- v88: the prologue's three lines and the older demons' table games (en, ja) are recorded ---------- */
+TEXT.zh.sub = TEXT.en.sub = TEXT.ja.sub = 'LAST SHELL · v88';
 let lang = store.get('br_lang', (() => { const n = (navigator.language || 'zh').toLowerCase(); return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en'; })());
 let sound = store.get('br_sound', true);
 let ach = store.get('br_ach_v18', []);
@@ -13475,12 +13477,16 @@ function prologue() {
     const later = (ms, f) => timers.push(setTimeout(f, ms));
     const say = line => {
       if (voiceMode === 'off') return;
-      const l = line.replace(/[「」"“”\n]/g, '');
+      const l = line.replace(/[「」"“”]/g, '').replace(/\n/g, lang === 'en' ? ' ' : '');
+      VO.last = {id: 'dealer', line: l};   // recorded since v88: the first typed character starts the clip
       if (voiceMode === 'tts') return voiceSpeak('dealer', l);
       [...l].forEach((ch, i) => { if (i % 2 === 0) later(i * 55, () => voiceBlip('dealer', ch, i)); });
     };
+    const hush = () => { if (VO.src) try { VO.src.forEach(s => s.stop()); } catch (e) {} VO.src = null; VO.until = 0; VO.last = null; };
+    /* the house's clips must be decoded before its first word (about 8 s in) */
+    const warm = setInterval(() => { try { voIndex(lang); voPrefetch('dealer'); } catch (e) {} }, 400);
     const go = i => {
-      timers.forEach(clearTimeout); timers = [];
+      timers.forEach(clearTimeout); timers = []; hush();
       bi = i; beat = PRO_BEATS[i]; bt0 = performance.now(); typed = false; shown = 0;
       if (!beat) return finish();
       (beat.fx || []).forEach(([ms, k]) => later(ms, () => sfx(k)));
@@ -13501,7 +13507,7 @@ function prologue() {
       later(beat.wait || 300, () => { if (beat.who) say(s); });
     };
     const finish = () => {
-      if (done) return; done = true; timers.forEach(clearTimeout);
+      if (done) return; done = true; timers.forEach(clearTimeout); clearInterval(warm); hush();
       document.removeEventListener('keydown', key, true);
       el.classList.add('out'); setTimeout(() => { el.remove(); res(); }, 600);
     };
@@ -13529,7 +13535,7 @@ function prologue() {
       if (typed && !b.title) {
         const hold = Math.min(2600, 900 + chars.length * (lang === 'en' ? 9 : 20));
         if (now - typedAt > 500) tap.classList.add('on');
-        if (now - typedAt > hold) go(bi + 1);
+        if (now - typedAt > hold && now > VO.until + 60) go(bi + 1);
       }
       /* the picture */
       const k = 1 - Math.pow(0.04, 1 / 60);
