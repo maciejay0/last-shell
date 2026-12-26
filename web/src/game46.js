@@ -149,8 +149,7 @@ useItem = function (name, pid) {
     if (name === 'inverter' && R('flip') && S.mag[i0] === 1) { S.flipAt = i0 + 1; addLog('log_flip'); }
     if (name === 'phone' && R('redial') && oncePerLoad('redial')) { S.items[1].phone++; addLog('log_redial'); }
     if (name === 'magnifier' && R('detective') && S.mag.length > 1) {
-      const pool = S.mag.map((_, j) => j).filter(j => j < i0 && !S.know[1][j]);
-      if (pool.length) { const j = pick(pool); S.know[1][j] = S.mag[j] ? 1 : 2; addLog('log_detective', {n: S.mag.length - j, r: S.mag[j] ? '$live' : '$blank'}, 1); }
+      for (let q = 0; q < 2; q++) { const pool = S.mag.map((_, j) => j).filter(j => j < i0 && !S.know[1][j]); if (!pool.length) break; const j = pick(pool); S.know[1][j] = S.mag[j] ? 1 : 2; addLog('log_detective', {n: S.mag.length - j, r: S.mag[j] ? '$live' : '$blank'}, 1); }
     }
     if (name === 'smoke' && R('ashtray') && fullBefore && S.armor[1] < 3) { S.armor[1]++; addLog('log_ashtray'); }
   }

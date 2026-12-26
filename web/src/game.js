@@ -65,6 +65,14 @@ function rollItem(pid) {
   return k0;
 }
 function deal(pid, n) { for (let i = 0; i < n; i++) give(pid, rollItem(pid)); }
+/* v87: a relic that brings an item puts it among the ones this load dealt you — it takes the place of a random one instead of filling the hand */
+let DEALT87 = null;
+function bring(it) {
+  const D = DEALT87 || [], k = D.indexOf(it);
+  if (k >= 0) { D.splice(k, 1); return true; }
+  if (D.length) { const x = D.splice(rnd(D.length), 1)[0]; if (S.items[1][x] > 0) S.items[1][x]--; }
+  return give(1, it);
+}
 function tagCount(tag) {
   if (!S || !pve()) return 0;
   let n = Object.keys(S.rel || {}).filter(id => REL[id] && relTags(id).includes(tag)).length;
@@ -98,7 +106,7 @@ function revealRandom(pid, k) {
 function bossHp() {
   let h = DIFF[S.diff].boss[si()];
   if (S.twisted) h += 2; if (S.fate === 'greedy') h += 1;
-  if (S.boss.elite) h += 2; if (curse('csoul')) h += 6; if (S.boss.id === 'pale') h += 4; /* v79: 6 → 4, because stage 5 went up by 2 */
+  if (S.boss.elite) h += 2; if (curse('csoul')) h += 5; if (S.boss.id === 'pale') h += 3; /* v79: 6 → 4, because stage 5 went up by 2 */
   return h + (S.pact || 0);
 }
 const stageHeal = () => DIFF[S.diff].heal;
@@ -560,14 +568,16 @@ function startLoad() {
     S.dcopy = pick(pool); addLog('log_dcopy', {r: '$rl_' + S.dcopy});
   }
   S.trap = S.boss.id === 'tactician' && oddLoad();
+  const had87 = {...S.items[1]};
   if (S.boss.id === 'mimic') mimicDeal(); else { deal(1, dealCount(1)); deal(2, dealCount(2)); }
+  DEALT87 = ITEMS.flatMap(k => Array(Math.max(0, S.items[1][k] - had87[k])).fill(k));
   if (S.boss.id === 'butcher' && oddLoad()) { give(2, 'saw'); trig('boss', 'butcher', t('tx_saw_b')); }
   bossLoadPerks();
   demonLoad();
   if (ev('supply')) { deal(1, 1); deal(2, 1); trig('ev', 'supply', t('tx_supply')); }
   if (pve()) {
     if (S.box && S.loadNo === 1) { deal(1, S.box); S.armor[1] = Math.min(3, S.armor[1] + 1); trig('rule', '', t('tx_box', {n: S.box})); S.box = 0; }
-    if (R('slaughter') && oddLoad()) { give(1, 'saw'); trig('rel', 'slaughter', t('tx_saw')); }
+    if (R('slaughter') && oddLoad()) { bring('saw'); trig('rel', 'slaughter', t('tx_saw')); }
     if (R('stock') && S.loadNo === 1) { deal(1, 2); trig('rel', 'stock', t('tx_plusn', {n: 2})); }
     if (R('thief') && oddLoad() && dealerResist() && count(2) <= 1) addLog('log_thief_block');
     else if (R('thief') && oddLoad()) { const own = ITEMS.filter(k => S.items[2][k] > 0); if (own.length && count(1) < capOf(1)) { const k = pick(own); S.items[2][k]--; S.items[1][k]++; addLog('log_thief', {it: '#' + k}); } }
@@ -856,7 +866,7 @@ function useItem(name, pid) {
   if (name === 'saw' && pid === 1 && S.gunmod === 'trigger') { addLog('log_cant_trigger', {}, 1); render(); return {st: 'invalid'}; }
   if (name === 'mirror' && count(op) === 0 && !(pid === 1 && (dm('crawler') || dm('weigher') || dm('writer')))) { if (hum) addLog('log_no_target', {}, pid); render(); return {st: 'invalid'}; }
   if (name === 'jammer' && S.jam[op]) { if (hum) addLog('log_jam_on', {p: Math.round(S.jam[op] * 100)}, pid); render(); return {st: 'invalid'}; }
-  const free = pid === 1 && pve() && set4('ctrl') && Math.random() < 0.25;
+  const free = pid === 1 && pve() && set4('ctrl') && Math.random() < 0.35;
   if (!free) inv[name]--; else addLog('log_free', {it: '#' + name});
   if (hum) countUse(name);
   hl(['I', pid, name]);
@@ -915,6 +925,7 @@ function useItem(name, pid) {
         const [a, b] = shuffle(S.mag.map((_, j) => j).slice(0, -1)).slice(0, 2).sort((x, y) => y - x);
         S.know[1][a] = S.mag[a] ? 1 : 2; S.know[1][b] = S.mag[b] ? 1 : 2;
         addLog('log_oracle', {a: S.mag.length - a, r1: S.mag[a] ? '$live' : '$blank', b: S.mag.length - b, r2: S.mag[b] ? '$live' : '$blank'}, 1);
+        { const n = revealRandom(1, 1); if (n) trig('rel', 'oracle', t('tx_see', {n})); } /* v87: three in all */
         break;
       }
       { const j = rnd(S.mag.length - 1); S.know[pid][j] = S.mag[j] ? 1 : 2;

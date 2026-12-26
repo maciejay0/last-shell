@@ -6,7 +6,7 @@ const ODD86 = {detective: 'magnifier', oracle: 'phone', snare: 'mirror'};
   const r = f.apply(this, arguments);
   if (S && pve() && !S.over && S.mag.length && S.done86 !== S.totLoads) {
     S.done86 = S.totLoads;
-    if (oddLoad()) for (const id in ODD86) if (R(id) && !banned(ODD86[id]) && give(1, ODD86[id])) trig('rel', id, t('tx_got', {it: ICON[ODD86[id]]}));
+    if (oddLoad()) for (const id in ODD86) if (R(id) && !banned(ODD86[id]) && bring(ODD86[id])) trig('rel', id, t('tx_got', {it: ICON[ODD86[id]]}));
     if (S.loadNo === 1 && R('slag')) { deal(1, 1); trig('rel', 'slag', t('tx_plus1')); }
     if (S.loadNo === 1 && set2('ctrl')) { deal(1, 1); trig('set', 'ctrl:2', t('tx_plus1')); }
     if (set2('intel')) { const n = revealRandom(1, 2); if (n) trig('set', 'intel:2', t('tx_see', {n})); }

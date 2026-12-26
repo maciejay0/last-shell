@@ -13,7 +13,7 @@ const KIT84 = {scope: ['magnifier', 1], ashtray: ['smoke', 1], chainsaw: ['saw',
   const r = f.apply(this, arguments);
   if (S && pve() && !S.over && S.loadNo === 1 && !S.kit84) {
     S.kit84 = true;
-    for (const id in KIT84) if (R(id) && !banned(KIT84[id][0])) { let n = 0; for (let i = 0; i < KIT84[id][1]; i++) if (give(1, KIT84[id][0])) n++; if (n) trig('rel', id, t('tx_got', {it: ICON[KIT84[id][0]].repeat(n)})); }
+    for (const id in KIT84) if (R(id) && !banned(KIT84[id][0])) { let n = 0; for (let i = 0; i < KIT84[id][1]; i++) if (bring(KIT84[id][0])) n++; if (n) trig('rel', id, t('tx_got', {it: ICON[KIT84[id][0]].repeat(n)})); }
     if (R('nerve') && !noDuel()) { S.guts[1] = 3; S.mini[1] = true; trig('rel', 'nerve', t('tx_nerve0')); }
   }
   return r; }; }
@@ -26,7 +26,7 @@ const KIT84 = {scope: ['magnifier', 1], ashtray: ['smoke', 1], chainsaw: ['saw',
   }
   return r; }; }
 /* HP on top of the stage table, [easy, normal, hard], so that no demon is a free pass or a wall (single duels, about 2,000 each) */
-const HP84 = {collector: [1, 1, 1], doctor: [0, 1, 1], glutton: [4, 2, 2], writer: [5, 0, -1], crawler: [1, 0, 1], mimic: [0, -1, 0], priest: [1, 0, -1], weigher: [0, 0, -1], gambler: [0, 0, 1], twins: [-2, -2, -2], dealer: [0, -1, 0]};
+const HP84 = {collector: [1, 1, 1], doctor: [0, 1, 1], glutton: [2, -2, -2], writer: [3, -3, -3], crawler: [1, 0, 1], mimic: [0, -1, 0], priest: [1, 0, -1], weigher: [0, -1, -1], gambler: [0, 0, 1], twins: [-2, -2, -2], dealer: [0, -1, 0]};
 { const f = bossHp; bossHp = function () { const h = f.apply(this, arguments), b = S.boss && HP84[S.boss.id]; return (b ? Math.max(S.boss.id === 'twins' ? 4 : 3, h + b[['easy', 'normal', 'hard'].indexOf(S.diff)]) : h) + ((S.rules && S.rules.bossHp) || 0); }; }
 /* the button says so when the charm will take the shell for you */
 { const f = render; render = function () {

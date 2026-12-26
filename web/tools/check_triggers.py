@@ -23,7 +23,7 @@ async def main():
       for(const d of ['easy','normal','hard']){S.diff=d;S.talent='eye';S.fate=null;S.gunmod='none';S.curses=[];S.rel={};S.boss.id='doctor';S.boss.elite=null;S.stage=1;S.rules={};out[d]=[1,2,3].map(n=>{S.loadNo=n;return [sum(1),sum(2)]})}
       S.diff='normal';S.talent='pack';S.fate='chaos';S.rel={bag:2};out.full=[1,2].map(n=>{S.loadNo=n;return sum(1)});
       S.talent='eye';S.fate=null;S.rel={};S.gunmod='longbarrel';S.curses=['ctime'];S.hexOn=true;out.low=[1,2].map(n=>{S.loadNo=n;return sum(1)});return out})()""")
-    ok(r['easy']==[[2,1]]*3,'easy deal '+str(r['easy'])); ok(r['normal']==[[2,1],[1,1],[2,1]],'normal deal '+str(r['normal'])); ok(r['full']==[5,3],'stacked bonuses '+str(r['full'])); ok(r['low']==[0,0],'stacked maluses '+str(r['low']))
+    ok(r['easy']==[[2,1],[1,1],[1,1]],'easy deal '+str(r['easy'])); ok(r['normal']==[[2,1],[1,1],[1,1]],'normal deal '+str(r['normal'])); ok(r['full']==[5,3],'stacked bonuses '+str(r['full'])); ok(r['low']==[0,0],'stacked maluses '+str(r['low']))
     await pg.close()
     # ---- chips appear for a loaded build
     for (W,H,lang) in [(390,844,'zh'),(360,640,'zh'),(844,390,'zh'),(1280,760,'zh'),(1180,820,'zh'),(390,844,'en'),(360,640,'ja')]:

@@ -394,8 +394,7 @@ function tgApply(win) {
   }
   if (win) {
     const d = Math.min(n * mul, Math.max(0, S.hp[2] - 1)); if (d) { S.hp[2] -= d; S.dmgDuel = (S.dmgDuel || 0) + d; }
-    give(1, rollItem(1));
-    out.push(t('tg_r_dhp', {n: d}), t('tg_r_item'));
+    out.push(t('tg_r_dhp', {n: d})); /* v87: the item is the prize of the first two stages only */
     return out.join(' · ');
   }
   const loseHp = k => { S.hp[1] = Math.max(0, S.hp[1] - k); S.tookDmg = true; out.push(t('tg_r_hp', {n: k})); };

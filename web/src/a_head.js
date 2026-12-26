@@ -9,7 +9,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const SAVE_KEY = 'br_save_v23';
-const VERSION = 'v86';
+const VERSION = 'v87';
 let pendingFate = null; /* the fate picked just before the gun-mod page */
 
 /* ---------- items: tier 0 white · 1 blue · 2 purple · 3 gold (rarer = stronger) ---------- */
@@ -24,9 +24,9 @@ const ITEM_CHANCE = (() => { const tot = ITEMS.reduce((s, k) => s + ITEM_W[k], 0
 
 /* ---------- difficulty table (also printed in the rules) ---------- */
 const DIFF = {
-  easy:   {php: 10, boss: [5, 7, 10, 14, 17],  heal: 99, pItems: '2', bItems: [1, 1, 1, 1, 1], mist: [0.34, 0.28, 0.24, 0.2, 0.17], smartFrom: 3},
-  normal: {php: 10, boss: [4, 7, 10, 12, 18],  heal: 4,  pItems: '2·1', bItems: [1, 1, 1, 1, 1], mist: [0.22, 0.16, 0.12, 0.08, 0.05], smartFrom: 2},
-  hard:   {php: 8,  boss: [4, 7, 10, 12, 18], heal: 3,  pItems: '2·1', bItems: [1, 1, 1, '2·1', '2·1'], mist: [0.16, 0.12, 0.08, 0.06, 0.04], smartFrom: 1}
+  easy:   {php: 10, boss: [5, 7, 9, 11, 13],  heal: 99, pItems: '2→1', bItems: [1, 1, 1, 1, 1], mist: [0.34, 0.28, 0.24, 0.2, 0.17], smartFrom: 3},
+  normal: {php: 10, boss: [4, 8, 9, 11, 14],  heal: 4,  pItems: '2→1', bItems: [1, 1, 1, 1, 1], mist: [0.18, 0.12, 0.08, 0.05, 0.03], smartFrom: 2},
+  hard:   {php: 8,  boss: [4, 8, 9, 11, 14], heal: 3,  pItems: '2→1', bItems: [1, 1, 1, '2·1', '2·1'], mist: [0.1, 0.06, 0.04, 0.02, 0], smartFrom: 1}
 };
 const DEAL_BASE = 0.18;
 
